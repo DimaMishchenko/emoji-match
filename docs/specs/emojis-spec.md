@@ -86,11 +86,12 @@ Concrete tone-modified sequences live in `skinToneVariants`.
 
 ## Resource Layout
 
-Generated resources live under `Sources/Emojis/Resources`:
+Generated JSON and its upstream license notice live under `Sources/Emojis/Resources`:
 
 ```text
 metadata.json
 emojis.json
+Unicode-LICENSE.txt
 localizations/
   index.json
   <locale>.json
@@ -98,6 +99,9 @@ localizations/
 
 Notes:
 
+- `Unicode-LICENSE.txt` retains the full Unicode copyright and permission notice alongside
+  the generated Unicode/CLDR JSON; it is an upstream legal notice, not generator output
+- SwiftPM includes the notice in the `Emojis` resource bundle for distribution with consuming apps
 - `emojis.json` stores base logical emoji entries
 - `localizations/<locale>.json` stores effective localized values for those logical IDs
 - there is no persisted all-locales `search-index.json`
@@ -231,7 +235,7 @@ Current expectations:
 - `Emojis` must compile on Apple platforms and Linux
 - `EmojiKit` must compile and run on macOS and Linux
 - generated resources must be deterministic and commit-friendly
-- resources are generated-only and should not be hand-edited
+- JSON resources are generated-only and should not be hand-edited
 - locale files must align with the logical IDs in `emojis.json`
 
 ## Known Limitations

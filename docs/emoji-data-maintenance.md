@@ -1,7 +1,10 @@
 # Emoji data and search maintenance
 
 `Sources/EmojiKit` owns fetching, validation, canonical sequence exceptions and JSON generation.
-`Sources/Emojis/Resources` is generated-only Unicode/CLDR data. Never hand-edit it.
+JSON in `Sources/Emojis/Resources` is generated-only Unicode/CLDR data. Never hand-edit it.
+`Unicode-LICENSE.txt` is the full upstream notice from https://www.unicode.org/license.txt.
+Keep it with the data when distributing the package or its resource bundle. SwiftPM processes
+the entire resource directory, including the notice, for apps that depend on `Emojis`.
 `apps/EmojiMatch/AppSources/Search` owns lexical ranking and runtime-derived English-name shortcodes.
 Shortcodes split normalized English names into words joined by underscores; optional surrounding
 colons are query syntax. These are derived from existing Unicode/CLDR data, not GitHub/Slack aliases.
@@ -31,6 +34,7 @@ set -eu
 output=$(mktemp -d "${TMPDIR:-/tmp}/emoji-data.XXXXXX")
 trap 'rm -rf "$output"' EXIT
 cp Sources/Emojis/Resources/metadata.json "$output/metadata.json"
+cp Sources/Emojis/Resources/Unicode-LICENSE.txt "$output/Unicode-LICENSE.txt"
 locales=$(python3 -c 'import json; print(",".join(json.load(open("Sources/Emojis/Resources/metadata.json"))["availableLocaleIdentifiers"]))')
 swift run emoji fetch pinned --unicode-version 18.0 --cldr-tag 49.0.0 \
   --locales "$locales" --output-root "$output"
