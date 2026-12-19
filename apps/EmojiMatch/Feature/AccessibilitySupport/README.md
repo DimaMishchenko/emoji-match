@@ -49,7 +49,7 @@ The resolver prefers:
 2. exact AX selected-range bounds
 3. nearby character bounds
 4. AX line range bounds at line starts
-5. estimated caret position from text content and a valid selection
+5. estimated caret position from numeric line, column and selection metadata
 6. the focused input bounds when caret information is unavailable
 7. `nil` so the app can fall back to screen center
 
@@ -58,8 +58,12 @@ Marker bounds do not require a numeric selected range. Valid exact geometry is p
 shifting it to estimated search-field insets or comparing its vertical position to estimated text
 layout, which cannot model wrapping, scrolling, fonts, or rich text reliably.
 
-Numeric ranges must be nonnegative, must not overflow, and must fit the exposed UTF-16 text when
-available. Malformed ranges are never sent to parameterized AX lookups or clamped into an invented
+A focused editor with reliable geometry resolves before reading its descendants. Secure fields
+expose only the control bounds to the locator. Anchoring never asks for the field value or any
+text, including adjacent characters. It uses character counts, UTF-16 offsets and line ranges.
+A missing line range can make placement less precise, especially for wrapped or multi-line text.
+Numeric ranges must be nonnegative, avoid overflow and sentinel values, and fit the exposed
+character count when available. Malformed ranges are never sent to parameterized AX lookups or clamped into an invented
 selection. Optional invalid insertion-line attributes do not disqualify an otherwise editable input.
 Text bounds must be finite with positive height; zero-width carets are supported. Bounds outside the
 input rectangle are rejected, allowing two points of tolerance for AX edge rounding. This validation

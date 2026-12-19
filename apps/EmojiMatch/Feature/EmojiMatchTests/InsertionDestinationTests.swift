@@ -5,6 +5,19 @@ import Testing
 @testable import EmojiMatch
 
 @Suite struct InsertionDestinationTests {
+  @Test func malformedAndSentinelSelectionsNeverReachTextAccessOrInsertion() {
+    let fixture = DestinationFixture()
+    for range in [
+      CFRange(location: -1, length: 1), CFRange(location: 0, length: -1),
+      CFRange(location: .max, length: 0), CFRange(location: .max - 1, length: 6)
+    ] {
+      fixture.range = range
+      #expect(fixture.capture() == nil)
+      #expect(fixture.capture(includeSelectedText: false) == nil)
+    }
+    #expect(fixture.textReads == 0)
+  }
+
   @Test func captureBoundsSelectionAndOptOutNeverReadsText() throws {
     let fixture = DestinationFixture()
     let destination = try #require(fixture.capture())

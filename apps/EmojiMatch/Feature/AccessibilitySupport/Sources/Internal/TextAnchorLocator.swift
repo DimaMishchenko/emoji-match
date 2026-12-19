@@ -21,64 +21,110 @@ struct TextAnchorLocator {
 
 extension TextAnchorLocator {
   func anchorRect(startingFrom focusedElement: AXUIElement) -> CGRect? {
-    guard !elements.isWindowElement(focusedElement) else {
-      return nil
+    guard !elements.isWindowElement(focusedElement),
+      let input = TextInputFocusLocator(elements: elements).resolve(focusedElement)
+    else { return nil }
+
+    let inputRect = usableRect(for: input)
+    guard !elements.isSecure(input) else { return inputRect }
+    func fitsInput(_ rect: CGRect) -> Bool {
+      FocusedTextAnchorHeuristics.isPlausibleTextBounds(
+        rect, selectionRange: nil, elementRect: inputRect)
     }
 
-    guard let inputElement = TextInputFocusLocator(elements: elements).resolve(focusedElement)
-    else {
-      return nil
+    // Most native editors have a usable range on the focused element itself.
+    // Avoid reading its entire accessibility subtree just to return that range.
+    var selections: [Selection] = []
+    if let exact = exactAnchor(
+      for: input, rect: inputRect, selections: &selections), fitsInput(exact)
+    {
+      return exact
     }
-
-    let inputElementRect = editableElementRect(for: inputElement)
-    let candidates = candidateElements(from: inputElement)
-    for element in candidates {
-      if let bounds = exactAnchorRect(for: element),
-        FocusedTextAnchorHeuristics.isPlausibleTextBounds(
-          bounds, selectionRange: nil, elementRect: inputElementRect)
+    for child in candidateDescendants(of: input) where !elements.isSecure(child) {
+      if let exact = exactAnchor(
+        for: child, rect: usableRect(for: child), selections: &selections), fitsInput(exact)
       {
-        return bounds
+        return exact
       }
     }
 
-    let selections = candidates.compactMap { element -> (AXUIElement, CFRange)? in
-      validSelectedTextRange(for: element).map { (element, $0) }
+    let positions = selections.map(position)
+    for position in positions {
+      if let bounds = adjacentCharacterRect(position), fitsInput(bounds) { return bounds }
     }
-    for (element, range) in selections {
-      if let bounds = adjacentCharacterRect(
-        for: range, in: element, elementRect: editableElementRect(for: element)),
-        FocusedTextAnchorHeuristics.isPlausibleTextBounds(
-          bounds, selectionRange: nil, elementRect: inputElementRect)
-      {
-        return bounds
-      }
+    for position in positions {
+      if let bounds = lineRangeCaretRect(position), fitsInput(bounds) { return bounds }
     }
-    for (element, range) in selections {
-      if let bounds = lineRangeCaretRect(
-        for: range, in: element, elementRect: editableElementRect(for: element)),
-        FocusedTextAnchorHeuristics.isPlausibleTextBounds(
-          bounds, selectionRange: nil, elementRect: inputElementRect)
-      {
-        return bounds
-      }
+    for position in positions {
+      if let bounds = estimatedCaretRect(position), fitsInput(bounds) { return bounds }
     }
-    for (element, range) in selections {
-      if let bounds = estimatedCaretRect(
-        for: element, selectedTextRange: range, elementRect: editableElementRect(for: element)),
-        FocusedTextAnchorHeuristics.isPlausibleTextBounds(
-          bounds, selectionRange: nil, elementRect: inputElementRect)
-      {
-        return bounds
-      }
-    }
-
-    return inputElementRect
+    return inputRect
   }
 }
 
 private extension TextAnchorLocator {
-  func candidateElements(from inputElement: AXUIElement) -> [AXUIElement] {
-    var candidates = [inputElement]
+  struct Selection {
+    let element: AXUIElement
+    let rect: CGRect?
+    let range: CFRange
+    let textLength: Int?
+    let insertionIndex: Int
+  }
+
+  struct Position {
+    let selection: Selection
+    let line: Int?
+    let lineRange: CFRange?
+    let column: Int?
+  }
+
+  func usableRect(for element: AXUIElement) -> CGRect? {
+    guard let rect = elements.elementRect(for: element),
+      FocusedTextAnchorHeuristics.isUsableRect(rect)
+    else { return nil }
+    return rect
+  }
+
+  func exactAnchor(
+    for element: AXUIElement, rect: CGRect?, selections: inout [Selection]
+  ) -> CGRect? {
+    var selection: CFRange?
+    if let range = elements.selectedTextRange(for: element),
+      FocusedTextAnchorHeuristics.isValidRange(range)
+    {
+      let count = elements.characterCount(of: element)
+      if let index = FocusedTextAnchorHeuristics.insertionIndex(in: count, for: range) {
+        selection = range
+        selections.append(
+          Selection(
+            element: element, rect: rect, range: range, textLength: count, insertionIndex: index))
+      }
+    }
+    if let marker = elements.selectedTextMarkerRange(for: element),
+      let bounds = elements.textMarkerSelectionBounds(for: marker, in: element),
+      FocusedTextAnchorHeuristics.isPlausibleTextBounds(
+        bounds, selectionRange: selection, elementRect: rect)
+    {
+      return bounds
+    }
+    guard let selection else { return nil }
+    return selectionBounds(for: selection, in: element, elementRect: rect)
+  }
+
+  func position(_ selection: Selection) -> Position {
+    let element = selection.element
+    let index = selection.insertionIndex
+    let line = elements.lineNumber(for: index, in: element)
+      .flatMap { FocusedTextAnchorHeuristics.isPlausibleInsertionPointLine($0) ? $0 : nil }
+    let range = line.flatMap { elements.rangeForLine($0, in: element) }
+    let column = range.flatMap {
+      FocusedTextAnchorHeuristics.column(at: index, in: $0, textLength: selection.textLength)
+    }
+    return Position(selection: selection, line: line, lineRange: range, column: column)
+  }
+
+  func candidateDescendants(of inputElement: AXUIElement) -> [AXUIElement] {
+    var candidates: [AXUIElement] = []
     var queue = [(element: inputElement, depth: 0)]
     var visited = [inputElement]
     var queueIndex = 0
@@ -105,205 +151,79 @@ private extension TextAnchorLocator {
     return candidates
   }
 
-  func validSelectedTextRange(for element: AXUIElement) -> CFRange? {
-    guard let range = elements.selectedTextRange(for: element),
-      FocusedTextAnchorHeuristics.isValidRange(
-        range, textLength: elements.stringValue(of: element).map { ($0 as NSString).length })
-    else {
-      return nil
-    }
-    return range
-  }
-
-  func exactAnchorRect(for element: AXUIElement) -> CGRect? {
-    let elementRect = editableElementRect(for: element)
-    let selectedTextRange = validSelectedTextRange(for: element)
-    if let marker = elements.selectedTextMarkerRange(for: element),
-      let bounds = elements.textMarkerSelectionBounds(for: marker, in: element),
-      FocusedTextAnchorHeuristics.isPlausibleTextBounds(
-        bounds, selectionRange: selectedTextRange, elementRect: elementRect)
-    {
-      return bounds
-    }
-    if let selectedTextRange {
-      return selectionBounds(for: selectedTextRange, in: element, elementRect: elementRect)
-    }
-    return nil
-  }
-
-  func editableElementRect(for element: AXUIElement) -> CGRect? {
-    guard isTextInputCandidate(element), let rect = elements.elementRect(for: element),
-      FocusedTextAnchorHeuristics.isUsableRect(rect)
-    else {
-      return nil
-    }
-    return rect
-  }
-
-  func adjacentCharacterRect(
-    for selectedTextRange: CFRange,
-    in element: AXUIElement,
-    elementRect: CGRect?
-  ) -> CGRect? {
-    guard selectedTextRange.length == 0 else {
-      return nil
-    }
-    if let text = elements.stringValue(of: element).map(NSString.init),
-      FocusedTextAnchorHeuristics.isAtLineStart(in: text, selectedTextRange: selectedTextRange)
-    {
-      return nil
-    }
-
-    let textLength = elements.stringValue(of: element).map { ($0 as NSString).length }
-    for range in FocusedTextAnchorHeuristics.candidateCharacterRanges(for: selectedTextRange)
-    where FocusedTextAnchorHeuristics.isValidRange(range, textLength: textLength) {
-      var mutableRange = range
-      guard let rangeValue = AXValueCreate(.cfRange, &mutableRange),
-        let bounds = elements.boundsForRangeValue(rangeValue, in: element),
+  func adjacentCharacterRect(_ position: Position) -> CGRect? {
+    let selection = position.selection
+    let range = selection.range
+    // At a line boundary the previous character may belong to another line.
+    // A malformed line range cannot establish which side is safe to use.
+    guard range.length == 0, range.location > 0,
+      position.lineRange == nil || (position.column ?? 0) > 0
+    else { return nil }
+    for adjacent in FocusedTextAnchorHeuristics.candidateCharacterRanges(for: range)
+    where FocusedTextAnchorHeuristics.isValidRange(adjacent, textLength: selection.textLength) {
+      if let line = position.lineRange,
+        adjacent.location >= line.location + line.length
+      {
+        continue
+      }
+      guard let value = rangeValue(for: adjacent),
+        let bounds = elements.boundsForRangeValue(value, in: selection.element),
         FocusedTextAnchorHeuristics.isPlausibleTextBounds(
-          bounds, selectionRange: nil, elementRect: elementRect)
-      else {
-        continue
-      }
-
-      let string = elements.stringForRangeValue(rangeValue, in: element)
-      if string?.contains(where: \.isNewline) == true {
-        continue
-      }
-
-      if range.location < selectedTextRange.location {
-        return CGRect(x: bounds.maxX, y: bounds.minY, width: 1, height: bounds.height)
-      }
-
-      return CGRect(x: bounds.minX, y: bounds.minY, width: 1, height: bounds.height)
+          bounds, selectionRange: nil, elementRect: selection.rect)
+      else { continue }
+      return CGRect(
+        x: adjacent.location < range.location ? bounds.maxX : bounds.minX,
+        y: bounds.minY, width: 1, height: bounds.height)
     }
-
     return nil
   }
 
-  func lineRangeCaretRect(
-    for selectedTextRange: CFRange,
-    in element: AXUIElement,
-    elementRect: CGRect?
-  ) -> CGRect? {
-    guard
-      selectedTextRange.length == 0,
-      let text = elements.stringValue(of: element).map(NSString.init),
-      FocusedTextAnchorHeuristics.isAtLineStart(in: text, selectedTextRange: selectedTextRange),
-      let insertionIndex = FocusedTextAnchorHeuristics.insertionIndex(
-        in: text,
-        for: selectedTextRange
-      ),
-      let lineNumber = elements.lineNumber(for: insertionIndex, in: element),
-      FocusedTextAnchorHeuristics.isPlausibleInsertionPointLine(lineNumber),
-      let lineRange = elements.rangeForLine(lineNumber, in: element),
-      FocusedTextAnchorHeuristics.isValidRange(lineRange, textLength: text.length),
-      lineRange.location <= insertionIndex,
-      lineRange.location + lineRange.length >= insertionIndex,
-      let lineRangeValue = rangeValue(for: lineRange),
-      let lineBounds = elements.boundsForRangeValue(lineRangeValue, in: element),
+  func lineRangeCaretRect(_ position: Position) -> CGRect? {
+    let selection = position.selection
+    guard selection.range.length == 0, position.column == 0, let range = position.lineRange,
+      let value = rangeValue(for: range),
+      let bounds = elements.boundsForRangeValue(value, in: selection.element),
       FocusedTextAnchorHeuristics.isPlausibleTextBounds(
-        lineBounds, selectionRange: nil, elementRect: elementRect)
-    else {
-      return nil
-    }
-
-    return CGRect(
-      x: lineBounds.minX,
-      y: lineBounds.minY,
-      width: 1,
-      height: lineBounds.height
-    )
+        bounds, selectionRange: nil, elementRect: selection.rect)
+    else { return nil }
+    return CGRect(x: bounds.minX, y: bounds.minY, width: 1, height: bounds.height)
   }
 
-  func estimatedCaretRect(
-    for element: AXUIElement,
-    selectedTextRange: CFRange,
-    elementRect: CGRect?
-  ) -> CGRect? {
-    guard let elementRect else {
-      return nil
-    }
-
+  func estimatedCaretRect(_ position: Position) -> CGRect? {
+    let selection = position.selection
+    let element = selection.element
+    guard let elementRect = selection.rect else { return nil }
+    let singleLine = isSingleLineTextElement(element)
     let lineHeight = min(FocusedTextAnchorHeuristics.defaultEstimatedLineHeight, elementRect.height)
     let y: CGFloat
-
-    if isSingleLineTextElement(element) {
-      y = min(
-        max(elementRect.midY - (lineHeight / 2), elementRect.minY),
-        elementRect.maxY - lineHeight
-      )
+    if singleLine {
+      y = elementRect.midY - lineHeight / 2
     } else {
-      let lineIndex = estimatedLineIndex(for: element, selectedTextRange: selectedTextRange)
+      let lineIndex: Int
+      if let line = position.line, position.column != nil {
+        lineIndex = line
+      } else if let line = elements.insertionPointLine(of: element),
+        FocusedTextAnchorHeuristics.isPlausibleInsertionPointLine(line)
+      {
+        lineIndex = max(line - 1, 0)
+      } else {
+        lineIndex = 0
+      }
       y = min(
-        max(
-          elementRect.minY + FocusedTextAnchorHeuristics.estimatedTextVerticalInset
-            + (CGFloat(lineIndex) * lineHeight),
-          elementRect.minY
-        ),
-        elementRect.maxY - lineHeight
-      )
+        elementRect.minY + FocusedTextAnchorHeuristics.estimatedTextVerticalInset
+          + CGFloat(lineIndex) * lineHeight,
+        elementRect.maxY - lineHeight)
     }
 
-    return CGRect(
-      x: estimatedCaretX(for: element, selectedTextRange: selectedTextRange, in: elementRect),
-      y: y,
-      width: 1,
-      height: lineHeight
-    )
-  }
-
-  func estimatedLineIndex(for element: AXUIElement, selectedTextRange: CFRange) -> Int {
-    if let text = elements.stringValue(of: element).map(NSString.init),
-      let insertionIndex = FocusedTextAnchorHeuristics.insertionIndex(
-        in: text,
-        for: selectedTextRange
-      )
-    {
-      return FocusedTextAnchorHeuristics.visualLineIndex(in: text.substring(to: insertionIndex))
-    }
-
-    guard let line = elements.insertionPointLine(of: element),
-      FocusedTextAnchorHeuristics.isPlausibleInsertionPointLine(line)
-    else {
-      return 0
-    }
-    return max(line - 1, 0)
-  }
-
-  func estimatedCaretX(
-    for element: AXUIElement,
-    selectedTextRange: CFRange,
-    in elementRect: CGRect
-  ) -> CGFloat {
-    let minX = max(
-      elementRect.minX,
-      min(
-        elementRect.minX + leadingTextInset(for: element, in: elementRect),
-        elementRect.maxX - 1
-      )
-    )
+    let minX = min(
+      elementRect.minX + leadingTextInset(for: element, in: elementRect),
+      max(elementRect.minX, elementRect.maxX - 1))
     let maxX = max(
-      minX,
-      elementRect.maxX - FocusedTextAnchorHeuristics.estimatedTextHorizontalInset
-    )
-
-    guard
-      let text = elements.stringValue(of: element).map(NSString.init),
-      let insertionIndex = FocusedTextAnchorHeuristics.insertionIndex(
-        in: text,
-        for: selectedTextRange
-      )
-    else {
-      return minX
-    }
-
-    let prefix = text.substring(to: insertionIndex)
-    let column = prefix.components(separatedBy: "\n").last?.count ?? 0
-    return min(
-      minX + (CGFloat(column) * FocusedTextAnchorHeuristics.defaultEstimatedCharacterWidth),
-      maxX
-    )
+      minX, elementRect.maxX - FocusedTextAnchorHeuristics.estimatedTextHorizontalInset)
+    let column = position.column ?? (singleLine ? selection.insertionIndex : 0)
+    let x = min(
+      minX + CGFloat(column) * FocusedTextAnchorHeuristics.defaultEstimatedCharacterWidth, maxX)
+    return CGRect(x: x, y: y, width: 1, height: lineHeight)
   }
 
   func selectionBounds(

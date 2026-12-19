@@ -96,8 +96,12 @@ struct InsertionDestination {
     else { return nil }
     let window = dependencies.elementWindow(element)
     let range = dependencies.selectedRange(element)
+    if let range {
+      guard range.location >= 0, range.length >= 0, range.location < Int.max - range.length
+      else { return nil }
+    }
     var text: String?
-    if includeSelectedText, let range, range.location >= 0, range.length > 0, range.length <= 1024 {
+    if includeSelectedText, let range, range.length > 0, range.length <= 1024 {
       if let selection = dependencies.selectedText(element, range),
         selection.utf16.count == range.length, EmojiSearchQuery.accepts(selection)
       {

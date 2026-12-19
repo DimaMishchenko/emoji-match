@@ -320,8 +320,11 @@ Current implementation closes the launcher when the user clicks outside it.
 Current implementation anchors the launcher near the focused text caret or selection when available.
 It prefers exact AX marker and selected-range bounds within the nearest focused input subtree, then
 nearby-character and line bounds, then estimates from a valid selection, then the focused input’s
-bounds. Marker geometry does not require a numeric selection range. Numeric ranges must be valid
-and fit exposed UTF-16 text before parameterized AX queries. Zero-width carets are valid; nonfinite,
+bounds. Exact geometry on the focused editor takes precedence over descendant traversal. The
+anchor resolver requests only geometry and numeric metadata. It never reads a document value or
+text from an adjacent range. Secure fields use control bounds alone. Marker geometry does not
+require a numeric selection range. Numeric ranges must avoid overflow and sentinel offsets
+and fit the exposed character count before parameterized AX queries. Zero-width carets are valid; nonfinite,
 negative-size, or out-of-input geometry is rejected. Exact geometry is not shifted or rejected based
 on estimated text insets or estimated line layout. Discovery does not borrow sibling input selection
 through a window or application ancestor. When no focused text input is identifiable, placement

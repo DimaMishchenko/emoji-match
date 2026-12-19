@@ -45,17 +45,17 @@ import Testing
   }
 
   @Test func insertionIndexRejectsOutOfBoundsSelection() {
-    let text = NSString(string: "hello")
+    let textLength = 5
 
     #expect(
       FocusedTextAnchorHeuristics.insertionIndex(
-        in: text,
+        in: textLength,
         for: CFRange(location: 99, length: 0)
       ) == nil
     )
     #expect(
       FocusedTextAnchorHeuristics.insertionIndex(
-        in: text,
+        in: textLength,
         for: CFRange(location: 2, length: 2)
       ) == 4
     )
@@ -68,7 +68,7 @@ import Testing
     ] {
       #expect(!FocusedTextAnchorHeuristics.isValidRange(range))
       #expect(FocusedTextAnchorHeuristics.candidateCharacterRanges(for: range).isEmpty)
-      #expect(FocusedTextAnchorHeuristics.insertionIndex(in: "hello", for: range) == nil)
+      #expect(FocusedTextAnchorHeuristics.insertionIndex(in: 5, for: range) == nil)
     }
   }
 
@@ -99,45 +99,27 @@ import Testing
   }
 
   @Test func insertionIndexRejectsUnknownSelection() {
-    let text = NSString(string: "hello")
+    let textLength = 5
 
     #expect(
       FocusedTextAnchorHeuristics.insertionIndex(
-        in: text,
+        in: textLength,
         for: CFRange(location: kCFNotFound, length: 0)
       ) == nil
     )
   }
 
-  @Test func lineStartRecognizesDocumentAndNewlineStarts() {
-    let text = NSString(string: "hello\nworld")
-
+  @Test func columnUsesOnlyValidatedUTF16OffsetsInsideTheCurrentLine() {
+    let line = CFRange(location: 6, length: 5)
+    #expect(FocusedTextAnchorHeuristics.column(at: 6, in: line, textLength: 11) == 0)
+    #expect(FocusedTextAnchorHeuristics.column(at: 9, in: line, textLength: nil) == 3)
+    #expect(FocusedTextAnchorHeuristics.column(at: 11, in: line, textLength: 11) == 5)
+    #expect(FocusedTextAnchorHeuristics.column(at: 5, in: line, textLength: 11) == nil)
+    #expect(FocusedTextAnchorHeuristics.column(at: 12, in: line, textLength: 12) == nil)
+    #expect(FocusedTextAnchorHeuristics.column(at: 6, in: line, textLength: 8) == nil)
     #expect(
-      FocusedTextAnchorHeuristics.isAtLineStart(
-        in: text,
-        selectedTextRange: CFRange(location: 0, length: 0)
-      )
-    )
-    #expect(
-      FocusedTextAnchorHeuristics.isAtLineStart(
-        in: text,
-        selectedTextRange: CFRange(location: 6, length: 0)
-      )
-    )
-    #expect(
-      !FocusedTextAnchorHeuristics.isAtLineStart(
-        in: text,
-        selectedTextRange: CFRange(location: 7, length: 0)
-      )
-    )
-  }
-
-  @Test func visualLineIndexCollapsesTrailingStructuralNewlines() {
-    #expect(FocusedTextAnchorHeuristics.visualLineIndex(in: "title") == 0)
-    #expect(FocusedTextAnchorHeuristics.visualLineIndex(in: "title\n") == 1)
-    #expect(FocusedTextAnchorHeuristics.visualLineIndex(in: "title\n\n") == 2)
-    #expect(FocusedTextAnchorHeuristics.visualLineIndex(in: "title\n\n\n") == 2)
-    #expect(FocusedTextAnchorHeuristics.visualLineIndex(in: "title\nbody\n") == 2)
+      FocusedTextAnchorHeuristics.column(
+        at: 6, in: CFRange(location: 5, length: .max), textLength: nil) == nil)
   }
 
   @Test func horizontalInsetUsesLeadingAccessoryTrailingEdge() {

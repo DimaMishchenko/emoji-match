@@ -229,6 +229,47 @@ import Testing
     }
   }
 
+  @Test func exactFocusReadsNeitherTheDocumentNorItsHierarchy() {
+    let field = AnchorElement(1)
+    field.characterCount = 100_000_000
+    field.selection = CFRange(location: 52_500_001, length: 0)
+    field.bounds["52500001:0"] = CGRect(x: 220, y: 121, width: 1, height: 18)
+    let reader = AnchorReader([field])
+    #expect(TextAnchorLocator(elements: reader).anchorRect() == field.bounds["52500001:0"])
+    #expect(reader.requestedRanges == ["52500001:0"])
+    #expect(reader.childReads == 0)
+    #expect(reader.ancestorReads == 0)
+    #expect(reader.metadataReads == 1)
+    #expect(reader.lineReads == 0)
+  }
+
+  @Test func secureControlsDoNotExposeTheirSelectionOrDescendantsToAnchoring() {
+    let field = AnchorElement(1)
+    field.secure = true
+    field.selection = CFRange(location: 3, length: 1)
+    let reader = AnchorReader([field])
+    #expect(TextAnchorLocator(elements: reader).anchorRect() == field.rect)
+    #expect(reader.selectionReads == 0)
+    #expect(reader.metadataReads == 0)
+    #expect(reader.childReads == 0)
+    #expect(reader.requestedRanges.isEmpty)
+  }
+
+  @Test func validatedLineStartUsesItsOwnBoundsWithoutReadingACharacter() {
+    let field = AnchorElement(1)
+    field.role = kAXTextAreaRole
+    field.characterCount = 1_000_000
+    field.selection = CFRange(location: 8_500, length: 0)
+    field.lineRange = CFRange(location: 8_500, length: 11)
+    field.bounds["8499:1"] = CGRect(x: 241, y: 110, width: 6, height: 18)
+    field.bounds["8500:11"] = CGRect(x: 118, y: 128, width: 180, height: 18)
+    let reader = AnchorReader([field])
+    #expect(
+      TextAnchorLocator(elements: reader).anchorRect()
+        == CGRect(x: 118, y: 128, width: 1, height: 18))
+    #expect(reader.requestedRanges == ["8500:0", "8500:11"])
+  }
+
   @Test func exactGeometryWinsOverEstimatedLineAndSearchInsets() {
     let field = AnchorElement(1)
     field.role = "AXSearchField"
@@ -495,6 +536,8 @@ private final class AnchorElement {
   var links: [AXUIElement] = []
   var rect: CGRect? = CGRect(x: 100, y: 100, width: 300, height: 60)
   var text: String?
+  var characterCount: Int?
+  var secure = false
   var selection: CFRange?
   var markerBounds: CGRect?
   var insertionLine: Int?
@@ -513,6 +556,11 @@ private final class AnchorElement {
 private final class AnchorReader: AccessibilityElementReading {
   let nodes: [AnchorElement]
   var requestedRanges: [String] = []
+  var childReads = 0
+  var ancestorReads = 0
+  var selectionReads = 0
+  var metadataReads = 0
+  var lineReads = 0
 
   init(_ nodes: [AnchorElement]) {
     self.nodes = nodes
@@ -524,9 +572,13 @@ private final class AnchorReader: AccessibilityElementReading {
 
   func focusedElement() -> AXUIElement? { nodes.first?.element }
   func ancestorElements(of element: AXUIElement, maxDepth: Int) -> [AXUIElement] {
-    Array(node(element).ancestors.prefix(maxDepth))
+    ancestorReads += 1
+    return Array(node(element).ancestors.prefix(maxDepth))
   }
-  func childElements(of element: AXUIElement) -> [AXUIElement] { node(element).children }
+  func childElements(of element: AXUIElement) -> [AXUIElement] {
+    childReads += 1
+    return node(element).children
+  }
   func completeChildElements(of element: AXUIElement) -> [AXUIElement]? {
     node(element).childrenReadable ? node(element).children : nil
   }
@@ -535,7 +587,11 @@ private final class AnchorReader: AccessibilityElementReading {
     node(element).relationshipsReadable ? node(element).owns + node(element).links : nil
   }
   func role(of element: AXUIElement) -> String? { node(element).role }
-  func stringValue(of element: AXUIElement) -> String? { node(element).text }
+  func characterCount(of element: AXUIElement) -> Int? {
+    metadataReads += 1
+    return node(element).characterCount ?? node(element).text?.utf16.count
+  }
+  func isSecure(_ element: AXUIElement) -> Bool { node(element).secure }
   func isExplicitlyEditable(_ element: AXUIElement) -> Bool { false }
   func insertionPointLine(of element: AXUIElement) -> Int? { node(element).insertionLine }
   func isWindowElement(_ element: AXUIElement?) -> Bool {
@@ -548,7 +604,10 @@ private final class AnchorReader: AccessibilityElementReading {
     AccessibilityElementReader().isSingleLineTextRole(role)
   }
   func elementRect(for element: AXUIElement) -> CGRect? { node(element).rect }
-  func selectedTextRange(for element: AXUIElement) -> CFRange? { node(element).selection }
+  func selectedTextRange(for element: AXUIElement) -> CFRange? {
+    selectionReads += 1
+    return node(element).selection
+  }
   func selectedTextMarkerRange(for element: AXUIElement) -> AXTextMarkerRange? {
     guard node(element).markerBounds != nil else { return nil }
     var byte: UInt8 = 0
@@ -562,8 +621,10 @@ private final class AnchorReader: AccessibilityElementReading {
     requestedRanges.append(key)
     return node(element).bounds[key]
   }
-  func stringForRangeValue(_ rangeValue: AXValue, in element: AXUIElement) -> String? { nil }
-  func lineNumber(for index: Int, in element: AXUIElement) -> Int? { 1 }
+  func lineNumber(for index: Int, in element: AXUIElement) -> Int? {
+    lineReads += 1
+    return 1
+  }
   func rangeForLine(_ line: Int, in element: AXUIElement) -> CFRange? { node(element).lineRange }
   func textMarkerSelectionBounds(
     for selectedTextMarkerRange: AXTextMarkerRange, in element: AXUIElement

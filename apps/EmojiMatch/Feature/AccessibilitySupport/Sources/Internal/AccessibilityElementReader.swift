@@ -9,7 +9,8 @@ protocol AccessibilityElementReading {
   func isDialog(_ element: AXUIElement) -> Bool
   func ownedOrLinkedElements(of element: AXUIElement) -> [AXUIElement]?
   func role(of element: AXUIElement) -> String?
-  func stringValue(of element: AXUIElement) -> String?
+  func characterCount(of element: AXUIElement) -> Int?
+  func isSecure(_ element: AXUIElement) -> Bool
   func isExplicitlyEditable(_ element: AXUIElement) -> Bool
   func insertionPointLine(of element: AXUIElement) -> Int?
   func isWindowElement(_ element: AXUIElement?) -> Bool
@@ -19,7 +20,6 @@ protocol AccessibilityElementReading {
   func selectedTextRange(for element: AXUIElement) -> CFRange?
   func selectedTextMarkerRange(for element: AXUIElement) -> AXTextMarkerRange?
   func boundsForRangeValue(_ rangeValue: AXValue, in element: AXUIElement) -> CGRect?
-  func stringForRangeValue(_ rangeValue: AXValue, in element: AXUIElement) -> String?
   func lineNumber(for index: Int, in element: AXUIElement) -> Int?
   func rangeForLine(_ line: Int, in element: AXUIElement) -> CFRange?
   func textMarkerSelectionBounds(
@@ -120,9 +120,9 @@ struct AccessibilityElementReader: AccessibilityElementReading {
   }
 
   func isDialog(_ element: AXUIElement) -> Bool {
-    role(of: element) == "AXDialog"
-      || stringAttribute(kAXSubroleAttribute as CFString, from: element) == "AXApplicationDialog"
-      || stringAttribute(kAXSubroleAttribute as CFString, from: element) == "AXDialog"
+    if role(of: element) == "AXDialog" { return true }
+    let subrole = stringAttribute(kAXSubroleAttribute as CFString, from: element)
+    return subrole == "AXApplicationDialog" || subrole == "AXDialog"
   }
 
   func completeChildElements(of element: AXUIElement) -> [AXUIElement]? {
@@ -143,8 +143,12 @@ struct AccessibilityElementReader: AccessibilityElementReading {
     stringAttribute(kAXRoleAttribute as CFString, from: element)
   }
 
-  func stringValue(of element: AXUIElement) -> String? {
-    stringAttribute(kAXValueAttribute as CFString, from: element)
+  func characterCount(of element: AXUIElement) -> Int? {
+    intAttribute(kAXNumberOfCharactersAttribute as CFString, from: element)
+  }
+
+  func isSecure(_ element: AXUIElement) -> Bool {
+    stringAttribute(kAXSubroleAttribute as CFString, from: element) == kAXSecureTextFieldSubrole
   }
 
   func isExplicitlyEditable(_ element: AXUIElement) -> Bool {
@@ -244,14 +248,6 @@ struct AccessibilityElementReader: AccessibilityElementReading {
     }
 
     return bounds
-  }
-
-  func stringForRangeValue(_ rangeValue: AXValue, in element: AXUIElement) -> String? {
-    parameterizedAttribute(
-      kAXStringForRangeParameterizedAttribute as CFString,
-      parameter: rangeValue,
-      from: element
-    ) as? String
   }
 
   func lineNumber(for index: Int, in element: AXUIElement) -> Int? {
@@ -357,32 +353,11 @@ private extension AccessibilityElementReader {
     _ attribute: CFString,
     from element: AXUIElement
   ) -> [AXUIElement]? {
-    guard let value = copyAttribute(attribute, from: element),
-      CFGetTypeID(value) == CFArrayGetTypeID()
-    else {
-      return nil
-    }
-
-    let array = unsafeBitCast(value, to: CFArray.self)
-    let count = min(CFArrayGetCount(array), 129)
-    guard count > 0 else {
-      return nil
-    }
-
-    var elements: [AXUIElement] = []
-    elements.reserveCapacity(count)
-
-    for index in 0..<count {
-      let item = CFArrayGetValueAtIndex(array, index)
-      let cfItem = unsafeBitCast(item, to: CFTypeRef.self)
-      guard CFGetTypeID(cfItem) == AXUIElementGetTypeID() else {
-        continue
-      }
-
-      elements.append(unsafeBitCast(cfItem, to: AXUIElement.self))
-    }
-
-    return elements.isEmpty ? nil : elements
+    var values: CFArray?
+    guard AXUIElementCopyAttributeValues(element, attribute, 0, 129, &values) == .success,
+      let elements = values as? [AXUIElement], !elements.isEmpty, elements.count <= 129
+    else { return nil }
+    return elements
   }
 
   func valueAttribute(_ attribute: CFString, from element: AXUIElement) -> AXValue? {

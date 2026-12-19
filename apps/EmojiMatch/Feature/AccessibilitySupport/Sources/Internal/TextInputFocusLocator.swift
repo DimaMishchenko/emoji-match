@@ -4,6 +4,9 @@ struct TextInputFocusLocator {
   let elements: any AccessibilityElementReading
 
   func resolve(_ focused: AXUIElement) -> AXUIElement? {
+    // A focused semantic editor is already the first eligible element even
+    // inside a list. Only descendants and wrappers need the ancestry search.
+    if elements.isEditableTextRole(elements.role(of: focused)) { return focused }
     let lineage = [focused] + elements.ancestorElements(of: focused, maxDepth: 12)
     if let listIndex = lineage.firstIndex(where: { elements.role(of: $0) == kAXListRole }) {
       if let input = lineage.prefix(listIndex).first(where: isSemanticInput) {
@@ -22,7 +25,7 @@ struct TextInputFocusLocator {
     guard role != kAXWindowRole, role != kAXApplicationRole, role != kAXStaticTextRole else {
       return false
     }
-    if isSemanticInput(element) { return true }
+    if elements.isEditableTextRole(role) || elements.isExplicitlyEditable(element) { return true }
     guard role == kAXGroupRole || role == "AXUnknown" || role == nil else { return false }
     return elements.insertionPointLine(of: element)
       .map(FocusedTextAnchorHeuristics.isPlausibleInsertionPointLine) ?? false

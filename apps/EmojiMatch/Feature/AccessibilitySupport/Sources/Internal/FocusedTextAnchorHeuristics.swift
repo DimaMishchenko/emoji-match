@@ -16,9 +16,10 @@ enum FocusedTextAnchorHeuristics {
     insertionPointLine >= 0 && insertionPointLine <= maximumPlausibleInsertionPointLine
   }
 
-  nonisolated static func insertionIndex(in text: NSString, for selectedTextRange: CFRange) -> Int?
-  {
-    guard isValidRange(selectedTextRange, textLength: text.length) else {
+  nonisolated static func insertionIndex(
+    in textLength: Int?, for selectedTextRange: CFRange
+  ) -> Int? {
+    guard isValidRange(selectedTextRange, textLength: textLength) else {
       return nil
     }
 
@@ -27,7 +28,7 @@ enum FocusedTextAnchorHeuristics {
 
   nonisolated static func isValidRange(_ range: CFRange, textLength: Int? = nil) -> Bool {
     guard range.location >= 0, range.length >= 0,
-      range.location <= Int.max - range.length
+      range.location < Int.max - range.length
     else {
       return false
     }
@@ -91,30 +92,14 @@ enum FocusedTextAnchorHeuristics {
     return bounds.width <= max(defaultEstimatedCharacterWidth * 2, elementRect.width * 0.1)
   }
 
-  nonisolated static func isAtLineStart(in text: NSString, selectedTextRange: CFRange) -> Bool {
-    guard let insertionIndex = insertionIndex(in: text, for: selectedTextRange) else {
-      return false
-    }
-
-    if insertionIndex == 0 {
-      return true
-    }
-
-    return text.substring(with: NSRange(location: insertionIndex - 1, length: 1)) == "\n"
-  }
-
-  nonisolated static func newlineCount(in string: String) -> Int {
-    string.reduce(into: 0) { result, character in
-      if character == "\n" {
-        result += 1
-      }
-    }
-  }
-
-  nonisolated static func visualLineIndex(in prefix: String) -> Int {
-    let newlineCount = newlineCount(in: prefix)
-    let trailingNewlineCount = prefix.reversed().prefix { $0 == "\n" }.count
-    return max(newlineCount - max(trailingNewlineCount - 2, 0), 0)
+  /// AX ranges use UTF-16 offsets. Never request the document to estimate a column.
+  nonisolated static func column(
+    at index: Int, in line: CFRange, textLength: Int?
+  ) -> Int? {
+    guard isValidRange(line, textLength: textLength),
+      index >= line.location, index <= line.location + line.length
+    else { return nil }
+    return index - line.location
   }
 
   nonisolated static func horizontalInset(
