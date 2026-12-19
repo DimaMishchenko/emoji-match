@@ -1,6 +1,7 @@
 import AppKit
 import DesignSystem
 import SwiftUI
+import Synchronization
 
 /// SwiftUI scrolls by row. One bridge per visible row keeps search edits
 /// independent of the number of gestures, menus and actions on each item.
@@ -105,6 +106,11 @@ final class EmojiMatchRowView: NSView {
     }
   }
 
+  override func viewDidChangeBackingProperties() {
+    super.viewDidChangeBackingProperties()
+    needsDisplay = true
+  }
+
   override func draw(_ dirtyRect: NSRect) {
     if let selectedColumn {
       let size = EmojiPickerMetrics.selectionSize
@@ -114,9 +120,12 @@ final class EmojiMatchRowView: NSView {
       NSColor.labelColor.withAlphaComponent(EmojiPickerMetrics.selectionOpacity).setFill()
       NSBezierPath(roundedRect: rect, xRadius: size.height / 2, yRadius: size.height / 2).fill()
     }
+    // A Core Animation display list can have a 1:1 transform on a Retina
+    // window. Use the actual backing size for a pixel-aligned cached image.
+    let scale = window?.backingScaleFactor ?? convertToBacking(NSSize(width: 1, height: 1)).width
     for cell in cells where cell.frame.intersects(dirtyRect) {
       guard let selection = cell.item?.selection, selection.asset == nil else { continue }
-      EmojiGlyph.draw(selection, in: cell.frame)
+      EmojiGlyph.draw(selection, in: cell.frame, scale: scale)
     }
   }
 
@@ -321,52 +330,102 @@ final class EmojiMatchCell: NSView {
   }
 }
 
-/// Keep emoji shaping out of the system-font fallback path. The cache
-/// contains catalog glyphs only. Text symbols use the current appearance.
-private enum EmojiGlyph {
-  private static let font = CTFontCreateWithName(
-    "AppleColorEmoji" as CFString, EmojiPickerMetrics.emojiFontSize, nil)
-  private static let lines: NSCache<NSString, CTLine> = {
-    let cache = NSCache<NSString, CTLine>()
-    cache.countLimit = 384
-    return cache
-  }()
+/// Core Text decodes a color bitmap on every draw, even for an existing line.
+/// Cache just the catalog artwork at the destination display scale. Neither
+/// user text nor library images pass through this renderer.
+enum EmojiGlyph {
+  private static let renderer = Renderer(
+    side: EmojiPickerMetrics.emojiCellSize, fontSize: EmojiPickerMetrics.emojiFontSize)
 
-  static func draw(_ selection: EmojiSelection, in frame: NSRect) {
-    let value = selection.value as NSString
-    if selection.id.hasPrefix("symbol:") {
-      let attributes: [NSAttributedString.Key: Any] = [
-        .font: NSFont.systemFont(ofSize: EmojiPickerMetrics.emojiFontSize),
-        .foregroundColor: NSColor.textColor
-      ]
-      let size = value.size(withAttributes: attributes)
-      value.draw(
-        at: NSPoint(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2 + 1),
-        withAttributes: attributes)
+  static func prepareFirstPage() async {
+    guard let section = EmojiBrowserCatalog.shared.sections.first,
+      let scale = NSScreen.main?.backingScaleFactor
+    else { return }
+    let count =
+      EmojiPickerMetrics.columnCount
+      * Int(
+        ceil(
+          EmojiPickerMetrics.scrollHeight
+            / (EmojiPickerMetrics.emojiCellSize + EmojiPickerMetrics.rowSpacing)))
+    let values = section.items.prefix(count).map(\.selection.value)
+    await renderer.prepare(values, scale: scale)
+  }
+
+  static func draw(_ selection: EmojiSelection, in frame: NSRect, scale: CGFloat) {
+    if !selection.id.hasPrefix("symbol:"),
+      let context = NSGraphicsContext.current?.cgContext,
+      let image = renderer.image(for: selection.value, scale: scale)
+    {
+      context.saveGState()
+      context.translateBy(x: frame.minX, y: frame.maxY)
+      context.scaleBy(x: 1, y: -1)
+      context.draw(image, in: CGRect(origin: .zero, size: frame.size))
+      context.restoreGState()
       return
     }
-    guard let context = NSGraphicsContext.current?.cgContext else { return }
-    let line: CTLine
-    if let cached = lines.object(forKey: value) {
-      line = cached
-    } else {
-      line = CTLineCreateWithAttributedString(
-        NSAttributedString(string: selection.value, attributes: [.font: font]))
-      lines.setObject(line, forKey: value)
+    let value = selection.value as NSString
+    let attributes: [NSAttributedString.Key: Any] = [
+      .font: NSFont.systemFont(ofSize: EmojiPickerMetrics.emojiFontSize),
+      .foregroundColor: NSColor.textColor
+    ]
+    let size = value.size(withAttributes: attributes)
+    value.draw(
+      at: NSPoint(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2 + 1),
+      withAttributes: attributes)
+  }
+
+  private nonisolated final class Renderer: Sendable {
+    private let side: CGFloat
+    private let fontSize: CGFloat
+    private let space = CGColorSpace(name: CGColorSpace.displayP3) ?? CGColorSpaceCreateDeviceRGB()
+    private let images: Mutex<NSCache<NSString, CGImage>>
+
+    init(side: CGFloat, fontSize: CGFloat) {
+      self.side = side
+      self.fontSize = fontSize
+      let cache = NSCache<NSString, CGImage>()
+      cache.countLimit = 512
+      cache.totalCostLimit = 12 * 1_048_576
+      images = Mutex(cache)
     }
-    var ascent: CGFloat = 0
-    var descent: CGFloat = 0
-    let width = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
-    let matrix = context.textMatrix
-    context.saveGState()
-    context.textMatrix = .identity
-    context.translateBy(
-      x: frame.midX - width / 2, y: frame.midY + 1 + (ascent - descent) / 2)
-    context.scaleBy(x: 1, y: -1)
-    context.textPosition = .zero
-    CTLineDraw(line, context)
-    context.restoreGState()
-    context.textMatrix = matrix
+
+    @concurrent func prepare(_ values: [String], scale: CGFloat) async {
+      for value in values {
+        guard !Task.isCancelled else { return }
+        autoreleasepool { _ = image(for: value, scale: scale) }
+      }
+    }
+
+    func image(for value: String, scale: CGFloat) -> CGImage? {
+      guard scale > 0, scale <= 4 else { return nil }
+      let pixels = Int((side * scale).rounded(.up))
+      let key = "\(pixels):\(value)" as NSString
+      if let image = images.withLock({ $0.object(forKey: key) }) { return image }
+
+      // Never hold the cache lock while decoding or drawing a miss.
+      let flags =
+        CGBitmapInfo.byteOrder32Little.rawValue | CGImageAlphaInfo.premultipliedFirst.rawValue
+      guard
+        let bitmap = CGContext(
+          data: nil, width: pixels, height: pixels, bitsPerComponent: 8, bytesPerRow: 0,
+          space: space, bitmapInfo: flags)
+      else { return nil }
+      let factor = CGFloat(pixels) / side
+      let font = CTFontCreateWithName("AppleColorEmoji" as CFString, fontSize * factor, nil)
+      let line = CTLineCreateWithAttributedString(
+        NSAttributedString(string: value, attributes: [.font: font]))
+      var ascent: CGFloat = 0
+      var descent: CGFloat = 0
+      let width = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
+      bitmap.interpolationQuality = .high
+      bitmap.textPosition = CGPoint(
+        x: (CGFloat(pixels) - width) / 2,
+        y: (CGFloat(pixels) - ascent + descent) / 2 - factor)
+      CTLineDraw(line, bitmap)
+      guard let image = bitmap.makeImage() else { return nil }
+      images.withLock { $0.setObject(image, forKey: key, cost: image.bytesPerRow * pixels) }
+      return image
+    }
   }
 }
 

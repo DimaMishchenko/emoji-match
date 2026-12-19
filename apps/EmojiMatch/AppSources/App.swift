@@ -158,6 +158,7 @@ struct App: SwiftUI.App {
         #endif
         await EmojiBrowserCatalog.prepareForBrowsing()
         PickerPerformance.mark("CatalogReady")
+        await EmojiGlyph.prepareFirstPage()
       }
       .onChange(of: settings.miniLMSearchEnabled) { _, enabled in
         if !enabled { Task { await searchServices.releaseEnglishResources() } }

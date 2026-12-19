@@ -404,7 +404,6 @@ struct EmojiMatchView: View {
     guard let selection = navigation.resolvedSelection(in: currentLayout) else { return }
 
     PickerPerformance.mark("Submit")
-    cancelSearches()
     onSubmit(selection)
   }
 
@@ -502,7 +501,6 @@ struct EmojiMatchView: View {
   private func escape() -> KeyPress.Result {
     guard !isComposing else { return .ignored }
     if query.isEmpty {
-      cancelSearches()
       onClose()
     } else {
       updateQuery("")

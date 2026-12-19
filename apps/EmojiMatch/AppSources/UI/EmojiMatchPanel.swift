@@ -366,6 +366,9 @@ final class EmojiMatchPanel<Content: View>: NSPanel, NSPopoverDelegate {
     outsideClickMonitor = nil
     localClickMonitor = nil
     picker.close()
+    // Release the hosting hierarchy before clearing observed provider state.
+    // The closed grid must not lay itself out again while focus is returning.
+    picker.contentViewController = nil
     super.close()
     onClose()
   }

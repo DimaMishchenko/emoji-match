@@ -286,7 +286,8 @@ Weak partial hits may yield to the first relevant provider list. The highlight i
 clicking a category clears search and scrolls to that category. Only explicit grid movement
 animates scrolling to the selected cell. The picker requests focus as soon as the AppKit search
 editor is available and retries on the next turn if the editor is still attaching. A rapid
-edit and Undo that coalesce into the same query still replace cancelled provider work.
+edit and Undo that coalesce into the same query still replace cancelled provider work. Closing
+detaches the hosting controller before the session clears provider state and returns focus.
 
 Current implementation uses an invisible, nonactivating all-spaces anchor panel and an AppKit
 `NSPopover` for the picker. AppKit supplies the pointer, material, rounded corners, shadow,
@@ -302,8 +303,10 @@ have visible, accessible headings. Mixed results with strong local matches have 
 Static symbol glyphs use
 the adaptive text color rather than label color. The scroll content continues behind the material footer, with bottom
 content padding so final items can scroll fully clear of the controls.
-Each visible row draws its catalog glyphs in one pass. A bounded cache keeps up to 384 shaped
-catalog glyphs. Each item retains its own accessible button and selected state. Context menus
+Each visible row draws its catalog glyphs in one pass. The first page prepares in the background
+after catalog loading. A disposable cache of rendered system emoji is keyed by glyph and display
+scale, with limits of 512 entries and 12 MiB of pixel data. Imported content and search strings
+are excluded. Each item retains its own accessible button and selected state. Context menus
 open on demand. A press or menu action cannot select a replacement item after a ranking change.
 Keyboard scrolling follows the row within its section, including a partial final row.
 Search uses AppKit's NSSearchField at 13 points, retaining the system bezel, focus ring, clear
