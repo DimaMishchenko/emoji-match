@@ -54,7 +54,12 @@ index row and probe vector against PyTorch within 1e-5. Tokenizer probes cover n
 changes, combining marks, seeded Unicode strings, special tokens and long inputs.
 
 After implementation-only edits, `python3 -B scripts/emoji-multilingual/finalize_manifest.py`
-refreshes implementation hashes while asserting resource bytes are unchanged. Core ML conversion
+verifies every resource including the archived manifest against the app's download descriptor
+and refreshes `implementation-files.json` in this directory. The manifest inside the ZIP records
+the implementation at export time. Rewriting it would invalidate the published download.
+`verify_manifest.py` checks both the exact artifact inventory and the current set of implementation
+paths and hashes. Only the model exporter invokes `--export` to stamp a fresh manifest for a
+coordinated artifact update. Core ML conversion
 may produce different package identifiers. No experiment corpus, saved evidence or retired cache
 is needed. OS Unicode-version drift remains a possible tokenizer edge outside the probes.
 

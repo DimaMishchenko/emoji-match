@@ -100,4 +100,4 @@ manifest = {'schema': 1, 'repository': 'intfloat/multilingual-e5-small', 'revisi
 (OUT / 'multilingual-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 print(json.dumps({'exportReloadMaximumError': max(r['coreMLMaxAbsoluteError'] for r in rows), 'indexShape': list(matrix.shape), 'resourceBytes': sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file())}, indent=2))
 
-subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/emoji-multilingual/finalize_manifest.py')], check=True)
+subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/emoji-multilingual/finalize_manifest.py'), '--export'], check=True)

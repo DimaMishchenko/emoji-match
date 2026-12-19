@@ -1,21 +1,22 @@
 import argparse
-import hashlib
 import json
-from pathlib import Path
-argparse.ArgumentParser(description='Verify packaged resource SHA256 contracts').parse_args()
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'apps/EmojiMatch/ModelResources/Multilingual'
-manifest = json.loads((OUT / 'multilingual-manifest.json').read_text())
-assert manifest['revision'] == '614241f622f53c4eeff9890bdc4f31cfecc418b3'
-for name, expected in manifest['files'].items():
-    data = (OUT / name).read_bytes()
-    assert hashlib.sha256(data).hexdigest() == expected['sha256'], name
-    assert len(data) == expected['bytes'], name
-for name, expected in manifest['implementationFiles'].items():
-    assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
-print(f"Verified {len(manifest['files'])} resources; {sum(v['bytes'] for v in manifest['files'].values())} bytes")
-
 import sys
+from pathlib import Path
+
+from finalize_manifest import CURRENT, implementation_files, verify_implementation, verify_pinned_resources
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'emoji-models'))
 from contracts import descriptors
-descriptors()
+
+
+def main():
+    argparse.ArgumentParser(description='Verify packaged E5 resources and current implementation').parse_args()
+    files = verify_pinned_resources()
+    actual = implementation_files()
+    verify_implementation(json.loads(CURRENT.read_text()), actual)
+    descriptors()
+    print(f"Verified {len(files) - 1} resources, their pinned manifest, and {len(actual)} implementation files")
+
+
+if __name__ == '__main__':
+    main()
