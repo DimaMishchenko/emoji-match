@@ -280,7 +280,11 @@ final class EmojiMatchPanel<Content: View>: NSPanel, NSPopoverDelegate {
     guard let view = picker.contentViewController?.view,
       let field = view.emojiMatchSearchField
     else { return }
-    view.window?.makeFirstResponder(field)
+    if let window = view.window, window.makeFirstResponder(field),
+      let editor = field.currentEditor(), window.firstResponder === editor
+    {
+      PickerPerformance.mark("Focused")
+    }
   }
 
   func popoverShouldDetach(_ popover: NSPopover) -> Bool {
@@ -380,8 +384,8 @@ enum EmojiMatchPanelGeometry {
 }
 
 private extension NSView {
-  var emojiMatchSearchField: NSTextField? {
-    if let field = self as? NSTextField { return field }
+  var emojiMatchSearchField: NSSearchField? {
+    if let field = self as? NSSearchField { return field }
     return subviews.lazy.compactMap(\.emojiMatchSearchField).first
   }
 }

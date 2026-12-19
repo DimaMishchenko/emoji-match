@@ -68,6 +68,7 @@ final class EmojiSearchStore {
       let result = await Self.prepare(retry: retry)
       guard !Task.isCancelled else { return }
       self?.publish(result)
+      PickerPerformance.mark("IndexPublished")
     }
   }
 

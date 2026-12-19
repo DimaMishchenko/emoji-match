@@ -114,6 +114,16 @@ struct NativeEmojiSearchField: NSViewRepresentable {
 /// Let NSSearchField configure the cell during initialization. Replacing it
 /// afterwards loses the editable, selectable, bezel and field-editor defaults.
 private final class EmojiSearchField: NSSearchField {
+  private var hasDrawn = false
+
+  override func viewWillDraw() {
+    super.viewWillDraw()
+    if !hasDrawn {
+      hasDrawn = true
+      PickerPerformance.mark("FirstDraw")
+    }
+  }
+
   override class var cellClass: AnyClass? {
     get { EmojiSearchFieldCell.self }
     set {}

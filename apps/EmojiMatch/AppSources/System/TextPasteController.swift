@@ -259,6 +259,7 @@ enum TextPasteController {
         return .failed
       }
       // Retain the owner until the callback, but never capture the snapshot in a stale closure.
+      PickerPerformance.mark("Dispatched")
       dependencies.schedule(1) { [self] in restore(token) }
       return .dispatched
     }
@@ -368,7 +369,11 @@ enum TextPasteController {
         if latestRequest?.changeCount == current.changeCount {
           latestRequest?.changeCount = cleared
         }
-        if restored { finish(); return }
+        if restored {
+          PickerPerformance.mark("Restored")
+          finish()
+          return
+        }
         current.changeCount = cleared
       }
       current.failedAttempts += 1

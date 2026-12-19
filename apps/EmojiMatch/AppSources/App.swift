@@ -41,6 +41,8 @@ struct App: SwiftUI.App {
         if directory.path.hasPrefix("/private/tmp/emoji-match-")
           || directory.path.hasPrefix("/tmp/emoji-match-")
         {
+          PickerPerformance.traceToStandardError = arguments.contains("--verification-timing")
+          PickerPerformance.mark("Initialize")
           NativePickerSupport.enabled = !arguments.contains("--verification-no-native")
           if let appearanceIndex = arguments.firstIndex(of: "--verification-appearance"),
             appearanceIndex + 1 < arguments.count
@@ -140,6 +142,8 @@ struct App: SwiftUI.App {
         systemShortcutMonitor.shortcut = settings.openShortcut
         systemShortcutMonitor.onShortcutRestored = { settings.openShortcut = $0 }
         systemShortcutMonitor.start { openEmojiMatch() }
+        PickerPerformance.mark(
+          settings.registrationError == nil ? "ShortcutReady" : "ShortcutFailed")
         #if DEBUG
           if !didOpenVerificationWindow, let verificationLaunch {
             if let verificationAppearance {
@@ -153,6 +157,7 @@ struct App: SwiftUI.App {
           }
         #endif
         await EmojiBrowserCatalog.prepareForBrowsing()
+        PickerPerformance.mark("CatalogReady")
       }
       .onChange(of: settings.miniLMSearchEnabled) { _, enabled in
         if !enabled { Task { await searchServices.releaseEnglishResources() } }
@@ -168,6 +173,7 @@ struct App: SwiftUI.App {
   }
 
   private func openEmojiMatch(queryOverride: String? = nil) {
+    PickerPerformance.mark("Open")
     opening?.cancel()
     sessionID = UUID()
     let request = sessionID
@@ -180,6 +186,7 @@ struct App: SwiftUI.App {
     panel = nil
     searchStore.clearQuery()
     usageStore.refreshLibrary()
+    PickerPerformance.mark("LibraryChecked")
     opening = Task {
       guard !Task.isCancelled, request == sessionID,
         queryOverride != nil || initiatingApp == NSWorkspace.shared.frontmostApplication
@@ -188,6 +195,7 @@ struct App: SwiftUI.App {
       guard !Task.isCancelled, request == sessionID,
         queryOverride != nil || initiatingApp == NSWorkspace.shared.frontmostApplication
       else { return }
+      PickerPerformance.mark(anchor == nil ? "FallbackAnchor" : "Anchor")
       let captured =
         queryOverride == nil && initiatingApp != nil && AccessibilityPermission.isGranted
         ? InsertionDestination.capture(includeSelectedText: settings.prefillSelectedText) : nil
@@ -195,6 +203,7 @@ struct App: SwiftUI.App {
         queryOverride != nil || initiatingApp == NSWorkspace.shared.frontmostApplication,
         captured == nil || captured?.application == initiatingApp
       else { return }
+      PickerPerformance.mark("RecipientChecked")
       presentPicker(
         request: request, anchor: anchor, captured: captured, queryOverride: queryOverride)
     }
@@ -212,6 +221,7 @@ struct App: SwiftUI.App {
     let panel = EmojiMatchPanel(
       contentSize: size,
       onClose: {
+        PickerPerformance.mark("Closed")
         for source in searchModels { source.model.clear() }
         guard sessionID == request else { return }
         searchServices.endSession()
@@ -257,7 +267,9 @@ struct App: SwiftUI.App {
       )
     }
     self.panel = panel
+    PickerPerformance.mark("PanelBuilt")
     panel.show(anchorRect: anchor)
+    PickerPerformance.mark("Shown")
   }
 
   private func createGenmoji(
@@ -320,10 +332,12 @@ struct App: SwiftUI.App {
     }
     let session = TextPasteController.session
     let write = session.beginRequest()
+    PickerPerformance.mark("Delivery")
     Task {
       // Let the recipient regain keyboard ownership while preparing the original.
       // No temporary clipboard data is exposed during image conversion.
       if sessionID == request, session.isPending(write), destination.restoreFocus() {
+        PickerPerformance.mark("RecipientActivated")
         let firstFocusTurn = ContinuousClock.now.advanced(by: .milliseconds(20))
         if let delivery = await usageStore.delivery(for: selection),
           sessionID == request, session.isPending(write),

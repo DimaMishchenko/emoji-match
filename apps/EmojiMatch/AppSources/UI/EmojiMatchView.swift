@@ -157,6 +157,7 @@ struct EmojiMatchView: View {
     }
     .onChange(of: ObjectIdentifier(content), initial: true) { _, _ in
       navigation.update(for: content, newQuery: false, navigating: gridNavigationActive)
+      PickerPerformance.mark("ResultsPublished")
     }
     .task(
       id: SearchInput(
@@ -339,6 +340,7 @@ struct EmojiMatchView: View {
   private func updateQuery(_ value: String) {
     let value = EmojiSearchQuery.limited(value)
     guard query != value else { return }
+    PickerPerformance.mark("Edit")
     let clearing = value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     cancelSearches(clear: clearing)
     if clearing {
@@ -350,6 +352,7 @@ struct EmojiMatchView: View {
     showsSearchDetails = false
     gridNavigationActive = false
     navigation.update(for: currentContent, newQuery: true, navigating: false)
+    PickerPerformance.mark("LocalResults")
   }
 
   private func handleSearchKey(_ event: NSEvent, editor: NSTextView) -> Bool {
@@ -396,6 +399,7 @@ struct EmojiMatchView: View {
     guard !isComposing else { return }
     guard let selection = navigation.resolvedSelection(in: currentLayout) else { return }
 
+    PickerPerformance.mark("Submit")
     cancelSearches()
     onSubmit(selection)
   }

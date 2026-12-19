@@ -329,6 +329,10 @@ falls back to the current screen center.
 Field-bound placement and estimated layout are degraded fallbacks, not claims of native caret parity.
 A bounded leading control in the same-bounds parent can inform estimated text insets when the
 field lacks useful AX caret bounds. Sibling placeholders and arbitrary labels are not accessories.
+The Interaction signposts use fixed event names for opening, AppKit drawing and focus, search,
+delivery and restoration. Only isolated Debug launches with explicit timing enabled mirror event
+names and monotonic timestamps to standard error. These events exclude query text, content and
+recipient identifiers. A draw pass or dispatch event cannot establish what a recipient displayed.
 Visual matching and cross-app verification evidence is maintained in
 local, untracked validation notes.
 Current implementation requests Accessibility access from app code when caret-based positioning is

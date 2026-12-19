@@ -100,6 +100,8 @@ final class EmojiAsyncSearchModel {
     let task = Task {
       try await Task.sleep(for: debounce)
       try Task.checkCancellation()
+      PickerPerformance.mark("ProviderStarted")
+      defer { PickerPerformance.mark("ProviderFinished") }
       return try await search(key.query, key.localeIdentifier)
     }
     operation = task
