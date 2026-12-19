@@ -31,8 +31,6 @@ final class NativeSkinToneMenu {
   private static let viewSelector = NSSelectorFromString("_menuView")
   private static let buttonsSelector = NSSelectorFromString("buttons")
   private static let closeSelector = NSSelectorFromString("closeMenu")
-  private static let framework = dlopen(
-    "/System/Library/PrivateFrameworks/CharacterPicker.framework/CharacterPicker", RTLD_LAZY)
   private static let runtime: Runtime? = loadRuntime()
 
   private var activeMenu: NSWindow?
@@ -95,7 +93,7 @@ final class NativeSkinToneMenu {
   }
 
   private static func loadRuntime() -> Runtime? {
-    guard framework != nil,
+    guard NativePickerSupport.framework != nil,
       let menuClass = NSClassFromString("CPKHorizontalPopupMenu") as? NSWindow.Type,
       let viewClass = NSClassFromString("CPKHorizontalPopupMenuView"),
       let factory = class_getClassMethod(menuClass, factorySelector),

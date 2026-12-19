@@ -793,6 +793,9 @@ This is a secondary feature and should not complicate the main insertion flow.
 
 ### Genmoji
 
+- Offer creation only when Image Playground and the creation-first entry are both available.
+  Otherwise retain manual import and browsing of saved glyphs. Optional catalog artwork, tone
+  menus and programmatic detachment each have independent runtime guards.
 - The header hosts `CPKGenmojiAnimationView` when its runtime contract is available. Each fresh
   presentation invokes Apple's `roll`, retaining its short, long and static choices. Query edits
   and hover do not restart it. The static asset is the actual held final animation frame, exported
@@ -803,7 +806,9 @@ This is a secondary feature and should not complicate the main insertion flow.
   stable checks of key window, first responder and current input-context ownership. It calls the
   guarded no-argument private `CPKShowGenmojiCreationFirstOnNextSession` entry, then opens Apple's
   actual compact creator through `orderFrontCharacterPalette`. The creation UI is not redrawn.
-- A bounded accessibility pass fills only a successfully read empty native prompt. Existing input
+- With existing Accessibility trust, try to fill a prompt at most eight times in the first
+  two seconds of visibility. Bound each pass by depth, reads and a deadline. Verify the same
+  session and foreground owner and re-read the empty field after focusing it. Existing input
   remains untouched. Apple owns generation and photo/person/emoji choices. Add delivers an
   NSAdaptiveImageGlyph to the owned input client. Original bytes, identifier and description are
   saved locally before optional delivery through the existing destination-validated rich transaction.
@@ -816,7 +821,10 @@ This is a secondary feature and should not complicate the main insertion flow.
 - If the native creator has never appeared after 500 ms, the session makes one startup retry only
   while it still owns app activation, the key window, first responder and current input context.
   Ownership and session identity are rechecked after diagnostics. A five-second deadline remains;
-  disappearance after a visible presentation cancels rather than retries.
+  disappearance after a visible presentation cancels rather than retries. Check WindowServer
+  metadata on a worker thread. Once the prompt is settled, check only the observed creator window
+  every 500 ms while it stays visible. Reacquire on a miss and confirm three misses with 100 ms
+  between checks before cancelling. Diagnostics exclude the prompt and the captured identifier.
 - Explicit clipboard import remains available for existing Genmoji and supported image attachments.
   App-owned Genmoji and ordinary image/sticker originals have separate footer sections. Clearing
   recents does not delete those originals. This implementation does not synchronize or enumerate the

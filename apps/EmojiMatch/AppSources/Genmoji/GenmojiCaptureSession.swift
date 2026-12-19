@@ -35,7 +35,8 @@ final class GenmojiCaptureSession: NSObject, NSTextViewDelegate {
   private var prompt = ""
   private var activationObserver: NSObjectProtocol?
   private var startingApplication: NSRunningApplication?
-  private var creatorEntry: CreatorEntry?
+  private static let creatorEntry = CreatorEntry()
+  static var creatorAvailable: Bool { creatorEntry != nil }
 
   /// anchorRect uses AppKit global screen coordinates, with the origin at the bottom left.
   func start(prompt: String, anchorRect: CGRect? = nil) {
@@ -48,11 +49,10 @@ final class GenmojiCaptureSession: NSObject, NSTextViewDelegate {
       fail(.prohibitedActivationPolicy, "A prohibited app cannot own the input session")
       return
     }
-    guard let entry = CreatorEntry() else {
+    guard Self.creatorAvailable else {
       fail(.creatorEntryUnavailable, "CharacterPicker creation-first entry is unavailable")
       return
     }
-    creatorEntry = entry
     let anchor = anchorRect ?? defaultAnchor()
     let editor = ReceiverTextView(frame: NSRect(x: 0, y: 0, width: 2, height: 2))
     editor.anchorRect = anchor
@@ -162,19 +162,13 @@ final class GenmojiCaptureSession: NSObject, NSTextViewDelegate {
         cancel()
         return
       }
-      let ownsInput =
-        window.isKeyWindow && window.firstResponder === receiver
-        && receiver.inputContext != nil
-        && NSTextInputContext.current === receiver.inputContext
       stableChecks = ownsInput ? stableChecks + 1 : 0
       if stableChecks >= 2 {
         report(.ready, ownershipDescription())
         guard generation == token, NSApp.isActive else { return }
         receiver.inputContext?.invalidateCharacterCoordinates()
-        creatorEntry?.showCreationFirst()
-        report(
-          .awaitingCapture,
-          "Opening native creator; selected prompt length=\(receiver.string.utf16.count)")
+        Self.creatorEntry?.showCreationFirst()
+        report(.awaitingCapture, "Opening native creator")
         guard generation == token, NSApp.isActive else { return }
         NSApp.orderFrontCharacterPalette(nil)
         presentation = Task { [weak self] in await self?.watchPresentation(token: token) }
@@ -186,76 +180,79 @@ final class GenmojiCaptureSession: NSObject, NSTextViewDelegate {
   }
 
   private func watchPresentation(token: UUID) async {
-    var appeared = false
-    var missingChecks = 0
-    var prefilled = prompt.isEmpty
-    for iteration in 0... {
-      do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
+    let started = ContinuousClock.now
+    var monitor = GenmojiMonitor(canPrefill: !prompt.isEmpty && AXIsProcessTrusted())
+    var previous: GenmojiMonitor.Window?
+    while !Task.isCancelled {
+      do { try await Task.sleep(for: monitor.delay, tolerance: .milliseconds(10)) } catch { return }
       guard generation == token, phase == .awaitingCapture else { return }
-      let palettePIDs = Set(
-        NSRunningApplication.runningApplications(
-          withBundleIdentifier: "com.apple.CharacterPaletteIM"
-        )
-        .map(\.processIdentifier))
-      let windows =
-        CGWindowListCopyWindowInfo(
-          [.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
-      let visible = windows.contains { info in
-        guard let pid = info[kCGWindowOwnerPID as String] as? Int32,
-          palettePIDs.contains(pid),
-          let bounds = info[kCGWindowBounds as String] as? [String: CGFloat]
-        else { return false }
-        return (bounds["Width"] ?? 0) >= 250 && (bounds["Height"] ?? 0) >= 200
-      }
-      if visible {
-        appeared = true
-        missingChecks = 0
-        if !prefilled { prefilled = NativeGenmoji.advanceCreator(prompt: prompt) }
-      } else if appeared {
-        missingChecks += 1
-        if missingChecks >= 3 { cancel(); return }
-      } else if iteration == 4, NSApp.isActive, let window, let receiver,
-        window.isKeyWindow, window.firstResponder === receiver,
-        receiver.inputContext != nil,
-        NSTextInputContext.current === receiver.inputContext
-      {
-        report(.awaitingCapture, "Retrying native creator after input-service startup")
-        guard generation == token, phase == .awaitingCapture,
-          NSApp.isActive, window.isKeyWindow, window.firstResponder === receiver,
-          receiver.inputContext != nil,
-          NSTextInputContext.current === receiver.inputContext
-        else { return }
-        creatorEntry?.showCreationFirst()
-        receiver.inputContext?.invalidateCharacterCoordinates()
-        NSApp.orderFrontCharacterPalette(nil)
-      } else if iteration >= 49 {
+      let owners = Set(
+        NSRunningApplication.runningApplications(withBundleIdentifier: Self.paletteIdentifier)
+          .map(\.processIdentifier))
+      let visible = await GenmojiMonitor.visibleWindow(owners: owners, previous: previous)
+      guard !Task.isCancelled, generation == token, phase == .awaitingCapture else { return }
+      previous = visible
+      let action = monitor.observe(visible: visible != nil, elapsed: started.duration(to: .now))
+      switch action {
+      case .wait: continue
+      case .cancel: cancel(); return
+      case .timeout:
         fail(.presentationTimedOut, "The native creator did not become visible")
         return
+      case .advance:
+        guard let visible, owners.count == 1, ownsCapture else { continue }
+        if NativeGenmoji.advanceCreator(
+          prompt: prompt, owner: visible.owner,
+          isCurrent: {
+            self.generation == token && self.phase == .awaitingCapture && self.ownsCapture
+          })
+        {
+          monitor.stopPrefilling()
+          prompt = ""
+        }
+      case .retry:
+        guard ownsInput else { continue }
+        report(.awaitingCapture, "Retrying native creator after input-service startup")
+        guard generation == token, phase == .awaitingCapture, ownsInput else { return }
+        Self.creatorEntry?.showCreationFirst()
+        receiver?.inputContext?.invalidateCharacterCoordinates()
+        NSApp.orderFrontCharacterPalette(nil)
       }
     }
+  }
+
+  private static let paletteIdentifier = "com.apple.CharacterPaletteIM"
+
+  private var ownsCapture: Bool {
+    guard let foreground = NSWorkspace.shared.frontmostApplication else { return false }
+    return foreground.processIdentifier == ProcessInfo.processInfo.processIdentifier
+      || foreground.bundleIdentifier == Self.paletteIdentifier
+  }
+
+  private var ownsInput: Bool {
+    guard NSApp.isActive, let window, let receiver,
+      window.isKeyWindow, window.firstResponder === receiver,
+      let context = receiver.inputContext
+    else { return false }
+    return NSTextInputContext.current === context
   }
 
   private func applicationActivated(_ application: NSRunningApplication?, token: UUID) {
     guard generation == token, isRunning, let application else { return }
     guard application.processIdentifier != ProcessInfo.processInfo.processIdentifier,
-      application.bundleIdentifier != "com.apple.CharacterPaletteIM"
+      application.bundleIdentifier != Self.paletteIdentifier
     else { return }
     cancel()
   }
 
   private func capture(_ glyph: NSAdaptiveImageGlyph, token: UUID) {
     guard generation == token, phase == .awaitingCapture else { return }
-    if let foreground = NSWorkspace.shared.frontmostApplication,
-      foreground.processIdentifier != ProcessInfo.processInfo.processIdentifier,
-      foreground.bundleIdentifier != "com.apple.CharacterPaletteIM"
-    {
+    guard ownsCapture else {
       cancel()
       return
     }
     teardown()
-    report(
-      .captured,
-      "Captured \(glyph.imageContent.count) original bytes; id=\(glyph.contentIdentifier)")
+    report(.captured, "Captured an original adaptive glyph")
     onCapture?(glyph)
   }
 
@@ -298,7 +295,7 @@ final class GenmojiCaptureSession: NSObject, NSTextViewDelegate {
     window?.close()
     window = nil
     receiver = nil
-    creatorEntry = nil
+    prompt = ""
     startingApplication = nil
   }
 
@@ -344,9 +341,8 @@ private final class CreatorEntry {
   private let entry: @convention(c) () -> Void
 
   init?() {
-    guard
-      let handle = dlopen(
-        "/System/Library/PrivateFrameworks/CharacterPicker.framework/CharacterPicker", RTLD_LAZY)
+    guard let path = NativePickerSupport.framework?.executablePath,
+      let handle = dlopen(path, RTLD_LAZY)
     else { return nil }
     guard let symbol = dlsym(handle, "CPKShowGenmojiCreationFirstOnNextSession") else {
       dlclose(handle)

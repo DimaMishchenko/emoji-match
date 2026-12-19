@@ -295,13 +295,11 @@ final class EmojiMatchPanel<Content: View>: NSPanel, NSPopoverDelegate {
   private func detachPicker() {
     guard !isClosing, picker.isShown else { return }
     if !picker.isDetached {
+      guard NativePickerSupport.enabled else { return }
       let selector = NSSelectorFromString("detach")
       guard let method = class_getInstanceMethod(type(of: picker), selector),
-        method_getNumberOfArguments(method) == 2
+        let encoding = method_getTypeEncoding(method), String(cString: encoding) == "v16@0:8"
       else { return }
-      let returnType = method_copyReturnType(method)
-      defer { free(returnType) }
-      guard String(cString: returnType) == "v" else { return }
       typealias Detach = @convention(c) (AnyObject, Selector) -> Void
       let detach = unsafeBitCast(method_getImplementation(method), to: Detach.self)
       CATransaction.begin()

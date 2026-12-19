@@ -1,6 +1,24 @@
 import AppKit
 import ObjectiveC
 
+/// All optional CharacterPicker integrations have a public or app-owned fallback.
+/// The isolated debug launch can exercise those paths on a supported Mac.
+enum NativePickerSupport {
+  #if DEBUG
+    static var enabled = true
+  #else
+    static let enabled = true
+  #endif
+
+  static let framework: Bundle? = {
+    guard enabled,
+      let framework = Bundle(path: "/System/Library/PrivateFrameworks/CharacterPicker.framework"),
+      framework.isLoaded || framework.load()
+    else { return nil }
+    return framework
+  }()
+}
+
 struct NativeSymbolCategory {
   let id: String
   let title: String
@@ -39,8 +57,7 @@ enum NativeSymbolCatalog {
 
   static func loadStickerCategoryImages() throws -> [NSImage] {
     guard
-      let framework = Bundle(path: "/System/Library/PrivateFrameworks/CharacterPicker.framework"),
-      framework.isLoaded || framework.load(),
+      NativePickerSupport.framework != nil,
       let categoryClass = NSClassFromString("CPKCategoryData"),
       let items = try object(categoryClass, selector: "stickerItems") as? [NSObject],
       (1...2).contains(items.count)
@@ -55,8 +72,7 @@ enum NativeSymbolCatalog {
 
   static func load() throws -> [NativeSymbolCategory] {
     guard
-      let framework = Bundle(path: "/System/Library/PrivateFrameworks/CharacterPicker.framework"),
-      framework.isLoaded || framework.load(),
+      NativePickerSupport.framework != nil,
       let palette = Bundle(path: "/System/Library/Input Methods/CharacterPalette.app"),
       let categoryClass = NSClassFromString("CPKCategoryData"),
       let fontClass = NSClassFromString("CPKFont")
@@ -126,8 +142,7 @@ enum NativeSymbolCatalog {
 
   static func loadEmojiCategories() throws -> [NativeEmojiCategory] {
     guard
-      let framework = Bundle(path: "/System/Library/PrivateFrameworks/CharacterPicker.framework"),
-      framework.isLoaded || framework.load(),
+      NativePickerSupport.framework != nil,
       let sourceClass = NSClassFromString("CPKDefaultDataSource"),
       let categoryClass = NSClassFromString("CPKCategoryData")
     else {

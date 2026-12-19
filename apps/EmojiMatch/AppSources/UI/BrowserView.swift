@@ -270,6 +270,7 @@ struct BrowserView: View {
 
 private enum NativeCategoryArtwork {
   static let images: [String: NSImage] = {
+    guard NativePickerSupport.enabled else { return [:] }
     let symbols = [
       ("clock", "clock", "Recents"),
       ("face.smiling", "emoji.face.grinning", "People"),

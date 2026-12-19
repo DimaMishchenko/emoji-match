@@ -41,6 +41,10 @@ time match this worktree's output. Do not terminate another task's instance to m
 The debug-only `--verification-directory` argument in [App.swift](../AppSources/App.swift) selects
 isolated defaults/history and a local library. Use a unique directory; the resolved path must begin
 with `/tmp/emoji-match-` (or `/private/tmp/emoji-match-`). Other paths do not enable isolation.
+To exercise missing private APIs, add `--verification-no-native` to an isolated Debug launch.
+Check all bundled groups, available labels and icons, keyboard variants, search and manual glyph
+import. The optional symbols page and creation controls should be absent. AppKit still owns
+the popover, including native detachment on systems that provide it.
 
 ```sh
 verification_dir=$(mktemp -d /tmp/emoji-match-verification-XXXXXX)
@@ -105,7 +109,8 @@ Choose flows from the changed IDs and their dependencies, for example:
   With corrupt history, Clear History must resume recording and preserve favorites and both galleries.
 - Genmoji changes: GEN-01–02 plus affected library/delivery flows. Move/resize Settings before
   clicking Create Genmoji to check its fresh, horizontally centered button anchor; observe capture,
-  cancellation and visibility.
+  cancellation and visibility. Confirm existing prompt text survives, switching applications
+  cancels without taking back focus, and no creator polling remains after cancellation or Add.
 - Insertion/clipboard changes: SEND-01–03 with an owned recipient, a known selection, actual
   resulting content and an intervening copy. Cover Unicode-only and rich paths relevant to the fix.
 

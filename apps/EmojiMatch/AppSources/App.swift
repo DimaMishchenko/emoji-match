@@ -41,6 +41,7 @@ struct App: SwiftUI.App {
         if directory.path.hasPrefix("/private/tmp/emoji-match-")
           || directory.path.hasPrefix("/tmp/emoji-match-")
         {
+          NativePickerSupport.enabled = !arguments.contains("--verification-no-native")
           if let appearanceIndex = arguments.firstIndex(of: "--verification-appearance"),
             appearanceIndex + 1 < arguments.count
           {
@@ -232,6 +233,7 @@ struct App: SwiftUI.App {
         },
         onCreateGenmoji: NativeGenmoji.isAvailable && captured?.allowsRichContent != false
           ? { prompt in
+            guard request == sessionID else { return }
             settingsWindow?.orderOut(nil)
             close()
             createGenmoji(

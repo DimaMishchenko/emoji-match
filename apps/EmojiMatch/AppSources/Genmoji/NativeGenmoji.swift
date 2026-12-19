@@ -4,30 +4,35 @@ import ImagePlayground
 
 enum NativeGenmoji {
   static var isAvailable: Bool {
-    ImagePlaygroundViewController.isAvailable
+    NativePickerSupport.enabled && ImagePlaygroundViewController.isAvailable
+      && GenmojiCaptureSession.creatorAvailable
   }
 
-  static func advanceCreator(prompt: String) -> Bool {
-    guard
-      let application =
-        NSRunningApplication.runningApplications(
-          withBundleIdentifier: "com.apple.CharacterPaletteIM"
-        )
-        .first
-    else { return false }
-    let app = AXUIElementCreateApplication(application.processIdentifier)
-    AXUIElementSetMessagingTimeout(app, 0.1)
+  static func advanceCreator(prompt: String, owner: pid_t, isCurrent: () -> Bool) -> Bool {
+    guard !prompt.isEmpty, isCurrent() else { return true }
+    let app = AXUIElementCreateApplication(owner)
+    let deadline = ContinuousClock.now.advanced(by: .milliseconds(24))
+    var remaining = 128
     func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
+      guard remaining > 0, ContinuousClock.now < deadline else { return nil }
+      remaining -= 1
+      AXUIElementSetMessagingTimeout(element, 0.02)
       var value: CFTypeRef?
       guard AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success else {
         return nil
       }
       return value
     }
+    func children(of element: AXUIElement) -> [AXUIElement] {
+      guard let children = attribute(element, kAXChildrenAttribute) as? [AXUIElement],
+        children.count <= 96
+      else { return [] }
+      return children
+    }
     func field(in element: AXUIElement, depth: Int) -> AXUIElement? {
       guard depth < 10 else { return nil }
       if attribute(element, kAXRoleAttribute) as? String == kAXTextFieldRole { return element }
-      for child in attribute(element, kAXChildrenAttribute) as? [AXUIElement] ?? [] {
+      for child in children(of: element) {
         if let field = field(in: child, depth: depth + 1) { return field }
       }
       return nil
@@ -44,14 +49,14 @@ enum NativeGenmoji {
       else { return nil }
       return CGRect(origin: origin, size: dimensions)
     }
-    guard let windows = attribute(app, kAXWindowsAttribute) as? [AXUIElement] else { return false }
+    guard let windows = attribute(app, kAXWindowsAttribute) as? [AXUIElement],
+      windows.count <= 16
+    else { return false }
     for window in windows {
-      let popovers = attribute(window, kAXChildrenAttribute) as? [AXUIElement] ?? []
-      for popover in popovers
+      for popover in children(of: window)
       where attribute(popover, kAXRoleAttribute) as? String == kAXPopoverRole {
-        let contents = attribute(popover, kAXChildrenAttribute) as? [AXUIElement] ?? []
-        for content in contents {
-          let children = attribute(content, kAXChildrenAttribute) as? [AXUIElement] ?? []
+        for content in children(of: popover) {
+          let children = children(of: content)
           if let search = children.first(where: {
             attribute($0, kAXRoleAttribute) as? String == kAXTextFieldRole
           }), let searchFrame = frame(of: search) {
@@ -64,15 +69,20 @@ enum NativeGenmoji {
                   && abs(buttonFrame.midY - searchFrame.midY) < 2
               })
             else { continue }
+            guard let text = attribute(search, kAXValueAttribute) as? String else { return false }
+            guard text.isEmpty, isCurrent() else { return true }
             AXUIElementPerformAction(button, kAXPressAction as CFString)
             return false
           }
           guard let contentFrame = frame(of: content), contentFrame.height >= 480 else { continue }
-          if prompt.isEmpty { return true }
           guard let field = field(in: content, depth: 0) else { continue }
           guard let value = attribute(field, kAXValueAttribute) as? String else { return false }
-          guard value.isEmpty else { return true }
-          AXUIElementSetAttributeValue(field, kAXFocusedAttribute as CFString, kCFBooleanTrue)
+          guard value.isEmpty, isCurrent() else { return true }
+          guard
+            AXUIElementSetAttributeValue(field, kAXFocusedAttribute as CFString, kCFBooleanTrue)
+              == .success, let latest = attribute(field, kAXValueAttribute) as? String
+          else { return false }
+          guard latest.isEmpty, isCurrent() else { return true }
           return AXUIElementSetAttributeValue(
             field, kAXValueAttribute as CFString, prompt as CFString)
             == .success

@@ -1,5 +1,4 @@
 import AppKit
-import Darwin
 import ObjectiveC
 import SwiftUI
 
@@ -117,10 +116,7 @@ private enum NativeAnimation {
   static let detach = NSSelectorFromString("detachAnimation")
   private static let callback = NSSelectorFromString("setShowingAnimationDidChange:")
   private static let viewClass: NSView.Type? = {
-    guard
-      dlopen(
-        "/System/Library/PrivateFrameworks/CharacterPicker.framework/CharacterPicker", RTLD_LAZY
-      ) != nil,
+    guard NativePickerSupport.framework != nil,
       let viewClass = NSClassFromString("CPKGenmojiAnimationView") as? NSView.Type
     else { return nil }
     for (selector, encoding) in [
