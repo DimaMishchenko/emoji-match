@@ -4,6 +4,42 @@ import Testing
 @testable import EmojiMatch
 
 struct EmojiSearchServicesTests {
+  @Test func prefilledPickerHasNoOnlineModelWithoutConsentEvenWhenLocalSourcesAreOff()
+    async throws
+  {
+    try await withSettings { settings in
+      settings.lunaSearchEnabled = true
+      settings.lexicalSearchEnabled = false
+      settings.miniLMSearchEnabled = false
+      settings.multilingualSearchEnabled = false
+      let services = EmojiSearchServices(lunaCredential: { _ in
+        Issue.record("Prefill must never read a credential before consent")
+        return nil
+      })
+      #expect(services.models(settings: settings, prefilled: true).isEmpty)
+      #expect(services.models(settings: settings).map(\.provider) == [.luna])
+      settings.sharePrefilledSearchesWithLuna = true
+      #expect(services.models(settings: settings, prefilled: true).map(\.provider) == [.luna])
+      settings.lunaSearchEnabled = false
+      #expect(services.models(settings: settings, prefilled: true).isEmpty)
+    }
+  }
+
+  @Test func longerDebounceIsLimitedToE5WhenResultsAreVisible() async throws {
+    try await withSettings { settings in
+      settings.lunaSearchEnabled = true
+      let sources = EmojiSearchServices().models(settings: settings)
+      #expect(sources.count == 3)
+      for source in sources {
+        let delay = source.provider == .luna ? Duration.milliseconds(300) : .milliseconds(50)
+        #expect(source.model.delay(hasLocalResults: false) == delay)
+        #expect(
+          source.model.delay(hasLocalResults: true)
+            == (source.provider == .multilingual ? .milliseconds(225) : delay))
+      }
+    }
+  }
+
   @Test func installedMultilingualModelWorksThroughApplicationRouting() async throws {
     let suite = "EmojiMatch.MultilingualComposition.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))

@@ -126,9 +126,13 @@ actor EmojiMiniLMSearchProvider {
     return vector
   }
 
+  func clearQuery() {
+    lastEmbedding = nil
+  }
+
   func releaseResources() {
     resources = nil
-    lastEmbedding = nil
+    clearQuery()
   }
 
   private func loadResources() throws -> Resources {

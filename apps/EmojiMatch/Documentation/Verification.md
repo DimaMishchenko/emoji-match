@@ -67,8 +67,12 @@ Luna off and E5 already installed, verify each local model and automatic selecti
 ahead of suggestions. Verify cold model loading, repeated searches, typing during inference, clearing,
 dismissal and preserved keyboard selection. Luna requires a saved Keychain key; never paste real keys into logs or fixtures. Verify Save/Remove using a task-owned credential namespace,
 and observe local fallback after an injected/unavailable provider without treating it as live success.
-Verify the online opt-in explains that selected-text prefill also becomes a transmitted query,
-including a picker opened without further typing. Changes apply on reopening the picker.
+With Luna enabled and separate prefill sharing off, verify a lock for selected text and no Luna
+results or credential requests after editing, clearing or Undo. A fresh empty picker permits typed
+Luna searches. Use only a task-owned fixture to check the second opt-in and cloud indicator. Verify
+Settings warns that selected text can be transmitted and billed without further typing. Changes
+apply on reopening the picker. Check that clearing and closing remove cached queries while preserving
+dispatch cooldowns. Compare E5 requests with and without local results during rapid edits.
 
 Use Settings → Search in the isolated app to configure Luna with its Keychain key.
 Request secrets through the secure secret tool. Provider transport unit tests use injected responses;

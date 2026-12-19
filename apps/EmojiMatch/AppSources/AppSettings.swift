@@ -79,6 +79,12 @@ final class AppSettings {
   var lunaSearchEnabled: Bool {
     didSet { defaults.set(lunaSearchEnabled, forKey: prefix + ".lunaSearchEnabled") }
   }
+  var sharePrefilledSearchesWithLuna: Bool {
+    didSet {
+      defaults.set(
+        sharePrefilledSearchesWithLuna, forKey: prefix + ".sharePrefilledSearchesWithLuna")
+    }
+  }
   var groupSearchResultsByProvider: Bool {
     didSet {
       defaults.set(groupSearchResultsByProvider, forKey: prefix + ".groupSearchResultsByProvider")
@@ -92,6 +98,13 @@ final class AppSettings {
     if multilingualSearchEnabled { providers.insert(.multilingual) }
     if lunaSearchEnabled { providers.insert(.luna) }
     return providers
+  }
+
+  /// Scope this decision to the entire picker. Edits and undo can recover selected
+  /// text even after the visible field has been emptied.
+  func searchProviders(prefilled: Bool) -> Set<EmojiSearchProvider> {
+    guard prefilled, !sharePrefilledSearchesWithLuna else { return enabledSearchProviders }
+    return enabledSearchProviders.subtracting([.luna])
   }
 
   let searchCredentialService: String
@@ -120,6 +133,8 @@ final class AppSettings {
       defaults.object(forKey: prefix + ".multilingualSearchEnabled") as? Bool ?? true
     lunaSearchEnabled =
       defaults.object(forKey: prefix + ".lunaSearchEnabled") as? Bool ?? false
+    sharePrefilledSearchesWithLuna =
+      defaults.object(forKey: prefix + ".sharePrefilledSearchesWithLuna") as? Bool ?? false
     groupSearchResultsByProvider =
       defaults.object(forKey: prefix + ".groupSearchResultsByProvider") as? Bool ?? false
   }

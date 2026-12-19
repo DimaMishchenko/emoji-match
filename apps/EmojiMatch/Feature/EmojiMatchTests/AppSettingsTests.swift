@@ -30,10 +30,26 @@ struct AppSettingsTests {
       #expect(settings.miniLMSearchEnabled)
       #expect(settings.multilingualSearchEnabled)
       #expect(!settings.lunaSearchEnabled)
+      #expect(!settings.sharePrefilledSearchesWithLuna)
       #expect(!settings.groupSearchResultsByProvider)
       #expect(settings.enabledSearchProviders == [.lexical, .miniLM, .multilingual])
       #expect(settings.searchCredentialService == "settings.search")
       #expect(defaults.dictionaryRepresentation().keys.allSatisfy { !$0.hasPrefix("settings.") })
+    }
+  }
+
+  @Test func onlinePrefillRequiresSeparateConsentAndNeverEnablesLuna() throws {
+    try withDefaults { defaults in
+      defaults.set(true, forKey: "settings.lunaSearchEnabled")
+      let settings = AppSettings(defaults: defaults, prefix: "settings")
+      #expect(settings.searchProviders(prefilled: false).contains(.luna))
+      #expect(settings.searchProviders(prefilled: true) == [.lexical, .miniLM, .multilingual])
+      settings.sharePrefilledSearchesWithLuna = true
+      let restored = AppSettings(defaults: defaults, prefix: "settings")
+      #expect(restored.searchProviders(prefilled: true).contains(.luna))
+      restored.lunaSearchEnabled = false
+      #expect(!restored.searchProviders(prefilled: true).contains(.luna))
+      #expect(!restored.searchProviders(prefilled: false).contains(.luna))
     }
   }
 

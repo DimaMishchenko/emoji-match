@@ -15,6 +15,8 @@ struct EmojiMatchView: View {
   let onClose: () -> Void
   let onCopySelection: ((EmojiSelection) -> Void)?
   let onOpenSearchSettings: (() -> Void)?
+  let onClearQuery: (() -> Void)?
+  let prefilled: Bool
   let multilingualModel: EmojiMultilingualModelStore?
   @State private var multilingualRefresh: Task<Void, Never>?
 
@@ -27,7 +29,8 @@ struct EmojiMatchView: View {
   let enabledSearchProviders: Set<EmojiSearchProvider>
   let groupSearchResultsByProvider: Bool
   @State private var searchModels: [EmojiSearchProviderModel]
-  @State private var eligibleProviders: Set<EmojiSearchProvider>
+  @State private var route: EmojiSemanticLanguageRouter.Route
+  private var eligibleProviders: Set<EmojiSearchProvider> { route.providers }
   @State private var showsSearchDetails = false
   @State private var retryRevision = 0
   @State private var gridNavigationActive = false
@@ -52,6 +55,7 @@ struct EmojiMatchView: View {
     groupSearchResultsByProvider: Bool = false,
     searchModels: [EmojiSearchProviderModel] = [],
     multilingualModel: EmojiMultilingualModelStore? = nil,
+    onClearQuery: (() -> Void)? = nil,
     onOpenSearchSettings: (() -> Void)? = nil
   ) {
     let initialQuery = EmojiSearchQuery.limited(initialQuery)
@@ -66,14 +70,16 @@ struct EmojiMatchView: View {
     self.onClose = onClose
     self.onCopySelection = onCopySelection
     self._query = State(initialValue: initialQuery)
+    self.prefilled = !initialQuery.isEmpty
+    self.onClearQuery = onClearQuery
     self.enabledSearchProviders = enabledSearchProviders
     self.groupSearchResultsByProvider = groupSearchResultsByProvider
     self._searchModels = State(initialValue: searchModels)
     self.onOpenSearchSettings = onOpenSearchSettings
     self.multilingualModel = multilingualModel
-    self._eligibleProviders = State(
-      initialValue: EmojiSemanticLanguageRouter.activeProviders(
-        in: enabledSearchProviders, for: initialQuery))
+    self._route = State(
+      initialValue: EmojiSemanticLanguageRouter.Route(
+        enabled: enabledSearchProviders, query: initialQuery))
   }
 
   var body: some View {
@@ -154,13 +160,17 @@ struct EmojiMatchView: View {
     ) {
       let query = query
       let localeIdentifier = locale.identifier
-      let activeProviders = eligibleProviders
+      guard !Task.isCancelled, !query.isEmpty else { return }
+      let route = route
+      let hasLocalResults = content.sections.contains { !$0.items.isEmpty }
       await withTaskGroup(of: Void.self) { group in
         for source in searchModels {
           let model = source.model
-          if activeProviders.contains(source.provider) && source.provider != .lexical {
+          if route.providers.contains(source.provider) && source.provider != .lexical {
             group.addTask { @MainActor in
-              await model.request(query: query, localeIdentifier: localeIdentifier)
+              await model.request(
+                query: query, localeIdentifier: localeIdentifier, route: route,
+                hasLocalResults: hasLocalResults)
             }
           } else {
             model.cancel()
@@ -176,7 +186,7 @@ struct EmojiMatchView: View {
       multilingualRefresh = nil
     }
     .onDisappear {
-      cancelSearches()
+      cancelSearches(clear: true)
       contentCache.clear()
     }
   }
@@ -195,6 +205,17 @@ struct EmojiMatchView: View {
       .frame(maxWidth: .infinity)
       .frame(height: EmojiPickerMetrics.searchHeight)
       .glassEffect(.regular.tint(.black.opacity(0.075)), in: Capsule())
+      if prefilled {
+        let shared = enabledSearchProviders.contains(.luna)
+        let message =
+          shared
+          ? "Prefilled search. Luna can send selected text and edits to OpenAI."
+          : "Prefilled search. Selected text and edits stay on this Mac for this picker."
+        Image(systemName: shared ? "cloud" : "lock.shield")
+          .foregroundStyle(Color.ds.textSecondary)
+          .accessibilityLabel(message)
+          .help(message)
+      }
       if query.count >= 224 {
         Text("\(query.count)/\(EmojiSearchQuery.maximumCharacters)")
           .font(.ds.caption)
@@ -294,9 +315,13 @@ struct EmojiMatchView: View {
   private func updateQuery(_ value: String) {
     let value = EmojiSearchQuery.limited(value)
     guard query != value else { return }
-    cancelSearches()
-    eligibleProviders = EmojiSemanticLanguageRouter.activeProviders(
-      in: enabledSearchProviders, for: value)
+    let clearing = value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    cancelSearches(clear: clearing)
+    if clearing {
+      searchStore.clearQuery()
+      onClearQuery?()
+    }
+    route = EmojiSemanticLanguageRouter.Route(enabled: enabledSearchProviders, query: value)
     query = value
     showsSearchDetails = false
     gridNavigationActive = false
@@ -421,14 +446,16 @@ struct EmojiMatchView: View {
       guard !Task.isCancelled, self.query == query, locale.identifier == localeIdentifier,
         eligibleProviders.contains(.multilingual), multilingualModel?.state == .ready
       else { return }
-      await source.model.request(query: query, localeIdentifier: localeIdentifier)
+      await source.model.request(query: query, localeIdentifier: localeIdentifier, route: route)
     }
   }
 
-  private func cancelSearches() {
+  private func cancelSearches(clear: Bool = false) {
     multilingualRefresh?.cancel()
     multilingualRefresh = nil
-    for source in searchModels { source.model.cancel() }
+    for source in searchModels {
+      if clear { source.model.clear() } else { source.model.cancel() }
+    }
   }
 
   private struct SearchInput: Hashable {

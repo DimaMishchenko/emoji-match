@@ -4,6 +4,35 @@ import Testing
 @testable import EmojiMatch
 
 @Suite struct EmojiAsyncSearchModelTests {
+  @Test func clearingDropsCachedQueriesWhileEditingCanReuseThem() async {
+    let recorder = SearchRecorder(result: [Self.cat])
+    let model = EmojiAsyncSearchModel(search: { await recorder.search($0, $1) }, debounce: .zero)
+    await model.request(query: "cat", localeIdentifier: "en")
+    model.cancel()
+    await model.request(query: "cat", localeIdentifier: "en")
+    #expect(await recorder.calls.count == 1)
+    model.clear()
+    #expect(model.matches(for: "cat", localeIdentifier: "en").isEmpty)
+    await model.request(query: "cat", localeIdentifier: "en")
+    await model.request(query: "  ", localeIdentifier: "en")
+    await model.request(query: "cat", localeIdentifier: "en")
+    #expect(await recorder.calls.count == 3)
+  }
+
+  @Test func staleRouteAndLiteralCannotDispatchToWrongEncoder() async {
+    let recorder = SearchRecorder(result: [Self.cat])
+    let model = EmojiAsyncSearchModel(
+      search: { await recorder.search($0, $1) }, debounce: .zero, encoder: .miniLM)
+    let enabled = Set(EmojiSearchProvider.allCases)
+    let route = EmojiSemanticLanguageRouter.Route(enabled: enabled, query: "coffee")
+    await model.request(query: "Ранкова кава", localeIdentifier: "en", route: route)
+    let literal = EmojiSemanticLanguageRouter.Route(enabled: enabled, query: "👍🏽")
+    await model.request(query: "👍🏽", localeIdentifier: "en", route: literal)
+    #expect(await recorder.calls.isEmpty)
+    await model.request(query: " coffee ", localeIdentifier: "en", route: route)
+    #expect(await recorder.calls.count == 1)
+  }
+
   @Test func initialPrefillAndLaterEditsAreBothSearchQueries() async {
     let recorder = SearchRecorder(result: [Self.cat])
     let model = EmojiAsyncSearchModel(

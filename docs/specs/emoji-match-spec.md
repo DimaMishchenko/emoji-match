@@ -461,7 +461,8 @@ create search models, dispatch requests or contribute results. Disabling Names &
 removes imported-title and symbol query matches; empty-query browsing remains unchanged.
 
 Names, keywords, shortcodes and typo corrections appear synchronously when enabled. The selected enabled encoder
-starts after a 50 ms typing pause. The pinned `all-MiniLM-L6-v2` Core ML encoder and
+starts after a 50 ms typing pause, except E5 waits 225 ms if local results are already visible.
+Reuse the language decision for the same query. Never use a stale decision for the next edit. The pinned `all-MiniLM-L6-v2` Core ML encoder and
 `multilingual-e5-small` with native SentencePiece/Unigram tokenization, `query: `/`passage: ` prefixes
 and normalized vectors each score all 1,932 canonical families. MiniLM and its licenses ship with
 the app for offline English search. E5 is optional: Settings explicitly downloads a roughly 235 MB
@@ -499,11 +500,14 @@ section in grouped view; browsing and other providers remain unchanged.
 
 When enabled, Luna makes one lookup per uncached settled query after a
 300 ms debounce, without automatic retry, with a ten-second timeout.
-Luna uses a Keychain generic-password item; preferences store flags, never credentials.
-Search text and locale-based preferences are the only user input sent online. This includes selected
-recipient text used as the initial query when selected-text prefill is enabled; opening that picker
-can dispatch without typing. Settings discloses this alongside online opt-in. Clipboard contents,
-other recipient context, history and the emoji catalog are not sent. Changes apply on reopening.
+Luna is experimental. Serialized Keychain access runs off the main actor. Preferences store flags,
+never credentials. Search text and locale-based preferences are the only user input sent online.
+Sending prefilled searches requires an independent, default-off opt-in as well as enabling Luna.
+Without this consent, a picker opened with selected text never creates a Luna model and keeps
+searches local for that entire presentation, including edits, clearing and Undo. A lock marks this
+scope. With both switches on, a cloud marks the prefilled picker and opening alone can send the
+selection and incur charges. Settings explains this before opt-in. Clipboard contents, other
+recipient context, history and the emoji catalog are not sent. Changes apply on reopening.
 
 Luna uses `gpt-6-luna` through OpenAI Responses with `store:false` and strict structured output: one
 to six open-ended Unicode emoji, without candidate lists. Complete known graphemes are mapped locally
@@ -559,7 +563,9 @@ ordinary browser, with no provider sections or searches.
 Local and online work run independently, with separate 64-key/five-minute per-picker memory caches.
 Query-and-locale identity, cancellation and generation checks reject stale results, including providers
 that ignore cancellation. Empty input returns to browsing without dispatch. Clear/dismiss cancels
-all provider operations. A single per-picker content snapshot supplies the visible highlight,
+all provider operations, drops cached answers and lexical keys, and clears both encoders’ last
+query and vector. The Luna dispatch gate keeps its cooldowns. Loaded local models are shared
+between pickers and released after five minutes without a picker. A single per-picker content snapshot supplies the visible highlight,
 arrow-key navigation and Return. Invalidate it on changes to the query, data, page, locale or
 source responses. Loading and owned failure messages stay accessible without exposing keys
 or raw server errors.

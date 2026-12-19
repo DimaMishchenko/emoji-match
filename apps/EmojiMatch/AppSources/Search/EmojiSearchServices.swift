@@ -6,7 +6,8 @@ final class EmojiSearchServices {
   private let localSearch: SemanticProviderCache
   private let injectedLunaSearch: Search?
   private let lunaTransport: EmojiLunaSearchProvider.Transport
-  private let lunaCredential: @MainActor @Sendable (String) throws -> String?
+  private let lunaCredential: @MainActor @Sendable (String) async throws -> String?
+  private var idleRelease: Task<Void, Never>?
   private let lunaGate: EmojiLunaDispatchGate
   private let now: @Sendable () -> Date
 
@@ -16,8 +17,8 @@ final class EmojiSearchServices {
     lunaTransport: @escaping EmojiLunaSearchProvider.Transport = {
       try await EmojiLunaSearchProvider.liveTransport($0)
     },
-    lunaCredential: @escaping @MainActor @Sendable (String) throws -> String? = {
-      try EmojiSearchCredentials.keychain(service: $0).read(.luna)
+    lunaCredential: @escaping @MainActor @Sendable (String) async throws -> String? = {
+      try await EmojiSearchCredentials.keychain(service: $0).read(.luna)
     },
     lunaGate: EmojiLunaDispatchGate = EmojiLunaDispatchGate(),
     now: @escaping @Sendable () -> Date = { Date() },
@@ -47,9 +48,26 @@ final class EmojiSearchServices {
     await localSearch.releaseMultilingualResources()
   }
 
-  func models(settings: AppSettings) -> [EmojiSearchProviderModel] {
-    EmojiSearchProvider.allCases.compactMap { provider in
-      guard settings.enabledSearchProviders.contains(provider), provider != .lexical else {
+  func clearQuery() {
+    Task { [localSearch] in await localSearch.clearQueries() }
+  }
+
+  func endSession() {
+    idleRelease?.cancel()
+    idleRelease = Task { [localSearch] in
+      guard await localSearch.clearQueries() else { return }
+      do { try await Task.sleep(for: .seconds(300)) } catch { return }
+      guard !Task.isCancelled else { return }
+      await localSearch.releaseIdleResources()
+    }
+  }
+
+  func models(settings: AppSettings, prefilled: Bool = false) -> [EmojiSearchProviderModel] {
+    idleRelease?.cancel()
+    idleRelease = nil
+    let enabled = settings.searchProviders(prefilled: prefilled)
+    return EmojiSearchProvider.allCases.compactMap { provider in
+      guard enabled.contains(provider), provider != .lexical else {
         return nil
       }
       let model: EmojiAsyncSearchModel
@@ -68,7 +86,7 @@ final class EmojiSearchServices {
               if let issue = error as? EmojiSearchIssue { throw issue }
               throw EmojiSearchIssue(.modelUnavailable)
             }
-          }, debounce: .milliseconds(50),
+          }, debounce: .milliseconds(50), encoder: provider,
           failureMessage: "Model unavailable.")
       case .luna:
         if let injectedLunaSearch {
@@ -90,7 +108,10 @@ final class EmojiSearchServices {
     return EmojiAsyncSearchModel(search: { query, locale in
       let savedKey: String?
       do {
-        savedKey = try await MainActor.run { try readCredential(service) }
+        savedKey = try await readCredential(service)
+        try Task.checkCancellation()
+      } catch is CancellationError {
+        throw CancellationError()
       } catch {
         throw EmojiSearchIssue(.unreadableCredential)
       }
@@ -132,6 +153,19 @@ private actor SemanticProviderCache {
     self.multilingualResourceDirectory = multilingualResourceDirectory
   }
 
+  @discardableResult
+  func clearQueries() async -> Bool {
+    await provider?.clearQuery()
+    await multilingual?.clearQuery()
+    return provider != nil || multilingual != nil
+  }
+
+  func releaseIdleResources() {
+    guard !Task.isCancelled else { return }
+    provider = nil
+    multilingual = nil
+  }
+
   func releaseEnglishResources() async {
     let previous = provider
     provider = nil
@@ -149,7 +183,6 @@ private actor SemanticProviderCache {
   ) async throws -> [EmojiSearchMatch] {
     try Task.checkCancellation()
     guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return [] }
-    guard EmojiSemanticLanguageRouter.encoder(for: query) == source else { return [] }
     if source == .multilingual {
       if multilingual == nil {
         let directory = try await multilingualResourceDirectory()

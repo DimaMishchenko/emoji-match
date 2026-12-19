@@ -18,6 +18,23 @@ nonisolated enum EmojiSemanticLanguageRouter {
     return .miniLM
   }
 
+  /// Pass the original routing decision through the debounce. Recheck a mismatched
+  /// request so a stale decision can never run the wrong encoder.
+  struct Route {
+    private let query: String
+    let providers: Set<EmojiSearchProvider>
+
+    @MainActor init(enabled: Set<EmojiSearchProvider>, query: String) {
+      self.query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+      providers = EmojiSemanticLanguageRouter.activeProviders(in: enabled, for: query)
+    }
+
+    func allows(_ provider: EmojiSearchProvider, for normalizedQuery: String) -> Bool {
+      if normalizedQuery == query { return providers.contains(provider) }
+      return EmojiSemanticLanguageRouter.encoder(for: normalizedQuery) == provider
+    }
+  }
+
   @MainActor static func activeProviders(
     in enabled: Set<EmojiSearchProvider>, for query: String
   ) -> Set<EmojiSearchProvider> {

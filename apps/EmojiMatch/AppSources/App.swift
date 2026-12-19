@@ -170,6 +170,7 @@ struct App: SwiftUI.App {
     let request = sessionID
     let initiatingApp = NSWorkspace.shared.frontmostApplication
     pendingCopy = nil
+    if panel != nil { searchServices.endSession() }
     genmojiCapture?.cancel()
     genmojiCapture = nil
     panel?.close()
@@ -201,11 +202,16 @@ struct App: SwiftUI.App {
   ) {
     let size = CGSize(
       width: EmojiPickerMetrics.contentWidth, height: EmojiPickerMetrics.expandedHeight)
-    let searchModels = searchServices.models(settings: settings)
+    let initialQuery = queryOverride ?? captured?.selectedText ?? ""
+    let prefilled = !initialQuery.isEmpty
+    let providers = settings.searchProviders(prefilled: prefilled)
+    let searchModels = searchServices.models(settings: settings, prefilled: prefilled)
     let panel = EmojiMatchPanel(
       contentSize: size,
       onClose: {
+        for source in searchModels { source.model.clear() }
         guard sessionID == request else { return }
+        searchServices.endSession()
         searchStore.clearQuery()
         self.panel = nil
       }
@@ -235,13 +241,14 @@ struct App: SwiftUI.App {
               })
           } : nil,
         onClose: close,
-        initialQuery: queryOverride ?? captured?.selectedText ?? "",
+        initialQuery: initialQuery,
         allowsRichContent: captured?.allowsRichContent ?? true,
         defaultSkinTone: settings.defaultSkinTone,
         onCopySelection: copy,
-        enabledSearchProviders: settings.enabledSearchProviders,
+        enabledSearchProviders: providers,
         groupSearchResultsByProvider: settings.groupSearchResultsByProvider,
         searchModels: searchModels, multilingualModel: multilingualModel,
+        onClearQuery: searchServices.clearQuery,
         onOpenSearchSettings: { openSettings(search: true) }
       )
     }
@@ -384,6 +391,7 @@ struct App: SwiftUI.App {
     let request = sessionID
     genmojiCapture?.cancel()
     genmojiCapture = nil
+    searchServices.endSession()
     panel?.close()
     panel = nil
     searchStore.clearQuery()

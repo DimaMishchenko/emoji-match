@@ -33,7 +33,7 @@ struct EmojiSearchSettingsView: View {
         Text("On This Mac")
       } footer: {
         explanation(
-          "Private, on-device search. MiniLM handles English; E5 handles other or uncertain queries. Only the applicable enabled model runs."
+          "MiniLM handles English on this Mac. E5 handles other languages and uncertain queries. Only the applicable enabled model runs."
         )
       }
       Section {
@@ -48,7 +48,7 @@ struct EmojiSearchSettingsView: View {
           let installed = ByteCountFormatter.string(
             fromByteCount: model.installedBytesEstimate, countStyle: .file)
           explanation(
-            "\(download) download · about \(installed) installed. Downloaded from GitHub; no searches are sent. Works offline once installed."
+            "\(download) download · about \(installed) installed. Downloads from GitHub without sending searches. Works offline once installed."
           )
         }
       }
@@ -56,7 +56,10 @@ struct EmojiSearchSettingsView: View {
         Toggle(EmojiSearchProvider.luna.title, isOn: $settings.lunaSearchEnabled)
         if settings.lunaSearchEnabled || credentials.hasSavedKey {
           if settings.lunaSearchEnabled {
+            Toggle(
+              "Send prefilled searches to Luna", isOn: $settings.sharePrefilledSearchesWithLuna)
             SecureField(credentials.hasSavedKey ? "Replace API key" : "API key", text: $key)
+              .disabled(credentials.isBusy)
               .textContentType(.password)
               .onSubmit(saveKey)
           }
@@ -67,24 +70,35 @@ struct EmojiSearchSettingsView: View {
             }
             if credentials.hasSavedKey {
               Button("Remove Key", role: .destructive) {
-                credentials.remove(provider: .luna)
-                key = ""
-                onCredentialsChanged()
+                Task {
+                  if await credentials.remove(provider: .luna) {
+                    key = ""
+                    onCredentialsChanged()
+                  }
+                }
               }
             }
           }
-          if let message = credentials.message {
-            explanation(message)
-          } else if credentials.hasSavedKey {
-            explanation("Key saved in Keychain.")
-          }
+          .disabled(credentials.isBusy)
+        }
+        if let message = credentials.message {
+          explanation(message)
+        } else if credentials.hasSavedKey {
+          explanation("Key saved in Keychain.")
         }
       } header: {
-        Text("Online")
+        Text("Online · Experimental")
       } footer: {
         explanation(
-          "Luna receives your search and language preferences, including selected-text prefill. Luna uses your API key and may incur charges."
+          "Luna sends your search and language preferences to OpenAI using your API key. Charges may apply."
         )
+        if settings.lunaSearchEnabled {
+          explanation(
+            settings.sharePrefilledSearchesWithLuna
+              ? "Opening with selected text can send it immediately, even before you type."
+              : "Prefilled searches stay on this Mac through edits and Undo. Enabling sharing can send selected text as soon as the picker opens."
+          )
+        }
       }
       Section {
         Toggle("Group results by provider", isOn: $settings.groupSearchResultsByProvider)
@@ -100,7 +114,7 @@ struct EmojiSearchSettingsView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(nsColor: .windowBackgroundColor))
     }
-    .onAppear { credentials.refresh(provider: .luna) }
+    .task { await credentials.refresh(provider: .luna) }
     .onDisappear { key = "" }
     .onChange(of: settings.lunaSearchEnabled) { _, enabled in
       if !enabled { key = "" }
@@ -112,9 +126,13 @@ struct EmojiSearchSettingsView: View {
   }
 
   private func saveKey() {
-    if credentials.save(key, provider: .luna) {
-      key = ""
-      onCredentialsChanged()
+    guard !credentials.isBusy else { return }
+    let draft = key
+    Task {
+      if await credentials.save(draft, provider: .luna) {
+        if key == draft { key = "" }
+        onCredentialsChanged()
+      }
     }
   }
 }
