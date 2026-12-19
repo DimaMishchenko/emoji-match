@@ -173,6 +173,13 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
     return store
   }
 
+  @ObservationIgnored private(set) lazy var downloadSummary: String = {
+    let download = ByteCountFormatter.string(fromByteCount: downloadBytes, countStyle: .file)
+    let installed = ByteCountFormatter.string(
+      fromByteCount: installedBytesEstimate, countStyle: .file)
+    return "\(download) download · about \(installed) installed"
+  }()
+
   var downloadBytes: Int64 { descriptor.bytes }
 
   var installedBytesEstimate: Int64 {

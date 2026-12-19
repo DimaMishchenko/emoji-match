@@ -108,13 +108,7 @@ struct EmojiMatchView: View {
         onCancelMultilingualModel: multilingualModel.map { model in
           { Task { await model.cancel() } }
         },
-        multilingualDownloadDescription: multilingualModel.map { model in
-          let download = ByteCountFormatter.string(
-            fromByteCount: model.downloadBytes, countStyle: .file)
-          let installed = ByteCountFormatter.string(
-            fromByteCount: model.installedBytesEstimate, countStyle: .file)
-          return "\(download) download · about \(installed) installed"
-        },
+        multilingualDownloadDescription: multilingualModel?.downloadSummary,
         categoryPage: $categoryPage,
         variantRequestID: $variantRequestID
       )

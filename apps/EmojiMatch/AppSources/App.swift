@@ -151,6 +151,7 @@ struct App: SwiftUI.App {
             }
           }
         #endif
+        await EmojiBrowserCatalog.prepareForBrowsing()
       }
       .onChange(of: settings.miniLMSearchEnabled) { _, enabled in
         if !enabled { Task { await searchServices.releaseEnglishResources() } }

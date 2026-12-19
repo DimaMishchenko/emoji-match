@@ -40,6 +40,11 @@ final class EmojiBrowserCatalog {
   private var emojisByID: [String: Emoji] = [:]
   private var basesByVariantID: [String: EmojiSelection] = [:]
   @ObservationIgnored private var variantsByBaseID: [String: [EmojiSelection]] = [:]
+  @ObservationIgnored private var toneChoices: [ToneKey: EmojiSelection] = [:]
+  private struct ToneKey: Hashable {
+    let base: String
+    let modifier: Unicode.Scalar
+  }
   private static var renderSupport: [String: Bool] = [:]
   private static let emojiFont = CTFontCreateWithName("AppleColorEmoji" as CFString, 30, nil)
 
@@ -48,6 +53,17 @@ final class EmojiBrowserCatalog {
   private let symbolLoader: @MainActor () throws -> [NativeSymbolCategory]
 
   static let shared = EmojiBrowserCatalog()
+
+  static func prepareForBrowsing() async {
+    // Core Text and resource decoding share the index worker's snapshot. Only
+    // assemble the AppKit categories here once those resources are ready.
+    guard await prepareResources(), !Task.isCancelled else { return }
+    _ = shared
+  }
+
+  @concurrent nonisolated private static func prepareResources() async -> Bool {
+    autoreleasepool { (try? EmojiCatalogMapping.appleEmojis()) != nil }
+  }
 
   var items: [EmojiMatchItem] {
     sections.flatMap(\.items)
@@ -84,6 +100,7 @@ extension EmojiBrowserCatalog {
   func reload() {
     defer { revision &+= 1 }
     symbolIndex = []
+    toneChoices = [:]
     do {
       let emojis = try loader()
       let native = (try? nativeLoader()) ?? []
@@ -144,8 +161,9 @@ extension EmojiBrowserCatalog {
   }
 
   func hasVariants(for selection: EmojiSelection) -> Bool {
-    guard let base = base(for: selection) else { return false }
-    return !(emojisByID[base.id]?.skinToneVariants.isEmpty ?? true)
+    guard selection.asset == nil else { return false }
+    if let emoji = emojisByID[selection.id] { return !emoji.skinToneVariants.isEmpty }
+    return basesByVariantID[selection.id] != nil
   }
 
   func variants(for selection: EmojiSelection) -> [EmojiSelection] {
@@ -189,9 +207,8 @@ extension EmojiBrowserCatalog {
     guard let base = item.familyBase else { return item }
     let explicit = usageStore.explicitPreferredSelection(for: base)
     if explicit == nil && defaultSkinTone == .yellow { return item }
-    let available = variants(for: base)
     let preferred: EmojiSelection?
-    if let explicit, available.contains(explicit) {
+    if let explicit, variants(for: base).contains(explicit) {
       preferred = explicit
     } else {
       preferred = defaultVariant(for: base, tone: defaultSkinTone)
@@ -204,19 +221,26 @@ extension EmojiBrowserCatalog {
   }
 
   func defaultVariant(for base: EmojiSelection, tone: DefaultSkinTone) -> EmojiSelection? {
-    guard let modifier = tone.modifier else { return nil }
+    guard let modifier = tone.modifier, base.asset == nil, let emoji = emojisByID[base.id],
+      !emoji.skinToneVariants.isEmpty
+    else { return nil }
+    let key = ToneKey(base: base.id, modifier: modifier)
+    if let match = toneChoices[key] { return match }
     func structure(_ value: String) -> [Unicode.Scalar] {
       value.unicodeScalars.filter { $0.value != 0xFE0F && !(0x1F3FB...0x1F3FF).contains($0.value) }
     }
-    let baseStructure = structure(base.value)
-    return variants(for: base).dropFirst()
-      .first { variant in
-        let modifiers = variant.value.unicodeScalars.filter {
-          (0x1F3FB...0x1F3FF).contains($0.value)
-        }
-        return !modifiers.isEmpty && modifiers.allSatisfy { $0 == modifier }
-          && structure(variant.value) == baseStructure
-      }
+    let baseStructure = structure(emoji.value)
+    // Resolve only the requested tone. A family can have dozens of mixed variants.
+    for variant in emoji.skinToneVariants where variant.value.unicodeScalars.contains(modifier) {
+      let scalars = variant.value.unicodeScalars
+      guard !scalars.contains(where: { (0x1F3FB...0x1F3FF).contains($0.value) && $0 != modifier }),
+        structure(variant.value) == baseStructure, Self.supports(variant.value)
+      else { continue }
+      let match = EmojiSelection(id: variant.id.rawValue, value: variant.value)
+      toneChoices[key] = match
+      return match
+    }
+    return nil
   }
 
   static func supports(_ value: String) -> Bool {
@@ -316,7 +340,7 @@ private extension EmojiBrowserCatalog {
   }
 
   static func loadAvailableEmojis() throws -> [Emoji] {
-    let emojis = try Emojis.fetch(filter: .apple)
+    let emojis = try EmojiCatalogMapping.appleEmojis()
     return emojis.filter { $0.group != .component }
   }
 }

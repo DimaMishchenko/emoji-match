@@ -7,8 +7,20 @@ nonisolated struct EmojiCatalogMapping: Sendable {
     let literal: EmojiSearchResult
   }
 
+  /// Load and verify the localized catalog once for browsing, keywords and literal
+  /// matches. A transient read failure must not make a subsequent retry fail forever.
+  private static let firstLoad = Result { try Emojis.fetch(filter: .apple) }
+  static func appleEmojis() throws -> [Emoji] {
+    if case .success(let emojis) = firstLoad { return emojis }
+    return try Emojis.fetch(filter: .apple)
+  }
+
   /// The app's local picker and the online response parser share the same family identities.
-  static let apple = Result { try EmojiCatalogMapping(emojis: Emojis.fetch(filter: .apple)) }
+  private static let mapping = firstLoad.map(EmojiCatalogMapping.init)
+  static var apple: Result<EmojiCatalogMapping, Error> {
+    if case .success = mapping { return mapping }
+    return Result { try EmojiCatalogMapping(emojis: appleEmojis()) }
+  }
 
   private let exact: [String: Entry]
   private let aliases: [String: Entry]

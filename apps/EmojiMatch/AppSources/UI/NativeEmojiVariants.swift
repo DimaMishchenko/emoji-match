@@ -3,8 +3,7 @@ import SwiftUI
 
 struct NativeEmojiVariants: NSViewRepresentable {
   let identity: String
-  let variants: [EmojiSelection]
-  let labels: [String]
+  let selection: EmojiSelection
   @Binding var isPresented: Bool
   let onSelect: (EmojiSelection) -> Void
 
@@ -19,12 +18,11 @@ struct NativeEmojiVariants: NSViewRepresentable {
   }
 
   func updateNSView(_ view: EmojiVariantAnchor, context: Context) {
-    if view.identity != identity {
+    if view.identity != identity || view.selection != selection {
       view.cancel()
       view.identity = identity
     }
-    view.variants = variants
-    view.labels = labels
+    view.selection = selection
     view.onSelect = onSelect
     view.onDismiss = { isPresented = false }
     view.requestsPresentation = isPresented
@@ -44,8 +42,8 @@ struct NativeEmojiVariants: NSViewRepresentable {
 
 final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
   var identity = ""
-  var variants: [EmojiSelection] = []
-  var labels: [String] = []
+  var selection: EmojiSelection?
+  private var variants: [EmojiSelection] = []
   var onSelect: ((EmojiSelection) -> Void)?
   var onDismiss: (() -> Void)?
   var requestsPresentation = false
@@ -57,7 +55,7 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
   private static var anchors: [ObjectIdentifier: WeakAnchor] = [:]
   private static var sourceMonitor: Any?
   private static weak var activeAnchor: EmojiVariantAnchor?
-  private var sessionID = UUID()
+  private var sessionID: UInt = 0
   private var sessionMonitor: Any?
   private var outsideMonitor: Any?
   private var observers: [NSObjectProtocol] = []
@@ -66,7 +64,7 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
   private var choices: EmojiVariantChoices?
   private var pressLocation = NSPoint.zero
   private var tracksRelease = false
-  private let nativeMenu = NativeSkinToneMenu()
+  private lazy var nativeMenu = NativeSkinToneMenu()
 
   override func hitTest(_ point: NSPoint) -> NSView? { nil }
 
@@ -79,13 +77,15 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
     Self.sourceMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseDown) { event in
       guard let window = event.window else { return event }
       let screenPoint = window.convertPoint(toScreen: event.locationInWindow)
-      let candidates = Self.anchors.values.compactMap(\.value)
-        .filter {
-          $0.window === window && !$0.variants.isEmpty && $0.containsSource(screenPoint)
-        }
-      if candidates.count == 1, let anchor = candidates.first, anchor.popover == nil {
-        anchor.beginPress(at: screenPoint)
+      var hit: EmojiVariantAnchor?
+      for reference in Self.anchors.values {
+        guard let anchor = reference.value, anchor.window === window,
+          anchor.selection != nil, anchor.containsSource(screenPoint)
+        else { continue }
+        guard hit == nil else { return event }
+        hit = anchor
       }
+      if let hit, hit.popover == nil { hit.beginPress(at: screenPoint) }
       return event
     }
   }
@@ -122,8 +122,15 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
 
   func present(tracking: Bool) {
     guard popover == nil, !nativeMenu.isPresenting,
-      let window, window.isVisible, !variants.isEmpty
+      let window, window.isVisible, let selection
     else { return }
+    let catalog = EmojiBrowserCatalog.shared
+    variants = catalog.variants(for: selection)
+    guard variants.count > 1 else {
+      cancel()
+      onDismiss?()
+      return
+    }
     if Self.activeAnchor !== self {
       Self.activeAnchor?.cancel()
       Self.activeAnchor = self
@@ -164,7 +171,8 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
     }
     tracksRelease = tracking
     installSessionMonitors()
-    let choices = EmojiVariantChoices(variants: variants, labels: labels)
+    let choices = EmojiVariantChoices(
+      variants: variants, labels: variants.map { catalog.label(for: $0) })
     choices.onSelect = { [weak self] index in self?.select(index) }
     self.choices = choices
     let controller = NSViewController()
@@ -282,10 +290,15 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
   }
 
   func cancel() {
+    guard
+      Self.activeAnchor === self || requestsPresentation || popover != nil
+        || holdTimer != nil || !observers.isEmpty
+    else { return }
     let shouldDismiss = nativeMenu.isPresenting || popover != nil || requestsPresentation
     let dismiss = onDismiss
     requestsPresentation = false
-    sessionID = UUID()
+    sessionID &+= 1
+    variants = []
     nativeMenu.cancel()
     if Self.activeAnchor === self { Self.activeAnchor = nil }
     holdTimer?.invalidate()
@@ -308,7 +321,6 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
   func tearDown() {
     cancel()
     Self.anchors.removeValue(forKey: ObjectIdentifier(self))
-    Self.anchors = Self.anchors.filter { $0.value.value != nil }
     if Self.anchors.isEmpty, let sourceMonitor = Self.sourceMonitor {
       NSEvent.removeMonitor(sourceMonitor)
       Self.sourceMonitor = nil

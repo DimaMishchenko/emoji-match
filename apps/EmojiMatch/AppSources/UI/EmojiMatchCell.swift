@@ -15,6 +15,7 @@ struct EmojiMatchCell: View {
   private let catalog = EmojiBrowserCatalog.shared
 
   var body: some View {
+    let hasVariants = catalog.hasVariants(for: item.selection)
     preview(item.selection)
       .offset(y: 1)
       .frame(width: EmojiPickerMetrics.emojiCellSize, height: EmojiPickerMetrics.emojiCellSize)
@@ -28,30 +29,28 @@ struct EmojiMatchCell: View {
       .contentShape(Rectangle())
       .onTapGesture { onSelect(item.selection) }
       .background {
-        NativeEmojiVariants(
-          identity: item.id,
-          variants: catalog.hasVariants(for: item.selection)
-            ? catalog.variants(for: item.selection) : [],
-          labels: catalog.variants(for: item.selection).map { catalog.label(for: $0) },
-          isPresented: $showsVariants
-        ) { variant in
-          guard let base = catalog.base(for: item.selection) else { return }
-          if !usageStore.setPreferredSelection(variant, for: base) { NSSound.beep() }
-          onSelect(variant)
+        if hasVariants {
+          NativeEmojiVariants(
+            identity: item.id, selection: item.selection, isPresented: $showsVariants
+          ) { variant in
+            guard let base = catalog.base(for: item.selection) else { return }
+            if !usageStore.setPreferredSelection(variant, for: base) { NSSound.beep() }
+            onSelect(variant)
+          }
+          .frame(width: EmojiPickerMetrics.emojiCellSize, height: EmojiPickerMetrics.emojiCellSize)
         }
-        .frame(width: EmojiPickerMetrics.emojiCellSize, height: EmojiPickerMetrics.emojiCellSize)
       }
       .accessibilityAddTraits(.isButton)
       .accessibilityAction { onSelect(item.selection) }
       .accessibilityLabel(item.accessibilityLabel)
       .accessibilityAddTraits(isSelected ? .isSelected : [])
       .accessibilityActions {
-        if catalog.hasVariants(for: item.selection) {
+        if hasVariants {
           Button(String(localized: "Variants")) { openVariants() }
         }
       }
       .contextMenu {
-        if catalog.hasVariants(for: item.selection) {
+        if hasVariants {
           Button(String(localized: .emVariantsMenuTitle)) { openVariants() }
         }
         Button(

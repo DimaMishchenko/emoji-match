@@ -3,7 +3,7 @@
   "apps/EmojiMatch/AppSources/Search/EmojiModelResourceValidation.swift": "f1cc493b0e1509f93d985b27430e72c8aaa3e5a81bb1383ebf3cc09db2335532",
   "apps/EmojiMatch/AppSources/Search/EmojiMultilingualArchiveValidation.swift": "8d487b5d9d30fe75562226103d48ccf2b893d66565f211f5ac1b3e5120daf997",
   "apps/EmojiMatch/AppSources/Search/EmojiMultilingualModelInstallation.swift": "dd1f769ad51b167c04d85c2344f12a0bd7ed5cbe4aed28dc9ebac4a50f183d7c",
-  "apps/EmojiMatch/AppSources/Search/EmojiMultilingualModelStore.swift": "9519cb65da92ac38d7b56377fab5588532a3282df1465555c754d2618e166b4e",
+  "apps/EmojiMatch/AppSources/Search/EmojiMultilingualModelStore.swift": "884f92b15736e2345da29c9c2769e264d8bdfe561dd2a0ced2d34e2f0608ac38",
   "apps/EmojiMatch/AppSources/Search/EmojiMultilingualSearchProvider.swift": "e68862b3fdc23eb006417cf0ee7cde653a09ecb21b3fc27fbd5de5f738126629",
   "apps/EmojiMatch/AppSources/Search/EmojiMultilingualStaging.swift": "1e33d2e8557480fbf77d198c0d364abb28511f0c4dc9b903e2ee513fd6e3fc24",
   "apps/EmojiMatch/AppSources/Search/EmojiMultilingualTokenizer.swift": "fdf362c9bce60f65fd57ea2fd653feaac6677565205bc6a1d6bf497ed234318b",

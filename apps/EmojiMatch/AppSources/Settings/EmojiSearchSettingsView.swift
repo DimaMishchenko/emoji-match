@@ -43,12 +43,8 @@ struct EmojiSearchSettingsView: View {
         Text("Multilingual Model")
       } footer: {
         if let model = multilingualModel {
-          let download = ByteCountFormatter.string(
-            fromByteCount: model.downloadBytes, countStyle: .file)
-          let installed = ByteCountFormatter.string(
-            fromByteCount: model.installedBytesEstimate, countStyle: .file)
           explanation(
-            "\(download) download · about \(installed) installed. Downloads from GitHub without sending searches. Works offline once installed."
+            "\(model.downloadSummary). Downloads from GitHub without sending searches. Works offline once installed."
           )
         }
       }

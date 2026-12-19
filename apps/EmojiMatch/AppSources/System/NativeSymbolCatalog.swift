@@ -74,11 +74,7 @@ enum NativeSymbolCatalog {
       throw LoadError.unsupportedRuntime("symbolItems")
     }
 
-    let font = try makeFont(fontClass)
-    let database = try NSClassFromString("CPCharacterDatabase")
-      .flatMap {
-        try object($0, selector: "sharedDatabase")
-      }
+    let hasGlyph = try glyphLookup(font: makeFont(fontClass))
     return try zip(identifiers, items)
       .map { identifier, item in
         guard
@@ -96,7 +92,7 @@ enum NativeSymbolCatalog {
         let entries = try inventory.components(separatedBy: ",")
           .compactMap { token in
             let value = try decode(token)
-            if skipNullGlyphs, try !hasGlyph(value, font: font) {
+            if skipNullGlyphs, !hasGlyph(value) {
               return nil as EmojiSelection?
             }
             let id =
@@ -115,14 +111,13 @@ enum NativeSymbolCatalog {
             forKey: "CategoryName-\(resource.name)", value: resource.name, table: nil),
           image: try object(item, selector: "image") as? NSImage,
           entries: entries,
-          descriptionsByID: try Dictionary(
+          // The symbol palettes contain one named scalar, sometimes with a text
+          // presentation selector. Avoid opening a database and querying it per cell.
+          descriptionsByID: Dictionary(
             uniqueKeysWithValues: entries.compactMap { entry in
-              guard let database,
-                let info = try object(
-                  database, selector: "searchCharacterInfo:", argument: entry.value as NSString)
-                  as? [String: Any],
-                let description = info["unam"] as? String, !description.isEmpty
-              else { return nil }
+              guard let description = entry.value.unicodeScalars.first?.properties.name else {
+                return nil
+              }
               return (entry.id, description)
             })
         )
@@ -222,7 +217,7 @@ enum NativeSymbolCatalog {
     return font
   }
 
-  private static func hasGlyph(_ value: String, font: NSObject) throws -> Bool {
+  private static func glyphLookup(font: NSObject) throws -> (String) -> Bool {
     let selector = NSSelectorFromString("glyphForString:fallbackFontName:")
     let method = try checkedMethod(
       font, selector: selector, result: "S", arguments: ["@", ":", "@", "^@"])
@@ -230,9 +225,11 @@ enum NativeSymbolCatalog {
       @convention(c) (
         AnyObject, Selector, NSString, AutoreleasingUnsafeMutablePointer<AnyObject?>?
       ) -> UInt16
-    var fallback: AnyObject?
-    return unsafeBitCast(method_getImplementation(method), to: Function.self)(
-      font, selector, value as NSString, &fallback) != 0
+    let lookup = unsafeBitCast(method_getImplementation(method), to: Function.self)
+    return { value in
+      var fallback: AnyObject?
+      return lookup(font, selector, value as NSString, &fallback) != 0
+    }
   }
 
   private static func object(_ receiver: AnyObject, selector name: String) throws -> AnyObject? {

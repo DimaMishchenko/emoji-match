@@ -303,9 +303,12 @@ button and text-editing behavior. Settings is available from the status menu; li
 chevron pages between emoji and symbols in the same picker. Eight emoji category arrays, their
 order and artwork come from signature-checked static CharacterPicker APIs on the installed OS.
 The canonical Unicode/CLDR dataset remains independent and supplies search, names and variants.
-If native emoji data is unavailable, canonical grouping is the fallback. The second page contains
-the five installed static symbol categories, including their stored ASCII entries, with native
-glyph filtering and names. No guessed emoticon catalog is synthesized. Stickers and Genmoji
+Browsing and local search share one verified, localized catalog snapshot, prepared after launch
+without delaying shortcut registration. A failed resource load remains retryable.
+If native emoji data is unavailable, canonical grouping is the fallback. When available, the
+second page contains the five installed static symbol categories, including their stored ASCII
+entries, with native glyph filtering. Labels come from the Unicode name of each symbol's leading
+scalar, omitting presentation selectors. No guessed emoticon catalog is synthesized. Stickers and Genmoji
 footer entries browse the app-owned library; this does not enumerate the system sticker library. Grid intent is tracked
 independently of AppKit's search responder: unmodified arrows and Space navigate/open variants;
 modified editing keys, search focus and marked-text composition return control to native editing. Search, localized data, usage history, keyboard
@@ -629,6 +632,8 @@ Favorites retain the selected concrete sequence. Catalog items may apply a separ
 family preference. Variant IDs are supplied by the dataset, never constructed from tone tuples;
 base/reset, single and multiple-person variants use their exact supplied Unicode sequences after
 Apple-font rendering validation. Context actions, press-and-hold and keyboard Space expose variants.
+Only variant-bearing cells register a press target. Resolve the requested default tone independently,
+and build the complete choices and their accessibility labels only when needed.
 For base plus five tones, a signature-checked CPKHorizontalPopupMenu supplies the actual native
 335 × 60-point window, default-tone divider and press-drag-release tracking. Its returned string
 must match an offered exact selection. A single source dispatcher and session ownership prevent
