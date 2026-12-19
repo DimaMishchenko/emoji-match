@@ -9,7 +9,7 @@
   "apps/EmojiMatch/AppSources/Search/EmojiMultilingualTokenizer.swift": "fdf362c9bce60f65fd57ea2fd653feaac6677565205bc6a1d6bf497ed234318b",
   "apps/EmojiMatch/AppSources/Search/EmojiSearchInput.swift": "6f19659469c729f157fdca3e37da090c4a114901e180e11897c31f4bf4cd5ba1",
   "apps/EmojiMatch/Feature/EmojiMatchTests/EmojiMultilingualModelStoreTests.swift": "25a29adc062d7cfd2d6c30afab997c891e6e18d55e622154718c6efaa5b5065d",
-  "apps/EmojiMatch/Feature/EmojiMatchTests/EmojiMultilingualSearchProviderTests.swift": "bcb16184b369cbfe1bc06b34a45f84d08b8a16905574f9607168bfbd636470a0",
+  "apps/EmojiMatch/Feature/EmojiMatchTests/EmojiMultilingualSearchProviderTests.swift": "abae6f155baddfd1bf05438032aca34a1c2b3379407fe3358cbdc8b96c57b7ff",
   "scripts/emoji-models/contracts.py": "f88e26b429bd88a6f2c3ea6992d71a65ae5986cd688b4dca9c0bee76043d961e",
   "scripts/emoji-models/reference.py": "bcab296995e73a8daeb6050d02bd06f6dac89d2ee75a34db89f55c5e8a1deb24",
   "scripts/emoji-multilingual/NativeCheck.swift": "0e6e845427e6c44b41fe0d567c336fe5665d87f9e6862c00ca2debddbd82f0d1",

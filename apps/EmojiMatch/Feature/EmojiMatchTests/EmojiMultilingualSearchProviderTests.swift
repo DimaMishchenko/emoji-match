@@ -3,7 +3,9 @@ import Testing
 
 @testable import EmojiMatch
 
-@Suite struct EmojiMultilingualSearchProviderTests {
+// Resource checks read and decode the full vocabulary. Keep that work off
+// the main actor used by installation callbacks, and load one model at a time.
+@Suite(.serialized) nonisolated struct EmojiMultilingualSearchProviderTests {
   private var resourceDirectory: URL {
     URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
       .deletingLastPathComponent().appending(path: "ModelResources/Multilingual")
