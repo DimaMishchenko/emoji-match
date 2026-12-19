@@ -51,6 +51,25 @@ import Testing
       #expect(content.sections.count == 1)
       #expect(content.sections.first?.id == "search")
       #expect(content.sections.allSatisfy { $0.status != "Disabled failure" })
+      #expect(content.sections.first?.title == "Suggestions")
+    }
+  }
+
+  @Test func modelOnlyMatchesAreSuggestionsWithoutChangingTheOrderOfDirectHits() throws {
+    try withStore { usage in
+      let store = EmojiSearchStore()
+      func search(_ query: String) -> EmojiMatchContent {
+        EmojiMatchContent(
+          query: query, searchStore: store, usageStore: usage, catalog: catalog(),
+          enabledSearchProviders: [.lexical, .multilingual],
+          providerResults: [result(.multilingual, ["1F375", "2615"])])
+      }
+      let direct = search("coffee")
+      #expect(direct.sections.first?.title == "")
+      #expect(direct.navigationLayout.items.first?.selection.id == "2615")
+      let suggestion = search("no matching entry in this fixture")
+      #expect(suggestion.sections.first?.title == "Suggestions")
+      #expect(suggestion.navigationLayout.items.first?.selection.id == "1F375")
     }
   }
 

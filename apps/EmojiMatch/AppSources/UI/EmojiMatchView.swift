@@ -32,7 +32,7 @@ struct EmojiMatchView: View {
   @State private var route: EmojiSemanticLanguageRouter.Route
   private var eligibleProviders: Set<EmojiSearchProvider> { route.providers }
   @State private var showsSearchDetails = false
-  @State private var retryRevision = 0
+  @State private var searchRevision = 0
   @State private var gridNavigationActive = false
   @State private var categoryPage = 0
   @State private var variantRequestID: String?
@@ -95,7 +95,8 @@ struct EmojiMatchView: View {
         searchQuery: query,
         selectedItemID: gridNavigationActive
           || !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-          ? navigation.selectedItemID : nil,
+          ? navigation.selectedItemID ?? content.navigationLayout.items.first?.id : nil,
+        followsSelection: gridNavigationActive,
         onSelectItemID: { itemID in
           if !query.isEmpty { updateQuery("") }
           gridNavigationActive = !itemID.isEmpty
@@ -162,7 +163,7 @@ struct EmojiMatchView: View {
     .task(
       id: SearchInput(
         query: query, localeIdentifier: locale.identifier, providers: enabledSearchProviders,
-        retryRevision: retryRevision)
+        searchRevision: searchRevision)
     ) {
       let query = query
       let localeIdentifier = locale.identifier
@@ -278,7 +279,7 @@ struct EmojiMatchView: View {
                   }
                   Button("Try Again") {
                     showsSearchDetails = false
-                    retryRevision &+= 1
+                    searchRevision &+= 1
                   }
                   .disabled(deadline.map { $0 > context.date } ?? false)
                 }
@@ -341,6 +342,9 @@ struct EmojiMatchView: View {
     let value = EmojiSearchQuery.limited(value)
     guard query != value else { return }
     PickerPerformance.mark("Edit")
+    // A rapid edit and Undo can coalesce into the same visible string. A new
+    // task must replace the requests cancelled by the intervening edit.
+    searchRevision &+= 1
     let clearing = value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     cancelSearches(clear: clearing)
     if clearing {
@@ -484,7 +488,7 @@ struct EmojiMatchView: View {
     let query: String
     let localeIdentifier: String
     let providers: Set<EmojiSearchProvider>
-    let retryRevision: Int
+    let searchRevision: Int
   }
 
   private var currentLayout: EmojiMatchNavigationLayout {

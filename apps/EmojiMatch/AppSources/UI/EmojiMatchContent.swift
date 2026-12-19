@@ -260,9 +260,13 @@ final class EmojiMatchContent {
         } else {
           status = nil
         }
+        let suggestions =
+          !hasStrongKeywords && imported.isEmpty && !mixedItems.isEmpty
+          && providers.contains { !$0.matches.isEmpty }
         var mixedSections = [
           Section(
-            id: "search", title: "", symbolName: "magnifyingglass", items: mixedItems,
+            id: "search", title: suggestions ? String(localized: "Suggestions") : "",
+            symbolName: "magnifyingglass", items: mixedItems,
             status: status,
             opensSettings: mixedItems.isEmpty && !waiting
               && failed?.issue?.recovery == .settings && !downloadsModel(failed),

@@ -12,6 +12,7 @@ struct BrowserView: View {
   let usageStore: EmojiUsageStore
   let searchQuery: String
   let selectedItemID: String?
+  let followsSelection: Bool
   let onSelectItemID: (String) -> Void
   let onSelectEmoji: (EmojiSelection) -> Void
   let onCopySelection: ((EmojiSelection) -> Void)?
@@ -35,6 +36,7 @@ struct BrowserView: View {
     usageStore: EmojiUsageStore,
     searchQuery: String,
     selectedItemID: String? = nil,
+    followsSelection: Bool,
     onSelectItemID: @escaping (String) -> Void,
     onSelectEmoji: @escaping (EmojiSelection) -> Void,
     onCopySelection: ((EmojiSelection) -> Void)? = nil,
@@ -52,6 +54,7 @@ struct BrowserView: View {
     self.usageStore = usageStore
     self.searchQuery = searchQuery
     self.selectedItemID = selectedItemID
+    self.followsSelection = followsSelection
     self.onSelectItemID = onSelectItemID
     self.onSelectEmoji = onSelectEmoji
     self.onCopySelection = onCopySelection
@@ -125,8 +128,10 @@ struct BrowserView: View {
         guard !newQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         proxy.scrollTo("browser-top", anchor: .top)
       }
-      .onChange(of: selectedItemID, initial: true) { _, id in
-        guard let id else { return }
+      .onChange(of: selectedItemID) { _, id in
+        // New searches already reset the scroll position. Follow only explicit
+        // movement so an arriving provider cannot animate a second scroll.
+        guard followsSelection, let id else { return }
         withAnimation(reduceMotion ? nil : .snappy(duration: .ds.motion.quick)) {
           proxy.scrollTo(id)
         }

@@ -283,7 +283,10 @@ the field retains typing focus. Each edit establishes a new target. With an auth
 provider result or explicit grid choice, late responses keep that item selected if it survives.
 Weak partial hits may yield to the first relevant provider list. The highlight is a
 56 × 42-point gray capsule with no colored outline. A changed nonempty query scrolls to the top;
-clicking a category clears search and scrolls to that category.
+clicking a category clears search and scrolls to that category. Only explicit grid movement
+animates scrolling to the selected cell. The picker requests focus as soon as the AppKit search
+editor is available and retries on the next turn if the editor is still attaching. A rapid
+edit and Undo that coalesce into the same query still replace cancelled provider work.
 
 Current implementation uses an invisible, nonactivating all-spaces anchor panel and an AppKit
 `NSPopover` for the picker. AppKit supplies the pointer, material, rounded corners, shadow,
@@ -295,7 +298,8 @@ remain unchanged. There is no compact or expansion state.
 The measured layout uses a 49.5-point header, 28-point search field, six emoji columns with a
 44-point row pitch, 32-point emoji artwork with a measured one-point baseline adjustment,
 and a 44-point category bar. Catalog section gaps are 14 points. Nonempty browse sections, including Recents and saved items,
-have visible, accessible headings; search results have no artificial section heading. Static symbol glyphs use
+have visible, accessible headings. Mixed results with strong local matches have no heading.
+Static symbol glyphs use
 the adaptive text color rather than label color. The scroll content continues behind the material footer, with bottom
 content padding so final items can scroll fully clear of the controls.
 Search uses AppKit's NSSearchField at 13 points, retaining the system bezel, focus ring, clear
@@ -572,7 +576,9 @@ precedes singleton evidence; within each group, reciprocal-rank fusion sums `1/(
 Stable ties use lexical, MiniLM, E5, Luna positions then ID. Duplicate rows never add votes. This
 is an ordering policy, not calibrated confidence: weak sources can agree incorrectly; agreement
 does not imply semantic truth. All retained source candidates remain
-selectable; filtering does not force a no-match. Supported tone preferences apply after merging.
+selectable; filtering does not force a no-match. When no strong local match or saved title leads,
+mixed results containing model predictions carry the Suggestions heading. No probability threshold
+is implied. Supported tone preferences apply after merging.
 
 “Group results by provider” defaults off. Mixed view deduplicates candidates across sources using
 the fusion policy above. Grouped view bypasses fusion and displays enabled sources in fixed order:

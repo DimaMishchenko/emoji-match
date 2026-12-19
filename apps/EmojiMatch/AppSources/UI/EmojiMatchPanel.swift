@@ -199,6 +199,7 @@ final class EmojiMatchPanel<Content: View>: NSPanel, NSPopoverDelegate {
     presentation.onDetach = { [weak self] in self?.detachPicker() }
     presentation.resolveCloseButton = { [weak self] window in
       guard let self, !self.isClosing,
+        self.nativeDetachmentRequested || self.picker.isDetached,
         self.picker.contentViewController?.view.window === window,
         let button = self.nativeCloseButton(in: window),
         self.picker.isDetached
@@ -238,7 +239,11 @@ final class EmojiMatchPanel<Content: View>: NSPanel, NSPopoverDelegate {
       presentation.suppressUnplaced(nativeCloseButton(in: window, includingHidden: true))
     }
     installDismissalMonitors()
-    DispatchQueue.main.async { [weak self] in self?.focusSearchField() }
+    // AppKit usually has an editor immediately. Avoid dropping the first keys
+    // while waiting for the next run-loop turn on a busy machine.
+    if !focusSearchField() {
+      DispatchQueue.main.async { [weak self] in _ = self?.focusSearchField() }
+    }
   }
 
   private func installDismissalMonitors() {
@@ -276,15 +281,14 @@ final class EmojiMatchPanel<Content: View>: NSPanel, NSPopoverDelegate {
     }
   }
 
-  private func focusSearchField() {
-    guard let view = picker.contentViewController?.view,
-      let field = view.emojiMatchSearchField
-    else { return }
-    if let window = view.window, window.makeFirstResponder(field),
-      let editor = field.currentEditor(), window.firstResponder === editor
-    {
-      PickerPerformance.mark("Focused")
-    }
+  private func focusSearchField() -> Bool {
+    guard !isClosing, let view = picker.contentViewController?.view,
+      let window = view.window, let field = view.emojiMatchSearchField,
+      window.makeFirstResponder(field), let editor = field.currentEditor(),
+      window.firstResponder === editor
+    else { return false }
+    PickerPerformance.mark("Focused")
+    return true
   }
 
   func popoverShouldDetach(_ popover: NSPopover) -> Bool {
