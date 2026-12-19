@@ -24,7 +24,10 @@ import Testing
     let model = EmojiAsyncSearchModel(
       search: { await recorder.search($0, $1) }, debounce: .zero, encoder: .miniLM)
     let enabled = Set(EmojiSearchProvider.allCases)
-    let route = EmojiSemanticLanguageRouter.Route(enabled: enabled, query: "coffee")
+    let pending = EmojiSemanticLanguageRouter.Route(enabled: enabled, query: "coffee")
+    await model.request(query: "coffee", localeIdentifier: "en", route: pending)
+    let route = await pending.resolved()
+    await model.request(query: "good morning", localeIdentifier: "en", route: route)
     await model.request(query: "Ранкова кава", localeIdentifier: "en", route: route)
     let literal = EmojiSemanticLanguageRouter.Route(enabled: enabled, query: "👍🏽")
     await model.request(query: "👍🏽", localeIdentifier: "en", route: literal)

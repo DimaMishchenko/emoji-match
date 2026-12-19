@@ -76,11 +76,18 @@ final class EmojiAsyncSearchModel {
       discardCache()
       return
     }
+    let id = requestID
     if let encoder {
-      let allowed =
-        route?.allows(encoder, for: key.query)
-        ?? (EmojiSemanticLanguageRouter.encoder(for: key.query) == encoder)
-      guard allowed else { return }
+      let active: EmojiSemanticLanguageRouter.Route
+      if let route {
+        active = route
+      } else {
+        active = await EmojiSemanticLanguageRouter.Route(enabled: [encoder], query: key.query)
+          .resolved()
+      }
+      guard !Task.isCancelled, requestID == id, active.allows(encoder, for: key.query) else {
+        return
+      }
     }
     visibleKey = key
     if let cached = cachedMatches(for: key) {
@@ -88,7 +95,6 @@ final class EmojiAsyncSearchModel {
       return
     }
 
-    let id = requestID
     let search = search
     let debounce = delay(hasLocalResults: hasLocalResults)
     let task = Task {

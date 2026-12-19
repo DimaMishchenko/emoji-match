@@ -18,31 +18,38 @@ nonisolated enum EmojiSemanticLanguageRouter {
     return .miniLM
   }
 
-  /// Pass the original routing decision through the debounce. Recheck a mismatched
-  /// request so a stale decision can never run the wrong encoder.
-  struct Route {
+  /// Lexical matches and online eligibility are available synchronously. Local
+  /// models become eligible only after detection for this exact query completes.
+  struct Route: Sendable {
     private let query: String
-    let providers: Set<EmojiSearchProvider>
+    private var candidates: Set<EmojiSearchProvider> = []
+    private(set) var providers: Set<EmojiSearchProvider> = []
+
+    var needsDetection: Bool { !candidates.isEmpty }
 
     @MainActor init(enabled: Set<EmojiSearchProvider>, query: String) {
-      self.query = query.trimmingCharacters(in: .whitespacesAndNewlines)
-      providers = EmojiSemanticLanguageRouter.activeProviders(in: enabled, for: query)
+      self.query = EmojiSearchQuery.normalized(query) ?? ""
+      guard !self.query.isEmpty else { return }
+      if enabled.contains(.lexical), EmojiSearchStore.literal(for: self.query) != nil {
+        providers = [.lexical]
+        return
+      }
+      candidates = enabled.intersection([.miniLM, .multilingual])
+      providers = enabled.subtracting(candidates)
+    }
+
+    @concurrent nonisolated func resolved() async -> Self {
+      guard needsDetection, !Task.isCancelled else { return self }
+      let selected = EmojiSemanticLanguageRouter.encoder(for: query)
+      guard !Task.isCancelled else { return self }
+      var resolved = self
+      if candidates.contains(selected) { resolved.providers.insert(selected) }
+      resolved.candidates = []
+      return resolved
     }
 
     func allows(_ provider: EmojiSearchProvider, for normalizedQuery: String) -> Bool {
-      if normalizedQuery == query { return providers.contains(provider) }
-      return EmojiSemanticLanguageRouter.encoder(for: normalizedQuery) == provider
+      normalizedQuery == query && providers.contains(provider)
     }
-  }
-
-  @MainActor static func activeProviders(
-    in enabled: Set<EmojiSearchProvider>, for query: String
-  ) -> Set<EmojiSearchProvider> {
-    if enabled.contains(.lexical), EmojiSearchStore.literal(for: query) != nil {
-      return [.lexical]
-    }
-    guard enabled.contains(.miniLM) || enabled.contains(.multilingual) else { return enabled }
-    let selected = encoder(for: query)
-    return enabled.filter { $0 != .miniLM && $0 != .multilingual || $0 == selected }
   }
 }

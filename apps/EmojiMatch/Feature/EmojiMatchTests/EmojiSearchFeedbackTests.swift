@@ -4,6 +4,27 @@ import Testing
 @testable import EmojiMatch
 
 struct EmojiSearchFeedbackTests {
+  @Test func detectingLanguageWaitsForEligibilityWithoutDisablingLocalSearch() throws {
+    try withStore { store in
+      let search = EmojiSearchStore()
+      for grouped in [false, true] {
+        let localOnly = EmojiMatchContent(
+          query: "coffee", searchStore: search, usageStore: store, enabledSearchProviders: [],
+          groupSearchResultsByProvider: grouped, configuredSearchProviders: [.miniLM],
+          detectingLanguage: true)
+        #expect(localOnly.sections.first?.status == "Searching…")
+        #expect(localOnly.sections.first?.opensSettings == false)
+        let immediate = EmojiMatchContent(
+          query: "coffee", searchStore: search, usageStore: store,
+          enabledSearchProviders: [.lexical],
+          groupSearchResultsByProvider: grouped, configuredSearchProviders: [.lexical, .miniLM],
+          detectingLanguage: true)
+        #expect(immediate.navigationLayout.items.first?.selection.value == "☕")
+        #expect(immediate.sections.count == 1)
+      }
+    }
+  }
+
   @Test func pendingAndLoadingAreNotCompletedEmpty() throws {
     try withStore { store in
       for grouped in [false, true] {

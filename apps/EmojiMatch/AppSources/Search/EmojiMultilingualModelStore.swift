@@ -122,7 +122,7 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
   @ObservationIgnored private var generation = UUID()
   @ObservationIgnored private var removing = false
   @ObservationIgnored private var readyDirectory: URL?
-  @ObservationIgnored private var confirmedAbsent = false
+  @ObservationIgnored private(set) var confirmedAbsent = false
 
   init(
     descriptor: EmojiMultilingualDownloadDescriptor, applicationSupportRoot: URL,

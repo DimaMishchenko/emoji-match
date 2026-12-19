@@ -18,27 +18,56 @@ struct EmojiSemanticLanguageRouterTests {
     #expect(EmojiSemanticLanguageRouter.encoder(for: query) == .multilingual)
   }
 
-  @Test func routingChangesEligibilityWithoutEnablingDisabledSources() {
+  @Test func onlyEligibleModelsBecomeActiveAfterDetection() async {
+    typealias Route = EmojiSemanticLanguageRouter.Route
     let enabled = Set(EmojiSearchProvider.allCases)
-    let english = EmojiSemanticLanguageRouter.activeProviders(in: enabled, for: "good morning")
-    let ukrainian = EmojiSemanticLanguageRouter.activeProviders(in: enabled, for: "Ранкова кава")
-    #expect(english == [.lexical, .miniLM, .luna])
-    #expect(ukrainian == [.lexical, .multilingual, .luna])
-    #expect(EmojiSemanticLanguageRouter.activeProviders(in: [.miniLM], for: "Ранкова кава").isEmpty)
-    #expect(
-      EmojiSemanticLanguageRouter.activeProviders(in: [.multilingual], for: "good morning").isEmpty)
-    #expect(EmojiSemanticLanguageRouter.activeProviders(in: [], for: "coffee").isEmpty)
+    let pending = Route(enabled: enabled, query: "good morning")
+    #expect(pending.needsDetection)
+    #expect(pending.providers == [.lexical, .luna])
+    #expect(!pending.allows(.miniLM, for: "good morning"))
+    let english = await pending.resolved()
+    let ukrainian = await Route(enabled: enabled, query: "Ранкова кава").resolved()
+    #expect(english.providers == [.lexical, .miniLM, .luna])
+    #expect(!english.needsDetection)
+    #expect(!english.allows(.miniLM, for: "good evening"))
+    #expect(ukrainian.providers == [.lexical, .multilingual, .luna])
+    let disabledEnglish = await Route(enabled: [.multilingual], query: "good morning").resolved()
+    let disabledUkrainian = await Route(enabled: [.miniLM], query: "Ранкова кава").resolved()
+    #expect(disabledEnglish.providers.isEmpty)
+    #expect(disabledUkrainian.providers.isEmpty)
+    #expect(!Route(enabled: [], query: "coffee").needsDetection)
+    #expect(!Route(enabled: [.lexical, .luna], query: "coffee").needsDetection)
+    for query in ["", "   ", String(repeating: "a", count: 257)] {
+      let route = Route(enabled: enabled, query: query)
+      #expect(!route.needsDetection)
+      #expect(route.providers.isEmpty)
+    }
   }
 
-  @Test func surroundingWhitespaceCannotChangeRoutingAtTheDispatchBoundary() {
+  @Test func cancelledLanguageDetectionNeverAuthorizesAnEncoder() async {
+    let pending = EmojiSemanticLanguageRouter.Route(
+      enabled: [.lexical, .miniLM, .multilingual], query: "coffee")
+    let cancelled = await Task {
+      withUnsafeCurrentTask { $0?.cancel() }
+      return await pending.resolved()
+    }
+    .value
+    #expect(cancelled.providers == [.lexical])
+  }
+
+  @Test func surroundingWhitespaceCannotChangeRoutingAtTheDispatchBoundary() async {
+    let enabled: Set<EmojiSearchProvider> = [.miniLM, .multilingual]
     for query in ["good morning", "Ранкова кава"] {
-      let padded = String(repeating: " ", count: 512) + query + " \n\t"
+      let padded = String(repeating: " ", count: 123) + query + " \n\t"
+      let raw = await EmojiSemanticLanguageRouter.Route(enabled: enabled, query: query).resolved()
+      let trimmed = await EmojiSemanticLanguageRouter.Route(enabled: enabled, query: padded)
+        .resolved()
+      #expect(trimmed.providers == raw.providers)
+      #expect(trimmed.allows(EmojiSemanticLanguageRouter.encoder(for: query), for: query))
+      let standalone = String(repeating: " ", count: 512) + query
       #expect(
-        EmojiSemanticLanguageRouter.encoder(for: padded)
+        EmojiSemanticLanguageRouter.encoder(for: standalone)
           == EmojiSemanticLanguageRouter.encoder(for: query))
-      #expect(
-        EmojiSemanticLanguageRouter.activeProviders(in: [.miniLM, .multilingual], for: padded)
-          == EmojiSemanticLanguageRouter.activeProviders(in: [.miniLM, .multilingual], for: query))
     }
   }
 

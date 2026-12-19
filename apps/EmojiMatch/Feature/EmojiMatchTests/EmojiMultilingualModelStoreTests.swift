@@ -141,15 +141,18 @@ import Testing
     let store = try EmojiMultilingualModelStore(
       descriptor: fixture.descriptor, applicationSupportRoot: fixture.root,
       operations: fixture.operations)
+    #expect(!store.confirmedAbsent)
     await #expect(throws: EmojiMultilingualModelStore.Failure.notInstalled) {
       _ = try await store.availableResourceDirectory()
     }
+    #expect(store.confirmedAbsent)
     try fixture.writeResources(to: fixture.installed)
     await #expect(throws: EmojiMultilingualModelStore.Failure.notInstalled) {
       _ = try await store.availableResourceDirectory()
     }
     #expect(
       try await store.availableResourceDirectory(recheck: true).path == fixture.installed.path)
+    #expect(!store.confirmedAbsent)
   }
 
   @Test func stagingRecoverySkipsActiveUnknownAndLinkedDirectories() throws {

@@ -15,8 +15,11 @@ import Testing
       let base = EmojiSelection(id: emoji.id.rawValue, value: emoji.value)
       for choice in catalog.variants(for: base) {
         let found = store.exactResults(for: choice.value).first
-        let providers = EmojiSemanticLanguageRouter.activeProviders(in: enabled, for: choice.value)
-        if found?.id != choice.id || found?.value != choice.value || providers != [.lexical] {
+        let route = EmojiSemanticLanguageRouter.Route(enabled: enabled, query: choice.value)
+        let providers = route.providers
+        if found?.id != choice.id || found?.value != choice.value || providers != [.lexical]
+          || route.needsDetection
+        {
           missing.append(choice.id)
         }
       }
@@ -27,7 +30,7 @@ import Testing
     #expect(EmojiSearchStore.literal(for: "😀😃") == nil)
     #expect(EmojiSearchStore.literal(for: "🏿") == nil)
     #expect(EmojiSearchStore.literal(for: "👩‍🦄") == nil)
-    #expect(EmojiSemanticLanguageRouter.activeProviders(in: [.luna], for: "☕") == [.luna])
+    #expect(EmojiSemanticLanguageRouter.Route(enabled: [.luna], query: "☕").providers == [.luna])
   }
 
   @Test func completeSequencesPreserveFamiliesAndOrder() throws {

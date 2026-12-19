@@ -463,9 +463,13 @@ runs, and the other model is not substituted for it. Disabled sources do not
 create search models, dispatch requests or contribute results. Disabling Names & Keywords also
 removes imported-title and symbol query matches; empty-query browsing remains unchanged.
 
-Names, keywords, shortcodes and typo corrections appear synchronously when enabled. The selected enabled encoder
-starts after a 50 ms typing pause, except E5 waits 225 ms if local results are already visible.
-Reuse the language decision for the same query. Never use a stale decision for the next edit. The pinned `all-MiniLM-L6-v2` Core ML encoder and
+Names, keywords, shortcodes and typo corrections appear synchronously when enabled. Resolve
+language on a worker after this initial lookup. While detection is pending, keep lexical results
+usable and show “Searching…” when an enabled local model is the only possible source. A cancelled
+or different request cannot enable a local encoder, even if its language would be the same. Reuse
+the decision during debounce. The selected encoder starts after a 50 ms pause, except E5 waits
+225 ms if initial results are visible. After a confirmed missing installation, skip the E5 task
+until recheck or installation and keep the explicit download action available. The pinned `all-MiniLM-L6-v2` Core ML encoder and
 `multilingual-e5-small` with native SentencePiece/Unigram tokenization, `query: `/`passage: ` prefixes
 and normalized vectors each score all 1,932 canonical families. MiniLM and its licenses ship with
 the app for offline English search. E5 is optional: Settings explicitly downloads a roughly 235 MB

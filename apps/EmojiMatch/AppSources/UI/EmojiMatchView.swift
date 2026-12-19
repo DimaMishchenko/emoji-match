@@ -83,7 +83,8 @@ struct EmojiMatchView: View {
   }
 
   var body: some View {
-    let content = currentContent
+    let results = providerResults
+    let content = content(for: results)
 
     ZStack(alignment: .top) {
       BrowserView(
@@ -134,7 +135,7 @@ struct EmojiMatchView: View {
       .padding(.top, EmojiPickerMetrics.topBarHeight)
       .frame(height: EmojiPickerMetrics.expandedHeight)
 
-      topBar
+      topBar(results)
     }
     .frame(
       width: contentWidth,
@@ -165,15 +166,30 @@ struct EmojiMatchView: View {
       let query = query
       let localeIdentifier = locale.identifier
       guard !Task.isCancelled, !query.isEmpty else { return }
-      let route = route
+      let initial = route
+      let resolved: EmojiSemanticLanguageRouter.Route
+      if initial.needsDetection {
+        resolved = await initial.resolved()
+        guard !Task.isCancelled, self.query == query, locale.identifier == localeIdentifier
+        else { return }
+        route = resolved
+      } else {
+        resolved = initial
+      }
       let hasLocalResults = content.sections.contains { !$0.items.isEmpty }
       await withTaskGroup(of: Void.self) { group in
         for source in searchModels {
           let model = source.model
-          if route.providers.contains(source.provider) && source.provider != .lexical {
+          let missing =
+            source.provider == .multilingual
+            && (multilingualModel?.confirmedAbsent ?? true)
+          if resolved.providers.contains(source.provider) && source.provider != .lexical && !missing
+          {
             group.addTask { @MainActor in
+              guard !Task.isCancelled, self.query == query, locale.identifier == localeIdentifier
+              else { return }
               await model.request(
-                query: query, localeIdentifier: localeIdentifier, route: route,
+                query: query, localeIdentifier: localeIdentifier, route: resolved,
                 hasLocalResults: hasLocalResults)
             }
           } else {
@@ -199,8 +215,12 @@ struct EmojiMatchView: View {
     presentation?.showsHeaderClose == true
   }
 
-  private var topBar: some View {
-    HStack(spacing: EmojiPickerMetrics.headerControlSpacing) {
+  private func topBar(_ providerResults: [EmojiSearchProviderResult]) -> some View {
+    let searchFailures = providerResults.filter { $0.issue?.kind != .modelNotInstalled }
+      .compactMap { result in
+        result.failure.map { "\(result.provider.title): \($0)" }
+      }
+    return HStack(spacing: EmojiPickerMetrics.headerControlSpacing) {
       NativeEmojiSearchField(
         text: Binding(get: { query }, set: updateQuery),
         onFocusSearch: { gridNavigationActive = false }, onKeyDown: handleSearchKey
@@ -380,7 +400,9 @@ struct EmojiMatchView: View {
     onSubmit(selection)
   }
 
-  private var currentContent: EmojiMatchContent {
+  private var currentContent: EmojiMatchContent { content(for: providerResults) }
+
+  private func content(for providerResults: [EmojiSearchProviderResult]) -> EmojiMatchContent {
     let catalog = EmojiBrowserCatalog.shared
     let key = EmojiMatchContent.Cache.Key(
       query: query, page: categoryPage,
@@ -388,7 +410,8 @@ struct EmojiMatchView: View {
       catalogRevision: catalog.revision, libraryRevision: usageStore.revision,
       localeIdentifier: locale.identifier, providers: eligibleProviders, responses: providerResults,
       canDownload: EmojiMultilingualModelFeedback.canDownload(multilingualModel?.state),
-      canCancel: canCancelMultilingualModel)
+      canCancel: canCancelMultilingualModel, detectingLanguage: route.needsDetection,
+      grouped: groupSearchResultsByProvider)
     return contentCache.snapshot(for: key) {
       EmojiMatchContent(
         query: query, searchStore: searchStore, usageStore: usageStore, catalog: catalog,
@@ -397,12 +420,9 @@ struct EmojiMatchView: View {
         groupSearchResultsByProvider: groupSearchResultsByProvider,
         configuredSearchProviders: enabledSearchProviders,
         providerResults: key.responses,
-        canDownloadMultilingualModel: key.canDownload, canCancelMultilingualModel: key.canCancel)
+        canDownloadMultilingualModel: key.canDownload, canCancelMultilingualModel: key.canCancel,
+        detectingLanguage: key.detectingLanguage)
     }
-  }
-
-  private var providerResults: [EmojiSearchProviderResult] {
-    results(for: query)
   }
 
   private var canCancelMultilingualModel: Bool {
@@ -412,22 +432,16 @@ struct EmojiMatchView: View {
     }
   }
 
-  private var searchFailures: [String] {
-    providerResults.filter { $0.issue?.kind != .modelNotInstalled }
-      .compactMap { result in
-        result.failure.map { "\(result.provider.title): \($0)" }
-      }
-  }
-
-  private func results(for query: String) -> [EmojiSearchProviderResult] {
+  private var providerResults: [EmojiSearchProviderResult] {
+    guard !query.isEmpty else { return [] }
     let active = eligibleProviders
-    return searchModels.filter { active.contains($0.provider) }
-      .map {
-        let result = $0.model.result(
-          for: query, localeIdentifier: locale.identifier, provider: $0.provider)
-        guard EmojiSearchQuery.normalized(query)?.isEmpty == false else { return result }
-        return EmojiMultilingualModelFeedback.result(result, state: multilingualModel?.state)
-      }
+    return searchModels.compactMap { source in
+      guard active.contains(source.provider) else { return nil }
+      let result = source.model.result(
+        for: query, localeIdentifier: locale.identifier, provider: source.provider)
+      guard source.provider == .multilingual else { return result }
+      return EmojiMultilingualModelFeedback.result(result, state: multilingualModel?.state)
+    }
   }
 
   private func refreshMultilingualModel(

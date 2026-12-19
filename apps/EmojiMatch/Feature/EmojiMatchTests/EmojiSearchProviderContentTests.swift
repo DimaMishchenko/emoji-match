@@ -261,6 +261,51 @@ import Testing
     }
   }
 
+  @Test func cacheSharesStrongLexicalResultsOnlyUntilEvidenceOrRevisionsChange() throws {
+    try withStore { usage in
+      let cache = EmojiMatchContent.Cache()
+      let search = EmojiSearchStore()
+      let catalog = catalog()
+      func snapshot(
+        _ result: EmojiSearchProviderResult? = nil,
+        grouped: Bool = false, revision: UInt = 0, query: String = "coffee"
+      ) -> EmojiMatchContent {
+        let providers: Set<EmojiSearchProvider> =
+          result == nil ? [.lexical] : [.lexical, .multilingual]
+        let key = EmojiMatchContent.Cache.Key(
+          query: query, page: 0, indexRevision: 1,
+          preparing: false, catalogRevision: 1, libraryRevision: revision, localeIdentifier: "en",
+          providers: providers, responses: result.map { [$0] } ?? [],
+          canDownload: true, canCancel: false, detectingLanguage: result == nil, grouped: grouped)
+        return cache.snapshot(for: key) {
+          EmojiMatchContent(
+            query: query, searchStore: search, usageStore: usage, catalog: catalog,
+            enabledSearchProviders: providers, groupSearchResultsByProvider: grouped,
+            providerResults: key.responses, canDownloadMultilingualModel: true,
+            detectingLanguage: result == nil)
+        }
+      }
+      let pending = EmojiSearchProviderResult(provider: .multilingual, matches: [], isPending: true)
+      let missing = EmojiMultilingualModelFeedback.result(pending, state: .notInstalled)
+      let initial = snapshot()
+      #expect(snapshot(pending) === initial)
+      #expect(snapshot(.init(provider: .multilingual, matches: [], isLoading: true)) === initial)
+      #expect(snapshot(missing) === initial)
+      #expect(snapshot(missing, revision: 1) !== initial)
+      let next = snapshot(pending)
+      #expect(snapshot(result(.multilingual, ["1F375"])) !== next)
+      let checking = snapshot(EmojiMultilingualModelFeedback.result(pending, state: .checking))
+      #expect(snapshot(missing) !== checking)
+      let group = snapshot(pending, grouped: true)
+      #expect(snapshot(missing, grouped: true) !== group)
+      let noAnswer = snapshot(query: "zzzzxxyy")
+      #expect(snapshot(missing, query: "zzzzxxyy") !== noAnswer)
+      let beforeClear = snapshot()
+      cache.clear()
+      #expect(snapshot() !== beforeClear)
+    }
+  }
+
   @Test func localAlternativesForTheSameSubjectStayTogetherInMixedResults() throws {
     try withStore { usage in
       let store = EmojiSearchStore()

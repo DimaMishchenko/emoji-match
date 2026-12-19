@@ -22,6 +22,7 @@ final class EmojiMatchContent {
   let sections: [Section]
   let categories: [Category]
   private(set) var hasLeadingMatch = false
+  private var hasStrongKeywords = false
 
   private(set) lazy var navigationLayout = EmojiMatchNavigationLayout(
     sections: sections, columnCount: EmojiPickerMetrics.columnCount)
@@ -41,12 +42,37 @@ final class EmojiMatchContent {
       let responses: [EmojiSearchProviderResult]
       let canDownload: Bool
       let canCancel: Bool
+      var detectingLanguage: Bool = false
+      var grouped: Bool = false
+
+      // While waiting for supplementary matches the mixed grid stays identical
+      // for a strong local hit. Header progress is observed independently.
+      private var hasNoSupplement: Bool {
+        !grouped && providers.contains(.lexical)
+          && responses.allSatisfy {
+            $0.matches.isEmpty && $0.progressMessage == nil
+              && ($0.failure == nil || $0.issue?.kind == .modelNotInstalled)
+          }
+      }
+
+      fileprivate func sharesLocalResults(with previous: Self) -> Bool {
+        query == previous.query && page == previous.page && indexRevision == previous.indexRevision
+          && preparing == previous.preparing && catalogRevision == previous.catalogRevision
+          && libraryRevision == previous.libraryRevision
+          && localeIdentifier == previous.localeIdentifier
+          && hasNoSupplement && previous.hasNoSupplement
+      }
     }
 
     private var last: (key: Key, content: EmojiMatchContent)?
 
     func snapshot(for key: Key, make: () -> EmojiMatchContent) -> EmojiMatchContent {
-      if let last, last.key == key { return last.content }
+      if let last,
+        last.key == key
+          || (last.content.hasStrongKeywords && key.sharesLocalResults(with: last.key))
+      {
+        return last.content
+      }
       let content = make()
       last = (key, content)
       return content
@@ -64,7 +90,7 @@ final class EmojiMatchContent {
     configuredSearchProviders: Set<EmojiSearchProvider>? = nil,
     providerResults: [EmojiSearchProviderResult] = [],
     canDownloadMultilingualModel: Bool = false,
-    canCancelMultilingualModel: Bool = false
+    canCancelMultilingualModel: Bool = false, detectingLanguage: Bool = false
   ) {
     categories = Self.categories(
       catalog: catalog, usageStore: usageStore, page: page, allowsRichContent: allowsRichContent)
@@ -84,6 +110,14 @@ final class EmojiMatchContent {
           Section(
             id: "search", title: "", symbolName: "magnifyingglass", items: [],
             status: "Preparing search…")
+        ]
+        return
+      }
+      if enabledSearchProviders.isEmpty && detectingLanguage {
+        sections = [
+          Section(
+            id: "search", title: "", symbolName: "magnifyingglass", items: [],
+            status: "Searching…")
         ]
         return
       }
@@ -115,8 +149,9 @@ final class EmojiMatchContent {
       let providers = providerResults.filter {
         $0.provider != .lexical && activeProviders.contains($0.provider)
       }
+      hasStrongKeywords = !keywords.strong.isEmpty
       hasLeadingMatch =
-        !keywords.strong.isEmpty || !imported.isEmpty
+        hasStrongKeywords || !imported.isEmpty
         || providers.contains { !$0.matches.isEmpty }
       func cancelsModel(_ result: EmojiSearchProviderResult?) -> Bool {
         canCancelMultilingualModel && result?.provider == .multilingual
@@ -211,9 +246,11 @@ final class EmojiMatchContent {
           mixedItems = localItems(keywords.all, grouped: false)
         }
         let progress = providers.first { $0.progressMessage != nil }
-        let waiting = providers.contains {
-          $0.isPending || $0.isLoading || $0.progressMessage != nil
-        }
+        let waiting =
+          detectingLanguage
+          || providers.contains {
+            $0.isPending || $0.isLoading || $0.progressMessage != nil
+          }
         let failed = providers.first { $0.failure != nil }
         let status: String?
         if mixedItems.isEmpty && waiting {
