@@ -41,10 +41,6 @@ time match this worktree's output. Do not terminate another task's instance to m
 The debug-only `--verification-directory` argument in [App.swift](../AppSources/App.swift) selects
 isolated defaults/history and a local library. Use a unique directory; the resolved path must begin
 with `/tmp/emoji-match-` (or `/private/tmp/emoji-match-`). Other paths do not enable isolation.
-To exercise missing private APIs, add `--verification-no-native` to an isolated Debug launch.
-Check all bundled groups, available labels and icons, keyboard variants, search and manual glyph
-import. The optional symbols page and creation controls should be absent. AppKit still owns
-the popover, including native detachment on systems that provide it.
 
 ```sh
 verification_dir=$(mktemp -d /tmp/emoji-match-verification-XXXXXX)
@@ -71,12 +67,8 @@ Luna off and E5 already installed, verify each local model and automatic selecti
 ahead of suggestions. Verify cold model loading, repeated searches, typing during inference, clearing,
 dismissal and preserved keyboard selection. Luna requires a saved Keychain key; never paste real keys into logs or fixtures. Verify Save/Remove using a task-owned credential namespace,
 and observe local fallback after an injected/unavailable provider without treating it as live success.
-With Luna enabled and separate prefill sharing off, verify a lock for selected text and no Luna
-results or credential requests after editing, clearing or Undo. A fresh empty picker permits typed
-Luna searches. Use only a task-owned fixture to check the second opt-in and cloud indicator. Verify
-Settings warns that selected text can be transmitted and billed without further typing. Changes
-apply on reopening the picker. Check that clearing and closing remove cached queries while preserving
-dispatch cooldowns. Compare E5 requests with and without local results during rapid edits.
+Verify the online opt-in explains that selected-text prefill also becomes a transmitted query,
+including a picker opened without further typing. Changes apply on reopening the picker.
 
 Use Settings → Search in the isolated app to configure Luna with its Keychain key.
 Request secrets through the secure secret tool. Provider transport unit tests use injected responses;
@@ -95,22 +87,10 @@ Choose flows from the changed IDs and their dependencies, for example:
 - Picker/header changes: OPEN-01–03 and FIND-02–03, including anchored and no-anchor opening,
   drag detachment, native-close/header inset behavior, typing and dismissal.
 - Library changes: affected LIB IDs, then FIND-01–02 and SEND-02–03 for saved content; include
-  restart when persistence changes, and confirm source files remain intact. Check a full 256-item
-  library with a cold start and repeated openings. Compare a same-size in-place change with the
-  original modification date restored, atomic replacement, removal, repair and a symlink.
-  Import 256 distinct images together, then repeat the same batch. Confirm Settings stays responsive,
-  one batch becomes visible at a time and the repeat creates no extra items. Mix in an unreadable
-  file to check the error report and verify that the other images survive a restart. A missing
-  or damaged item must leave picker results and remain manageable in Settings. Copy and paste must
-  verify the bytes independently of cached previews. Confirm large animation previews are still
-  while their delivered file retains the original frames. In disposable fixtures only, simulate an
-  unreadable manifest and an unremovable last copy. Verify backup contents, confirmed reset,
-  Finder reveal and Retry Cleanup after restart. Confirm unrelated files and reimports survive.
-  With corrupt history, Clear History must resume recording and preserve favorites and both galleries.
+  restart when persistence changes, and confirm source files remain intact.
 - Genmoji changes: GEN-01–02 plus affected library/delivery flows. Move/resize Settings before
   clicking Create Genmoji to check its fresh, horizontally centered button anchor; observe capture,
-  cancellation and visibility. Confirm existing prompt text survives, switching applications
-  cancels without taking back focus, and no creator polling remains after cancellation or Add.
+  cancellation and visibility.
 - Insertion/clipboard changes: SEND-01–03 with an owned recipient, a known selection, actual
   resulting content and an intervening copy. Cover Unicode-only and rich paths relevant to the fix.
 
@@ -218,40 +198,15 @@ search. Remove must release the model and retain usable MiniLM/lexical results. 
 after source/grouping changes. Treat real download/compilation, cancellation and offline-after-install
 as runtime checks; small injected fixtures establish only validation and state-machine behavior.
 Do not alter the pinned descriptor or use the production model directory for destructive probes.
-In a disposable profile only, interrupt a transfer, then relaunch and verify the abandoned transfer
-is reclaimed and a valid previous model still works. With a second lease held, cleanup must skip the
-active directory. Inject short, oversized and out-of-space writes, and verify an existing archive
-cannot be overwritten. For large files, record peak footprint during validation separately from the
-first prediction. Compare ranking and vector parity against the pinned model fixtures.
 
 For Luna, verify app-owned request spacing and rejected-key/cooldown state across close/reopen; a rejected key
 requires credential recovery, and reopening cannot evade a rate limit. Inspect typed Settings,
 Retry, wait and query-edit recovery without logging credentials or raw responses. Missing/failed
 sources must preserve all other enabled sources, grouping and navigation.
 
-Focused input tests should cover exactly 256 extended grapheme clusters, rejection beyond that
-limit, and the additional 2,000-scalar/8,000-UTF-8-byte bounds before trimming/cache/routing/model
-work, with cancellation taking precedence. Use combining marks, flags and ZWJ emoji to distinguish
-characters from scalars or UTF-16 units; a single pathological grapheme must still respect the
-scalar/byte bounds. Check that an oversized selected-text prefill is skipped entirely and that programmatic queries keep a bounded prefix.
-With owned fixtures, change selected text without moving the range and confirm Copy is offered.
-Test missing ranges, competing copies and quitting immediately after dispatch. Start an image
-conversion, then select another item, copy outside the app or rename/delete the original. Check
-that an older conversion cannot replace a newer copy. Inspect the oriented image and transparent
-padding for both PNG and rich paste. Compare total conversion time separately from AppKit stalls.
-Exercise restore write failures and recovery on a unique named board only. Verify a conflicting
-shortcut restores the previously working binding or reports failure if both are unavailable.
-
-Open an empty picker and type directly, without clicking the search field. Check the focused
-search value, caret and vertical alignment. Use Down and Space to open variants, dismiss with
-Escape and check editing again. Repeat without native support.
-In the native search field, type and paste at the end and middle of a full query, replace a selected
-range, and verify the untouched suffix survives and the caret follows the accepted insertion.
-Exercise an explicit replacement range different from the selection. Check whole-grapheme clipping
-when only part of a pasted string fits. During IME composition, marked text must not dispatch;
-committing it must apply all limits before search receives the query, replacing the marked range
-and leaving the caret after the accepted insertion. Logic tests alone do not establish native
-text-field or IME behavior; record an unavailable hardware IME check as unverified.
+The search field accepts 256 whole characters, with additional provider bounds of 2,000 Unicode
+scalars and 8,000 UTF-8 bytes. See the [app spec](../../../docs/specs/emoji-match-spec.md) for
+input semantics.
 
 Offline release-helper checks (no model download):
 
@@ -269,11 +224,3 @@ pack/fetch commands and the release boundary are documented in
 For search visual checks, `--verification-appearance light` or `--verification-appearance dark`
 can accompany the isolated Debug launch arguments. This overrides only the task-owned app's
 appearance; it does not change macOS appearance preferences and is absent from Release builds.
-
-For FIND-01–05, search for `👍🏽`, `👩🏿‍💻`, `☕️` and an emoji matching a saved title with
-a different default skin tone. Check the visible choice before and after the provider delay.
-With Names & Keywords enabled the literal keeps its tone without a model request. Search
-for `emoji for an "Architecture" section header`, wait, then repeat while moving with arrows.
-Confirm the highlight and Return agree and clearing the field reopens browsing. Check a glyph
-imported as a sticker and a missing original in isolated storage. Only the available sticker
-belongs in the picker. Missing originals remain repairable in Settings.
