@@ -33,7 +33,13 @@ struct EmojiBrowserSection: Identifiable, Sendable {
 final class EmojiBrowserCatalog {
   private(set) var revision: UInt = 0
   private(set) var sections: [EmojiBrowserSection] = []
-  @ObservationIgnored private var symbolIndex: [(name: String, item: EmojiMatchItem)] = []
+  private struct SymbolEntry {
+    let name: String
+    let nameFilter: EmojiTextFingerprint
+    let glyphFilter: EmojiTextFingerprint
+    let item: EmojiMatchItem
+  }
+  @ObservationIgnored private var symbolIndex: [SymbolEntry] = []
   private(set) var symbolSections: [EmojiBrowserSection] = []
   private(set) var categoryImages: [String: NSImage] = [:]
   private(set) var loadError: String?
@@ -89,8 +95,13 @@ extension EmojiBrowserCatalog {
   func symbols(matching query: String) -> [EmojiMatchItem] {
     let name = EmojiSearchNormalization.normalize(query)
     guard !name.isEmpty else { return [] }
+    let nameFilter = EmojiTextFingerprint(name)
+    let glyphFilter = name == query ? nameFilter : EmojiTextFingerprint(query)
     return symbolIndex.compactMap { symbol in
-      if symbol.name.contains(name) || symbol.item.selection.value.contains(query) {
+      if (symbol.nameFilter.mayContain(nameFilter) && symbol.name.contains(name))
+        || (symbol.glyphFilter.mayContain(glyphFilter)
+          && symbol.item.selection.value.contains(query))
+      {
         return symbol.item
       }
       return nil
@@ -122,7 +133,10 @@ extension EmojiBrowserCatalog {
           let hit = EmojiMatchItem(
             id: "search:\(item.id)", selection: item.selection,
             accessibilityLabel: item.accessibilityLabel)
-          return (EmojiSearchNormalization.normalize(item.accessibilityLabel), hit)
+          let name = EmojiSearchNormalization.normalize(item.accessibilityLabel)
+          return SymbolEntry(
+            name: name, nameFilter: EmojiTextFingerprint(name),
+            glyphFilter: EmojiTextFingerprint(item.selection.value), item: hit)
         }
       categoryImages = [:]
       for category in native { categoryImages[category.id] = category.image }

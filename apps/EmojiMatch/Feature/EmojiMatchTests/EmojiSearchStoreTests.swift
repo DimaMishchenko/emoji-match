@@ -315,6 +315,31 @@ import Testing
     #expect(store.results(for: "face").map(\.id) == ["replacement"])
   }
 
+  @Test func fastFoldingKeepsSpacingAndTokenBoundariesAcrossScripts() {
+    for value in [
+      "  RED  heart ", "\tred\r\nheart", "ＲＥＤ　heárt", "Red\u{a0}heart",
+      "\u{1680}Red\u{2009} \u{200a}Heart\u{2029}", "RED heart "
+    ] {
+      #expect(EmojiSearchNormalization.normalize(value) == "red heart")
+    }
+    #expect(EmojiSearchNormalization.normalize("\n \t") == "")
+    #expect(
+      EmojiSearchNormalization.tokens(inNormalized: "日本語・model—fit/🎶")
+        == ["日本語", "model", "fit", "🎶"])
+    #expect(
+      EmojiSearchNormalization.tokens(inNormalized: "a+b = 2")
+        == ["a+b", "=", "2"])
+    #expect(EmojiSearchNormalization.tokens(inNormalized: "👩🏿‍💻") == ["👩🏿‍💻"])
+    #expect(EmojiSearchNormalization.tokens(inNormalized: "coder 👩🏿‍💻") == ["coder", "👩🏿‍💻"])
+    for (name, query) in [
+      ("grinning face", "face"), ("München", "u\u{308}n"),
+      ("literal ♥︎", "♥"), ("한글", "\u{1112}\u{1161}\u{11ab}"),
+      ("éclair", "e\u{301}cl"), ("👩🏿‍💻", "🏿")
+    ] {
+      #expect(EmojiTextFingerprint(name).mayContain(EmojiTextFingerprint(query)))
+    }
+  }
+
   @Test func phraseMatchingPreservesCanonicalEquivalenceAndEmojiSequences() {
     let store = makeStore(entries: [
       entry(

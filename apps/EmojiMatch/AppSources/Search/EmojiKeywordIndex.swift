@@ -109,7 +109,7 @@ nonisolated struct EmojiKeywordIndex: Sendable {
   private var originalSpellings: [[String]] = []
   private var fuzzyByLength: [Int: [FuzzyCandidate]] = [:]
   // Scan contiguous fingerprints without loading any Strings for rejected aliases.
-  private var masks: [UInt64] = []
+  private var masks: [EmojiTextFingerprint] = []
   private var aliases: [Alias] = []
   private static let alphabet = 26
   private static let shortKeyCount = alphabet + alphabet * alphabet
@@ -133,7 +133,14 @@ nonisolated struct EmojiKeywordIndex: Sendable {
         return values
       }
     results.reserveCapacity(count)
-    var normalizations: [String: String] = [:]
+    let localeCount = searchIndex.availableLocaleIdentifiers.count
+    // Each locale typically contributes five unique names or keywords per family.
+    // Avoid repeatedly moving the largest buffers during the cold build.
+    let estimate = count * min(localeCount, 32) * 5
+    aliases.reserveCapacity(estimate)
+    masks.reserveCapacity(estimate)
+    tokens.reserveCapacity(estimate / 2)
+    var normalizations = [String: String](minimumCapacity: estimate / 2)
     var fuzzyPostings: [String: [Posting]] = [:]
     var locales: [String: Int] = [:]
     for entry in searchIndex.entries {
@@ -143,7 +150,7 @@ nonisolated struct EmojiKeywordIndex: Sendable {
       let name = displayNamesByID[id] ?? entry.localizations.first?.name ?? entry.value
       results.append(EmojiSearchResult(id: id, value: entry.value, displayName: name))
       if byID[id] == nil { byID[id] = row }
-      var priorities: [String: Int] = [:]
+      var priorities = [String: Int](minimumCapacity: entry.localizations.count * 5)
       var distinctSpellings: [String] = []
       var fuzzy: [String: Int] = [:]
       func normalized(_ raw: String) -> String {
@@ -182,7 +189,7 @@ nonisolated struct EmojiKeywordIndex: Sendable {
           locales[code] = locale
         }
         add(localization.name, .name, locale: locale, correctable: locale < 2)
-        for keyword in localization.searchTokens {
+        for keyword in localization.searchTokens where keyword != localization.name {
           add(keyword, .keyword, locale: locale, correctable: locale < 2)
         }
         if code == "en" {
@@ -198,12 +205,12 @@ nonisolated struct EmojiKeywordIndex: Sendable {
       add(entry.value, .value)
       originalSpellings.append(distinctSpellings)
 
-      var tokenPriorities: [String: Int] = [:]
+      var tokenPriorities = [String: Int](minimumCapacity: priorities.count)
       var short = [Score](repeating: Score(), count: Self.shortKeyCount)
       for (text, priority) in priorities {
         let posting = Posting(row: row, priority: priority)
         aliases.append(Alias(text: text, posting: posting))
-        masks.append(Self.mask(text))
+        masks.append(EmojiTextFingerprint(text))
         Self.collectShortScores(text, priority: priority, into: &short)
         for token in EmojiSearchNormalization.tokens(inNormalized: text)
         where priority < tokenPriorities[token, default: .max] {
@@ -331,27 +338,11 @@ nonisolated struct EmojiKeywordIndex: Sendable {
     }
     return result
   }
-  // A missing bit rules out a substring. Collisions only cost an extra string check.
-  // Decomposition keeps canonically equivalent spellings on the same path.
-  private static func mask(_ text: String) -> UInt64 {
-    let source =
-      text.utf8.allSatisfy { $0 < 128 } ? text : text.decomposedStringWithCanonicalMapping
-    var mask: UInt64 = 0
-    var previous: UInt64?
-    for byte in source.utf8 {
-      let b = UInt64(byte)
-      mask |= 1 &<< b
-      if let previous { mask |= 1 &<< ((previous &* 29) ^ (b &* 13) ^ (b >> 3)) }
-      previous = b
-    }
-    return mask
-  }
-
   private func aliasScores(_ query: String) -> [Score] {
     if let key = Self.shortKey(query) { return shortScores[key] }
-    let required = Self.mask(query)
+    let required = EmojiTextFingerprint(query)
     var scores = [Score](repeating: Score(), count: results.count)
-    for i in masks.indices where masks[i] & required == required {
+    for i in masks.indices where masks[i].mayContain(required) {
       let alias = aliases[i]
       guard let quality = Self.quality(alias.text, query) else { continue }
       scores[alias.posting.row].considerAlias(quality: quality, priority: alias.posting.priority)
@@ -383,26 +374,39 @@ nonisolated struct EmojiKeywordIndex: Sendable {
 
   private static func collectShortScores(_ text: String, priority: Int, into scores: inout [Score])
   {
-    let bytes = Array(text.utf8)
-    let ascii = bytes.allSatisfy { $0 < 128 }
-    func consider(_ key: Int, at i: Int, length: Int) {
-      let quality: Int
-      if ascii {
-        quality = i == 0 ? (bytes.count == length ? 0 : 1) : 3
-      } else {
-        // A byte adjacent to a combining scalar can be part of a larger character.
-        let fragment = String(decoding: bytes[i..<(i + length)], as: UTF8.self)
-        guard let match = Self.quality(text, fragment) else { return }
-        quality = match
+    let bytes = text.utf8
+    if bytes.allSatisfy({ $0 < 128 }) {
+      var previous: Int?
+      for (index, byte) in bytes.enumerated() {
+        let current = letter(byte)
+        if let current {
+          let single = index == 0 ? (bytes.count == 1 ? 0 : 1) : 3
+          scores[current].considerAlias(quality: single, priority: priority)
+          if let previous {
+            let adjacent = index == 1 ? (bytes.count == 2 ? 0 : 1) : 3
+            scores[pair(previous, current)].considerAlias(quality: adjacent, priority: priority)
+          }
+        }
+        previous = current
       }
-      scores[key].considerAlias(quality: quality, priority: priority)
+      return
     }
-    for i in bytes.indices {
-      guard let a = letter(bytes[i]) else { continue }
-      consider(a, at: i, length: 1)
-      if i + 1 < bytes.count, let b = letter(bytes[i + 1]) {
-        consider(pair(a, b), at: i, length: 2)
+
+    // Only whole ASCII characters count in mixed-script terms. Walk grapheme
+    // boundaries once instead of searching the whole alias for each fragment.
+    guard bytes.contains(where: { letter($0) != nil }) else { return }
+    var previous: Int?
+    for (index, character) in text.enumerated() {
+      let current = character.asciiValue.flatMap(letter)
+      if let current {
+        scores[current].considerAlias(quality: index == 0 ? 1 : 3, priority: priority)
+        if let previous {
+          scores[pair(previous, current)]
+            .considerAlias(
+              quality: index == 1 ? 1 : 3, priority: priority)
+        }
       }
+      previous = current
     }
   }
 
@@ -429,6 +433,40 @@ nonisolated struct EmojiKeywordIndex: Sendable {
 
 }
 
+/// A substring must contribute all its letters and adjacent byte pairs to the
+/// containing string. Keep Latin letters collision-free for quick rejection on
+/// multilingual data. Always verify a surviving candidate on the original text.
+nonisolated struct EmojiTextFingerprint: Sendable {
+  private let bits: UInt64
+
+  init(_ text: String) {
+    let source =
+      text.utf8.allSatisfy { $0 < 128 } ? text : text.decomposedStringWithCanonicalMapping
+    var mask: UInt64 = 0
+    var previous: UInt64?
+    for byte in source.utf8 {
+      let b = UInt64(byte)
+      if (97...122).contains(byte) {
+        mask |= 1 &<< (b - 97)
+      } else {
+        mask |= 1 &<< (32 + (b & 31))
+      }
+      if let previous {
+        mask |= 1 &<< (32 + (((previous &* 29) ^ (b &* 13) ^ (b >> 3)) & 31))
+      }
+      previous = b
+    }
+    // Six spare bits reject long repeated queries even when every letter and
+    // adjacent pair also occurs in a short alias.
+    let chunks = min(6, source.utf8.count / 8)
+    bits = mask | (((1 &<< chunks) - 1) &<< 26)
+  }
+
+  func mayContain(_ other: Self) -> Bool {
+    bits & other.bits == other.bits
+  }
+}
+
 nonisolated enum EmojiSearchNormalization {
   private static let framingPrefixes = [
     "emoji for an ",
@@ -446,29 +484,47 @@ nonisolated enum EmojiSearchNormalization {
   private static let separatorScalars = CharacterSet.whitespacesAndNewlines
     .union(.punctuationCharacters)
     .union(.controlCharacters)
+    .subtracting(CharacterSet(charactersIn: "\u{200D}"))
+
+  private static let asciiSeparators = (0..<128)
+    .map {
+      separatorScalars.contains(Unicode.Scalar(UInt8($0)))
+    }
+  private static let foldingLocale = Locale(identifier: "en_US_POSIX")
 
   static func normalize(_ value: String) -> String {
-    // Most catalog tokens need neither ICU folding nor whitespace normalization.
-    if value.utf8.allSatisfy({ (33...126).contains($0) }) {
-      return value.lowercased()
+    let folded: String
+    if value.utf8.allSatisfy({ (32...126).contains($0) }) {
+      folded = value.lowercased()
+    } else {
+      folded = value.folding(
+        options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
+        locale: foldingLocale)
     }
-    let folded = value.folding(
-      options: [
-        .caseInsensitive,
-        .diacriticInsensitive,
-        .widthInsensitive
-      ],
-      locale: Locale(identifier: "en_US_POSIX")
-    )
 
-    let trimmed = folded.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard trimmed.unicodeScalars.contains(where: CharacterSet.whitespacesAndNewlines.contains)
-    else { return trimmed }
-    return trimmed.replacingOccurrences(
-      of: #"\s+"#,
-      with: " ",
-      options: .regularExpression
-    )
+    // Only collapse spacing when it needs to change. Most names already have
+    // ordinary single spaces, even in the non-Latin catalogs.
+    var previousSpace = true
+    for scalar in folded.unicodeScalars {
+      if scalar == " " {
+        if previousSpace { return collapseSpaces(folded) }
+        previousSpace = true
+      } else {
+        if (scalar.value < 32 || scalar.value >= 128),
+          CharacterSet.whitespacesAndNewlines.contains(scalar)
+        {
+          return collapseSpaces(folded)
+        }
+        previousSpace = false
+      }
+    }
+    return previousSpace && !folded.isEmpty ? String(folded.dropLast()) : folded
+  }
+
+  private static func collapseSpaces(_ value: String) -> String {
+    value.trimmingCharacters(in: .whitespacesAndNewlines)
+      .unicodeScalars.split(whereSeparator: \.properties.isWhitespace)
+      .map(String.init).joined(separator: " ")
   }
 
   static func searchQuery(_ value: String) -> String {
@@ -521,28 +577,12 @@ nonisolated enum EmojiSearchNormalization {
   }
 
   static func tokens(inNormalized normalized: String) -> [String] {
-    guard !normalized.isEmpty else {
-      return []
+    guard !normalized.isEmpty else { return [] }
+    func isSeparator(_ scalar: Unicode.Scalar) -> Bool {
+      scalar.value < 128 ? asciiSeparators[Int(scalar.value)] : separatorScalars.contains(scalar)
     }
-
-    var tokens: [String] = []
-    var current = String()
-
-    for scalar in normalized.unicodeScalars {
-      if separatorScalars.contains(scalar) {
-        if !current.isEmpty {
-          tokens.append(current)
-          current.removeAll(keepingCapacity: true)
-        }
-      } else {
-        current.unicodeScalars.append(scalar)
-      }
-    }
-
-    if !current.isEmpty {
-      tokens.append(current)
-    }
-
-    return tokens
+    let scalars = normalized.unicodeScalars
+    guard scalars.contains(where: isSeparator) else { return [normalized] }
+    return scalars.split(whereSeparator: isSeparator).map(String.init)
   }
 }

@@ -676,7 +676,11 @@ English function words for incomplete matches. In requests of 3–12 words, a wh
 2–4 word maintained phrase may lead partial results, below complete names and corrections.
 Skip this phrase rule for explicit English negation. Equal evidence falls back to catalog order.
 All bundled locales and every matching logical emoji remain visible by default; explicit limits apply
-only when requested. Existing Apple support filtering remains at production load time.
+only when requested. Keep the zero-width joiner inside a token so a pasted sequence stays intact
+beside words. Short Latin lookups use precomputed scores for whole characters. Fast substring
+filters can reject impossible matches, but must verify surviving names, aliases and symbols with
+their original text and preserve canonical equivalence. Existing Apple support filtering remains
+at production load time.
 
 Typo retrieval accepts one insertion, deletion, substitution or adjacent transposition per word, only
 for normalized Latin words of 4–32 ASCII letters in preferred-language/English names and CLDR keywords.
