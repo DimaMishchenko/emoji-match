@@ -79,6 +79,9 @@ Concrete search behavior:
 
 - normalize case, accents, and width before matching
 - tokenize queries and emoji keywords on punctuation and whitespace
+- prepare the immutable keyword index away from the main actor. Accept edits while preparation runs,
+  update the pending query on completion and expose retry on failure. Keep the last query's rankings
+  only for the open session. Reuse them for normal, strong and exact results.
 - search against every bundled locale loaded through `Emojis.searchIndex(locales: .all)`
 - include the app-bundled `emoji-keyword-extensions.json` keywords in the same search index
 - rank exact matches ahead of prefix matches, prefix matches ahead of contains matches, and use

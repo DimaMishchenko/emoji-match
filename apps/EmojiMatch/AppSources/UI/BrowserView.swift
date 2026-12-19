@@ -74,8 +74,8 @@ struct BrowserView: View {
                 Text(String(localized: "Emoji unavailable"))
                 Text(error).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
                 Button(String(localized: "Retry")) {
-                  catalog.reload()
-                  searchStore.reload()
+                  if catalog.loadError != nil { catalog.reload() }
+                  if searchStore.loadError != nil { searchStore.reload() }
                 }
               }
               .frame(maxWidth: .infinity)

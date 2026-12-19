@@ -48,11 +48,19 @@ struct EmojiMatchContent {
       sections = [
         Section(
           id: "search", title: "", symbolName: "magnifyingglass", items: [],
-          status: "Search is too long. Use up to 2,000 characters.")
+          status: "Search is too long. Shorten it to 256 characters or fewer.")
       ]
       return
     }
     if !query.isEmpty {
+      if searchStore.isPreparing && enabledSearchProviders.contains(.lexical) {
+        sections = [
+          Section(
+            id: "search", title: "", symbolName: "magnifyingglass", items: [],
+            status: "Preparing search…")
+        ]
+        return
+      }
       if enabledSearchProviders.isEmpty {
         let configured = configuredSearchProviders ?? enabledSearchProviders
         sections = [
@@ -159,7 +167,9 @@ struct EmojiMatchContent {
             lexicalIDs: lexicalEnabled ? searchStore.strongResults(for: query).map(\.id) : [],
             providers: providers)
           : lexical.map(\.id)
-        let mixedItems = imported + items(for: fusedIDs + lexical.map(\.id)) + symbols
+        let mixedItems =
+          imported + items(for: hasProviderMatches ? fusedIDs + lexical.map(\.id) : fusedIDs)
+          + symbols
         let progress = providers.first { $0.progressMessage != nil }
         let waiting = providers.contains {
           $0.isPending || $0.isLoading || $0.progressMessage != nil

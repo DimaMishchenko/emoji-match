@@ -14,7 +14,7 @@ struct App: SwiftUI.App {
   @State private var sessionID = UUID()
   @State private var opening: Task<Void, Never>?
   @State private var genmojiCapture: GenmojiCaptureSession?
-  private let searchStore = EmojiSearchStore()
+  private let searchStore = EmojiSearchStore(preparingInBackground: true)
   private let usageStore: EmojiUsageStore
   private let systemShortcutMonitor = SystemShortcutMonitor()
   private let searchServices: EmojiSearchServices
@@ -174,6 +174,7 @@ struct App: SwiftUI.App {
     genmojiCapture = nil
     panel?.close()
     panel = nil
+    searchStore.clearQuery()
     usageStore.refreshLibrary()
     opening = Task {
       guard !Task.isCancelled, request == sessionID,
@@ -202,7 +203,12 @@ struct App: SwiftUI.App {
       width: EmojiPickerMetrics.contentWidth, height: EmojiPickerMetrics.expandedHeight)
     let searchModels = searchServices.models(settings: settings)
     let panel = EmojiMatchPanel(
-      contentSize: size, onClose: { if sessionID == request { self.panel = nil } }
+      contentSize: size,
+      onClose: {
+        guard sessionID == request else { return }
+        searchStore.clearQuery()
+        self.panel = nil
+      }
     ) { close in
       EmojiMatchView(
         contentWidth: size.width,
@@ -379,6 +385,8 @@ struct App: SwiftUI.App {
     genmojiCapture?.cancel()
     genmojiCapture = nil
     panel?.close()
+    panel = nil
+    searchStore.clearQuery()
     usageStore.refreshLibrary()
     if settingsWindow == nil {
       let window = NSWindow(

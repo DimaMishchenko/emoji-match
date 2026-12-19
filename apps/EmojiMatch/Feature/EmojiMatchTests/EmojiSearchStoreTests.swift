@@ -5,6 +5,41 @@ import Testing
 @testable import EmojiMatch
 
 @Suite struct EmojiSearchStoreTests {
+  @Test func preparationPublishesOnceAndMakesThePendingQuerySearchable() async {
+    let store = EmojiSearchStore(preparingInBackground: true)
+    #expect(store.isPreparing)
+    #expect(store.results(for: "coffee").isEmpty)
+    await store.waitUntilPrepared()
+    #expect(!store.isPreparing)
+    #expect(store.loadError == nil)
+    #expect(store.revision == 1)
+    let results = store.results(for: "coffee")
+    #expect(results.contains { $0.value == "☕" })
+    store.clearQuery()
+    #expect(store.results(for: "COFFEE") == results)
+  }
+
+  @Test func shortAliasesKeepDistinctTiersAndStableCoverage() {
+    let store = makeStore(
+      entries: [
+        entry(
+          id: "middle", value: "🪿", localizations: [localization("en", name: "padding", tokens: [])]
+        ),
+        entry(id: "echo", value: "🐦", localizations: [localization("en", name: "a Ａ", tokens: [])]),
+        entry(
+          id: "start", value: "🦅", localizations: [localization("en", name: "adore", tokens: [])]),
+        entry(
+          id: "whole", value: "🦆", localizations: [localization("en", name: "ad", tokens: ["a"])]),
+        entry(
+          id: "legacy", value: "🦉", localizations: [localization("en", name: "owl", tokens: [])])
+      ], keywordExtensions: ["legacy": ["ad"]])
+    #expect(store.results(for: "ＡＤ").map(\.id) == ["whole", "start", "middle", "legacy"])
+    #expect(store.strongResults(for: "ad").map(\.id) == ["whole", "start"])
+    #expect(store.exactResults(for: "ad").map(\.id) == ["whole"])
+    #expect(store.results(for: "a a").first?.id == "echo")
+    #expect(store.strongResults(for: "a a").map(\.id) == ["echo", "whole"])
+  }
+
   @Test func weakExactTokensDoNotSuppressAuthoritativeCorrections() {
     let entries = [
       entry(

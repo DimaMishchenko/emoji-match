@@ -164,8 +164,9 @@ extension EmojiBrowserCatalog {
     _ item: EmojiMatchItem, usageStore: EmojiUsageStore, defaultSkinTone: DefaultSkinTone = .yellow
   ) -> EmojiMatchItem {
     guard let base = item.familyBase else { return item }
-    let available = variants(for: base)
     let explicit = usageStore.explicitPreferredSelection(for: base)
+    if explicit == nil && defaultSkinTone == .yellow { return item }
+    let available = variants(for: base)
     let preferred: EmojiSelection?
     if let explicit, available.contains(explicit) {
       preferred = explicit
