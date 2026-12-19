@@ -147,6 +147,16 @@ struct EmojiMatchView: View {
       height: EmojiPickerMetrics.expandedHeight,
       alignment: .top
     )
+    .alert(
+      "Library Needs Attention",
+      isPresented: Binding(
+        get: { usageStore.libraryWarning != nil },
+        set: { if !$0 { usageStore.libraryWarning = nil } })
+    ) {
+      Button("OK") { usageStore.libraryWarning = nil }
+    } message: {
+      Text(usageStore.libraryWarning ?? "")
+    }
     .onChange(of: isGridFocused) { _, focused in
       if focused { gridNavigationActive = true }
     }

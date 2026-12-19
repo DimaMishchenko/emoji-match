@@ -601,7 +601,11 @@ The original v1 Unicode history remains readable with its IDs, counts and timest
 content uses a typed adaptive-glyph/image asset reference. A version-1 Application Support manifest
 owns favorites, exact family preferences and imported metadata; separate files retain original bytes
 and SHA-256 hashes. Publication is atomic. Defaults are 256 assets and 100 MiB; quota rejects new
-imports instead of evicting pinned content. Unreadable manifests are not overwritten.
+imports instead of evicting pinned content. Detect malformed records and external file replacements.
+If metadata cannot be read safely, keep any readable entries available and stop writes. Settings
+offers a backup of the manifest and original files in a new folder outside the library. A separately
+confirmed reset renames the entire old library to a sibling recovery folder before starting empty.
+Expose the backup in Finder. Retain Unicode history and remove references to the retired assets.
 
 Paste / Import is explicit and reads only the current clipboard. RTFD/RTF imports extract adaptive
 glyphs and supported image attachments without surrounding text; direct PNG, JPEG, GIF, TIFF, HEIC,
@@ -609,7 +613,12 @@ WebP and BMP are validated with ImageIO. Richer animated representations take pr
 Duplicate bytes are reused. Valid reimport repairs a missing or damaged asset. Unavailable custom
 items remain visible for explicit deletion, and invalid bytes cannot be delivered. Deleting an
 imported item removes its local references and unreferenced bytes, never Apple's system original.
-Clearing recent usage preserves assets and favorites. GIF previews use AppKit animation unless
+Save batch deletions and their pending last-copy digests in one manifest write before attempting
+cleanup. Never recursively delete an unexpected folder, follow a link, or remove a shared file.
+Report incomplete cleanup in the picker and Settings. Offer an explicit retry across restart. A
+reimport withdraws the matching cleanup intent. Clearing recent usage preserves assets and
+favorites. Preserve unreadable history until the user explicitly confirms Clear History, then
+remove that key and resume writing recents. GIF previews use AppKit animation unless
 Reduce Motion is enabled; original-format retention does not imply every host preserves animation.
 
 Favorites retain the selected concrete sequence. Catalog items may apply a separately remembered

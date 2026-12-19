@@ -35,10 +35,11 @@ final class EmojiLibraryStorage {
     var favorites: [EmojiSelection] = []
     var preferences: [String: EmojiSelection] = [:]
     var genmojiIDs: Set<String> = []
+    var pendingDeletions: Set<String> = []
     var hasUnreadableEntries = false
 
     private enum CodingKeys: String, CodingKey {
-      case version, assets, favorites, preferences, genmojiIDs
+      case version, assets, favorites, preferences, genmojiIDs, pendingDeletions
     }
 
     init() {}
@@ -51,12 +52,22 @@ final class EmojiLibraryStorage {
         [Decoded<EmojiSelection>].self, forKey: .favorites)
       let decodedPreferences = try container.decode(
         [String: Decoded<EmojiSelection>].self, forKey: .preferences)
+      var seen: Set<String> = []
       assets = decodedAssets.compactMap(\.value)
+        .filter { asset in
+          guard let reference = asset.selection.asset, EmojiAssetFile.isDigest(asset.digest),
+            asset.selection.id == reference.kind.rawValue + ":" + asset.digest,
+            asset.byteCount > 0, !asset.selection.value.isEmpty
+          else { return false }
+          return seen.insert(asset.selection.id).inserted
+        }
       favorites = decodedFavorites.compactMap(\.value)
       preferences = decodedPreferences.compactMapValues(\.value)
       genmojiIDs = try container.decodeIfPresent(Set<String>.self, forKey: .genmojiIDs) ?? []
+      let pending = try container.decodeIfPresent(Set<String>.self, forKey: .pendingDeletions) ?? []
+      pendingDeletions = pending.filter(EmojiAssetFile.isDigest).subtracting(assets.map(\.digest))
       hasUnreadableEntries =
-        assets.count != decodedAssets.count
+        pendingDeletions != pending || assets.count != decodedAssets.count
         || favorites.count != decodedFavorites.count
         || preferences.count != decodedPreferences.count
     }
@@ -78,6 +89,13 @@ final class EmojiLibraryStorage {
     didSet { revision &+= 1 }
   }
   private var writable = true
+  private(set) var exporting = false
+  @ObservationIgnored private var manifestIdentity: EmojiAssetFile.Identity?
+  var needsRecovery: Bool { !writable }
+  var hasPendingCleanup: Bool { !manifest.pendingDeletions.isEmpty }
+  private var manifestURL: URL {
+    directory.appendingPathComponent("library.json", isDirectory: false)
+  }
   private let preparesInBackground: Bool
   private(set) var isRefreshing = false
   private var thumbnails: [String: NSImage] = [:]
@@ -93,11 +111,11 @@ final class EmojiLibraryStorage {
     self.directory = directory
     self.countLimit = max(0, countLimit)
     self.byteLimit = max(0, byteLimit)
-    let url = directory.appendingPathComponent("library.json")
-    if FileManager.default.fileExists(atPath: url.path) {
+    let url = directory.appendingPathComponent("library.json", isDirectory: false)
+    manifestIdentity = EmojiAssetFile.Identity.read(url)
+    if !EmojiLibraryRecovery.missing(url) {
       do {
-        let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
-        guard let size = attributes[.size] as? NSNumber, size.intValue <= 4 * 1024 * 1024 else {
+        guard let manifestIdentity, manifestIdentity.size <= 4 * 1024 * 1024 else {
           throw LibraryError.unreadableManifest
         }
         let data = try Data(contentsOf: url)
@@ -149,7 +167,7 @@ final class EmojiLibraryStorage {
     _ data: Data, kind: EmojiAssetReference.Kind, identifier: String?,
     typeIdentifier: String, description: String, asGenmoji: Bool = false
   ) throws -> EmojiSelection {
-    guard writable else { throw LibraryError.unreadableManifest }
+    try requireWritableManifest()
     guard !data.isEmpty, data.count <= byteLimit,
       !description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
       !description.contains("\u{FFFC}"),
@@ -186,6 +204,7 @@ final class EmojiLibraryStorage {
     let existed = FileManager.default.fileExists(atPath: url.path)
     try data.write(to: url, options: .atomic)
     var next = manifest
+    next.pendingDeletions.remove(hash)
     next.assets.append(Asset(selection: selection, digest: hash, byteCount: data.count))
     if asGenmoji, kind == .adaptiveGlyph { next.genmojiIDs.insert(selection.id) }
     do {
@@ -371,39 +390,110 @@ final class EmojiLibraryStorage {
     return renamed
   }
 
-  func deleteImported(_ selection: EmojiSelection) -> Bool {
-    guard let asset = manifest.assets.first(where: { $0.selection == selection }) else {
-      return false
-    }
+  struct Deletion {
+    var removedIDs: Set<String> = []
+    var failures: [String] = []
+    var cleanupPending = false
+
+    var succeeded: Bool { failures.isEmpty && !cleanupPending }
+  }
+
+  /// Commit removal and the last-copy cleanup intent together. A failed unlink
+  /// is recoverable on the next launch without deleting a reimported original.
+  func deleteImported(_ selections: [EmojiSelection]) -> Deletion {
+    let requested = Set(selections)
+    let assets = manifest.assets.filter { requested.contains($0.selection) }
+    let ids = Set(assets.map(\.selection.id))
+    guard !ids.isEmpty else { return Deletion(failures: requested.map(\.value)) }
     var next = manifest
-    next.assets.removeAll { $0.selection == selection }
-    next.favorites.removeAll { $0 == selection }
-    next.preferences = next.preferences.filter { $0.value != selection }
-    next.genmojiIDs.remove(selection.id)
-    do { try save(next) } catch { return false }
-    files[selection.id] = nil
-    titles[selection.id] = nil
-    stamps[selection.id] = nil
-    thumbnails.removeValue(forKey: selection.id)
-    if !next.assets.contains(where: { $0.digest == asset.digest }),
-      EmojiAssetFile.isDigest(asset.digest)
-    {
-      try? FileManager.default.removeItem(at: assetURL(asset.digest))
+    next.assets.removeAll { ids.contains($0.selection.id) }
+    next.favorites.removeAll { ids.contains($0.id) }
+    next.preferences = next.preferences.filter { !ids.contains($0.value.id) }
+    next.genmojiIDs.subtract(ids)
+    let lastCopies = Set(assets.map(\.digest)).subtracting(next.assets.map(\.digest))
+    next.pendingDeletions.formUnion(lastCopies)
+    do { try save(next) } catch { return Deletion(failures: requested.map(\.value)) }
+    for id in ids {
+      files[id] = nil
+      titles[id] = nil
+      stamps[id] = nil
+      thumbnails[id] = nil
     }
-    return true
+    let failures = requested.filter { !ids.contains($0.id) }.map(\.value)
+    return Deletion(
+      removedIDs: ids, failures: failures, cleanupPending: !finishDeletion(lastCopies))
+  }
+
+  func retryCleanup() -> Bool {
+    finishDeletion(manifest.pendingDeletions)
+  }
+
+  private func finishDeletion(_ digests: Set<String>) -> Bool {
+    guard !digests.isEmpty else { return true }
+    do {
+      try requireWritableManifest()
+      var next = manifest
+      let inUse = Set(next.assets.map(\.digest))
+      for digest in digests
+      where next.pendingDeletions.contains(digest)
+        && EmojiAssetFile.isDigest(digest) && !inUse.contains(digest)
+      {
+        if EmojiLibraryRecovery.removeOriginal(assetURL(digest)) {
+          next.pendingDeletions.remove(digest)
+        }
+      }
+      if next.pendingDeletions != manifest.pendingDeletions { try save(next) }
+      return next.pendingDeletions.isDisjoint(with: digests)
+    } catch { return false }
+  }
+
+  func exportBackup(to parent: URL) async throws -> URL {
+    guard !exporting else { throw EmojiLibraryRecovery.Failure.backupInProgress }
+    exporting = true
+    defer { exporting = false }
+    return try await EmojiLibraryRecovery.export(directory, to: parent)
+  }
+
+  func resetUnreadableLibrary() throws -> URL {
+    guard needsRecovery else { throw LibraryError.invalidContent }
+    guard !exporting else { throw EmojiLibraryRecovery.Failure.backupInProgress }
+    let backup = try EmojiLibraryRecovery.preserve(directory)
+    generation &+= 1
+    preparation?.cancel()
+    preparation = nil
+    isRefreshing = false
+    pending.removeAll()
+    stamps.removeAll()
+    thumbnails.removeAll()
+    manifest = Manifest()
+    manifestIdentity = nil
+    indexAssets()
+    writable = true
+    return backup
+  }
+
+  private func requireWritableManifest() throws {
+    guard !exporting else { throw EmojiLibraryRecovery.Failure.backupInProgress }
+    guard writable else { throw LibraryError.unreadableManifest }
+    let current = EmojiAssetFile.Identity.read(manifestURL)
+    guard current == manifestIdentity, current != nil || EmojiLibraryRecovery.missing(manifestURL)
+    else {
+      writable = false
+      throw LibraryError.unreadableManifest
+    }
   }
 
   private func save(_ next: Manifest) throws {
-    guard writable else { throw LibraryError.unreadableManifest }
+    try requireWritableManifest()
+    let data = try JSONEncoder().encode(next)
+    guard data.count <= 4 * 1024 * 1024 else { throw LibraryError.quotaExceeded }
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-    try JSONEncoder().encode(next)
-      .write(
-        to: directory.appendingPathComponent("library.json"), options: .atomic
-      )
+    try data.write(to: manifestURL, options: .atomic)
+    manifestIdentity = EmojiAssetFile.Identity.read(manifestURL)
     manifest = next
   }
 
   private func assetURL(_ digest: String) -> URL {
-    directory.appendingPathComponent(digest + ".asset")
+    directory.appendingPathComponent(digest + ".asset", isDirectory: false)
   }
 }

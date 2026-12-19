@@ -71,7 +71,7 @@ struct EmojiMatchCell: View {
         if item.selection.asset != nil {
           Divider()
           Button(String(localized: "Delete from Custom"), role: .destructive) {
-            if !usageStore.deleteImported(item.selection) { NSSound.beep() }
+            usageStore.deleteImported(item.selection)
           }
         }
       }

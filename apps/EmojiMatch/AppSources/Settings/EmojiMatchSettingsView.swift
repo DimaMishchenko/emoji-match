@@ -114,6 +114,10 @@ struct EmojiMatchSettingsView: View {
         .pickerStyle(.segmented)
       }
       Section("History") {
+        if library.needsHistoryRecovery {
+          Text("Recent history couldn’t be read. Clear it to start saving recents again.")
+            .font(.callout).foregroundStyle(Color.ds.textSecondary)
+        }
         LabeledContent("Clear Recent") {
           Button("Clear…") { confirmsClearHistory = true }
         }

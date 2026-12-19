@@ -9,6 +9,7 @@ struct StickerLibrarySettingsView: View {
   @State private var selectedIDs: Set<String> = []
   @State private var isImporting = false
   @State private var confirmsDeletion = false
+  @State private var confirmsReset = false
   @State private var pendingDeletion: [EmojiSelection] = []
   @State private var pendingRename: EmojiSelection?
   @State private var renameText = ""
@@ -61,6 +62,7 @@ struct StickerLibrarySettingsView: View {
       .padding(.horizontal, CGFloat.ds.spacing.lg)
       .padding(.top, CGFloat.ds.spacing.lg)
       .padding(.bottom, CGFloat.ds.spacing.sm)
+      recovery
       if model.isRefreshing {
         ProgressView("Checking saved items…")
           .controlSize(.small)
@@ -101,6 +103,17 @@ struct StickerLibrarySettingsView: View {
       }
     }
     .confirmationDialog(
+      "Reset both collections?", isPresented: $confirmsReset,
+      titleVisibility: .visible
+    ) {
+      Button("Reset Library", role: .destructive) { model.resetUnreadableLibrary() }
+      Button("Cancel", role: .cancel) {}
+    } message: {
+      Text(
+        "Your previous library and original files will be moved together to a recovery folder. Stickers, Genmoji, favorites, and tone preferences will start empty. Recent Unicode emoji will stay."
+      )
+    }
+    .confirmationDialog(
       "Delete saved items?", isPresented: $confirmsDeletion, titleVisibility: .visible
     ) {
       Button(pendingDeletion.count == 1 ? "Delete Item" : "Delete Items", role: .destructive) {
@@ -137,6 +150,51 @@ struct StickerLibrarySettingsView: View {
       Button("OK") { model.errorMessage = nil }
     } message: {
       Text(model.errorMessage ?? "")
+    }
+  }
+
+  @ViewBuilder private var recovery: some View {
+    if model.needsRecovery || model.hasPendingCleanup || model.backup != nil {
+      VStack(alignment: .leading, spacing: .ds.spacing.sm) {
+        if model.needsRecovery {
+          Label(
+            "Saved library data is damaged or has changed on disk. Editing is paused.",
+            systemImage: "exclamationmark.triangle")
+          HStack {
+            Button("Export Backup…", action: selectBackupDirectory)
+            Button("Reset Library…", role: .destructive) { confirmsReset = true }
+            if model.exporting { ProgressView().controlSize(.small) }
+          }
+          .disabled(model.exporting)
+        } else if model.hasPendingCleanup {
+          HStack {
+            Text("Some deleted items still have files on this Mac.")
+            Button("Retry Cleanup") { model.retryCleanup() }
+          }
+        }
+        if let backup = model.backup {
+          Button("Show Backup in Finder") {
+            NSWorkspace.shared.activateFileViewerSelecting([backup])
+          }
+          .help(backup.path)
+        }
+      }
+      .font(.callout)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .padding(.horizontal, .ds.spacing.lg)
+      .padding(.vertical, .ds.spacing.sm)
+    }
+  }
+
+  private func selectBackupDirectory() {
+    let chooser = NSOpenPanel()
+    chooser.canChooseDirectories = true
+    chooser.canChooseFiles = false
+    chooser.canCreateDirectories = true
+    chooser.prompt = "Export Backup"
+    chooser.begin { response in
+      guard response == .OK, let url = chooser.url else { return }
+      Task { await model.exportBackup(to: url) }
     }
   }
 

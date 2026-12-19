@@ -37,7 +37,12 @@ final class EmojiUsageStore {
   }
   var revision: UInt { historyRevision &+ library.revision }
   private let library: EmojiLibraryStorage
-  private let historyWritable: Bool
+  private var historyWritable: Bool
+  var libraryWarning: String?
+  var needsHistoryRecovery: Bool { !historyWritable }
+  var needsLibraryRecovery: Bool { library.needsRecovery }
+  var hasPendingCleanup: Bool { library.hasPendingCleanup }
+  var exporting: Bool { library.exporting }
 
   init(
     defaults: UserDefaults = .standard,
@@ -59,9 +64,10 @@ final class EmojiUsageStore {
     self.historyLimit = max(0, historyLimit)
     self.now = now
     let loaded = Self.loadRecords(from: defaults, storageKey: storageKey)
-    self.records = loaded ?? []
+    self.records = Self.canonicalize(
+      loaded ?? [], historyLimit: self.historyLimit, maximumDate: now())
     self.historyWritable = loaded != nil
-    normalizeAndPersist()
+    if let loaded, loaded != records { persist(records) }
   }
 
   var favorites: [EmojiSelection] {
@@ -97,7 +103,21 @@ final class EmojiUsageStore {
 
   func clearHistory() {
     records.removeAll()
-    normalizeAndPersist()
+    defaults.removeObject(forKey: storageKey)
+    historyWritable = true
+  }
+
+  func retryCleanup() -> Bool { library.retryCleanup() }
+
+  func exportBackup(to parent: URL) async throws -> URL {
+    try await library.exportBackup(to: parent)
+  }
+
+  func resetUnreadableLibrary() throws -> URL {
+    let backup = try library.resetUnreadableLibrary()
+    records.removeAll { $0.selection.asset != nil }
+    persist(records)
+    return backup
   }
 
   func explicitPreferredSelection(for base: EmojiSelection) -> EmojiSelection? {
@@ -164,9 +184,24 @@ final class EmojiUsageStore {
 
   @discardableResult
   func deleteImported(_ selection: EmojiSelection) -> Bool {
-    guard library.deleteImported(selection) else { return false }
-    removeRecent(selection)
-    return true
+    let result = deleteImported([selection])
+    if result.cleanupPending {
+      libraryWarning =
+        "This item was removed, but a file still needs cleanup. Open Stickers in Settings and choose Retry Cleanup."
+    } else if !result.succeeded {
+      libraryWarning =
+        "The item couldn’t be deleted. Check Stickers in Settings for recovery options."
+    }
+    return result.succeeded
+  }
+
+  func deleteImported(_ selections: [EmojiSelection]) -> EmojiLibraryStorage.Deletion {
+    let result = library.deleteImported(selections)
+    if !result.removedIDs.isEmpty {
+      records.removeAll { result.removedIDs.contains($0.selection.id) }
+      persist(records)
+    }
+    return result
   }
 
   func isAvailable(_ selection: EmojiSelection) -> Bool {
@@ -227,20 +262,22 @@ final class EmojiUsageStore {
 }
 
 private extension EmojiUsageStore {
-  static func loadRecords(from defaults: UserDefaults, storageKey: String) -> [Record]? {
-    guard let data = defaults.data(forKey: storageKey) else {
-      return []
-    }
+  struct DecodedRecord: Decodable {
+    let record: Record?
 
+    init(from decoder: Decoder) throws {
+      record = try? Record(from: decoder)
+    }
+  }
+
+  static func loadRecords(from defaults: UserDefaults, storageKey: String) -> [Record]? {
+    guard let value = defaults.object(forKey: storageKey) else { return [] }
+    guard let data = value as? Data, data.count <= 4 * 1024 * 1024 else { return nil }
     let decoder = JSONDecoder()
     decoder.dateDecodingStrategy = .secondsSince1970
-    guard let elements = try? JSONSerialization.jsonObject(with: data) as? [Any] else { return nil }
-    return elements.compactMap { element in
-      guard JSONSerialization.isValidJSONObject(element),
-        let bytes = try? JSONSerialization.data(withJSONObject: element)
-      else { return nil }
-      return try? decoder.decode(Record.self, from: bytes)
-    }
+    guard let elements = try? decoder.decode([DecodedRecord].self, from: data) else { return nil }
+    let records = elements.compactMap(\.record)
+    return records.isEmpty && !elements.isEmpty ? nil : records
   }
 
   func normalizeAndPersist() {

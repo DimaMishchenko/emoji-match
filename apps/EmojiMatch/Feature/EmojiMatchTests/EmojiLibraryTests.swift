@@ -442,6 +442,140 @@ import Testing
     #expect(store.data(for: item) == nil)
   }
 
+  @Test func lastCopyCleanupFailureSurvivesRestartAndRetrySkipsForeignContents() throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let bytes = try imageBytes()
+    let item = try store.importImage(data: bytes, typeIdentifier: "public.png", description: "Tile")
+    store.record(item)
+    store.toggleFavorite(item)
+    let asset = context.directory.appending(path: EmojiAssetFile.digest(bytes) + ".asset")
+    try FileManager.default.removeItem(at: asset)
+    try FileManager.default.createDirectory(at: asset, withIntermediateDirectories: false)
+    let unrelated = asset.appending(path: "notes")
+    try Data("keep".utf8).write(to: unrelated)
+    #expect(!store.deleteImported(item))
+    #expect(store.libraryWarning != nil)
+    #expect(store.hasPendingCleanup)
+    #expect(store.importedSelections.isEmpty)
+    #expect(store.favorites.isEmpty)
+    #expect(store.suggestions().isEmpty)
+    let restored = context.store()
+    #expect(restored.hasPendingCleanup)
+    #expect(!restored.retryCleanup())
+    #expect(try Data(contentsOf: unrelated) == Data("keep".utf8))
+    try FileManager.default.removeItem(at: asset)
+    try bytes.write(to: asset)
+    #expect(restored.retryCleanup())
+    #expect(!FileManager.default.fileExists(atPath: asset.path))
+    #expect(!context.store().hasPendingCleanup)
+  }
+
+  @Test func reimportWithdrawsPendingCleanupBeforeItCanDeleteRepairedData() throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let bytes = try imageBytes()
+    let item = try store.importImage(data: bytes, typeIdentifier: "public.png", description: "Tile")
+    let asset = context.directory.appending(path: EmojiAssetFile.digest(bytes) + ".asset")
+    try FileManager.default.removeItem(at: asset)
+    try FileManager.default.createDirectory(at: asset, withIntermediateDirectories: false)
+    #expect(!store.deleteImported(item))
+    try FileManager.default.removeItem(at: asset)
+    let repaired = try store.importImage(
+      data: bytes, typeIdentifier: "public.png", description: "Tile")
+    #expect(repaired == item)
+    #expect(!store.hasPendingCleanup)
+    #expect(store.retryCleanup())
+    #expect(context.store().data(for: item) == bytes)
+  }
+
+  @Test func sharedOriginalIsRemovedOnlyAfterBothKindsAreDeleted() throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let glyph = NSAdaptiveImageGlyph(
+      imageContent: try Data(
+        contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+          .appendingPathComponent("Fixtures/InsertionOriginalAdaptiveGlyph.heic")))
+    let store = context.store()
+    let genmoji = try store.importAdaptiveGlyph(glyph, asGenmoji: true)
+    let image = try store.importImage(
+      data: glyph.imageContent, typeIdentifier: NSAdaptiveImageGlyph.contentType.identifier,
+      description: "Image")
+    #expect(store.deleteImported(genmoji))
+    #expect(store.data(for: image) == glyph.imageContent)
+    #expect(store.deleteImported(image))
+    #expect(!store.hasPendingCleanup)
+    #expect(
+      try FileManager.default.contentsOfDirectory(atPath: context.directory.path) == [
+        "library.json"
+      ])
+  }
+
+  @Test func exportAndResetPreserveDamagedManifestAndOriginalsWithoutTouchingUnicodeHistory()
+    async throws
+  {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let bytes = try imageBytes()
+    let item = try store.importImage(data: bytes, typeIdentifier: "public.png", description: "Tile")
+    let plain = EmojiSelection(id: "face", value: "😀")
+    store.record(plain)
+    store.record(item)
+    #expect(throws: (any Error).self) { try store.resetUnreadableLibrary() }
+    let damaged = Data("damaged".utf8)
+    let file = context.directory.appending(path: "library.json")
+    try damaged.write(to: file)
+    #expect(!store.toggleFavorite(item))
+    #expect(store.needsLibraryRecovery)
+    let readOnly = context.store()
+    #expect(readOnly.needsLibraryRecovery)
+    await #expect(throws: (any Error).self) {
+      try await readOnly.exportBackup(to: context.directory)
+    }
+    let export = try await readOnly.exportBackup(to: context.directory.deletingLastPathComponent())
+    defer { try? FileManager.default.removeItem(at: export) }
+    let preserved = try readOnly.resetUnreadableLibrary()
+    defer { try? FileManager.default.removeItem(at: preserved) }
+    for backup in [export, preserved] {
+      #expect(try Data(contentsOf: backup.appending(path: "library.json")) == damaged)
+      #expect(
+        try Data(contentsOf: backup.appending(path: EmojiAssetFile.digest(bytes) + ".asset"))
+          == bytes)
+    }
+    #expect(!readOnly.needsLibraryRecovery)
+    #expect(readOnly.importedSelections.isEmpty)
+    _ = try readOnly.importImage(
+      data: bytes, typeIdentifier: "public.png", description: "Recovered")
+    #expect(context.store().suggestions().map(\.selection) == [plain])
+    #expect(context.store().importedSelections.map(\.value) == ["Recovered"])
+  }
+
+  @Test func explicitClearReenablesWritingWithoutLosingFavoritesOrSavedItems() throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let initial = context.store()
+    let item = try initial.importImage(
+      data: imageBytes(), typeIdentifier: "public.png", description: "Saved")
+    initial.toggleFavorite(item)
+    for value: Any in [Data("broken".utf8), "unexpected type", Data("[{}]".utf8)] {
+      context.defaults.set(value, forKey: "usage")
+      let store = context.store()
+      #expect(store.needsHistoryRecovery)
+      #expect(context.defaults.object(forKey: "usage") != nil)
+      store.clearHistory()
+      #expect(context.defaults.object(forKey: "usage") == nil)
+      #expect(!store.needsHistoryRecovery)
+      store.record(item)
+      let restored = context.store()
+      #expect(restored.suggestions().map(\.selection) == [item])
+      #expect(restored.favorites == [item])
+      #expect(restored.importedSelections == [item])
+    }
+  }
+
   @Test func unreadableManifestIsNeverOverwritten() throws {
     let context = try LibraryContext()
     defer { context.cleanUp() }

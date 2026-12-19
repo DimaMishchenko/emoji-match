@@ -96,7 +96,10 @@ Choose flows from the changed IDs and their dependencies, for example:
   original modification date restored, atomic replacement, removal, repair and a symlink. A missing
   or damaged item must leave picker results and remain manageable in Settings. Copy and paste must
   verify the bytes independently of cached previews. Confirm large animation previews are still
-  while their delivered file retains the original frames.
+  while their delivered file retains the original frames. In disposable fixtures only, simulate an
+  unreadable manifest and an unremovable last copy. Verify backup contents, confirmed reset,
+  Finder reveal and Retry Cleanup after restart. Confirm unrelated files and reimports survive.
+  With corrupt history, Clear History must resume recording and preserve favorites and both galleries.
 - Genmoji changes: GEN-01–02 plus affected library/delivery flows. Move/resize Settings before
   clicking Create Genmoji to check its fresh, horizontally centered button anchor; observe capture,
   cancellation and visibility.
