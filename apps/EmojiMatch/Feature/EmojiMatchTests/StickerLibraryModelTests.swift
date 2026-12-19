@@ -15,7 +15,7 @@ import Testing
     #expect(model.query == String(repeating: "👩🏿‍💻", count: 256))
   }
 
-  @Test func liveClipboardDecoderReportsMalformedItemsAlongsideSuccesses() throws {
+  @Test func liveClipboardDecoderReportsMalformedItemsAlongsideSuccesses() async throws {
     let context = try StickerContext()
     defer { context.cleanUp() }
     let board = NSPasteboard.withUniqueName()
@@ -28,13 +28,13 @@ import Testing
     let model = StickerLibraryModel(
       store: context.store(), copy: { _ in false },
       readClipboard: { try RichContentImport.readReport(from: board) })
-    model.importClipboard()
+    await model.importClipboard()
     #expect(model.items.count == 1)
     #expect(model.errorMessage?.contains("1 failed") == true)
     #expect(model.errorMessage?.contains("Clipboard item 2") == true)
   }
 
-  @Test func clipboardDecodingFailuresRemainActionableWithoutSuccessfulItems() throws {
+  @Test func clipboardDecodingFailuresRemainActionableWithoutSuccessfulItems() async throws {
     let context = try StickerContext()
     defer { context.cleanUp() }
     let model = StickerLibraryModel(
@@ -42,7 +42,7 @@ import Testing
       readClipboard: {
         .init(contents: [], failures: ["Clipboard item 1: Invalid image data."])
       })
-    model.importClipboard()
+    await model.importClipboard()
     #expect(model.items.isEmpty)
     #expect(
       model.errorMessage?.contains("Imported 0 items; 0 already in the library; 1 failed.") == true)
@@ -50,7 +50,9 @@ import Testing
     #expect(model.errorMessage?.contains("retry the failed items") == true)
   }
 
-  @Test func clipboardImportsPersistSearchAndDeduplicateWithoutRecordingUsageOrCopying() throws {
+  @Test func clipboardImportsPersistSearchAndDeduplicateWithoutRecordingUsageOrCopying()
+    async throws
+  {
     let context = try StickerContext()
     defer { context.cleanUp() }
     let png = try pngBytes()
@@ -73,14 +75,14 @@ import Testing
             .adaptiveGlyph(glyph)
           ], failures: [])
       })
-    model.importClipboard()
+    await model.importClipboard()
     #expect(reads == 1)
     #expect(copies == 0)
     #expect(model.items.count == 3)
     #expect(store.suggestions().isEmpty)
     #expect(model.errorMessage == nil)
     let imported = model.items
-    model.importClipboard()
+    await model.importClipboard()
     #expect(reads == 2)
     #expect(copies == 0)
     #expect(model.items == imported)
@@ -124,7 +126,7 @@ import Testing
     #expect(context.store().isGenmoji(marked))
   }
 
-  @Test func genmojiClipboardImportRejectsImagesAndPreservesKnownProvenance() throws {
+  @Test func genmojiClipboardImportRejectsImagesAndPreservesKnownProvenance() async throws {
     let context = try StickerContext()
     defer { context.cleanUp() }
     let store = context.store()
@@ -139,7 +141,7 @@ import Testing
             .adaptiveGlyph(glyph)
           ], failures: [])
       })
-    genmoji.importClipboard()
+    await genmoji.importClipboard()
     let item = try #require(genmoji.items.first)
     #expect(genmoji.items.count == 1)
     #expect(store.isGenmoji(item))
@@ -148,7 +150,7 @@ import Testing
     let stickers = StickerLibraryModel(
       store: store, copy: { _ in false },
       readClipboard: { .init(contents: [.adaptiveGlyph(glyph)], failures: []) })
-    stickers.importClipboard()
+    await stickers.importClipboard()
     #expect(stickers.items.isEmpty)
     #expect(stickers.errorMessage == nil)
     #expect(store.isGenmoji(item))
@@ -158,7 +160,7 @@ import Testing
     #expect(store.favorites.isEmpty)
   }
 
-  @Test func genmojiImageOnlyClipboardAndFileImportsGiveActionableGuidance() throws {
+  @Test func genmojiImageOnlyClipboardAndFileImportsGiveActionableGuidance() async throws {
     let context = try StickerContext()
     defer { context.cleanUp() }
     let png = try pngBytes()
@@ -169,15 +171,15 @@ import Testing
           contents: [.image(data: png, typeIdentifier: "public.png", description: "Image")],
           failures: [])
       })
-    model.importClipboard()
+    await model.importClipboard()
     #expect(model.items.isEmpty)
     #expect(model.errorMessage?.contains("copy an original Genmoji") == true)
-    model.importFiles([context.root.appendingPathComponent("Image.png")])
+    await model.importFiles([context.root.appendingPathComponent("Image.png")])
     #expect(model.errorMessage?.contains("Import images in Stickers") == true)
     #expect(model.items.isEmpty)
   }
 
-  @Test func filesUseActualFormatAndExtensionlessNamesAndReportPartialFailures() throws {
+  @Test func filesUseActualFormatAndExtensionlessNamesAndReportPartialFailures() async throws {
     let context = try StickerContext()
     defer { context.cleanUp() }
     let png = try pngBytes()
@@ -191,7 +193,7 @@ import Testing
     let store = context.store()
     let model = StickerLibraryModel(
       store: store, copy: { _ in false }, readClipboard: { .init(contents: [], failures: []) })
-    model.importFiles([disguised, invalid, animated, disguised])
+    await model.importFiles([disguised, invalid, animated, disguised])
     #expect(model.items.map(\.value) == ["Photo", "Animation"])
     #expect(model.items.map { $0.asset?.typeIdentifier } == ["public.png", "com.compuserve.gif"])
     #expect(store.data(for: model.items[0]) == png)
@@ -202,7 +204,7 @@ import Testing
     #expect(model.errorMessage?.contains("Broken.png") == true)
     #expect(store.suggestions().isEmpty)
     let imported = model.items
-    model.importFiles([disguised])
+    await model.importFiles([disguised])
     #expect(model.errorMessage == nil)
     #expect(model.items == imported)
     #expect(context.store().importedSelections == imported)
@@ -295,7 +297,7 @@ import Testing
     #expect(store.data(for: item) == bytes)
   }
 
-  @Test func clipboardBatchKeepsSuccessesWhenQuotaOrValidationFails() throws {
+  @Test func clipboardBatchKeepsSuccessesWhenQuotaOrValidationFails() async throws {
     let context = try StickerContext()
     defer { context.cleanUp() }
     let png = try pngBytes()
@@ -310,7 +312,7 @@ import Testing
             .image(data: gif, typeIdentifier: "com.compuserve.gif", description: "Over quota")
           ], failures: [])
       })
-    model.importClipboard()
+    await model.importClipboard()
     #expect(model.items.map(\.value) == ["Good"])
     #expect(model.errorMessage?.contains("2 failed") == true)
     #expect(model.errorMessage?.contains("Item 2:") == true)
@@ -319,7 +321,7 @@ import Testing
     #expect(context.store().importedSelections == model.items)
   }
 
-  @Test func filesRejectDirectoriesMissingAndOversizedFiles() throws {
+  @Test func filesRejectDirectoriesMissingAndOversizedFiles() async throws {
     let context = try StickerContext()
     defer { context.cleanUp() }
     let oversized = context.root.appendingPathComponent("Oversized.png")
@@ -330,25 +332,27 @@ import Testing
     let model = StickerLibraryModel(
       store: context.store(), copy: { _ in false },
       readClipboard: { .init(contents: [], failures: []) })
-    model.importFiles([context.root, context.root.appendingPathComponent("Missing.png"), oversized])
+    await model.importFiles([
+      context.root, context.root.appendingPathComponent("Missing.png"), oversized
+    ])
     #expect(model.items.isEmpty)
     #expect(model.errorMessage?.contains("3 failed") == true)
     #expect(model.errorMessage?.contains("Missing.png") == true)
     #expect(model.errorMessage?.contains("100 MB") == true)
   }
 
-  @Test func clipboardReadErrorsAndEmptyResultsAreActionable() throws {
+  @Test func clipboardReadErrorsAndEmptyResultsAreActionable() async throws {
     let context = try StickerContext()
     defer { context.cleanUp() }
     let model = StickerLibraryModel(
       store: context.store(), copy: { _ in false },
       readClipboard: { throw RichContentImport.ImportError.unsupportedContent })
-    model.importClipboard()
+    await model.importClipboard()
     #expect(model.errorMessage?.contains("Copy a supported image or Genmoji") == true)
     let empty = StickerLibraryModel(
       store: context.store(), copy: { _ in false },
       readClipboard: { .init(contents: [], failures: []) })
-    empty.importClipboard()
+    await empty.importClipboard()
     #expect(empty.errorMessage != nil)
     #expect(empty.items.isEmpty)
   }

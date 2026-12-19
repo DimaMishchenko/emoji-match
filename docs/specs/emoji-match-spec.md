@@ -610,7 +610,11 @@ Expose the backup in Finder. Retain Unicode history and remove references to the
 Paste / Import is explicit and reads only the current clipboard. RTFD/RTF imports extract adaptive
 glyphs and supported image attachments without surrounding text; direct PNG, JPEG, GIF, TIFF, HEIC,
 WebP and BMP are validated with ImageIO. Richer animated representations take priority over TIFF.
-Duplicate bytes are reused. Valid reimport repairs a missing or damaged asset. Unavailable custom
+Settings reads file imports sequentially, preparing thumbnails, hashes and original copies outside
+the main actor. It retains only the prepared previews and metadata between files and publishes the
+successful entries in one manifest write, preserving input order and reporting individual failures.
+The initial clipboard capture remains on the main actor. A repeated validated file reuses its
+preview. Duplicate bytes are reused. Valid reimport repairs a missing or damaged asset. Unavailable custom
 items remain visible for explicit deletion, and invalid bytes cannot be delivered. Deleting an
 imported item removes its local references and unreferenced bytes, never Apple's system original.
 Save batch deletions and their pending last-copy digests in one manifest write before attempting

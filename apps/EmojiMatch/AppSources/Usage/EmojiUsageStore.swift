@@ -43,6 +43,7 @@ final class EmojiUsageStore {
   var needsLibraryRecovery: Bool { library.needsRecovery }
   var hasPendingCleanup: Bool { library.hasPendingCleanup }
   var exporting: Bool { library.exporting }
+  var importing: Bool { library.importing }
 
   init(
     defaults: UserDefaults = .standard,
@@ -133,6 +134,14 @@ final class EmojiUsageStore {
 
   func isGenmoji(_ selection: EmojiSelection) -> Bool {
     library.isGenmoji(selection)
+  }
+
+  func importBatch(
+    _ inputs: [EmojiLibraryImport.Input], asGenmoji: Bool
+  ) async throws
+    -> EmojiLibraryImport.Report
+  {
+    try await library.importBatch(inputs, asGenmoji: asGenmoji)
   }
 
   func importAdaptiveGlyph(

@@ -47,13 +47,18 @@ struct StickerLibrarySettingsView: View {
         .layoutPriority(1)
         if model.collection == .stickers {
           Button("Add Images") { isImporting = true }
+            .disabled(model.importing || model.needsRecovery)
             .fixedSize()
         } else if let onCreateGenmoji {
           ScreenAnchoredButton(title: "Create Genmoji", action: onCreateGenmoji)
+            .disabled(model.importing || model.needsRecovery)
         }
-        Button(action: model.importClipboard) {
+        Button {
+          Task { await model.importClipboard() }
+        } label: {
           Label("Import from Clipboard", systemImage: "document.on.clipboard")
         }
+        .disabled(model.importing || model.needsRecovery)
         .labelStyle(.iconOnly)
         .help("Import from Clipboard")
         .accessibilityLabel("Import from Clipboard")
@@ -63,8 +68,8 @@ struct StickerLibrarySettingsView: View {
       .padding(.top, CGFloat.ds.spacing.lg)
       .padding(.bottom, CGFloat.ds.spacing.sm)
       recovery
-      if model.isRefreshing {
-        ProgressView("Checking saved items…")
+      if model.isRefreshing || model.importing {
+        ProgressView(model.importing ? "Importing…" : "Checking saved items…")
           .controlSize(.small)
           .padding(.bottom, .ds.spacing.sm)
       }
@@ -83,7 +88,7 @@ struct StickerLibrarySettingsView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
       } else {
-        gallery
+        gallery.disabled(model.importing)
       }
     }
     .onAppear { model.refresh() }
@@ -98,7 +103,7 @@ struct StickerLibrarySettingsView: View {
       isPresented: $isImporting, allowedContentTypes: [.image], allowsMultipleSelection: true
     ) { result in
       switch result {
-      case .success(let urls): model.importFiles(urls)
+      case .success(let urls): Task { await model.importFiles(urls) }
       case .failure(let error): model.errorMessage = error.localizedDescription
       }
     }

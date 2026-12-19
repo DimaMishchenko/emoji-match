@@ -93,7 +93,10 @@ Choose flows from the changed IDs and their dependencies, for example:
 - Library changes: affected LIB IDs, then FIND-01–02 and SEND-02–03 for saved content; include
   restart when persistence changes, and confirm source files remain intact. Check a full 256-item
   library with a cold start and repeated openings. Compare a same-size in-place change with the
-  original modification date restored, atomic replacement, removal, repair and a symlink. A missing
+  original modification date restored, atomic replacement, removal, repair and a symlink.
+  Import 256 distinct images together, then repeat the same batch. Confirm Settings stays responsive,
+  one batch becomes visible at a time and the repeat creates no extra items. Mix in an unreadable
+  file to check the error report and verify that the other images survive a restart. A missing
   or damaged item must leave picker results and remain manageable in Settings. Copy and paste must
   verify the bytes independently of cached previews. Confirm large animation previews are still
   while their delivered file retains the original frames. In disposable fixtures only, simulate an

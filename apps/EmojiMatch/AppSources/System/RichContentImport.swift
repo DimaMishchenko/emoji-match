@@ -139,7 +139,7 @@ enum RichContentImport {
     }
   }
 
-  static func isSupportedImageType(_ identifier: String) -> Bool {
+  nonisolated static func isSupportedImageType(_ identifier: String) -> Bool {
     guard let type = UTType(identifier) else { return false }
     return [.png, .jpeg, .gif, .tiff, .heic, .webP, .bmp].contains { type.conforms(to: $0) }
   }

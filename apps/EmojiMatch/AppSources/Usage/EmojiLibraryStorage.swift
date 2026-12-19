@@ -5,14 +5,21 @@ import Observation
 @MainActor
 @Observable
 final class EmojiLibraryStorage {
-  enum LibraryError: Error, LocalizedError, Equatable {
+  nonisolated enum LibraryError: Error, LocalizedError, Equatable {
     case invalidContent
+    case fileTooLarge
+    case imageInGenmoji
+    case importInProgress
     case invalidName
     case quotaExceeded
     case unreadableManifest
 
     var errorDescription: String? {
       switch self {
+      case .fileTooLarge: "Choose an image no larger than 100 MB."
+      case .imageInGenmoji:
+        "This is an image. Add it in Stickers, or copy an original Genmoji and import again."
+      case .importInProgress: "Wait for the current import to finish."
       case .invalidContent: "This item does not contain a supported image and description."
       case .invalidName: "Enter a short, single-line name."
       case .quotaExceeded:
@@ -23,7 +30,7 @@ final class EmojiLibraryStorage {
     }
   }
 
-  private struct Asset: Codable {
+  nonisolated struct Asset: Codable, Sendable {
     let selection: EmojiSelection
     let digest: String
     let byteCount: Int
@@ -90,6 +97,7 @@ final class EmojiLibraryStorage {
   }
   private var writable = true
   private(set) var exporting = false
+  private(set) var importing = false
   @ObservationIgnored private var manifestIdentity: EmojiAssetFile.Identity?
   var needsRecovery: Bool { !writable }
   var hasPendingCleanup: Bool { !manifest.pendingDeletions.isEmpty }
@@ -98,7 +106,24 @@ final class EmojiLibraryStorage {
   }
   private let preparesInBackground: Bool
   private(set) var isRefreshing = false
-  private var thumbnails: [String: NSImage] = [:]
+  /// ImageIO has already decoded the bounded thumbnail off the main actor.
+  /// Create the AppKit wrapper only when a visible cell needs it.
+  private final class Thumbnail {
+    private var prepared: EmojiAssetFile.Preview?
+    private var rendered: NSImage?
+
+    init(_ preview: EmojiAssetFile.Preview) { prepared = preview }
+
+    var image: NSImage? {
+      if let prepared {
+        rendered = prepared.image()
+        self.prepared = nil
+      }
+      return rendered
+    }
+  }
+
+  private var thumbnails: [String: Thumbnail] = [:]
   @ObservationIgnored private var files: [String: EmojiAssetFile] = [:]
   @ObservationIgnored private var titles: [String: String] = [:]
   @ObservationIgnored private var stamps: [String: EmojiAssetFile.Identity] = [:]
@@ -168,57 +193,70 @@ final class EmojiLibraryStorage {
     typeIdentifier: String, description: String, asGenmoji: Bool = false
   ) throws -> EmojiSelection {
     try requireWritableManifest()
-    guard !data.isEmpty, data.count <= byteLimit,
-      !description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-      !description.contains("\u{FFFC}"),
-      let preview = EmojiAssetFile.Preview(data, type: typeIdentifier, kind: kind)
-    else { throw LibraryError.invalidContent }
-    let hash = EmojiAssetFile.digest(data)
-    if let existing = manifest.assets.first(where: {
-      $0.digest == hash && $0.selection.asset?.kind == kind
-    }) {
-      if self.data(for: existing.selection) == nil {
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        try data.write(to: assetURL(hash), options: .atomic)
-      }
-      if asGenmoji, kind == .adaptiveGlyph, !manifest.genmojiIDs.contains(existing.selection.id) {
-        var next = manifest
-        next.genmojiIDs.insert(existing.selection.id)
-        try save(next)
-      }
-      updatePreview(for: existing.selection, preview: preview)
-      return existing.selection
-    }
-    guard manifest.assets.count < countLimit,
-      manifest.assets.reduce(0, { $0 + max(0, min(byteLimit - $0, $1.byteCount)) })
-        <= byteLimit - data.count
-    else { throw LibraryError.quotaExceeded }
-    let selection = EmojiSelection(
-      id: "\(kind.rawValue):\(hash)", value: description,
-      asset: EmojiAssetReference(
-        kind: kind, identifier: identifier ?? hash, typeIdentifier: typeIdentifier
-      )
-    )
-    let url = assetURL(hash)
-    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-    let existed = FileManager.default.fileExists(atPath: url.path)
-    try data.write(to: url, options: .atomic)
-    var next = manifest
-    next.pendingDeletions.remove(hash)
-    next.assets.append(Asset(selection: selection, digest: hash, byteCount: data.count))
-    if asGenmoji, kind == .adaptiveGlyph { next.genmojiIDs.insert(selection.id) }
+    var batch = makeBatch()
+    let selection = try batch.add(
+      .bytes(data, kind: kind, identifier: identifier, type: typeIdentifier, title: description),
+      asGenmoji: asGenmoji)
+    try commit(batch, asGenmoji: asGenmoji)
+    return selection
+  }
+
+  func importBatch(
+    _ inputs: [EmojiLibraryImport.Input], asGenmoji: Bool
+  ) async throws
+    -> EmojiLibraryImport.Report
+  {
+    try requireWritableManifest()
+    importing = true
+    let batch = await makeBatch().preparing(inputs, asGenmoji: asGenmoji)
+    importing = false
+    try commit(batch, asGenmoji: asGenmoji)
+    return batch.report
+  }
+
+  private func makeBatch() -> EmojiLibraryImport {
+    EmojiLibraryImport(
+      directory: directory, assets: manifest.assets, countLimit: countLimit, byteLimit: byteLimit,
+      validated: stamps.count == thumbnails.count
+        ? stamps : stamps.filter { thumbnails[$0.key] != nil })
+  }
+
+  private func commit(_ batch: EmojiLibraryImport, asGenmoji: Bool) throws {
     do {
-      try save(next)
+      try Task.checkCancellation()
+      try requireWritableManifest()
+      var next = manifest
+      next.assets.append(contentsOf: batch.additions)
+      next.pendingDeletions.subtract(batch.additions.map(\.digest))
+      if asGenmoji {
+        next.genmojiIDs.formUnion(batch.previews.keys)
+        next.genmojiIDs.formUnion(batch.reused)
+      }
+      if !batch.additions.isEmpty || next.genmojiIDs != manifest.genmojiIDs { try save(next) }
     } catch {
-      if !existed { try? FileManager.default.removeItem(at: url) }
+      // A new manifest written by another process may already reference these files.
+      if writable { batch.rollback() }
       throw error
     }
-    files[selection.id] = EmojiAssetFile(
-      directory: directory, digest: hash, byteCount: data.count,
-      byteLimit: byteLimit, selection: selection)
-    titles[selection.id] = EmojiSearchNormalization.normalize(selection.value)
-    updatePreview(for: selection, preview: preview)
-    return selection
+    titles.merge(batch.titles) { _, latest in latest }
+    var additions: [String: Thumbnail] = [:]
+    for (id, result) in batch.previews {
+      files[id] = result.file
+      guard result.file.identity == result.identity else {
+        stamps[id] = nil
+        thumbnails[id] = nil
+        revision &+= 1
+        continue
+      }
+      if stamps[id] != result.identity || thumbnails[id] == nil {
+        stamps[id] = result.identity
+        additions[id] = Thumbnail(result.preview)
+      }
+    }
+    if !additions.isEmpty {
+      thumbnails.merge(additions) { _, latest in latest }
+      revision &+= 1
+    }
   }
 
   func isAvailable(_ selection: EmojiSelection) -> Bool {
@@ -227,7 +265,7 @@ final class EmojiLibraryStorage {
   }
 
   func image(for selection: EmojiSelection) -> NSImage? {
-    thumbnails[selection.id]
+    thumbnails[selection.id]?.image
   }
 
   func matchingImports(_ term: String) -> [EmojiSelection] {
@@ -305,17 +343,17 @@ final class EmojiLibraryStorage {
     let identity: EmojiAssetFile.Identity
   }
 
-  private nonisolated struct Result: Sendable {
+  private nonisolated struct PreparedPreview: Sendable {
     let job: PreviewJob
     let preview: EmojiAssetFile.Preview?
   }
 
-  @concurrent private static func prepare(_ jobs: [PreviewJob]) async -> [Result] {
+  @concurrent private static func prepare(_ jobs: [PreviewJob]) async -> [PreparedPreview] {
     load(jobs)
   }
 
-  private nonisolated static func load(_ jobs: [PreviewJob]) -> [Result] {
-    var results: [Result] = []
+  private nonisolated static func load(_ jobs: [PreviewJob]) -> [PreparedPreview] {
+    var results: [PreparedPreview] = []
     results.reserveCapacity(jobs.count)
     for job in jobs {
       if Task.isCancelled { break }
@@ -326,37 +364,30 @@ final class EmojiLibraryStorage {
               $0, type: job.file.reference.typeIdentifier, kind: job.file.reference.kind)
           }
       }
-      results.append(Result(job: job, preview: preview))
+      results.append(PreparedPreview(job: job, preview: preview))
     }
     return results
   }
 
-  private func publish(_ results: [Result]) {
+  private func publish(_ results: [PreparedPreview]) {
     defer {
       pending.removeAll()
       preparation = nil
       isRefreshing = false
     }
-    var additions: [String: NSImage] = [:]
+    var additions: [String: Thumbnail] = [:]
     for result in results {
       let job = result.job
       guard files[job.id]?.reference == job.file.reference,
         job.file.identity == job.identity
       else { continue }
       stamps[job.id] = job.identity
-      additions[job.id] = result.preview?.image()
+      additions[job.id] = result.preview.map(Thumbnail.init)
     }
     if !additions.isEmpty {
       thumbnails.merge(additions) { _, latest in latest }
       revision &+= 1
     }
-  }
-
-  private func updatePreview(for selection: EmojiSelection, preview: EmojiAssetFile.Preview) {
-    guard let current = files[selection.id]?.identity else { return }
-    stamps[selection.id] = current
-    thumbnails[selection.id] = preview.image()
-    revision &+= 1
   }
 
   func data(for selection: EmojiSelection) -> Data? {
@@ -448,6 +479,7 @@ final class EmojiLibraryStorage {
   }
 
   func exportBackup(to parent: URL) async throws -> URL {
+    guard !importing else { throw LibraryError.importInProgress }
     guard !exporting else { throw EmojiLibraryRecovery.Failure.backupInProgress }
     exporting = true
     defer { exporting = false }
@@ -456,6 +488,7 @@ final class EmojiLibraryStorage {
 
   func resetUnreadableLibrary() throws -> URL {
     guard needsRecovery else { throw LibraryError.invalidContent }
+    guard !importing else { throw LibraryError.importInProgress }
     guard !exporting else { throw EmojiLibraryRecovery.Failure.backupInProgress }
     let backup = try EmojiLibraryRecovery.preserve(directory)
     generation &+= 1
@@ -473,6 +506,7 @@ final class EmojiLibraryStorage {
   }
 
   private func requireWritableManifest() throws {
+    guard !importing else { throw LibraryError.importInProgress }
     guard !exporting else { throw EmojiLibraryRecovery.Failure.backupInProgress }
     guard writable else { throw LibraryError.unreadableManifest }
     let current = EmojiAssetFile.Identity.read(manifestURL)

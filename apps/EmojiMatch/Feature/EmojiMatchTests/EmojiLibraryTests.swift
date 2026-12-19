@@ -491,6 +491,57 @@ import Testing
     #expect(context.store().data(for: item) == bytes)
   }
 
+  @Test func batchPublishesSuccessesOnceAndSkipsVerifiedDuplicates() async throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let colors: [NSColor] = [.blue, .green, .red, .yellow, .magenta, .black]
+    let inputs = try colors.enumerated()
+      .map { index, color in
+        EmojiLibraryImport.Input.bytes(
+          try imageBytes(color: color), kind: .image, identifier: nil, type: "public.png",
+          title: "Tile \(index)")
+      }
+    let before = store.revision
+    let report = try await store.importBatch(inputs + inputs, asGenmoji: false)
+    #expect(report.imported == colors.count)
+    #expect(report.duplicates == colors.count)
+    #expect(report.failures.isEmpty)
+    #expect(store.revision - before <= 2)
+    let stable = store.revision
+    let first = try #require(store.importedSelections.first)
+    let original = try #require(store.image(for: first))
+    let again = try await store.importBatch(inputs, asGenmoji: false)
+    #expect(again.duplicates == colors.count)
+    #expect(store.revision == stable)
+    #expect(store.image(for: first) === original)
+    #expect(context.store().availableImports.count == colors.count)
+    let badType = EmojiLibraryImport.Input.bytes(
+      try imageBytes(), kind: .image, identifier: nil, type: "public.jpeg", title: "Wrong")
+    let mismatch = try await store.importBatch([badType], asGenmoji: false)
+    #expect(mismatch.failures.count == 1)
+    #expect(!store.importing)
+  }
+
+  @Test func cancelledBatchCannotPublishAndLeavesStorageWritable() async throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let bytes = try imageBytes()
+    let task = Task {
+      withUnsafeCurrentTask { $0?.cancel() }
+      return try await store.importBatch(
+        [.bytes(bytes, kind: .image, identifier: nil, type: "public.png", title: "Cancelled")],
+        asGenmoji: false)
+    }
+    await #expect(throws: CancellationError.self) { try await task.value }
+    #expect(!store.importing)
+    #expect(store.importedSelections.isEmpty)
+    #expect(!FileManager.default.fileExists(atPath: context.directory.path))
+    _ = try store.importImage(data: bytes, typeIdentifier: "public.png", description: "Retry")
+    #expect(context.store().importedSelections.map(\.value) == ["Retry"])
+  }
+
   @Test func sharedOriginalIsRemovedOnlyAfterBothKindsAreDeleted() throws {
     let context = try LibraryContext()
     defer { context.cleanUp() }

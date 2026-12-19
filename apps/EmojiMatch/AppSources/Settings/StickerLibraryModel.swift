@@ -1,5 +1,4 @@
 import AppKit
-import ImageIO
 import Observation
 
 @Observable
@@ -19,6 +18,7 @@ final class StickerLibraryModel {
   var needsHistoryRecovery: Bool { store.needsHistoryRecovery }
   var hasPendingCleanup: Bool { store.hasPendingCleanup }
   var exporting: Bool { store.exporting }
+  var importing: Bool { store.importing }
   private(set) var backup: URL?
   let collection: Collection
   var errorMessage: String?
@@ -98,7 +98,7 @@ final class StickerLibraryModel {
     }
   }
 
-  func importClipboard() {
+  func importClipboard() async {
     clearError()
     do {
       let report = try readClipboard()
@@ -107,14 +107,15 @@ final class StickerLibraryModel {
         errorMessage = "\(clipboardInstruction), then try importing again."
         return
       }
-      importBatch(contents.map { content in { content } }, decodingFailures: report.failures)
+      await importBatch(
+        contents.map(EmojiLibraryImport.Input.init), decodingFailures: report.failures)
     } catch {
       errorMessage =
         "Could not import from the clipboard. \(clipboardInstruction) and try again. \(error.localizedDescription)"
     }
   }
 
-  func importFiles(_ urls: [URL]) {
+  func importFiles(_ urls: [URL]) async {
     clearError()
     guard !urls.isEmpty else { return }
     guard collection == .stickers else {
@@ -122,7 +123,7 @@ final class StickerLibraryModel {
         "Import images in Stickers. To add a Genmoji, copy it and choose Import from Clipboard."
       return
     }
-    importBatch(urls.map { url in { try Self.readFile(url) } })
+    await importBatch(urls.map(EmojiLibraryImport.Input.file))
   }
 
   @discardableResult
@@ -173,81 +174,20 @@ final class StickerLibraryModel {
   }
 
   private func importBatch(
-    _ readers: [() throws -> ImportedContent], decodingFailures: [String] = []
-  ) {
-    var imported = 0
-    var duplicates = 0
-    var failures = decodingFailures
-    var knownIDs = Set(store.importedSelections.map(\.id))
-    for (index, read) in readers.enumerated() {
-      do {
-        let selection: EmojiSelection
-        switch try read() {
-        case .adaptiveGlyph(let glyph):
-          selection = try store.importAdaptiveGlyph(glyph, asGenmoji: collection == .genmoji)
-        case .image(let data, let typeIdentifier, let description):
-          guard collection == .stickers else {
-            throw NSError(
-              domain: "StickerLibraryImport", code: 3,
-              userInfo: [
-                NSLocalizedDescriptionKey:
-                  "This is an image. Add it in Stickers, or copy an original Genmoji and import again."
-              ])
-          }
-          guard RichContentImport.isValidImage(data, typeIdentifier: typeIdentifier) else {
-            throw RichContentImport.ImportError.invalidContent
-          }
-          selection = try store.importImage(
-            data: data, typeIdentifier: typeIdentifier, description: description)
-        }
-        if knownIDs.insert(selection.id).inserted {
-          imported += 1
-        } else {
-          duplicates += 1
-        }
-      } catch {
-        failures.append("Item \(index + 1): \(error.localizedDescription)")
-      }
-    }
-    if !failures.isEmpty {
-      errorMessage =
-        "Imported \(imported) \(imported == 1 ? "item" : "items"); \(duplicates) already in the library; \(failures.count) failed.\n\n"
-        + failures.joined(separator: "\n")
-        + "\n\(clipboardInstruction), check library space and write access, then retry the failed items."
-    }
-  }
-
-  private static func readFile(_ url: URL) throws -> ImportedContent {
-    let scoped = url.startAccessingSecurityScopedResource()
-    defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+    _ inputs: [EmojiLibraryImport.Input], decodingFailures: [String] = []
+  ) async {
     do {
-      let maximumBytes = 100 * 1024 * 1024
-      let values = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
-      guard url.isFileURL, values.isRegularFile == true else {
-        throw RichContentImport.ImportError.unsupportedContent
+      let report = try await store.importBatch(inputs, asGenmoji: collection == .genmoji)
+      let failures = decodingFailures + report.failures
+      if !failures.isEmpty {
+        let imported = report.imported
+        errorMessage =
+          "Imported \(imported) \(imported == 1 ? "item" : "items"); \(report.duplicates) already in the library; \(failures.count) failed.\n\n"
+          + failures.joined(separator: "\n")
+          + "\n\(clipboardInstruction), check library space and write access, then retry the failed items."
       }
-      guard (values.fileSize ?? 0) <= maximumBytes else {
-        throw NSError(
-          domain: "StickerLibraryImport", code: 2,
-          userInfo: [NSLocalizedDescriptionKey: "Choose an image no larger than 100 MB."])
-      }
-      let handle = try FileHandle(forReadingFrom: url)
-      defer { try? handle.close() }
-      let data = try handle.read(upToCount: maximumBytes + 1) ?? Data()
-      guard data.count <= maximumBytes,
-        let source = CGImageSourceCreateWithData(data as CFData, nil),
-        let type = CGImageSourceGetType(source) as String?,
-        RichContentImport.isValidImage(data, typeIdentifier: type)
-      else { throw RichContentImport.ImportError.invalidContent }
-      return .image(
-        data: data, typeIdentifier: type, description: url.deletingPathExtension().lastPathComponent
-      )
     } catch {
-      throw NSError(
-        domain: "StickerLibraryImport", code: 1,
-        userInfo: [
-          NSLocalizedDescriptionKey: "\(url.lastPathComponent): \(error.localizedDescription)"
-        ])
+      errorMessage = "Couldn’t save the imported items. " + error.localizedDescription
     }
   }
 }
