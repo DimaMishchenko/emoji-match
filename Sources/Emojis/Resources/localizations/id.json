@@ -23,93 +23,105 @@
     "0030-FE0F-20E3" : {
       "name" : "keycap: 0",
       "searchTokens" : [
-        "keycap",
         "0",
+        "keycap",
+        "nol",
         "keycap: 0"
       ]
     },
     "0031-FE0F-20E3" : {
       "name" : "keycap: 1",
       "searchTokens" : [
-        "keycap",
         "1",
+        "keycap",
+        "satu",
         "keycap: 1"
       ]
     },
     "0032-FE0F-20E3" : {
       "name" : "keycap: 2",
       "searchTokens" : [
-        "keycap",
         "2",
+        "dua",
+        "keycap",
         "keycap: 2"
       ]
     },
     "0033-FE0F-20E3" : {
       "name" : "keycap: 3",
       "searchTokens" : [
-        "keycap",
         "3",
+        "keycap",
+        "tiga",
         "keycap: 3"
       ]
     },
     "0034-FE0F-20E3" : {
       "name" : "keycap: 4",
       "searchTokens" : [
-        "keycap",
         "4",
+        "empat",
+        "keycap",
         "keycap: 4"
       ]
     },
     "0035-FE0F-20E3" : {
       "name" : "keycap: 5",
       "searchTokens" : [
-        "keycap",
         "5",
+        "keycap",
+        "lima",
         "keycap: 5"
       ]
     },
     "0036-FE0F-20E3" : {
       "name" : "keycap: 6",
       "searchTokens" : [
-        "keycap",
         "6",
+        "enam",
+        "keycap",
         "keycap: 6"
       ]
     },
     "0037-FE0F-20E3" : {
       "name" : "keycap: 7",
       "searchTokens" : [
-        "keycap",
         "7",
+        "keycap",
+        "tujuh",
         "keycap: 7"
       ]
     },
     "0038-FE0F-20E3" : {
       "name" : "keycap: 8",
       "searchTokens" : [
-        "keycap",
         "8",
+        "delapan",
+        "keycap",
         "keycap: 8"
       ]
     },
     "0039-FE0F-20E3" : {
       "name" : "keycap: 9",
       "searchTokens" : [
-        "keycap",
         "9",
+        "keycap",
+        "sembilan",
         "keycap: 9"
       ]
     },
     "00A9-FE0F" : {
-      "name" : "copyright",
+      "name" : "hak cipta",
       "searchTokens" : [
-        "copyright"
+        "C",
+        "hak cipta"
       ]
     },
     "00AE-FE0F" : {
-      "name" : "registered",
+      "name" : "terdaftar",
       "searchTokens" : [
-        "registered"
+        "R",
+        "terdaftar"
       ]
     },
     "1F004" : {
@@ -131,41 +143,41 @@
       ]
     },
     "1F170-FE0F" : {
-      "name" : "A button (blood type)",
+      "name" : "tombol A (golongan darah)",
       "searchTokens" : [
-        "A",
-        "button",
-        "blood",
-        "type",
-        "A button (blood type)"
+        "darah",
+        "golongan",
+        "tombol",
+        "tombol A (golongan darah)"
       ]
     },
     "1F171-FE0F" : {
-      "name" : "B button (blood type)",
+      "name" : "tombol B (golongan darah)",
       "searchTokens" : [
         "B",
-        "button",
-        "blood",
-        "type",
-        "B button (blood type)"
+        "darah",
+        "golongan",
+        "tombol",
+        "tombol B (golongan darah)"
       ]
     },
     "1F17E-FE0F" : {
-      "name" : "O button (blood type)",
+      "name" : "tombol O (golongan darah)",
       "searchTokens" : [
+        "darah",
+        "golongan",
         "O",
-        "button",
-        "blood",
-        "type",
-        "O button (blood type)"
+        "tombol",
+        "tombol O (golongan darah)"
       ]
     },
     "1F17F-FE0F" : {
-      "name" : "P button",
+      "name" : "tombol P",
       "searchTokens" : [
         "P",
-        "button",
-        "P button"
+        "parkir",
+        "tombol",
+        "tombol P"
       ]
     },
     "1F18E" : {
@@ -2095,13 +2107,15 @@
       ]
     },
     "1F202-FE0F" : {
-      "name" : "Japanese “service charge” button",
+      "name" : "tombol Jepang \"biaya layanan\"",
       "searchTokens" : [
-        "Japanese",
-        "service",
-        "charge",
-        "button",
-        "Japanese “service charge” button"
+        "biaya",
+        "Jepang",
+        "katakana",
+        "layanan",
+        "tagihan",
+        "tombol",
+        "tombol Jepang \"biaya layanan\""
       ]
     },
     "1F21A" : {
@@ -2184,13 +2198,15 @@
       ]
     },
     "1F237-FE0F" : {
-      "name" : "Japanese “monthly amount” button",
+      "name" : "tombol Jepang \"jumlah bulanan\"",
       "searchTokens" : [
-        "Japanese",
-        "monthly",
-        "amount",
-        "button",
-        "Japanese “monthly amount” button"
+        "bulanan",
+        "ideograf",
+        "Jepang",
+        "jumlah",
+        "per bulan",
+        "tombol",
+        "tombol Jepang \"jumlah bulanan\""
       ]
     },
     "1F238" : {
@@ -2612,86 +2628,98 @@
       ]
     },
     "1F321-FE0F" : {
-      "name" : "thermometer",
+      "name" : "termometer",
       "searchTokens" : [
-        "thermometer"
+        "cuaca",
+        "termometer"
       ]
     },
     "1F324-FE0F" : {
-      "name" : "sun behind small cloud",
+      "name" : "matahari di balik awan kecil",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "small",
-        "cloud",
-        "sun behind small cloud"
+        "awan",
+        "cuaca",
+        "matahari",
+        "matahari di balik awan kecil"
       ]
     },
     "1F325-FE0F" : {
-      "name" : "sun behind large cloud",
+      "name" : "matahari di balik awan besar",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "large",
-        "cloud",
-        "sun behind large cloud"
+        "awan",
+        "cuaca",
+        "matahari",
+        "matahari di balik awan besar"
       ]
     },
     "1F326-FE0F" : {
-      "name" : "sun behind rain cloud",
+      "name" : "matahari di balik awan hujan",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "rain",
-        "cloud",
-        "sun behind rain cloud"
+        "awan",
+        "cuaca",
+        "hujan",
+        "matahari",
+        "matahari di balik awan hujan"
       ]
     },
     "1F327-FE0F" : {
-      "name" : "cloud with rain",
+      "name" : "awan hujan",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "rain",
-        "cloud with rain"
+        "awan",
+        "cuaca",
+        "hujan",
+        "awan hujan"
       ]
     },
     "1F328-FE0F" : {
-      "name" : "cloud with snow",
+      "name" : "awan salju",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "snow",
-        "cloud with snow"
+        "awan",
+        "cuaca",
+        "dingin",
+        "salju",
+        "awan salju"
       ]
     },
     "1F329-FE0F" : {
-      "name" : "cloud with lightning",
+      "name" : "awan petir",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "cloud with lightning"
+        "awan",
+        "cuaca",
+        "kilat",
+        "petir",
+        "awan petir"
       ]
     },
     "1F32A-FE0F" : {
       "name" : "tornado",
       "searchTokens" : [
+        "angin",
+        "angin puyuh",
+        "awan",
+        "cuaca",
+        "pusaran",
         "tornado"
       ]
     },
     "1F32B-FE0F" : {
-      "name" : "fog",
+      "name" : "kabut",
       "searchTokens" : [
-        "fog"
+        "awan",
+        "cuaca",
+        "kabut"
       ]
     },
     "1F32C-FE0F" : {
-      "name" : "wind face",
+      "name" : "wajah tertiup angin",
       "searchTokens" : [
-        "wind",
-        "face",
-        "wind face"
+        "angin",
+        "awan",
+        "embusan",
+        "muka",
+        "tiupan",
+        "wajah",
+        "wajah tertiup angin"
       ]
     },
     "1F32D" : {
@@ -2778,11 +2806,12 @@
       ]
     },
     "1F336-FE0F" : {
-      "name" : "hot pepper",
+      "name" : "cabai pedas",
       "searchTokens" : [
-        "hot",
-        "pepper",
-        "hot pepper"
+        "cabai",
+        "panas",
+        "pedas",
+        "cabai pedas"
       ]
     },
     "1F337" : {
@@ -3554,14 +3583,16 @@
       ]
     },
     "1F37D-FE0F" : {
-      "name" : "fork and knife with plate",
+      "name" : "garpu dan pisau dengan piring",
       "searchTokens" : [
-        "fork",
-        "and",
-        "knife",
-        "with",
-        "plate",
-        "fork and knife with plate"
+        "garpu",
+        "makan",
+        "makan malam",
+        "masak",
+        "memasak",
+        "piring",
+        "pisau",
+        "garpu dan pisau dengan piring"
       ]
     },
     "1F37E" : {
@@ -3804,59 +3835,68 @@
       ]
     },
     "1F396-FE0F" : {
-      "name" : "military medal",
+      "name" : "medali militer",
       "searchTokens" : [
-        "military",
-        "medal",
-        "military medal"
+        "medali",
+        "militer",
+        "penghargaan",
+        "perayaan",
+        "medali militer"
       ]
     },
     "1F397-FE0F" : {
-      "name" : "reminder ribbon",
+      "name" : "pita pengingat",
       "searchTokens" : [
-        "reminder",
-        "ribbon",
-        "reminder ribbon"
+        "pengingat",
+        "perayaan",
+        "pita",
+        "pita pengingat"
       ]
     },
     "1F399-FE0F" : {
-      "name" : "studio microphone",
+      "name" : "mikrofon studio",
       "searchTokens" : [
+        "mik",
+        "mikrofon",
+        "musik",
         "studio",
-        "microphone",
-        "studio microphone"
+        "mikrofon studio"
       ]
     },
     "1F39A-FE0F" : {
-      "name" : "level slider",
+      "name" : "penggeser tingkat",
       "searchTokens" : [
         "level",
-        "slider",
-        "level slider"
+        "musik",
+        "penggeser",
+        "penggeser tingkat"
       ]
     },
     "1F39B-FE0F" : {
-      "name" : "control knobs",
+      "name" : "kenop kontrol",
       "searchTokens" : [
-        "control",
-        "knobs",
-        "control knobs"
+        "kenop",
+        "kontrol",
+        "musik",
+        "kenop kontrol"
       ]
     },
     "1F39E-FE0F" : {
-      "name" : "film frames",
+      "name" : "frame film",
       "searchTokens" : [
         "film",
-        "frames",
-        "film frames"
+        "frame",
+        "sinema",
+        "frame film"
       ]
     },
     "1F39F-FE0F" : {
-      "name" : "admission tickets",
+      "name" : "tiket masuk",
       "searchTokens" : [
-        "admission",
-        "tickets",
-        "admission tickets"
+        "karcis",
+        "masuk",
+        "tiket",
+        "tiket masuk"
       ]
     },
     "1F3A0" : {
@@ -4223,49 +4263,71 @@
       ]
     },
     "1F3C3-200D-2640-FE0F" : {
-      "name" : "woman running",
+      "name" : "wanita berlari",
       "searchTokens" : [
-        "woman",
-        "running",
-        "woman running"
+        "kaki",
+        "lari",
+        "pelari maraton",
+        "pelari wanita",
+        "perempuan",
+        "tergesa-gesa",
+        "wanita",
+        "wanita berlari"
       ]
     },
     "1F3C3-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman running facing right",
+      "name" : "wanita berlari: menghadap kanan",
       "searchTokens" : [
-        "woman",
-        "running",
-        "facing",
-        "right",
-        "woman running facing right"
+        "kaki",
+        "kanan",
+        "lari",
+        "menghadap",
+        "pelari maraton",
+        "pelari wanita",
+        "perempuan",
+        "tergesa-gesa",
+        "wanita",
+        "wanita berlari",
+        "wanita berlari: menghadap kanan"
       ]
     },
     "1F3C3-200D-2642-FE0F" : {
-      "name" : "man running",
+      "name" : "pria berlari",
       "searchTokens" : [
-        "man",
-        "running",
-        "man running"
+        "kaki",
+        "laki-laki",
+        "lari",
+        "pria berlari"
       ]
     },
     "1F3C3-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man running facing right",
+      "name" : "pria berlari: menghadap kanan",
       "searchTokens" : [
-        "man",
-        "running",
-        "facing",
-        "right",
-        "man running facing right"
+        "kaki",
+        "kanan",
+        "laki-laki",
+        "lari",
+        "menghadap",
+        "pria berlari",
+        "pria berlari: menghadap kanan"
       ]
     },
     "1F3C3-200D-27A1-FE0F" : {
-      "name" : "person running facing right",
+      "name" : "orang berlari: menghadap kanan",
       "searchTokens" : [
-        "person",
-        "running",
-        "facing",
-        "right",
-        "person running facing right"
+        "buru-buru",
+        "cepat",
+        "kabur",
+        "kanan",
+        "kejar",
+        "lari",
+        "marathon",
+        "maraton",
+        "menghadap",
+        "olahraga",
+        "orang berlari",
+        "pergi",
+        "orang berlari: menghadap kanan"
       ]
     },
     "1F3C4" : {
@@ -4283,19 +4345,24 @@
       ]
     },
     "1F3C4-200D-2640-FE0F" : {
-      "name" : "woman surfing",
+      "name" : "wanita berselancar",
       "searchTokens" : [
-        "woman",
-        "surfing",
-        "woman surfing"
+        "berselancar",
+        "olahraga",
+        "ombak",
+        "pantai",
+        "perempuan",
+        "selancar",
+        "wanita berselancar"
       ]
     },
     "1F3C4-200D-2642-FE0F" : {
-      "name" : "man surfing",
+      "name" : "pria berselancar",
       "searchTokens" : [
-        "man",
-        "surfing",
-        "man surfing"
+        "laki-laki",
+        "ombak",
+        "pria berselancar",
+        "selancar"
       ]
     },
     "1F3C5" : {
@@ -4370,84 +4437,111 @@
       ]
     },
     "1F3CA-200D-2640-FE0F" : {
-      "name" : "woman swimming",
+      "name" : "wanita berenang",
       "searchTokens" : [
-        "woman",
-        "swimming",
-        "woman swimming"
+        "olahraga",
+        "perempuan",
+        "renang",
+        "wanita berenang"
       ]
     },
     "1F3CA-200D-2642-FE0F" : {
-      "name" : "man swimming",
+      "name" : "pria berenang",
       "searchTokens" : [
-        "man",
-        "swimming",
-        "man swimming"
+        "laki-laki",
+        "pria berenang",
+        "renang"
       ]
     },
     "1F3CB-FE0F" : {
-      "name" : "person lifting weights",
+      "name" : "orang mengangkat beban",
       "searchTokens" : [
-        "person",
-        "lifting",
-        "weights",
-        "person lifting weights"
+        "angkat",
+        "angkat besi",
+        "atlet",
+        "barbel",
+        "beban",
+        "binaraga",
+        "latihan",
+        "olahraga angkat besi",
+        "orang mengangkat beban",
+        "pria"
       ]
     },
     "1F3CB-FE0F-200D-2640-FE0F" : {
-      "name" : "woman lifting weights",
+      "name" : "wanita mengangkat beban",
       "searchTokens" : [
-        "woman",
-        "lifting",
-        "weights",
-        "woman lifting weights"
+        "angkat",
+        "beban",
+        "olahraga",
+        "perempuan",
+        "wanita mengangkat beban"
       ]
     },
     "1F3CB-FE0F-200D-2642-FE0F" : {
-      "name" : "man lifting weights",
+      "name" : "pria mengangkat beban",
       "searchTokens" : [
-        "man",
-        "lifting",
-        "weights",
-        "man lifting weights"
+        "angkat",
+        "beban",
+        "laki-laki",
+        "pria mengangkat beban"
       ]
     },
     "1F3CC-FE0F" : {
-      "name" : "person golfing",
+      "name" : "orang bermain golf",
       "searchTokens" : [
-        "person",
-        "golfing",
-        "person golfing"
+        "bola",
+        "caddy",
+        "golf",
+        "hijau",
+        "lapangan rumput",
+        "latihan golf",
+        "orang bermain golf",
+        "pukulan golf",
+        "tempat latihan golf",
+        "turnamen golf",
+        "turnamen pga"
       ]
     },
     "1F3CC-FE0F-200D-2640-FE0F" : {
-      "name" : "woman golfing",
+      "name" : "wanita bermain golf",
       "searchTokens" : [
-        "woman",
-        "golfing",
-        "woman golfing"
+        "bermain",
+        "bola",
+        "golf",
+        "olahraga",
+        "perempuan",
+        "wanita bermain golf",
+        "wanita main golf"
       ]
     },
     "1F3CC-FE0F-200D-2642-FE0F" : {
-      "name" : "man golfing",
+      "name" : "pria bermain golf",
       "searchTokens" : [
-        "man",
-        "golfing",
-        "man golfing"
+        "bermain",
+        "bola",
+        "golf",
+        "laki-laki",
+        "pria bermain golf"
       ]
     },
     "1F3CD-FE0F" : {
-      "name" : "motorcycle",
+      "name" : "sepeda motor",
       "searchTokens" : [
-        "motorcycle"
+        "balap",
+        "balapan",
+        "motor",
+        "sepeda motor"
       ]
     },
     "1F3CE-FE0F" : {
-      "name" : "racing car",
+      "name" : "mobil balap",
       "searchTokens" : [
-        "racing",
-        "car",
-        "racing car"
+        "balap",
+        "balapan",
+        "kendaraan",
+        "mobil",
+        "mobil balap"
       ]
     },
     "1F3CF" : {
@@ -4510,91 +4604,101 @@
       ]
     },
     "1F3D4-FE0F" : {
-      "name" : "snow-capped mountain",
+      "name" : "gunung dengan puncak bersalju",
       "searchTokens" : [
-        "snow",
-        "capped",
-        "mountain",
-        "snow-capped mountain"
+        "dingin",
+        "gunung",
+        "gunung dengan puncak bersalju",
+        "salju"
       ]
     },
     "1F3D5-FE0F" : {
-      "name" : "camping",
+      "name" : "berkemah",
       "searchTokens" : [
-        "camping"
+        "berkemah",
+        "kemah",
+        "tenda"
       ]
     },
     "1F3D6-FE0F" : {
-      "name" : "beach with umbrella",
+      "name" : "pantai dan payung",
       "searchTokens" : [
-        "beach",
-        "with",
-        "umbrella",
-        "beach with umbrella"
+        "pantai",
+        "pantai dan payung",
+        "payung"
       ]
     },
     "1F3D7-FE0F" : {
-      "name" : "building construction",
+      "name" : "konstruksi bangunan",
       "searchTokens" : [
-        "building",
-        "construction",
-        "building construction"
+        "bangunan",
+        "crane",
+        "derek",
+        "konstruksi",
+        "pembangunan",
+        "konstruksi bangunan"
       ]
     },
     "1F3D8-FE0F" : {
-      "name" : "houses",
+      "name" : "perumahan",
       "searchTokens" : [
-        "houses"
+        "bangunan",
+        "perumahan",
+        "rumah"
       ]
     },
     "1F3D9-FE0F" : {
-      "name" : "cityscape",
+      "name" : "panorama kota",
       "searchTokens" : [
-        "cityscape"
+        "bangunan",
+        "kota",
+        "panorama kota"
       ]
     },
     "1F3DA-FE0F" : {
-      "name" : "derelict house",
+      "name" : "rumah terlantar",
       "searchTokens" : [
-        "derelict",
-        "house",
-        "derelict house"
+        "bangunan",
+        "rumah",
+        "terlantar",
+        "rumah terlantar"
       ]
     },
     "1F3DB-FE0F" : {
-      "name" : "classical building",
+      "name" : "bangunan klasik",
       "searchTokens" : [
-        "classical",
-        "building",
-        "classical building"
+        "bangunan",
+        "gedung",
+        "klasik",
+        "bangunan klasik"
       ]
     },
     "1F3DC-FE0F" : {
-      "name" : "desert",
+      "name" : "gurun",
       "searchTokens" : [
-        "desert"
+        "gurun"
       ]
     },
     "1F3DD-FE0F" : {
-      "name" : "desert island",
+      "name" : "pulau terpencil",
       "searchTokens" : [
-        "desert",
-        "island",
-        "desert island"
+        "gurun",
+        "pulau",
+        "pulau terpencil"
       ]
     },
     "1F3DE-FE0F" : {
-      "name" : "national park",
+      "name" : "taman nasional",
       "searchTokens" : [
-        "national",
-        "park",
-        "national park"
+        "nasional",
+        "taman",
+        "taman nasional"
       ]
     },
     "1F3DF-FE0F" : {
-      "name" : "stadium",
+      "name" : "stadion",
       "searchTokens" : [
-        "stadium"
+        "stadion"
       ]
     },
     "1F3E0" : {
@@ -4773,27 +4877,42 @@
       ]
     },
     "1F3F3-FE0F" : {
-      "name" : "white flag",
+      "name" : "bendera putih",
       "searchTokens" : [
-        "white",
-        "flag",
-        "white flag"
+        "bendera putih",
+        "bendera putih berkibar",
+        "berkibar"
       ]
     },
     "1F3F3-FE0F-200D-1F308" : {
-      "name" : "rainbow flag",
+      "name" : "bendera pelangi",
       "searchTokens" : [
-        "rainbow",
-        "flag",
-        "rainbow flag"
+        "bendera pelangi",
+        "biseksual",
+        "gay",
+        "genderqueer",
+        "glbt",
+        "glbtq",
+        "lesbian",
+        "lgbt",
+        "lgbtq",
+        "lgbtqia",
+        "pelangi",
+        "pride",
+        "queer",
+        "trans",
+        "transgender"
       ]
     },
     "1F3F3-FE0F-200D-26A7-FE0F" : {
-      "name" : "transgender flag",
+      "name" : "bendera transgender",
       "searchTokens" : [
+        "bendera",
+        "biru muda",
+        "merah muda",
+        "putih",
         "transgender",
-        "flag",
-        "transgender flag"
+        "bendera transgender"
       ]
     },
     "1F3F4" : {
@@ -4805,11 +4924,13 @@
       ]
     },
     "1F3F4-200D-2620-FE0F" : {
-      "name" : "pirate flag",
+      "name" : "bendera bajak laut",
       "searchTokens" : [
-        "pirate",
-        "flag",
-        "pirate flag"
+        "bajak",
+        "bajak laut",
+        "bendera bajak laut",
+        "harta karun",
+        "Jolly Roger"
       ]
     },
     "1F3F4-E0067-E0062-E0065-E006E-E0067-E007F" : {
@@ -4834,9 +4955,11 @@
       ]
     },
     "1F3F5-FE0F" : {
-      "name" : "rosette",
+      "name" : "hiasan mawar",
       "searchTokens" : [
-        "rosette"
+        "bros mawar",
+        "hiasan mawar",
+        "tanaman"
       ]
     },
     "1F3F7-FE0F" : {
@@ -5656,11 +5779,12 @@
       ]
     },
     "1F43B-200D-2744-FE0F" : {
-      "name" : "polar bear",
+      "name" : "beruang kutub",
       "searchTokens" : [
-        "polar",
-        "bear",
-        "polar bear"
+        "arktika",
+        "beruang",
+        "beruang kutub",
+        "putih"
       ]
     },
     "1F43C" : {
@@ -5695,9 +5819,11 @@
       ]
     },
     "1F43F-FE0F" : {
-      "name" : "chipmunk",
+      "name" : "tupai",
       "searchTokens" : [
-        "chipmunk"
+        "binatang",
+        "hewan",
+        "tupai"
       ]
     },
     "1F440" : {
@@ -5716,19 +5842,23 @@
       ]
     },
     "1F441-FE0F" : {
-      "name" : "eye",
+      "name" : "satu mata",
       "searchTokens" : [
-        "eye"
+        "badan",
+        "mata",
+        "organ tubuh",
+        "satu mata",
+        "tubuh"
       ]
     },
     "1F441-FE0F-200D-1F5E8-FE0F" : {
-      "name" : "eye in speech bubble",
+      "name" : "mata di dalam gelembung ucapan",
       "searchTokens" : [
-        "eye",
-        "in",
-        "speech",
-        "bubble",
-        "eye in speech bubble"
+        "gelembung",
+        "mata",
+        "mata di dalam gelembung ucapan",
+        "saksi mata",
+        "ucapan"
       ]
     },
     "1F442" : {
@@ -6658,15 +6788,17 @@
       ]
     },
     "1F468-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "man with white cane facing right",
+      "name" : "pria dengan tongkat: menghadap kanan",
       "searchTokens" : [
-        "man",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "man with white cane facing right"
+        "aksesiblitas",
+        "buta",
+        "kanan",
+        "menghadap",
+        "pria",
+        "pria dengan tongkat",
+        "tongkat",
+        "tunanetra",
+        "pria dengan tongkat: menghadap kanan"
       ]
     },
     "1F468-200D-1F9B0" : {
@@ -6737,15 +6869,17 @@
       ]
     },
     "1F468-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "man in motorized wheelchair facing right",
+      "name" : "pria dengan kursi roda bermotor: menghadap kanan",
       "searchTokens" : [
-        "man",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in motorized wheelchair facing right"
+        "aksesibilitas",
+        "kanan",
+        "kursi roda",
+        "kursi roda bermotor",
+        "laki-laki",
+        "menghadap",
+        "pria",
+        "pria dengan kursi roda bermotor",
+        "pria dengan kursi roda bermotor: menghadap kanan"
       ]
     },
     "1F468-200D-1F9BD" : {
@@ -6760,58 +6894,88 @@
       ]
     },
     "1F468-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "man in manual wheelchair facing right",
+      "name" : "pria dengan kursi roda manual: menghadap kanan",
       "searchTokens" : [
-        "man",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in manual wheelchair facing right"
+        "aksesibilitas",
+        "kanan",
+        "kursi roda",
+        "laki-laki",
+        "menghadap",
+        "pria",
+        "pria dengan kursi roda",
+        "pria dengan kursi roda manual",
+        "pria dengan kursi roda manual: menghadap kanan"
       ]
     },
     "1F468-200D-2695-FE0F" : {
-      "name" : "man health worker",
+      "name" : "pekerja kesehatan pria",
       "searchTokens" : [
-        "man",
-        "health",
-        "worker",
-        "man health worker"
+        "dokter",
+        "laki-laki",
+        "pekerja",
+        "pekerja kesehatan pria",
+        "pekerjaan",
+        "perawat",
+        "perawat pria",
+        "perawatan kesehatan"
       ]
     },
     "1F468-200D-2696-FE0F" : {
-      "name" : "man judge",
+      "name" : "hakim pria",
       "searchTokens" : [
-        "man",
-        "judge",
-        "man judge"
+        "hakim",
+        "hukum",
+        "laki-laki",
+        "lelaki",
+        "neraca",
+        "pekerja",
+        "pekerjaan",
+        "pengadilan",
+        "pria",
+        "timbangan",
+        "hakim pria"
       ]
     },
     "1F468-200D-2708-FE0F" : {
-      "name" : "man pilot",
+      "name" : "pilot pria",
       "searchTokens" : [
-        "man",
+        "lelaki",
+        "perempuan",
+        "pesawat",
         "pilot",
-        "man pilot"
+        "pilot pria"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: man, man",
+      "name" : "pasangan dengan hati: pria, pria",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "man",
-        "couple with heart: man, man"
+        "cinta",
+        "hati",
+        "hubungan",
+        "kasih",
+        "pacar",
+        "pasangan",
+        "pasangan dengan hati",
+        "pria",
+        "romantis",
+        "sayang",
+        "pasangan dengan hati: pria, pria"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: man, man",
+      "name" : "berciuman: pria, pria",
       "searchTokens" : [
-        "kiss",
-        "man",
-        "kiss: man, man"
+        "berciuman",
+        "cinta",
+        "cium",
+        "kasih",
+        "pacar",
+        "pacaran",
+        "pasangan",
+        "pria",
+        "romantis",
+        "sayang",
+        "berciuman: pria, pria"
       ]
     },
     "1F469" : {
@@ -7165,15 +7329,18 @@
       ]
     },
     "1F469-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "woman with white cane facing right",
+      "name" : "wanita dengan tongkat: menghadap kanan",
       "searchTokens" : [
-        "woman",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "woman with white cane facing right"
+        "aksesiblitas",
+        "buta",
+        "kanan",
+        "menghadap",
+        "perempuan",
+        "tongkat",
+        "tunanetra",
+        "wanita",
+        "wanita dengan tongkat",
+        "wanita dengan tongkat: menghadap kanan"
       ]
     },
     "1F469-200D-1F9B0" : {
@@ -7248,15 +7415,17 @@
       ]
     },
     "1F469-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "woman in motorized wheelchair facing right",
+      "name" : "wanita dengan kursi roda bermotor: menghadap kanan",
       "searchTokens" : [
-        "woman",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in motorized wheelchair facing right"
+        "aksesibilitas",
+        "kanan",
+        "kursi roda",
+        "kursi roda bermotor",
+        "menghadap",
+        "perempuan",
+        "wanita",
+        "wanita dengan kursi roda bermotor",
+        "wanita dengan kursi roda bermotor: menghadap kanan"
       ]
     },
     "1F469-200D-1F9BD" : {
@@ -7271,78 +7440,118 @@
       ]
     },
     "1F469-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "woman in manual wheelchair facing right",
+      "name" : "wanita dengan kursi roda manual: menghadap kanan",
       "searchTokens" : [
-        "woman",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in manual wheelchair facing right"
+        "aksesibilitas",
+        "kanan",
+        "kursi roda",
+        "menghadap",
+        "perempuan",
+        "wanita",
+        "wanita dengan kursi roda",
+        "wanita dengan kursi roda manual",
+        "wanita dengan kursi roda manual: menghadap kanan"
       ]
     },
     "1F469-200D-2695-FE0F" : {
-      "name" : "woman health worker",
+      "name" : "pekerja kesehatan wanita",
       "searchTokens" : [
-        "woman",
-        "health",
-        "worker",
-        "woman health worker"
+        "dokter",
+        "kesehatan",
+        "pekerja",
+        "pekerjaan",
+        "perawatan kesehatan",
+        "perempuan",
+        "wanita",
+        "pekerja kesehatan wanita"
       ]
     },
     "1F469-200D-2696-FE0F" : {
-      "name" : "woman judge",
+      "name" : "hakim wanita",
       "searchTokens" : [
-        "woman",
-        "judge",
-        "woman judge"
+        "hakim wanita",
+        "hukum",
+        "pekerja",
+        "pekerjaan",
+        "pengadilan",
+        "perempuan",
+        "wanita"
       ]
     },
     "1F469-200D-2708-FE0F" : {
-      "name" : "woman pilot",
+      "name" : "pilot wanita",
       "searchTokens" : [
-        "woman",
+        "perempuan",
+        "pesawat",
         "pilot",
-        "woman pilot"
+        "wanita",
+        "pilot wanita"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: woman, man",
+      "name" : "pasangan dengan hati: wanita, pria",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "man",
-        "couple with heart: woman, man"
+        "cinta",
+        "hati",
+        "hubungan",
+        "kasih",
+        "pacar",
+        "pasangan",
+        "pasangan dengan hati",
+        "pria",
+        "romantis",
+        "sayang",
+        "wanita",
+        "pasangan dengan hati: wanita, pria"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F469" : {
-      "name" : "couple with heart: woman, woman",
+      "name" : "pasangan dengan hati: wanita, wanita",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "couple with heart: woman, woman"
+        "cinta",
+        "hati",
+        "hubungan",
+        "kasih",
+        "pacar",
+        "pasangan",
+        "pasangan dengan hati",
+        "romantis",
+        "sayang",
+        "wanita",
+        "pasangan dengan hati: wanita, wanita"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: woman, man",
+      "name" : "berciuman: wanita, pria",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "man",
-        "kiss: woman, man"
+        "berciuman",
+        "cinta",
+        "cium",
+        "kasih",
+        "pacar",
+        "pacaran",
+        "pasangan",
+        "pria",
+        "romantis",
+        "sayang",
+        "wanita",
+        "berciuman: wanita, pria"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F469" : {
-      "name" : "kiss: woman, woman",
+      "name" : "berciuman: wanita, wanita",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "kiss: woman, woman"
+        "berciuman",
+        "cinta",
+        "cium",
+        "kasih",
+        "pacar",
+        "pacaran",
+        "pasangan",
+        "romantis",
+        "sayang",
+        "wanita",
+        "berciuman: wanita, wanita"
       ]
     },
     "1F46A" : {
@@ -7419,21 +7628,25 @@
       ]
     },
     "1F46E-200D-2640-FE0F" : {
-      "name" : "woman police officer",
+      "name" : "polisi wanita",
       "searchTokens" : [
-        "woman",
-        "police",
-        "officer",
-        "woman police officer"
+        "hukum",
+        "penegak hukum",
+        "perempuan",
+        "petugas",
+        "polisi",
+        "polwan",
+        "wanita",
+        "polisi wanita"
       ]
     },
     "1F46E-200D-2642-FE0F" : {
-      "name" : "man police officer",
+      "name" : "polisi pria",
       "searchTokens" : [
-        "man",
-        "police",
-        "officer",
-        "man police officer"
+        "laki-laki",
+        "penegak hukum",
+        "polisi",
+        "polisi pria"
       ]
     },
     "1F46F" : {
@@ -7454,23 +7667,25 @@
       ]
     },
     "1F46F-200D-2640-FE0F" : {
-      "name" : "women with bunny ears",
+      "name" : "wanita dengan telinga kelinci",
       "searchTokens" : [
-        "women",
-        "with",
-        "bunny",
-        "ears",
-        "women with bunny ears"
+        "kostum",
+        "perempuan",
+        "pesta",
+        "tari",
+        "wanita dengan telinga kelinci"
       ]
     },
     "1F46F-200D-2642-FE0F" : {
-      "name" : "men with bunny ears",
+      "name" : "pria dengan telinga kelinci",
       "searchTokens" : [
-        "men",
-        "with",
-        "bunny",
-        "ears",
-        "men with bunny ears"
+        "kostum",
+        "laki-laki",
+        "lelaki",
+        "pesta",
+        "pria",
+        "pria dengan telinga kelinci",
+        "tari"
       ]
     },
     "1F470" : {
@@ -7485,21 +7700,19 @@
       ]
     },
     "1F470-200D-2640-FE0F" : {
-      "name" : "woman with veil",
+      "name" : "wanita berpenutup kepala",
       "searchTokens" : [
-        "woman",
-        "with",
-        "veil",
-        "woman with veil"
+        "penutup kepala",
+        "wanita",
+        "wanita berpenutup kepala"
       ]
     },
     "1F470-200D-2642-FE0F" : {
-      "name" : "man with veil",
+      "name" : "pria berpenutup kepala",
       "searchTokens" : [
-        "man",
-        "with",
-        "veil",
-        "man with veil"
+        "penutup kepala",
+        "pria",
+        "pria berpenutup kepala"
       ]
     },
     "1F471" : {
@@ -7515,21 +7728,24 @@
       ]
     },
     "1F471-200D-2640-FE0F" : {
-      "name" : "woman: blond hair",
+      "name" : "wanita berambut pirang",
       "searchTokens" : [
-        "woman",
-        "blond",
-        "hair",
-        "woman: blond hair"
+        "perempuan",
+        "pirang",
+        "rambut",
+        "wanita",
+        "wanita berambut pirang",
+        "wanita: rambut pirang"
       ]
     },
     "1F471-200D-2642-FE0F" : {
-      "name" : "man: blond hair",
+      "name" : "pria berambut pirang",
       "searchTokens" : [
-        "man",
-        "blond",
-        "hair",
-        "man: blond hair"
+        "laki-laki",
+        "pirang",
+        "pria berambut pirang",
+        "pria: rambut pirang",
+        "rambut"
       ]
     },
     "1F472" : {
@@ -7561,21 +7777,21 @@
       ]
     },
     "1F473-200D-2640-FE0F" : {
-      "name" : "woman wearing turban",
+      "name" : "wanita mengenakan serban",
       "searchTokens" : [
-        "woman",
-        "wearing",
-        "turban",
-        "woman wearing turban"
+        "perempuan",
+        "serban",
+        "sorban",
+        "wanita",
+        "wanita mengenakan serban"
       ]
     },
     "1F473-200D-2642-FE0F" : {
-      "name" : "man wearing turban",
+      "name" : "pria mengenakan serban",
       "searchTokens" : [
-        "man",
-        "wearing",
-        "turban",
-        "man wearing turban"
+        "laki-laki",
+        "pria mengenakan serban",
+        "serban"
       ]
     },
     "1F474" : {
@@ -7629,21 +7845,24 @@
       ]
     },
     "1F477-200D-2640-FE0F" : {
-      "name" : "woman construction worker",
+      "name" : "pekerja konstruksi wanita",
       "searchTokens" : [
-        "woman",
-        "construction",
-        "worker",
-        "woman construction worker"
+        "konstruksi",
+        "kontraktor",
+        "pekerja",
+        "pekerjaan",
+        "perempuan",
+        "wanita",
+        "pekerja konstruksi wanita"
       ]
     },
     "1F477-200D-2642-FE0F" : {
-      "name" : "man construction worker",
+      "name" : "pekerja konstruksi pria",
       "searchTokens" : [
-        "man",
-        "construction",
-        "worker",
-        "man construction worker"
+        "konstruksi",
+        "kontraktor",
+        "laki-laki",
+        "pekerja konstruksi pria"
       ]
     },
     "1F478" : {
@@ -7802,21 +8021,25 @@
       ]
     },
     "1F481-200D-2640-FE0F" : {
-      "name" : "woman tipping hand",
+      "name" : "wanita menengadahkan tangan",
       "searchTokens" : [
-        "woman",
-        "tipping",
-        "hand",
-        "woman tipping hand"
+        "bantuan",
+        "isyarat",
+        "perempuan",
+        "tangan",
+        "wanita menengadahkan tangan"
       ]
     },
     "1F481-200D-2642-FE0F" : {
-      "name" : "man tipping hand",
+      "name" : "pria menengadahkan tangan",
       "searchTokens" : [
-        "man",
-        "tipping",
-        "hand",
-        "man tipping hand"
+        "bantuan",
+        "isyarat",
+        "laki-laki",
+        "lelaki",
+        "pria",
+        "pria menengadahkan tangan",
+        "tangan"
       ]
     },
     "1F482" : {
@@ -7833,19 +8056,24 @@
       ]
     },
     "1F482-200D-2640-FE0F" : {
-      "name" : "woman guard",
+      "name" : "penjaga wanita",
       "searchTokens" : [
-        "woman",
-        "guard",
-        "woman guard"
+        "garda",
+        "garda istana",
+        "keamanan",
+        "penjaga",
+        "perempuan",
+        "wanita",
+        "penjaga wanita"
       ]
     },
     "1F482-200D-2642-FE0F" : {
-      "name" : "man guard",
+      "name" : "penjaga pria",
       "searchTokens" : [
-        "man",
-        "guard",
-        "man guard"
+        "keamanan",
+        "laki-laki",
+        "penjaga",
+        "penjaga pria"
       ]
     },
     "1F483" : {
@@ -7906,21 +8134,24 @@
       ]
     },
     "1F486-200D-2640-FE0F" : {
-      "name" : "woman getting massage",
+      "name" : "wanita dipijat",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "massage",
-        "woman getting massage"
+        "kepala",
+        "perempuan",
+        "pijat",
+        "wanita dipijat"
       ]
     },
     "1F486-200D-2642-FE0F" : {
-      "name" : "man getting massage",
+      "name" : "pria dipijat kepalanya",
       "searchTokens" : [
-        "man",
-        "getting",
-        "massage",
-        "man getting massage"
+        "kepala",
+        "laki-laki",
+        "lelaki",
+        "pijat",
+        "pria dipijat kepalanya",
+        "relaks",
+        "santai"
       ]
     },
     "1F487" : {
@@ -7938,21 +8169,24 @@
       ]
     },
     "1F487-200D-2640-FE0F" : {
-      "name" : "woman getting haircut",
+      "name" : "wanita potong rambut",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "haircut",
-        "woman getting haircut"
+        "perempuan",
+        "potong",
+        "rambut",
+        "wanita potong rambut"
       ]
     },
     "1F487-200D-2642-FE0F" : {
-      "name" : "man getting haircut",
+      "name" : "pria potong rambut",
       "searchTokens" : [
-        "man",
-        "getting",
-        "haircut",
-        "man getting haircut"
+        "kecantikan",
+        "pangkas rambut",
+        "pria",
+        "rambut",
+        "rambut pria dipangkas",
+        "tukan pangkas rambut",
+        "pria potong rambut"
       ]
     },
     "1F488" : {
@@ -9192,11 +9426,13 @@
       ]
     },
     "1F4FD-FE0F" : {
-      "name" : "film projector",
+      "name" : "proyektor film",
       "searchTokens" : [
         "film",
-        "projector",
-        "film projector"
+        "proyektor",
+        "sinema",
+        "video",
+        "proyektor film"
       ]
     },
     "1F4FF" : {
@@ -9856,13 +10092,23 @@
     "1F549-FE0F" : {
       "name" : "om",
       "searchTokens" : [
+        "agama",
+        "aum",
+        "hindu",
+        "Hindu",
         "om"
       ]
     },
     "1F54A-FE0F" : {
-      "name" : "dove",
+      "name" : "merpati",
       "searchTokens" : [
-        "dove"
+        "binatang",
+        "burung",
+        "damai",
+        "hewan",
+        "merpati",
+        "ornitologi",
+        "terbang"
       ]
     },
     "1F54B" : {
@@ -10246,81 +10492,100 @@
       ]
     },
     "1F56F-FE0F" : {
-      "name" : "candle",
+      "name" : "lilin",
       "searchTokens" : [
-        "candle"
+        "cahaya",
+        "lilin"
       ]
     },
     "1F570-FE0F" : {
-      "name" : "mantelpiece clock",
+      "name" : "jam perapian",
       "searchTokens" : [
-        "mantelpiece",
-        "clock",
-        "mantelpiece clock"
+        "jam",
+        "jam perapian"
       ]
     },
     "1F573-FE0F" : {
-      "name" : "hole",
+      "name" : "lubang",
       "searchTokens" : [
-        "hole"
+        "lobang",
+        "lubang"
       ]
     },
     "1F574-FE0F" : {
-      "name" : "person in suit levitating",
+      "name" : "pria melayang mengenakan jas",
       "searchTokens" : [
-        "person",
-        "in",
-        "suit",
-        "levitating",
-        "person in suit levitating"
+        "bisnis",
+        "jas",
+        "laki-laki",
+        "lelaki",
+        "pebisnis melayang",
+        "pria",
+        "pria melayang mengenakan jas"
       ]
     },
     "1F575-FE0F" : {
-      "name" : "detective",
+      "name" : "detektif",
       "searchTokens" : [
-        "detective"
+        "detektif",
+        "mata-mata",
+        "spionase"
       ]
     },
     "1F575-FE0F-200D-2640-FE0F" : {
-      "name" : "woman detective",
+      "name" : "detektif wanita",
       "searchTokens" : [
-        "woman",
-        "detective",
-        "woman detective"
+        "detektif wanita",
+        "mata-mata",
+        "penyelidikan",
+        "perempuan",
+        "rahasia",
+        "wanita"
       ]
     },
     "1F575-FE0F-200D-2642-FE0F" : {
-      "name" : "man detective",
+      "name" : "detektif pria",
       "searchTokens" : [
-        "man",
-        "detective",
-        "man detective"
+        "detektif pria",
+        "laki-laki",
+        "penyelidikan",
+        "rahasia"
       ]
     },
     "1F576-FE0F" : {
-      "name" : "sunglasses",
+      "name" : "kacamata hitam",
       "searchTokens" : [
-        "sunglasses"
+        "gelap",
+        "kacamata",
+        "kacamata hitam",
+        "mata"
       ]
     },
     "1F577-FE0F" : {
-      "name" : "spider",
+      "name" : "laba-laba",
       "searchTokens" : [
-        "spider"
+        "binatang",
+        "hewan",
+        "laba-laba",
+        "serangga"
       ]
     },
     "1F578-FE0F" : {
-      "name" : "spider web",
+      "name" : "jaring laba-laba",
       "searchTokens" : [
-        "spider",
-        "web",
-        "spider web"
+        "jaring laba-laba",
+        "laba-laba",
+        "sarang"
       ]
     },
     "1F579-FE0F" : {
       "name" : "joystick",
       "searchTokens" : [
-        "joystick"
+        "game",
+        "joystick",
+        "tuas",
+        "video",
+        "videogame"
       ]
     },
     "1F57A" : {
@@ -10338,47 +10603,59 @@
       ]
     },
     "1F587-FE0F" : {
-      "name" : "linked paperclips",
+      "name" : "klip kertas tertaut",
       "searchTokens" : [
-        "linked",
-        "paperclips",
-        "linked paperclips"
+        "klip kertas",
+        "klip kertas tertaut",
+        "penjepit kertas",
+        "tautan"
       ]
     },
     "1F58A-FE0F" : {
-      "name" : "pen",
+      "name" : "pena",
       "searchTokens" : [
-        "pen"
+        "bolpoin",
+        "pena",
+        "tulis"
       ]
     },
     "1F58B-FE0F" : {
-      "name" : "fountain pen",
+      "name" : "pena tinta",
       "searchTokens" : [
-        "fountain",
-        "pen",
-        "fountain pen"
+        "bolpoin",
+        "pen tinta",
+        "pena",
+        "tinta",
+        "pena tinta"
       ]
     },
     "1F58C-FE0F" : {
-      "name" : "paintbrush",
+      "name" : "kuas",
       "searchTokens" : [
-        "paintbrush"
+        "kuas",
+        "lukisan",
+        "melukis"
       ]
     },
     "1F58D-FE0F" : {
-      "name" : "crayon",
+      "name" : "krayon",
       "searchTokens" : [
-        "crayon"
+        "krayon"
       ]
     },
     "1F590-FE0F" : {
-      "name" : "hand with fingers splayed",
+      "name" : "telapak tangan terbuka",
       "searchTokens" : [
-        "hand",
-        "with",
-        "fingers",
-        "splayed",
-        "hand with fingers splayed"
+        "badan",
+        "jari",
+        "lima jari",
+        "stop",
+        "tangan",
+        "telapak",
+        "terbuka",
+        "tos",
+        "tubuh",
+        "telapak tangan terbuka"
       ]
     },
     "1F595" : {
@@ -10413,159 +10690,191 @@
       ]
     },
     "1F5A5-FE0F" : {
-      "name" : "desktop computer",
+      "name" : "komputer desktop",
       "searchTokens" : [
         "desktop",
-        "computer",
-        "desktop computer"
+        "komputer",
+        "monitor",
+        "komputer desktop"
       ]
     },
     "1F5A8-FE0F" : {
       "name" : "printer",
       "searchTokens" : [
+        "komputer",
         "printer"
       ]
     },
     "1F5B1-FE0F" : {
-      "name" : "computer mouse",
+      "name" : "mouse komputer",
       "searchTokens" : [
-        "computer",
+        "komputer",
         "mouse",
-        "computer mouse"
+        "tetikus",
+        "mouse komputer"
       ]
     },
     "1F5B2-FE0F" : {
       "name" : "trackball",
       "searchTokens" : [
+        "bola tetikus",
+        "komputer",
         "trackball"
       ]
     },
     "1F5BC-FE0F" : {
-      "name" : "framed picture",
+      "name" : "bingkai bergambar",
       "searchTokens" : [
-        "framed",
-        "picture",
-        "framed picture"
+        "bingkai",
+        "bingkai bergambar",
+        "gambar",
+        "lukisan",
+        "museum",
+        "seni"
       ]
     },
     "1F5C2-FE0F" : {
-      "name" : "card index dividers",
+      "name" : "pembagi indeks kartu",
       "searchTokens" : [
-        "card",
-        "index",
-        "dividers",
-        "card index dividers"
+        "indeks",
+        "kartu",
+        "pembagi",
+        "pembagi indeks kartu"
       ]
     },
     "1F5C3-FE0F" : {
-      "name" : "card file box",
+      "name" : "kotak file kartu",
       "searchTokens" : [
-        "card",
         "file",
-        "box",
-        "card file box"
+        "kartu",
+        "kotak",
+        "kotak file kartu"
       ]
     },
     "1F5C4-FE0F" : {
-      "name" : "file cabinet",
+      "name" : "lemari file",
       "searchTokens" : [
+        "arsip",
+        "berkas",
         "file",
-        "cabinet",
-        "file cabinet"
+        "kabinet",
+        "lemari",
+        "pemberkasan",
+        "surat",
+        "lemari file"
       ]
     },
     "1F5D1-FE0F" : {
-      "name" : "wastebasket",
+      "name" : "keranjang sampah",
       "searchTokens" : [
-        "wastebasket"
+        "keranjang",
+        "sampah",
+        "tong sampah",
+        "keranjang sampah"
       ]
     },
     "1F5D2-FE0F" : {
-      "name" : "spiral notepad",
+      "name" : "catatan spiral",
       "searchTokens" : [
+        "catatan",
+        "kertas",
         "spiral",
-        "notepad",
-        "spiral notepad"
+        "catatan spiral"
       ]
     },
     "1F5D3-FE0F" : {
-      "name" : "spiral calendar",
+      "name" : "kalender spiral",
       "searchTokens" : [
+        "kalender",
+        "kertas",
         "spiral",
-        "calendar",
-        "spiral calendar"
+        "tanggal",
+        "kalender spiral"
       ]
     },
     "1F5DC-FE0F" : {
-      "name" : "clamp",
+      "name" : "klem",
       "searchTokens" : [
-        "clamp"
+        "alat",
+        "klem",
+        "pengompres",
+        "penjepit"
       ]
     },
     "1F5DD-FE0F" : {
-      "name" : "old key",
+      "name" : "kunci antik",
       "searchTokens" : [
-        "old",
-        "key",
-        "old key"
+        "antik",
+        "gembok",
+        "kunci",
+        "petunjuk",
+        "kunci antik"
       ]
     },
     "1F5DE-FE0F" : {
-      "name" : "rolled-up newspaper",
+      "name" : "gulungan koran",
       "searchTokens" : [
-        "rolled",
-        "up",
-        "newspaper",
-        "rolled-up newspaper"
+        "berita",
+        "gulungan koran",
+        "kertas",
+        "koran",
+        "tergulung"
       ]
     },
     "1F5E1-FE0F" : {
-      "name" : "dagger",
+      "name" : "belati",
       "searchTokens" : [
-        "dagger"
+        "belati",
+        "pisau",
+        "senjata"
       ]
     },
     "1F5E3-FE0F" : {
-      "name" : "speaking head",
+      "name" : "kepala berbicara",
       "searchTokens" : [
-        "speaking",
-        "head",
-        "speaking head"
+        "bayangan",
+        "berbicara",
+        "bicara",
+        "kepala",
+        "muka",
+        "ngomong",
+        "siluet",
+        "wajah",
+        "kepala berbicara"
       ]
     },
     "1F5E8-FE0F" : {
-      "name" : "left speech bubble",
+      "name" : "gelembung ucapan kiri",
       "searchTokens" : [
-        "left",
-        "speech",
-        "bubble",
-        "left speech bubble"
+        "dialog",
+        "gelembung ucapan kiri",
+        "ucapan"
       ]
     },
     "1F5EF-FE0F" : {
-      "name" : "right anger bubble",
+      "name" : "gelembung marah kanan",
       "searchTokens" : [
-        "right",
-        "anger",
-        "bubble",
-        "right anger bubble"
+        "balon",
+        "gelembung",
+        "gelembung marah kanan",
+        "marah"
       ]
     },
     "1F5F3-FE0F" : {
-      "name" : "ballot box with ballot",
+      "name" : "kotak dengan surat suara",
       "searchTokens" : [
-        "ballot",
-        "box",
-        "with",
-        "ballot box with ballot"
+        "kotak",
+        "kotak dengan surat suara",
+        "kotak suara",
+        "surat suara"
       ]
     },
     "1F5FA-FE0F" : {
-      "name" : "world map",
+      "name" : "peta dunia",
       "searchTokens" : [
-        "world",
-        "map",
-        "world map"
+        "dunia",
+        "peta",
+        "peta dunia"
       ]
     },
     "1F5FB" : {
@@ -11433,12 +11742,12 @@
       ]
     },
     "1F636-200D-1F32B-FE0F" : {
-      "name" : "face in clouds",
+      "name" : "wajah di awan",
       "searchTokens" : [
-        "face",
-        "in",
-        "clouds",
-        "face in clouds"
+        "kepala di awan",
+        "linglung",
+        "wajah di awan",
+        "wajah di kabut"
       ]
     },
     "1F637" : {
@@ -11611,21 +11920,19 @@
       ]
     },
     "1F642-200D-2194-FE0F" : {
-      "name" : "head shaking horizontally",
+      "name" : "kepala bergeleng",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "horizontally",
-        "head shaking horizontally"
+        "geleng",
+        "kepala bergeleng",
+        "tidak"
       ]
     },
     "1F642-200D-2195-FE0F" : {
-      "name" : "head shaking vertically",
+      "name" : "kepala mengangguk",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "vertically",
-        "head shaking vertically"
+        "angguk",
+        "kepala mengangguk",
+        "ya"
       ]
     },
     "1F643" : {
@@ -11674,21 +11981,26 @@
       ]
     },
     "1F645-200D-2640-FE0F" : {
-      "name" : "woman gesturing NO",
+      "name" : "wanita mengisyaratkan TIDAK",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "NO",
-        "woman gesturing NO"
+        "isyarat",
+        "perempuan",
+        "tangan",
+        "tidak",
+        "wanita mengisyaratkan TIDAK"
       ]
     },
     "1F645-200D-2642-FE0F" : {
-      "name" : "man gesturing NO",
+      "name" : "pria mengisyaratkan TIDAK",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "NO",
-        "man gesturing NO"
+        "isyarat",
+        "laki-laki",
+        "lelaki",
+        "pria",
+        "pria mengisyaratkan TIDAK",
+        "pria menyilangkan tangan",
+        "tidak",
+        "tidak mau"
       ]
     },
     "1F646" : {
@@ -11709,21 +12021,27 @@
       ]
     },
     "1F646-200D-2640-FE0F" : {
-      "name" : "woman gesturing OK",
+      "name" : "wanita mengisyaratkan OKE",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "OK",
-        "woman gesturing OK"
+        "isyarat",
+        "oke",
+        "perempuan",
+        "tangan",
+        "wanita mengisyaratkan OKE"
       ]
     },
     "1F646-200D-2642-FE0F" : {
-      "name" : "man gesturing OK",
+      "name" : "pria mengisyaratkan OKE",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "OK",
-        "man gesturing OK"
+        "isyarat",
+        "laki-laki",
+        "lelaki",
+        "oke",
+        "pria",
+        "pria berisyarat oke",
+        "pria melingkarkan tangan",
+        "pria mengisyaratkan OKE",
+        "tangan"
       ]
     },
     "1F647" : {
@@ -11745,19 +12063,26 @@
       ]
     },
     "1F647-200D-2640-FE0F" : {
-      "name" : "woman bowing",
+      "name" : "wanita membungkuk",
       "searchTokens" : [
-        "woman",
-        "bowing",
-        "woman bowing"
+        "isyarat",
+        "maaf",
+        "meditasi",
+        "perempuan",
+        "sujud",
+        "sungkem",
+        "tunduk",
+        "wanita",
+        "wanita membungkuk"
       ]
     },
     "1F647-200D-2642-FE0F" : {
-      "name" : "man bowing",
+      "name" : "pria membungkuk",
       "searchTokens" : [
-        "man",
-        "bowing",
-        "man bowing"
+        "isyarat",
+        "laki-laki",
+        "maaf",
+        "pria membungkuk"
       ]
     },
     "1F648" : {
@@ -11827,21 +12152,26 @@
       ]
     },
     "1F64B-200D-2640-FE0F" : {
-      "name" : "woman raising hand",
+      "name" : "wanita mengangkat tangan",
       "searchTokens" : [
-        "woman",
-        "raising",
-        "hand",
-        "woman raising hand"
+        "angkat",
+        "isyarat",
+        "perempuan",
+        "tangan",
+        "wanita mengangkat tangan"
       ]
     },
     "1F64B-200D-2642-FE0F" : {
-      "name" : "man raising hand",
+      "name" : "pria mengangkat tangan",
       "searchTokens" : [
-        "man",
-        "raising",
-        "hand",
-        "man raising hand"
+        "angkat",
+        "isyarat",
+        "laki-laki",
+        "pertanyaan",
+        "pria",
+        "pria bertanya",
+        "pria mengangkat tangan",
+        "tangan"
       ]
     },
     "1F64C" : {
@@ -11873,19 +12203,28 @@
       ]
     },
     "1F64D-200D-2640-FE0F" : {
-      "name" : "woman frowning",
+      "name" : "wanita muka tidak senang",
       "searchTokens" : [
-        "woman",
-        "frowning",
-        "woman frowning"
+        "muka",
+        "perempuan",
+        "tidak senang",
+        "wanita muka tidak senang"
       ]
     },
     "1F64D-200D-2642-FE0F" : {
-      "name" : "man frowning",
+      "name" : "pria muka tidak senang",
       "searchTokens" : [
-        "man",
-        "frowning",
-        "man frowning"
+        "cemberut",
+        "laki-laki",
+        "lelaki",
+        "masam",
+        "muka",
+        "muka sebal",
+        "pria",
+        "pria bermuka masam",
+        "pria bermuka sebal",
+        "pria muka tidak senang",
+        "tidak senang"
       ]
     },
     "1F64E" : {
@@ -11906,19 +12245,25 @@
       ]
     },
     "1F64E-200D-2640-FE0F" : {
-      "name" : "woman pouting",
+      "name" : "wanita tidak senang",
       "searchTokens" : [
-        "woman",
-        "pouting",
-        "woman pouting"
+        "bibir",
+        "perempuan",
+        "tidak senang",
+        "wanita tidak senang"
       ]
     },
     "1F64E-200D-2642-FE0F" : {
-      "name" : "man pouting",
+      "name" : "pria tidak senang",
       "searchTokens" : [
-        "man",
-        "pouting",
-        "man pouting"
+        "bibir",
+        "cemberut",
+        "cowok",
+        "laki-laki",
+        "lelaki",
+        "pria",
+        "pria tidak senang",
+        "tidak senang"
       ]
     },
     "1F64F" : {
@@ -12295,21 +12640,22 @@
       ]
     },
     "1F6A3-200D-2640-FE0F" : {
-      "name" : "woman rowing boat",
+      "name" : "wanita mendayung perahu",
       "searchTokens" : [
-        "woman",
-        "rowing",
-        "boat",
-        "woman rowing boat"
+        "dayung",
+        "olahraga",
+        "perahu",
+        "perempuan",
+        "wanita mendayung perahu"
       ]
     },
     "1F6A3-200D-2642-FE0F" : {
-      "name" : "man rowing boat",
+      "name" : "pria mendayung perahu",
       "searchTokens" : [
-        "man",
-        "rowing",
-        "boat",
-        "man rowing boat"
+        "dayung",
+        "laki-laki",
+        "perahu",
+        "pria mendayung perahu"
       ]
     },
     "1F6A4" : {
@@ -12494,19 +12840,21 @@
       ]
     },
     "1F6B4-200D-2640-FE0F" : {
-      "name" : "woman biking",
+      "name" : "wanita bersepeda",
       "searchTokens" : [
-        "woman",
-        "biking",
-        "woman biking"
+        "bersepeda",
+        "olahraga",
+        "perempuan",
+        "sepeda",
+        "wanita bersepeda"
       ]
     },
     "1F6B4-200D-2642-FE0F" : {
-      "name" : "man biking",
+      "name" : "pria bersepeda",
       "searchTokens" : [
-        "man",
-        "biking",
-        "man biking"
+        "laki-laki",
+        "pria bersepeda",
+        "sepeda"
       ]
     },
     "1F6B5" : {
@@ -12522,21 +12870,23 @@
       ]
     },
     "1F6B5-200D-2640-FE0F" : {
-      "name" : "woman mountain biking",
+      "name" : "wanita bersepeda gunung",
       "searchTokens" : [
-        "woman",
-        "mountain",
-        "biking",
-        "woman mountain biking"
+        "bersepeda",
+        "gunung",
+        "olahraga",
+        "perempuan",
+        "sepeda",
+        "wanita bersepeda gunung"
       ]
     },
     "1F6B5-200D-2642-FE0F" : {
-      "name" : "man mountain biking",
+      "name" : "pria bersepeda gunung",
       "searchTokens" : [
-        "man",
-        "mountain",
-        "biking",
-        "man mountain biking"
+        "gunung",
+        "laki-laki",
+        "pria bersepeda gunung",
+        "sepeda"
       ]
     },
     "1F6B6" : {
@@ -12552,49 +12902,62 @@
       ]
     },
     "1F6B6-200D-2640-FE0F" : {
-      "name" : "woman walking",
+      "name" : "wanita berjalan kaki",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "woman walking"
+        "jalan",
+        "kaki",
+        "perempuan",
+        "wanita",
+        "wanita berjalan kaki"
       ]
     },
     "1F6B6-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman walking facing right",
+      "name" : "wanita berjalan kaki: menghadap kanan",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "facing",
-        "right",
-        "woman walking facing right"
+        "jalan",
+        "kaki",
+        "kanan",
+        "menghadap",
+        "perempuan",
+        "wanita",
+        "wanita berjalan kaki",
+        "wanita berjalan kaki: menghadap kanan"
       ]
     },
     "1F6B6-200D-2642-FE0F" : {
-      "name" : "man walking",
+      "name" : "pria berjalan kaki",
       "searchTokens" : [
-        "man",
-        "walking",
-        "man walking"
+        "jalan",
+        "kaki",
+        "laki-laki",
+        "pria berjalan kaki"
       ]
     },
     "1F6B6-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man walking facing right",
+      "name" : "pria berjalan kaki: menghadap kanan",
       "searchTokens" : [
-        "man",
-        "walking",
-        "facing",
-        "right",
-        "man walking facing right"
+        "jalan",
+        "kaki",
+        "kanan",
+        "laki-laki",
+        "menghadap",
+        "pria berjalan kaki",
+        "pria berjalan kaki: menghadap kanan"
       ]
     },
     "1F6B6-200D-27A1-FE0F" : {
-      "name" : "person walking facing right",
+      "name" : "orang berjalan kaki: menghadap kanan",
       "searchTokens" : [
-        "person",
-        "walking",
-        "facing",
-        "right",
-        "person walking facing right"
+        "jalan",
+        "kaki",
+        "kanan",
+        "lelaki",
+        "melangkah",
+        "melenggang",
+        "menghadap",
+        "orang berjalan kaki",
+        "pria",
+        "orang berjalan kaki: menghadap kanan"
       ]
     },
     "1F6B7" : {
@@ -12759,12 +13122,14 @@
       ]
     },
     "1F6CB-FE0F" : {
-      "name" : "couch and lamp",
+      "name" : "sofa dan lampu",
       "searchTokens" : [
-        "couch",
-        "and",
-        "lamp",
-        "couch and lamp"
+        "hotel",
+        "istirahat",
+        "lampu",
+        "santai",
+        "sofa",
+        "sofa dan lampu"
       ]
     },
     "1F6CC" : {
@@ -12782,25 +13147,30 @@
       ]
     },
     "1F6CD-FE0F" : {
-      "name" : "shopping bags",
+      "name" : "tas belanja",
       "searchTokens" : [
-        "shopping",
-        "bags",
-        "shopping bags"
+        "belanja",
+        "hotel",
+        "tas",
+        "tas belanja"
       ]
     },
     "1F6CE-FE0F" : {
-      "name" : "bellhop bell",
+      "name" : "bel meja",
       "searchTokens" : [
-        "bellhop",
-        "bell",
-        "bellhop bell"
+        "bel",
+        "bel meja",
+        "hotel",
+        "lonceng"
       ]
     },
     "1F6CF-FE0F" : {
-      "name" : "bed",
+      "name" : "tempat tidur",
       "searchTokens" : [
-        "bed"
+        "hotel",
+        "kasur",
+        "tempat tidur",
+        "tidur"
       ]
     },
     "1F6D0" : {
@@ -12951,56 +13321,64 @@
       ]
     },
     "1F6E0-FE0F" : {
-      "name" : "hammer and wrench",
+      "name" : "palu dan kunci inggris",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "wrench",
-        "hammer and wrench"
+        "alat",
+        "kunci inggris",
+        "palu",
+        "palu dan kunci inggris"
       ]
     },
     "1F6E1-FE0F" : {
-      "name" : "shield",
+      "name" : "perisai",
       "searchTokens" : [
-        "shield"
+        "perisai",
+        "senjata"
       ]
     },
     "1F6E2-FE0F" : {
-      "name" : "oil drum",
+      "name" : "drum minyak",
       "searchTokens" : [
-        "oil",
         "drum",
-        "oil drum"
+        "minyak",
+        "drum minyak"
       ]
     },
     "1F6E3-FE0F" : {
-      "name" : "motorway",
+      "name" : "jalan raya",
       "searchTokens" : [
-        "motorway"
+        "jalan",
+        "jalan tol",
+        "jalanan",
+        "raya",
+        "jalan raya"
       ]
     },
     "1F6E4-FE0F" : {
-      "name" : "railway track",
+      "name" : "rel kereta",
       "searchTokens" : [
-        "railway",
-        "track",
-        "railway track"
+        "jalan",
+        "kereta",
+        "rel",
+        "rel kereta"
       ]
     },
     "1F6E5-FE0F" : {
-      "name" : "motor boat",
+      "name" : "perahu bermotor",
       "searchTokens" : [
-        "motor",
-        "boat",
-        "motor boat"
+        "bermotor",
+        "kapal",
+        "kendaraan",
+        "perahu",
+        "perahu bermotor"
       ]
     },
     "1F6E9-FE0F" : {
-      "name" : "small airplane",
+      "name" : "pesawat kecil",
       "searchTokens" : [
-        "small",
-        "airplane",
-        "small airplane"
+        "kendaraan",
+        "pesawat",
+        "pesawat kecil"
       ]
     },
     "1F6EB" : {
@@ -13026,17 +13404,19 @@
       ]
     },
     "1F6F0-FE0F" : {
-      "name" : "satellite",
+      "name" : "satelit",
       "searchTokens" : [
-        "satellite"
+        "antariksa",
+        "luar angkasa",
+        "satelit"
       ]
     },
     "1F6F3-FE0F" : {
-      "name" : "passenger ship",
+      "name" : "kapal penumpang",
       "searchTokens" : [
-        "passenger",
-        "ship",
-        "passenger ship"
+        "kapal",
+        "penumpang",
+        "kapal penumpang"
       ]
     },
     "1F6F4" : {
@@ -13583,19 +13963,40 @@
       ]
     },
     "1F926-200D-2640-FE0F" : {
-      "name" : "woman facepalming",
+      "name" : "wanita tepuk jidat",
       "searchTokens" : [
-        "woman",
-        "facepalming",
-        "woman facepalming"
+        "cape deh",
+        "isyarat",
+        "jidat",
+        "kesal",
+        "letih",
+        "oh tidak",
+        "perempuan",
+        "sangsi",
+        "tangan",
+        "tepuk dahi",
+        "tepuk jidat",
+        "wanita",
+        "wanita tepuk jidat"
       ]
     },
     "1F926-200D-2642-FE0F" : {
-      "name" : "man facepalming",
+      "name" : "pria tepuk jidat",
       "searchTokens" : [
-        "man",
-        "facepalming",
-        "man facepalming"
+        "cape deh",
+        "gusar",
+        "isyarat",
+        "jidat",
+        "kesal",
+        "laki-laki",
+        "letih",
+        "oh tidak",
+        "pria",
+        "pria tepuk jidat",
+        "sangsi",
+        "tangan",
+        "tepuk jidat",
+        "tidak percaya"
       ]
     },
     "1F927" : {
@@ -13786,21 +14187,21 @@
       ]
     },
     "1F935-200D-2640-FE0F" : {
-      "name" : "woman in tuxedo",
+      "name" : "wanita bertuksedo",
       "searchTokens" : [
-        "woman",
-        "in",
-        "tuxedo",
-        "woman in tuxedo"
+        "tuksedo",
+        "wanita",
+        "wanita bertuksedo"
       ]
     },
     "1F935-200D-2642-FE0F" : {
-      "name" : "man in tuxedo",
+      "name" : "pria dewasa bertuksedo",
       "searchTokens" : [
-        "man",
-        "in",
-        "tuxedo",
-        "man in tuxedo"
+        "pria",
+        "pria dewasa",
+        "pria dewasa bertuksedo",
+        "tuksedo",
+        "tuxedo"
       ]
     },
     "1F936" : {
@@ -13834,19 +14235,36 @@
       ]
     },
     "1F937-200D-2640-FE0F" : {
-      "name" : "woman shrugging",
+      "name" : "wanita mengangkat bahu",
       "searchTokens" : [
-        "woman",
-        "shrugging",
-        "woman shrugging"
+        "angkat",
+        "bahu",
+        "entah",
+        "isyarat",
+        "masa bodo",
+        "mungkin",
+        "perempuan",
+        "terserah",
+        "tidak tahu",
+        "wanita",
+        "wanita mengangkat bahu"
       ]
     },
     "1F937-200D-2642-FE0F" : {
-      "name" : "man shrugging",
+      "name" : "pria mengangkat bahu",
       "searchTokens" : [
-        "man",
-        "shrugging",
-        "man shrugging"
+        "angkat",
+        "bahu",
+        "bisa jadi",
+        "entah",
+        "isyarat",
+        "laki-laki",
+        "lelaki",
+        "masa bodo",
+        "mungkin",
+        "pria",
+        "pria mengangkat bahu",
+        "terserah"
       ]
     },
     "1F938" : {
@@ -13868,19 +14286,36 @@
       ]
     },
     "1F938-200D-2640-FE0F" : {
-      "name" : "woman cartwheeling",
+      "name" : "wanita melakukan gerakan meroda",
       "searchTokens" : [
-        "woman",
-        "cartwheeling",
-        "woman cartwheeling"
+        "aktif",
+        "balik",
+        "gimnastik",
+        "jumpalitan",
+        "jungkir",
+        "koprol",
+        "perempuan",
+        "salto",
+        "senam",
+        "wanita",
+        "wanita melakukan gerakan meroda"
       ]
     },
     "1F938-200D-2642-FE0F" : {
-      "name" : "man cartwheeling",
+      "name" : "pria melakukan gerakan meroda",
       "searchTokens" : [
-        "man",
-        "cartwheeling",
-        "man cartwheeling"
+        "aktif",
+        "balik",
+        "gambira",
+        "gimnastik",
+        "jumpalitan",
+        "jungkir",
+        "laki-laki",
+        "pria",
+        "pria melakukan gerakan meroda",
+        "salto",
+        "senam",
+        "senang"
       ]
     },
     "1F939" : {
@@ -13902,19 +14337,24 @@
       ]
     },
     "1F939-200D-2640-FE0F" : {
-      "name" : "woman juggling",
+      "name" : "wanita melempar",
       "searchTokens" : [
-        "woman",
-        "juggling",
-        "woman juggling"
+        "atraksi",
+        "olahraga",
+        "perempuan",
+        "wanita melakukan atraksi",
+        "wanita melempar"
       ]
     },
     "1F939-200D-2642-FE0F" : {
-      "name" : "man juggling",
+      "name" : "pria melempar",
       "searchTokens" : [
-        "man",
-        "juggling",
-        "man juggling"
+        "atraksi",
+        "atraksi lempar bola",
+        "laki-laki",
+        "lempar bola",
+        "lempar tangkap bola",
+        "pria melempar"
       ]
     },
     "1F93A" : {
@@ -13946,19 +14386,30 @@
       ]
     },
     "1F93C-200D-2640-FE0F" : {
-      "name" : "women wrestling",
+      "name" : "wanita bergulat",
       "searchTokens" : [
-        "women",
-        "wrestling",
-        "women wrestling"
+        "adu gulat",
+        "arena gulat",
+        "gulat",
+        "olahraga",
+        "pegulat",
+        "perempuan",
+        "pertarungan gulat",
+        "wanita bergulat"
       ]
     },
     "1F93C-200D-2642-FE0F" : {
-      "name" : "men wrestling",
+      "name" : "pria bergulat",
       "searchTokens" : [
-        "men",
-        "wrestling",
-        "men wrestling"
+        "adu gulat",
+        "arena gulat",
+        "gulat",
+        "laki-laki",
+        "olahraga",
+        "pegulat",
+        "pria",
+        "pria bergulat",
+        "turnamen gulat"
       ]
     },
     "1F93D" : {
@@ -13976,23 +14427,27 @@
       ]
     },
     "1F93D-200D-2640-FE0F" : {
-      "name" : "woman playing water polo",
+      "name" : "wanita bermain polo air",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "water",
+        "air",
+        "berenang",
+        "olahraga",
+        "perempuan",
         "polo",
-        "woman playing water polo"
+        "wanita",
+        "wanita bermain polo air"
       ]
     },
     "1F93D-200D-2642-FE0F" : {
-      "name" : "man playing water polo",
+      "name" : "pria bermain polo air",
       "searchTokens" : [
-        "man",
-        "playing",
-        "water",
+        "berenang",
+        "laki-laki",
+        "olahraga",
         "polo",
-        "man playing water polo"
+        "polo air",
+        "pria",
+        "pria bermain polo air"
       ]
     },
     "1F93E" : {
@@ -14011,21 +14466,26 @@
       ]
     },
     "1F93E-200D-2640-FE0F" : {
-      "name" : "woman playing handball",
+      "name" : "wanita bermain bola tangan",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "handball",
-        "woman playing handball"
+        "atlet",
+        "bola tangan",
+        "lempar",
+        "olahraga",
+        "oper",
+        "perempuan",
+        "wanita",
+        "wanita bermain bola tangan"
       ]
     },
     "1F93E-200D-2642-FE0F" : {
-      "name" : "man playing handball",
+      "name" : "pria bermain bola tangan",
       "searchTokens" : [
-        "man",
-        "playing",
-        "handball",
-        "man playing handball"
+        "bola tangan",
+        "laki-laki",
+        "olahraga",
+        "pria",
+        "pria bermain bola tangan"
       ]
     },
     "1F93F" : {
@@ -15376,19 +15836,23 @@
       ]
     },
     "1F9B8-200D-2640-FE0F" : {
-      "name" : "woman superhero",
+      "name" : "pahlawan super wanita",
       "searchTokens" : [
-        "woman",
-        "superhero",
-        "woman superhero"
+        "baik",
+        "kekuatan super",
+        "pahlawan",
+        "pahlawan super wanita",
+        "wanita"
       ]
     },
     "1F9B8-200D-2642-FE0F" : {
-      "name" : "man superhero",
+      "name" : "pahlawan super pria",
       "searchTokens" : [
-        "man",
-        "superhero",
-        "man superhero"
+        "baik",
+        "kekuatan super",
+        "pahlawan",
+        "pahlawan super pria",
+        "pria"
       ]
     },
     "1F9B9" : {
@@ -15406,19 +15870,25 @@
       ]
     },
     "1F9B9-200D-2640-FE0F" : {
-      "name" : "woman supervillain",
+      "name" : "penjahat super wanita",
       "searchTokens" : [
-        "woman",
-        "supervillain",
-        "woman supervillain"
+        "jahat",
+        "kekuatan super",
+        "kriminal",
+        "penjahat",
+        "penjahat super wanita",
+        "wanita"
       ]
     },
     "1F9B9-200D-2642-FE0F" : {
-      "name" : "man supervillain",
+      "name" : "penjahat super pria",
       "searchTokens" : [
-        "man",
-        "supervillain",
-        "man supervillain"
+        "jahat",
+        "kekuatan super",
+        "kriminal",
+        "penjahat",
+        "penjahat super pria",
+        "pria"
       ]
     },
     "1F9BA" : {
@@ -15626,19 +16096,19 @@
       ]
     },
     "1F9CD-200D-2640-FE0F" : {
-      "name" : "woman standing",
+      "name" : "wanita berdiri",
       "searchTokens" : [
-        "woman",
-        "standing",
-        "woman standing"
+        "berdiri",
+        "wanita",
+        "wanita berdiri"
       ]
     },
     "1F9CD-200D-2642-FE0F" : {
-      "name" : "man standing",
+      "name" : "pria berdiri",
       "searchTokens" : [
-        "man",
-        "standing",
-        "man standing"
+        "berdiri",
+        "pria",
+        "pria berdiri"
       ]
     },
     "1F9CE" : {
@@ -15654,49 +16124,54 @@
       ]
     },
     "1F9CE-200D-2640-FE0F" : {
-      "name" : "woman kneeling",
+      "name" : "wanita berlutut",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "woman kneeling"
+        "berlutut",
+        "wanita",
+        "wanita berlutut"
       ]
     },
     "1F9CE-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman kneeling facing right",
+      "name" : "wanita berlutut: menghadap kanan",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "facing",
-        "right",
-        "woman kneeling facing right"
+        "berlutut",
+        "kanan",
+        "menghadap",
+        "wanita",
+        "wanita berlutut: menghadap kanan"
       ]
     },
     "1F9CE-200D-2642-FE0F" : {
-      "name" : "man kneeling",
+      "name" : "pria berlutut",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "man kneeling"
+        "berlutut",
+        "pria",
+        "pria berlutut"
       ]
     },
     "1F9CE-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man kneeling facing right",
+      "name" : "pria berlutut: menghadap kanan",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "facing",
-        "right",
-        "man kneeling facing right"
+        "berlutut",
+        "kanan",
+        "menghadap",
+        "pria",
+        "pria berlutut: menghadap kanan"
       ]
     },
     "1F9CE-200D-27A1-FE0F" : {
-      "name" : "person kneeling facing right",
+      "name" : "orang berlutut: menghadap kanan",
       "searchTokens" : [
-        "person",
-        "kneeling",
-        "facing",
-        "right",
-        "person kneeling facing right"
+        "berlutut",
+        "bersimpuh",
+        "bertelut",
+        "dengkul",
+        "kanan",
+        "lutut",
+        "menghadap",
+        "orang berlutut",
+        "simpuh",
+        "orang berlutut: menghadap kanan"
       ]
     },
     "1F9CF" : {
@@ -15713,19 +16188,23 @@
       ]
     },
     "1F9CF-200D-2640-FE0F" : {
-      "name" : "deaf woman",
+      "name" : "wanita tuli",
       "searchTokens" : [
-        "deaf",
-        "woman",
-        "deaf woman"
+        "perempuan",
+        "tuli",
+        "tunarungu",
+        "wanita",
+        "wanita tuli"
       ]
     },
     "1F9CF-200D-2642-FE0F" : {
-      "name" : "deaf man",
+      "name" : "pria tuli",
       "searchTokens" : [
-        "deaf",
-        "man",
-        "deaf man"
+        "lelaki",
+        "pria",
+        "tuli",
+        "tunarungu",
+        "pria tuli"
       ]
     },
     "1F9D0" : {
@@ -15918,15 +16397,14 @@
       ]
     },
     "1F9D1-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "person with white cane facing right",
+      "name" : "orang dengan tongkat: menghadap kanan",
       "searchTokens" : [
-        "person",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "person with white cane facing right"
+        "aksesibilitas",
+        "buta",
+        "kanan",
+        "menghadap",
+        "orang dengan tongkat",
+        "orang dengan tongkat: menghadap kanan"
       ]
     },
     "1F9D1-200D-1F9B0" : {
@@ -16002,15 +16480,14 @@
       ]
     },
     "1F9D1-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "person in motorized wheelchair facing right",
+      "name" : "orang dengan kursi roda bermotor: menghadap kanan",
       "searchTokens" : [
-        "person",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in motorized wheelchair facing right"
+        "aksesibilitas",
+        "kanan",
+        "kursi roda",
+        "menghadap",
+        "orang dengan kursi roda bermotor",
+        "orang dengan kursi roda bermotor: menghadap kanan"
       ]
     },
     "1F9D1-200D-1F9BD" : {
@@ -16022,15 +16499,14 @@
       ]
     },
     "1F9D1-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "person in manual wheelchair facing right",
+      "name" : "orang dengan kursi roda manual: menghadap kanan",
       "searchTokens" : [
-        "person",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in manual wheelchair facing right"
+        "aksesibilitas",
+        "kanan",
+        "kursi roda",
+        "menghadap",
+        "orang dengan kursi roda manual",
+        "orang dengan kursi roda manual: menghadap kanan"
       ]
     },
     "1F9D1-200D-1F9D1-200D-1F9D2" : {
@@ -16076,22 +16552,26 @@
       ]
     },
     "1F9D1-200D-2695-FE0F" : {
-      "name" : "health worker",
+      "name" : "petugas kesehatan",
       "searchTokens" : [
-        "health",
-        "worker",
-        "health worker"
+        "dokter",
+        "perawat",
+        "perawatan kesehatan",
+        "petugas kesehatan",
+        "terapis"
       ]
     },
     "1F9D1-200D-2696-FE0F" : {
-      "name" : "judge",
+      "name" : "hakim",
       "searchTokens" : [
-        "judge"
+        "hakim",
+        "timbangan"
       ]
     },
     "1F9D1-200D-2708-FE0F" : {
       "name" : "pilot",
       "searchTokens" : [
+        "pesawat",
         "pilot"
       ]
     },
@@ -16130,19 +16610,19 @@
       ]
     },
     "1F9D4-200D-2640-FE0F" : {
-      "name" : "woman: beard",
+      "name" : "wanita: janggut",
       "searchTokens" : [
-        "woman",
-        "beard",
-        "woman: beard"
+        "janggut",
+        "wanita",
+        "wanita: janggut"
       ]
     },
     "1F9D4-200D-2642-FE0F" : {
-      "name" : "man: beard",
+      "name" : "pria: janggut",
       "searchTokens" : [
-        "man",
-        "beard",
-        "man: beard"
+        "janggut",
+        "pria",
+        "pria: janggut"
       ]
     },
     "1F9D5" : {
@@ -16173,23 +16653,19 @@
       ]
     },
     "1F9D6-200D-2640-FE0F" : {
-      "name" : "woman in steamy room",
+      "name" : "wanita di ruangan beruap",
       "searchTokens" : [
-        "woman",
-        "in",
-        "steamy",
-        "room",
-        "woman in steamy room"
+        "ruang uap",
+        "sauna",
+        "wanita di ruangan beruap"
       ]
     },
     "1F9D6-200D-2642-FE0F" : {
-      "name" : "man in steamy room",
+      "name" : "pria di ruangan beruap",
       "searchTokens" : [
-        "man",
-        "in",
-        "steamy",
-        "room",
-        "man in steamy room"
+        "pria di ruangan beruap",
+        "ruang uap",
+        "sauna"
       ]
     },
     "1F9D7" : {
@@ -16203,19 +16679,17 @@
       ]
     },
     "1F9D7-200D-2640-FE0F" : {
-      "name" : "woman climbing",
+      "name" : "wanita memanjat",
       "searchTokens" : [
-        "woman",
-        "climbing",
-        "woman climbing"
+        "pemanjat",
+        "wanita memanjat"
       ]
     },
     "1F9D7-200D-2642-FE0F" : {
-      "name" : "man climbing",
+      "name" : "pria memanjat",
       "searchTokens" : [
-        "man",
-        "climbing",
-        "man climbing"
+        "pemanjat",
+        "pria memanjat"
       ]
     },
     "1F9D8" : {
@@ -16235,23 +16709,19 @@
       ]
     },
     "1F9D8-200D-2640-FE0F" : {
-      "name" : "woman in lotus position",
+      "name" : "wanita dalam posisi teratai",
       "searchTokens" : [
-        "woman",
-        "in",
-        "lotus",
-        "position",
-        "woman in lotus position"
+        "meditasi",
+        "wanita dalam posisi teratai",
+        "yoga"
       ]
     },
     "1F9D8-200D-2642-FE0F" : {
-      "name" : "man in lotus position",
+      "name" : "pria dalam posisi teratai",
       "searchTokens" : [
-        "man",
-        "in",
-        "lotus",
-        "position",
-        "man in lotus position"
+        "meditasi",
+        "pria dalam posisi teratai",
+        "yoga"
       ]
     },
     "1F9D9" : {
@@ -16270,19 +16740,19 @@
       ]
     },
     "1F9D9-200D-2640-FE0F" : {
-      "name" : "woman mage",
+      "name" : "magi wanita",
       "searchTokens" : [
-        "woman",
-        "mage",
-        "woman mage"
+        "magi wanita",
+        "penyihir",
+        "tukang sihir"
       ]
     },
     "1F9D9-200D-2642-FE0F" : {
-      "name" : "man mage",
+      "name" : "magi pria",
       "searchTokens" : [
-        "man",
-        "mage",
-        "man mage"
+        "magi pria",
+        "penyihir",
+        "tukang sihir"
       ]
     },
     "1F9DA" : {
@@ -16299,19 +16769,18 @@
       ]
     },
     "1F9DA-200D-2640-FE0F" : {
-      "name" : "woman fairy",
+      "name" : "peri wanita",
       "searchTokens" : [
-        "woman",
-        "fairy",
-        "woman fairy"
+        "peri wanita",
+        "Titania"
       ]
     },
     "1F9DA-200D-2642-FE0F" : {
-      "name" : "man fairy",
+      "name" : "peri pria",
       "searchTokens" : [
-        "man",
-        "fairy",
-        "man fairy"
+        "Oberon",
+        "peri pria",
+        "Puck"
       ]
     },
     "1F9DB" : {
@@ -16331,19 +16800,18 @@
       ]
     },
     "1F9DB-200D-2640-FE0F" : {
-      "name" : "woman vampire",
+      "name" : "vampir wanita",
       "searchTokens" : [
-        "woman",
-        "vampire",
-        "woman vampire"
+        "mayat hidup",
+        "vampir wanita"
       ]
     },
     "1F9DB-200D-2642-FE0F" : {
-      "name" : "man vampire",
+      "name" : "vampir pria",
       "searchTokens" : [
-        "man",
-        "vampire",
-        "man vampire"
+        "Drakula",
+        "mayat hidup",
+        "vampir pria"
       ]
     },
     "1F9DC" : {
@@ -16362,15 +16830,17 @@
       ]
     },
     "1F9DC-200D-2640-FE0F" : {
-      "name" : "mermaid",
+      "name" : "putri duyung",
       "searchTokens" : [
-        "mermaid"
+        "putri duyung",
+        "wanita duyung"
       ]
     },
     "1F9DC-200D-2642-FE0F" : {
-      "name" : "merman",
+      "name" : "pria duyung",
       "searchTokens" : [
-        "merman"
+        "pria duyung",
+        "Triton"
       ]
     },
     "1F9DD" : {
@@ -16389,19 +16859,17 @@
       ]
     },
     "1F9DD-200D-2640-FE0F" : {
-      "name" : "woman elf",
+      "name" : "kurcaci wanita",
       "searchTokens" : [
-        "woman",
-        "elf",
-        "woman elf"
+        "ajaib",
+        "kurcaci wanita"
       ]
     },
     "1F9DD-200D-2642-FE0F" : {
-      "name" : "man elf",
+      "name" : "kurcaci pria",
       "searchTokens" : [
-        "man",
-        "elf",
-        "man elf"
+        "ajaib",
+        "kurcaci pria"
       ]
     },
     "1F9DE" : {
@@ -16418,19 +16886,17 @@
       ]
     },
     "1F9DE-200D-2640-FE0F" : {
-      "name" : "woman genie",
+      "name" : "jin wanita",
       "searchTokens" : [
-        "woman",
-        "genie",
-        "woman genie"
+        "jin",
+        "jin wanita"
       ]
     },
     "1F9DE-200D-2642-FE0F" : {
-      "name" : "man genie",
+      "name" : "jin pria",
       "searchTokens" : [
-        "man",
-        "genie",
-        "man genie"
+        "jin",
+        "jin pria"
       ]
     },
     "1F9DF" : {
@@ -16447,19 +16913,19 @@
       ]
     },
     "1F9DF-200D-2640-FE0F" : {
-      "name" : "woman zombie",
+      "name" : "zombi wanita",
       "searchTokens" : [
-        "woman",
-        "zombie",
-        "woman zombie"
+        "mayat berjalan",
+        "mayat hidup",
+        "zombi wanita"
       ]
     },
     "1F9DF-200D-2642-FE0F" : {
-      "name" : "man zombie",
+      "name" : "zombi pria",
       "searchTokens" : [
-        "man",
-        "zombie",
-        "man zombie"
+        "mayat berjalan",
+        "mayat hidup",
+        "zombi pria"
       ]
     },
     "1F9E0" : {
@@ -18512,109 +18978,126 @@
       ]
     },
     "203C-FE0F" : {
-      "name" : "double exclamation mark",
+      "name" : "tanda seru ganda",
       "searchTokens" : [
-        "double",
-        "exclamation",
-        "mark",
-        "double exclamation mark"
+        "bangbang",
+        "tanda",
+        "tanda baca",
+        "tanda seru",
+        "tanda seru ganda"
       ]
     },
     "2049-FE0F" : {
-      "name" : "exclamation question mark",
+      "name" : "tanda seru dan tanya",
       "searchTokens" : [
-        "exclamation",
-        "question",
-        "mark",
-        "exclamation question mark"
+        "!",
+        "!?",
+        "?",
+        "pertanyaan",
+        "tanda",
+        "tanda baca",
+        "tanda seru",
+        "tanda seru dan tanya",
+        "tanda seru tanda tanya"
       ]
     },
     "2122-FE0F" : {
-      "name" : "trade mark",
+      "name" : "merek dagang",
       "searchTokens" : [
-        "trade",
-        "mark",
-        "trade mark"
+        "merek dagang",
+        "tanda",
+        "tanda dagang",
+        "tanda merek",
+        "tm"
       ]
     },
     "2139-FE0F" : {
-      "name" : "information",
+      "name" : "informasi",
       "searchTokens" : [
-        "information"
+        "I",
+        "informasi"
       ]
     },
     "2194-FE0F" : {
-      "name" : "left-right arrow",
+      "name" : "tanda panah kiri kanan",
       "searchTokens" : [
-        "left",
-        "right",
-        "arrow",
-        "left-right arrow"
+        "kanan kiri",
+        "panah",
+        "tanda panah kiri kanan"
       ]
     },
     "2195-FE0F" : {
-      "name" : "up-down arrow",
+      "name" : "tanda panah atas bawah",
       "searchTokens" : [
-        "up",
-        "down",
-        "arrow",
-        "up-down arrow"
+        "atas bawah",
+        "panah",
+        "tanda panah atas bawah"
       ]
     },
     "2196-FE0F" : {
-      "name" : "up-left arrow",
+      "name" : "tanda panah kiri atas",
       "searchTokens" : [
-        "up",
-        "left",
-        "arrow",
-        "up-left arrow"
+        "arah",
+        "barat laut",
+        "interkardinal",
+        "kiri atas",
+        "panah",
+        "tanda panah kiri atas"
       ]
     },
     "2197-FE0F" : {
-      "name" : "up-right arrow",
+      "name" : "tanda panah kanan atas",
       "searchTokens" : [
-        "up",
-        "right",
-        "arrow",
-        "up-right arrow"
+        "arah",
+        "interkardinal",
+        "kanan atas",
+        "panah",
+        "timur laut",
+        "tanda panah kanan atas"
       ]
     },
     "2198-FE0F" : {
-      "name" : "down-right arrow",
+      "name" : "tanda panah kanan bawah",
       "searchTokens" : [
-        "down",
-        "right",
-        "arrow",
-        "down-right arrow"
+        "arah",
+        "interkardinal",
+        "kanan bawah",
+        "panah",
+        "tenggara",
+        "tanda panah kanan bawah"
       ]
     },
     "2199-FE0F" : {
-      "name" : "down-left arrow",
+      "name" : "tanda panah kiri bawah",
       "searchTokens" : [
-        "down",
-        "left",
-        "arrow",
-        "down-left arrow"
+        "arah",
+        "barat daya",
+        "interkardinal",
+        "kiri bawah",
+        "panah",
+        "tanda panah kiri bawah"
       ]
     },
     "21A9-FE0F" : {
-      "name" : "right arrow curving left",
+      "name" : "tanda panah kanan melengkung ke kiri",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "left",
-        "right arrow curving left"
+        "kanan",
+        "kiri",
+        "lengkung",
+        "melengkung",
+        "panah",
+        "tanda panah kanan melengkung ke kiri"
       ]
     },
     "21AA-FE0F" : {
-      "name" : "left arrow curving right",
+      "name" : "tanda panah kanan melengkung ke kanan",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "curving",
-        "right",
-        "left arrow curving right"
+        "kanan",
+        "kiri",
+        "lengkung",
+        "melengkung",
+        "panah",
+        "tanda panah kanan melengkung ke kanan"
       ]
     },
     "231A" : {
@@ -18638,15 +19121,16 @@
     "2328-FE0F" : {
       "name" : "keyboard",
       "searchTokens" : [
-        "keyboard"
+        "keyboard",
+        "komputer",
+        "papan ketik"
       ]
     },
     "23CF-FE0F" : {
-      "name" : "eject button",
+      "name" : "tombol keluarkan",
       "searchTokens" : [
-        "eject",
-        "button",
-        "eject button"
+        "keluarkan",
+        "tombol keluarkan"
       ]
     },
     "23E9" : {
@@ -18701,31 +19185,44 @@
       ]
     },
     "23ED-FE0F" : {
-      "name" : "next track button",
+      "name" : "tombol lagu berikutnya",
       "searchTokens" : [
-        "next",
-        "track",
-        "button",
-        "next track button"
+        "adegan",
+        "berikutnya",
+        "lagu",
+        "panah",
+        "segitiga",
+        "selanjutnya",
+        "tombol",
+        "trek",
+        "tombol lagu berikutnya"
       ]
     },
     "23EE-FE0F" : {
-      "name" : "last track button",
+      "name" : "tombol lagu terakhir",
       "searchTokens" : [
-        "last",
-        "track",
-        "button",
-        "last track button"
+        "adegan",
+        "lagu",
+        "panah",
+        "sebelumnya",
+        "segitiga",
+        "terakhir",
+        "tombol",
+        "trek",
+        "tombol lagu terakhir"
       ]
     },
     "23EF-FE0F" : {
-      "name" : "play or pause button",
+      "name" : "tombol putar atau jeda",
       "searchTokens" : [
-        "play",
-        "or",
-        "pause",
-        "button",
-        "play or pause button"
+        "jeda",
+        "kanan",
+        "mainkan",
+        "panah",
+        "putar",
+        "segitiga",
+        "tombol",
+        "tombol putar atau jeda"
       ]
     },
     "23F0" : {
@@ -18739,15 +19236,16 @@
     "23F1-FE0F" : {
       "name" : "stopwatch",
       "searchTokens" : [
+        "jam",
         "stopwatch"
       ]
     },
     "23F2-FE0F" : {
-      "name" : "timer clock",
+      "name" : "penghitung waktu",
       "searchTokens" : [
-        "timer",
-        "clock",
-        "timer clock"
+        "jam",
+        "penghitung waktu",
+        "pewaktu"
       ]
     },
     "23F3" : {
@@ -18761,87 +19259,110 @@
       ]
     },
     "23F8-FE0F" : {
-      "name" : "pause button",
+      "name" : "tombol jeda",
       "searchTokens" : [
-        "pause",
-        "button",
-        "pause button"
+        "batang",
+        "dobel",
+        "dua kali",
+        "jeda",
+        "tombol",
+        "vertikal",
+        "tombol jeda"
       ]
     },
     "23F9-FE0F" : {
-      "name" : "stop button",
+      "name" : "tombol berhenti",
       "searchTokens" : [
-        "stop",
-        "button",
-        "stop button"
+        "berhenti",
+        "kotak",
+        "persegi",
+        "tombol",
+        "tombol berhenti"
       ]
     },
     "23FA-FE0F" : {
-      "name" : "record button",
+      "name" : "tombol rekam",
       "searchTokens" : [
-        "record",
-        "button",
-        "record button"
+        "lingkaran",
+        "rekam",
+        "tombol rekam"
       ]
     },
     "24C2-FE0F" : {
-      "name" : "circled M",
+      "name" : "huruf M dalam lingkaran",
       "searchTokens" : [
-        "circled",
+        "dilingkari",
+        "lingkaran",
         "M",
-        "circled M"
+        "huruf M dalam lingkaran"
       ]
     },
     "25AA-FE0F" : {
-      "name" : "black small square",
+      "name" : "persegi kecil hitam",
       "searchTokens" : [
-        "black",
-        "small",
-        "square",
-        "black small square"
+        "geometri",
+        "hitam",
+        "kecil",
+        "kotak",
+        "persegi",
+        "persegi kecil hitam"
       ]
     },
     "25AB-FE0F" : {
-      "name" : "white small square",
+      "name" : "persegi kecil putih",
       "searchTokens" : [
-        "white",
-        "small",
-        "square",
-        "white small square"
+        "geometri",
+        "kecil",
+        "kotak",
+        "persegi",
+        "putih",
+        "persegi kecil putih"
       ]
     },
     "25B6-FE0F" : {
-      "name" : "play button",
+      "name" : "tombol putar",
       "searchTokens" : [
-        "play",
-        "button",
-        "play button"
+        "kanan",
+        "mainkan",
+        "panah",
+        "putar",
+        "segitiga",
+        "tombol",
+        "tombol putar"
       ]
     },
     "25C0-FE0F" : {
-      "name" : "reverse button",
+      "name" : "tombol mundur",
       "searchTokens" : [
-        "reverse",
-        "button",
-        "reverse button"
+        "kiri",
+        "mundur",
+        "panah",
+        "segitiga",
+        "terbalik",
+        "tombol",
+        "tombol mundur"
       ]
     },
     "25FB-FE0F" : {
-      "name" : "white medium square",
+      "name" : "persegi medium putih",
       "searchTokens" : [
-        "white",
+        "geometri",
+        "kotak",
         "medium",
-        "square",
-        "white medium square"
+        "persegi",
+        "putih",
+        "persegi medium putih"
       ]
     },
     "25FC-FE0F" : {
-      "name" : "black medium square",
+      "name" : "persegi medium hitam",
       "searchTokens" : [
-        "black",
+        "geometri",
+        "hitam",
+        "kotak",
         "medium",
-        "square",
-        "black medium square"
+        "persegi",
+        "persegi medium hitam"
       ]
     },
     "25FD" : {
@@ -18867,48 +19388,68 @@
       ]
     },
     "2600-FE0F" : {
-      "name" : "sun",
+      "name" : "matahari",
       "searchTokens" : [
-        "sun"
+        "angkasa",
+        "cerah",
+        "cuaca",
+        "matahari",
+        "sinar",
+        "terang"
       ]
     },
     "2601-FE0F" : {
-      "name" : "cloud",
+      "name" : "awan",
       "searchTokens" : [
-        "cloud"
+        "awan",
+        "cuaca"
       ]
     },
     "2602-FE0F" : {
-      "name" : "umbrella",
+      "name" : "payung",
       "searchTokens" : [
-        "umbrella"
+        "cuaca",
+        "hujan",
+        "pakaian",
+        "payung"
       ]
     },
     "2603-FE0F" : {
-      "name" : "snowman",
+      "name" : "boneka salju dengan hujan salju",
       "searchTokens" : [
-        "snowman"
+        "boneka salju",
+        "dingin",
+        "manusia",
+        "salju",
+        "boneka salju dengan hujan salju"
       ]
     },
     "2604-FE0F" : {
-      "name" : "comet",
+      "name" : "komet",
       "searchTokens" : [
-        "comet"
+        "antariksa",
+        "komet",
+        "luar angkasa",
+        "meteor"
       ]
     },
     "260E-FE0F" : {
-      "name" : "telephone",
+      "name" : "telepon",
       "searchTokens" : [
-        "telephone"
+        "telefon",
+        "telepon"
       ]
     },
     "2611-FE0F" : {
-      "name" : "check box with check",
+      "name" : "kotak bercentang",
       "searchTokens" : [
-        "check",
-        "box",
-        "with",
-        "check box with check"
+        "✓",
+        "centang",
+        "kotak",
+        "mati",
+        "selesai",
+        "suara",
+        "kotak bercentang"
       ]
     },
     "2614" : {
@@ -18934,113 +19475,158 @@
       ]
     },
     "2618-FE0F" : {
-      "name" : "shamrock",
+      "name" : "semanggi",
       "searchTokens" : [
-        "shamrock"
+        "clover",
+        "daun",
+        "irlandia",
+        "semanggi",
+        "shamrock",
+        "tanaman",
+        "tumbuhan"
       ]
     },
     "261D-FE0F" : {
-      "name" : "index pointing up",
+      "name" : "menunjuk ke atas",
       "searchTokens" : [
-        "index",
-        "pointing",
-        "up",
-        "index pointing up"
+        "atas",
+        "badan",
+        "jari",
+        "menunjuk ke atas",
+        "satu",
+        "tangan",
+        "telunjuk",
+        "tubuh",
+        "tunjuk"
       ]
     },
     "2620-FE0F" : {
-      "name" : "skull and crossbones",
+      "name" : "tengkorak dan tulang",
       "searchTokens" : [
-        "skull",
-        "and",
-        "crossbones",
-        "skull and crossbones"
+        "kematian",
+        "mati",
+        "monster",
+        "muka",
+        "tengkorak",
+        "tengkorak dan tulang",
+        "tulang",
+        "wajah"
       ]
     },
     "2622-FE0F" : {
-      "name" : "radioactive",
+      "name" : "radioaktif",
       "searchTokens" : [
-        "radioactive"
+        "berbahaya",
+        "lambang",
+        "radioaktif",
+        "simbol",
+        "tanda"
       ]
     },
     "2623-FE0F" : {
       "name" : "biohazard",
       "searchTokens" : [
-        "biohazard"
+        "bahaya",
+        "biohazard",
+        "lambang",
+        "simbol",
+        "tanda"
       ]
     },
     "2626-FE0F" : {
-      "name" : "orthodox cross",
+      "name" : "salib ortodoks",
       "searchTokens" : [
-        "orthodox",
-        "cross",
-        "orthodox cross"
+        "agama",
+        "Kristen",
+        "kristiani",
+        "ortodoks",
+        "salib",
+        "salib ortodoks"
       ]
     },
     "262A-FE0F" : {
-      "name" : "star and crescent",
+      "name" : "bintang dan bulan",
       "searchTokens" : [
-        "star",
-        "and",
-        "crescent",
-        "star and crescent"
+        "agama",
+        "bintang",
+        "bulan sabit",
+        "Islam",
+        "muslim",
+        "ramadan",
+        "bintang dan bulan"
       ]
     },
     "262E-FE0F" : {
-      "name" : "peace symbol",
+      "name" : "simbol damai",
       "searchTokens" : [
-        "peace",
-        "symbol",
-        "peace symbol"
+        "damai",
+        "lambang",
+        "simbol",
+        "tanda",
+        "simbol damai"
       ]
     },
     "262F-FE0F" : {
       "name" : "yin yang",
       "searchTokens" : [
-        "yin",
+        "agama",
+        "sulit",
+        "susah",
+        "tao",
+        "taoisme",
+        "total",
         "yang",
+        "yin",
+        "yinyang",
         "yin yang"
       ]
     },
     "2638-FE0F" : {
-      "name" : "wheel of dharma",
+      "name" : "roda dharma",
       "searchTokens" : [
-        "wheel",
-        "of",
+        "agama",
+        "Buddha",
         "dharma",
-        "wheel of dharma"
+        "roda",
+        "roda dharma"
       ]
     },
     "2639-FE0F" : {
-      "name" : "frowning face",
+      "name" : "wajah cemberut",
       "searchTokens" : [
-        "frowning",
-        "face",
-        "frowning face"
+        "cemberut",
+        "kecewa",
+        "muka",
+        "sedih",
+        "wajah",
+        "wajah cemberut"
       ]
     },
     "263A-FE0F" : {
-      "name" : "smiling face",
+      "name" : "wajah tersenyum",
       "searchTokens" : [
-        "smiling",
-        "face",
-        "smiling face"
+        "merona",
+        "muka",
+        "rileks",
+        "santai",
+        "senyum",
+        "tersipu",
+        "wajah",
+        "wajah tersenyum"
       ]
     },
     "2640-FE0F" : {
-      "name" : "female sign",
+      "name" : "simbol wanita",
       "searchTokens" : [
-        "female",
-        "sign",
-        "female sign"
+        "perempuan",
+        "simbol wanita"
       ]
     },
     "2642-FE0F" : {
-      "name" : "male sign",
+      "name" : "simbol pria",
       "searchTokens" : [
-        "male",
-        "sign",
-        "male sign"
+        "laki-laki",
+        "simbol pria"
       ]
     },
     "2648" : {
@@ -19168,65 +19754,79 @@
       ]
     },
     "265F-FE0F" : {
-      "name" : "chess pawn",
+      "name" : "pion catur",
       "searchTokens" : [
-        "chess",
-        "pawn",
-        "chess pawn"
+        "anak buah",
+        "catur",
+        "pion",
+        "pion catur"
       ]
     },
     "2660-FE0F" : {
-      "name" : "spade suit",
+      "name" : "waru",
       "searchTokens" : [
-        "spade",
-        "suit",
-        "spade suit"
+        "kartu",
+        "permainan",
+        "sekop",
+        "waru"
       ]
     },
     "2663-FE0F" : {
-      "name" : "club suit",
+      "name" : "keriting",
       "searchTokens" : [
-        "club",
-        "suit",
-        "club suit"
+        "kartu",
+        "keriting",
+        "klub",
+        "permainan"
       ]
     },
     "2665-FE0F" : {
-      "name" : "heart suit",
+      "name" : "hati",
       "searchTokens" : [
-        "heart",
-        "suit",
-        "heart suit"
+        "hati",
+        "kartu",
+        "perasaan",
+        "permainan"
       ]
     },
     "2666-FE0F" : {
-      "name" : "diamond suit",
+      "name" : "wajik",
       "searchTokens" : [
-        "diamond",
-        "suit",
-        "diamond suit"
+        "kartu",
+        "merah",
+        "permainan",
+        "wajik"
       ]
     },
     "2668-FE0F" : {
-      "name" : "hot springs",
+      "name" : "sumber air panas",
       "searchTokens" : [
-        "hot",
-        "springs",
-        "hot springs"
+        "beruap",
+        "mata air",
+        "mata air panas",
+        "mengepul",
+        "panas",
+        "sumber air",
+        "sumber air panas"
       ]
     },
     "267B-FE0F" : {
-      "name" : "recycling symbol",
+      "name" : "simbol daur ulang",
       "searchTokens" : [
-        "recycling",
-        "symbol",
-        "recycling symbol"
+        "daur ulang",
+        "lambang",
+        "simbol",
+        "simbol daur ulang",
+        "tanda"
       ]
     },
     "267E-FE0F" : {
-      "name" : "infinity",
+      "name" : "tak terhingga",
       "searchTokens" : [
-        "infinity"
+        "selamanya",
+        "tak terbatas",
+        "tak terhingga",
+        "universal"
       ]
     },
     "267F" : {
@@ -19240,12 +19840,12 @@
       ]
     },
     "2692-FE0F" : {
-      "name" : "hammer and pick",
+      "name" : "palu dan beliung",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "pick",
-        "hammer and pick"
+        "alat",
+        "beliung",
+        "palu",
+        "palu dan beliung"
       ]
     },
     "2693" : {
@@ -19257,62 +19857,84 @@
       ]
     },
     "2694-FE0F" : {
-      "name" : "crossed swords",
+      "name" : "pedang bersilang",
       "searchTokens" : [
-        "crossed",
-        "swords",
-        "crossed swords"
+        "pedang",
+        "pedang bersilang",
+        "senjata",
+        "silang"
       ]
     },
     "2695-FE0F" : {
-      "name" : "medical symbol",
+      "name" : "simbol kedokteran",
       "searchTokens" : [
-        "medical",
-        "symbol",
-        "medical symbol"
+        "aesculapius",
+        "apotek",
+        "kedokteran",
+        "kesehatan",
+        "lambang",
+        "simbol",
+        "tanda",
+        "tongkat",
+        "simbol kedokteran"
       ]
     },
     "2696-FE0F" : {
-      "name" : "balance scale",
+      "name" : "timbangan gantung",
       "searchTokens" : [
-        "balance",
-        "scale",
-        "balance scale"
+        "adil",
+        "alat",
+        "imbang",
+        "keadilan",
+        "kejaksaan",
+        "libra",
+        "Libra",
+        "seimbang",
+        "skala",
+        "timbangan",
+        "timbangan gantung",
+        "zodiak"
       ]
     },
     "2697-FE0F" : {
       "name" : "alembic",
       "searchTokens" : [
-        "alembic"
+        "alat",
+        "alembic",
+        "kimia"
       ]
     },
     "2699-FE0F" : {
-      "name" : "gear",
+      "name" : "roda gigi",
       "searchTokens" : [
-        "gear"
+        "alat",
+        "roda gigi"
       ]
     },
     "269B-FE0F" : {
-      "name" : "atom symbol",
+      "name" : "simbol atom",
       "searchTokens" : [
+        "ateis",
         "atom",
-        "symbol",
-        "atom symbol"
+        "lambang",
+        "simbol",
+        "tanda",
+        "simbol atom"
       ]
     },
     "269C-FE0F" : {
       "name" : "fleur-de-lis",
       "searchTokens" : [
-        "fleur",
-        "de",
-        "lis",
-        "fleur-de-lis"
+        "fleur-de-lis",
+        "kesatria",
+        "prajurit"
       ]
     },
     "26A0-FE0F" : {
-      "name" : "warning",
+      "name" : "peringatan",
       "searchTokens" : [
-        "warning"
+        "hati-hati",
+        "peringatan"
       ]
     },
     "26A1" : {
@@ -19328,11 +19950,10 @@
       ]
     },
     "26A7-FE0F" : {
-      "name" : "transgender symbol",
+      "name" : "simbol transgender",
       "searchTokens" : [
-        "transgender",
-        "symbol",
-        "transgender symbol"
+        "simbol transgender",
+        "transgender"
       ]
     },
     "26AA" : {
@@ -19354,17 +19975,22 @@
       ]
     },
     "26B0-FE0F" : {
-      "name" : "coffin",
+      "name" : "peti mati",
       "searchTokens" : [
-        "coffin"
+        "kematian",
+        "peti mati",
+        "vampir"
       ]
     },
     "26B1-FE0F" : {
-      "name" : "funeral urn",
+      "name" : "guci abu",
       "searchTokens" : [
-        "funeral",
-        "urn",
-        "funeral urn"
+        "abu",
+        "guci",
+        "kematian",
+        "kendi",
+        "penguburan",
+        "guci abu"
       ]
     },
     "26BD" : {
@@ -19406,14 +20032,13 @@
       ]
     },
     "26C8-FE0F" : {
-      "name" : "cloud with lightning and rain",
+      "name" : "awan dengan petir dan hujan",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "and",
-        "rain",
-        "cloud with lightning and rain"
+        "awan",
+        "awan dengan petir dan hujan",
+        "cuaca",
+        "hujan",
+        "petir"
       ]
     },
     "26CE" : {
@@ -19426,33 +20051,44 @@
       ]
     },
     "26CF-FE0F" : {
-      "name" : "pick",
+      "name" : "beliung",
       "searchTokens" : [
-        "pick"
+        "alat",
+        "beliung",
+        "tambang"
       ]
     },
     "26D1-FE0F" : {
-      "name" : "rescue worker’s helmet",
+      "name" : "helm dengan palang putih",
       "searchTokens" : [
-        "rescue",
-        "worker",
-        "s",
-        "helmet",
-        "rescue worker’s helmet"
+        "bantuan",
+        "helm",
+        "muka",
+        "P3K",
+        "palang",
+        "pekerja",
+        "penyelamatan",
+        "pertolongan",
+        "salib",
+        "topi",
+        "wajah",
+        "helm dengan palang putih"
       ]
     },
     "26D3-FE0F" : {
-      "name" : "chains",
+      "name" : "rantai",
       "searchTokens" : [
-        "chains"
+        "rantai"
       ]
     },
     "26D3-FE0F-200D-1F4A5" : {
-      "name" : "broken chain",
+      "name" : "rantai putus",
       "searchTokens" : [
-        "broken",
-        "chain",
-        "broken chain"
+        "ikatan",
+        "lepas",
+        "putus",
+        "rantai",
+        "rantai putus"
       ]
     },
     "26D4" : {
@@ -19468,11 +20104,12 @@
       ]
     },
     "26E9-FE0F" : {
-      "name" : "shinto shrine",
+      "name" : "kuil Shinto",
       "searchTokens" : [
+        "agama",
+        "kuil",
         "shinto",
-        "shrine",
-        "shinto shrine"
+        "kuil Shinto"
       ]
     },
     "26EA" : {
@@ -19489,18 +20126,19 @@
       ]
     },
     "26F0-FE0F" : {
-      "name" : "mountain",
+      "name" : "gunung",
       "searchTokens" : [
-        "mountain"
+        "gunung"
       ]
     },
     "26F1-FE0F" : {
-      "name" : "umbrella on ground",
+      "name" : "payung di tanah",
       "searchTokens" : [
-        "umbrella",
-        "on",
-        "ground",
-        "umbrella on ground"
+        "cuaca",
+        "hujan",
+        "matahari",
+        "payung",
+        "payung di tanah"
       ]
     },
     "26F2" : {
@@ -19522,9 +20160,13 @@
       ]
     },
     "26F4-FE0F" : {
-      "name" : "ferry",
+      "name" : "kapal feri",
       "searchTokens" : [
-        "ferry"
+        "feri",
+        "kapal",
+        "penumpang",
+        "perahu",
+        "kapal feri"
       ]
     },
     "26F5" : {
@@ -19540,44 +20182,54 @@
       ]
     },
     "26F7-FE0F" : {
-      "name" : "skier",
+      "name" : "pemain ski",
       "searchTokens" : [
-        "skier"
+        "olahraga",
+        "pemain ski",
+        "salju",
+        "ski"
       ]
     },
     "26F8-FE0F" : {
-      "name" : "ice skate",
+      "name" : "seluncur es",
       "searchTokens" : [
-        "ice",
-        "skate",
-        "ice skate"
+        "es",
+        "olahraga",
+        "seluncur",
+        "seluncur es"
       ]
     },
     "26F9-FE0F" : {
-      "name" : "person bouncing ball",
+      "name" : "orang memantulkan bola",
       "searchTokens" : [
-        "person",
-        "bouncing",
-        "ball",
-        "person bouncing ball"
+        "atlet",
+        "basket",
+        "bola",
+        "dribble",
+        "kejuaraan",
+        "olahraga",
+        "orang memantulkan bola",
+        "pria"
       ]
     },
     "26F9-FE0F-200D-2640-FE0F" : {
-      "name" : "woman bouncing ball",
+      "name" : "wanita memantulkan bola",
       "searchTokens" : [
-        "woman",
-        "bouncing",
-        "ball",
-        "woman bouncing ball"
+        "bola",
+        "bola basket",
+        "membawa",
+        "olahraga",
+        "perempuan",
+        "wanita memantulkan bola"
       ]
     },
     "26F9-FE0F-200D-2642-FE0F" : {
-      "name" : "man bouncing ball",
+      "name" : "pria memantulkan bola",
       "searchTokens" : [
-        "man",
-        "bouncing",
-        "ball",
-        "man bouncing ball"
+        "bola",
+        "laki-laki",
+        "membawa",
+        "pria memantulkan bola"
       ]
     },
     "26FA" : {
@@ -19600,9 +20252,11 @@
       ]
     },
     "2702-FE0F" : {
-      "name" : "scissors",
+      "name" : "gunting",
       "searchTokens" : [
-        "scissors"
+        "alat",
+        "gunting",
+        "potong"
       ]
     },
     "2705" : {
@@ -19619,15 +20273,18 @@
       ]
     },
     "2708-FE0F" : {
-      "name" : "airplane",
+      "name" : "pesawat",
       "searchTokens" : [
-        "airplane"
+        "kendaraan",
+        "pesawat"
       ]
     },
     "2709-FE0F" : {
-      "name" : "envelope",
+      "name" : "amplop",
       "searchTokens" : [
-        "envelope"
+        "amplop",
+        "email",
+        "surat"
       ]
     },
     "270A" : {
@@ -19658,64 +20315,84 @@
       ]
     },
     "270C-FE0F" : {
-      "name" : "victory hand",
+      "name" : "isyarat kemenangan",
       "searchTokens" : [
-        "victory",
-        "hand",
-        "victory hand"
+        "damai",
+        "menang",
+        "tangan",
+        "v",
+        "isyarat kemenangan"
       ]
     },
     "270D-FE0F" : {
-      "name" : "writing hand",
+      "name" : "tangan menulis",
       "searchTokens" : [
-        "writing",
-        "hand",
-        "writing hand"
+        "badan",
+        "menulis",
+        "nulis",
+        "tangan",
+        "tubuh",
+        "tulis",
+        "tangan menulis"
       ]
     },
     "270F-FE0F" : {
-      "name" : "pencil",
+      "name" : "pensil",
       "searchTokens" : [
-        "pencil"
+        "pensil",
+        "tulis"
       ]
     },
     "2712-FE0F" : {
-      "name" : "black nib",
+      "name" : "ujung pena",
       "searchTokens" : [
-        "black",
-        "nib",
-        "black nib"
+        "pena",
+        "tulis",
+        "ujung pena"
       ]
     },
     "2714-FE0F" : {
-      "name" : "check mark",
+      "name" : "tanda centang tebal",
       "searchTokens" : [
-        "check",
-        "mark",
-        "check mark"
+        "centang",
+        "tanda",
+        "tanda centang tebal"
       ]
     },
     "2716-FE0F" : {
-      "name" : "multiply",
+      "name" : "kali",
       "searchTokens" : [
-        "multiply"
+        "batal",
+        "kali",
+        "matematika",
+        "operator",
+        "perkalian",
+        "tanda",
+        "x"
       ]
     },
     "271D-FE0F" : {
-      "name" : "latin cross",
+      "name" : "salib latin",
       "searchTokens" : [
+        "agama",
+        "Kristen",
+        "kristiani",
+        "kristus",
         "latin",
-        "cross",
-        "latin cross"
+        "salib",
+        "salib latin"
       ]
     },
     "2721-FE0F" : {
-      "name" : "star of David",
+      "name" : "bintang Daud",
       "searchTokens" : [
-        "star",
-        "of",
+        "agama",
+        "bintang",
+        "Daud",
         "David",
-        "star of David"
+        "judaisme",
+        "Yahudi",
+        "bintang Daud"
       ]
     },
     "2728" : {
@@ -19729,33 +20406,41 @@
       ]
     },
     "2733-FE0F" : {
-      "name" : "eight-spoked asterisk",
+      "name" : "bintang berujung lancip delapan",
       "searchTokens" : [
-        "eight",
-        "spoked",
+        "*",
         "asterisk",
-        "eight-spoked asterisk"
+        "berujung lancip delapan",
+        "bintang",
+        "bintang berujung lancip delapan"
       ]
     },
     "2734-FE0F" : {
-      "name" : "eight-pointed star",
+      "name" : "bintang berujung delapan",
       "searchTokens" : [
-        "eight",
-        "pointed",
-        "star",
-        "eight-pointed star"
+        "*",
+        "asterisk",
+        "berujung lancip delapan",
+        "bintang",
+        "bintang berujung delapan"
       ]
     },
     "2744-FE0F" : {
-      "name" : "snowflake",
+      "name" : "serpihan salju",
       "searchTokens" : [
-        "snowflake"
+        "cuaca",
+        "dingin",
+        "keping salju",
+        "salju",
+        "serpihan salju"
       ]
     },
     "2747-FE0F" : {
-      "name" : "sparkle",
+      "name" : "kilauan",
       "searchTokens" : [
-        "sparkle"
+        "*",
+        "berkilau",
+        "kilauan"
       ]
     },
     "274C" : {
@@ -19822,36 +20507,44 @@
       ]
     },
     "2763-FE0F" : {
-      "name" : "heart exclamation",
+      "name" : "tanda seru berbentuk hati",
       "searchTokens" : [
-        "heart",
-        "exclamation",
-        "heart exclamation"
+        "hati",
+        "seru",
+        "tanda",
+        "tanda seru berbentuk hati"
       ]
     },
     "2764-FE0F" : {
-      "name" : "red heart",
+      "name" : "hati merah",
       "searchTokens" : [
-        "red",
-        "heart",
-        "red heart"
+        "cinta",
+        "hati",
+        "hati merah",
+        "perasaan",
+        "sayang",
+        "suka"
       ]
     },
     "2764-FE0F-200D-1F525" : {
-      "name" : "heart on fire",
+      "name" : "hati berapi-api",
       "searchTokens" : [
-        "heart",
-        "on",
-        "fire",
-        "heart on fire"
+        "cinta",
+        "hati",
+        "hati berapi-api",
+        "hati suci",
+        "nafsu",
+        "terbakar"
       ]
     },
     "2764-FE0F-200D-1FA79" : {
-      "name" : "mending heart",
+      "name" : "mengobati hati terluka",
       "searchTokens" : [
-        "mending",
-        "heart",
-        "mending heart"
+        "lebih sehat",
+        "memperbaiki",
+        "memulihkan",
+        "memulihkan diri",
+        "mengobati hati terluka"
       ]
     },
     "2795" : {
@@ -19887,11 +20580,16 @@
       ]
     },
     "27A1-FE0F" : {
-      "name" : "right arrow",
+      "name" : "tanda panah kanan",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "right arrow"
+        "arah",
+        "kardinal",
+        "lambang",
+        "panah",
+        "simbol",
+        "tanda",
+        "tanda panah kanan",
+        "timur"
       ]
     },
     "27B0" : {
@@ -19915,47 +20613,61 @@
       ]
     },
     "2934-FE0F" : {
-      "name" : "right arrow curving up",
+      "name" : "tanda panah kanan melengkung ke atas",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "up",
-        "right arrow curving up"
+        "atas",
+        "kanan",
+        "lengkung",
+        "melengkung",
+        "panah",
+        "tanda panah kanan melengkung ke atas"
       ]
     },
     "2935-FE0F" : {
-      "name" : "right arrow curving down",
+      "name" : "tanda panah kanan melengkung ke bawah",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "down",
-        "right arrow curving down"
+        "bawah",
+        "kanan",
+        "lengkung",
+        "melengkung",
+        "panah",
+        "tanda panah kanan melengkung ke bawah"
       ]
     },
     "2B05-FE0F" : {
-      "name" : "left arrow",
+      "name" : "tanda panah kiri",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "left arrow"
+        "arah",
+        "barat",
+        "kardinal",
+        "kiri",
+        "panah",
+        "tanda panah kiri"
       ]
     },
     "2B06-FE0F" : {
-      "name" : "up arrow",
+      "name" : "tanda panah atas",
       "searchTokens" : [
-        "up",
-        "arrow",
-        "up arrow"
+        "arah",
+        "atas",
+        "kardinal",
+        "lambang",
+        "panah",
+        "simbol",
+        "tanda",
+        "utara",
+        "tanda panah atas"
       ]
     },
     "2B07-FE0F" : {
-      "name" : "down arrow",
+      "name" : "tanda panah bawah",
       "searchTokens" : [
-        "down",
-        "arrow",
-        "down arrow"
+        "arah",
+        "bawah",
+        "kardinal",
+        "panah",
+        "selatan",
+        "tanda panah bawah"
       ]
     },
     "2B1B" : {
@@ -20003,38 +20715,40 @@
       ]
     },
     "3030-FE0F" : {
-      "name" : "wavy dash",
+      "name" : "garis bergelombang",
       "searchTokens" : [
-        "wavy",
-        "dash",
-        "wavy dash"
+        "garis bergelombang",
+        "gelombang",
+        "tanda baca",
+        "tanda pisah"
       ]
     },
     "303D-FE0F" : {
-      "name" : "part alternation mark",
+      "name" : "tanda alternasi bagian",
       "searchTokens" : [
-        "part",
-        "alternation",
-        "mark",
-        "part alternation mark"
+        "bagian",
+        "tanda",
+        "tanda alternasi bagian"
       ]
     },
     "3297-FE0F" : {
-      "name" : "Japanese “congratulations” button",
+      "name" : "tombol Jepang \"selamat\"",
       "searchTokens" : [
-        "Japanese",
-        "congratulations",
-        "button",
-        "Japanese “congratulations” button"
+        "ideograf",
+        "Jepang",
+        "selamat",
+        "tombol",
+        "tombol Jepang \"selamat\""
       ]
     },
     "3299-FE0F" : {
-      "name" : "Japanese “secret” button",
+      "name" : "tombol Jepang \"rahasia\"",
       "searchTokens" : [
-        "Japanese",
-        "secret",
-        "button",
-        "Japanese “secret” button"
+        "ideograf",
+        "Jepang",
+        "rahasia",
+        "tombol",
+        "tombol Jepang \"rahasia\""
       ]
     }
   },

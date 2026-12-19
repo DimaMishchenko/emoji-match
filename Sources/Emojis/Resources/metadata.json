@@ -23,7 +23,7 @@
   ],
   "cldrVersion" : "49",
   "defaultLocaleIdentifier" : "en",
-  "generatedAt" : "2026-11-16T09:43:30Z",
+  "generatedAt" : "2026-12-19T13:08:08Z",
   "schemaVersion" : 2,
   "sourceFiles" : [
     {
@@ -43,8 +43,18 @@
     },
     {
       "name" : "annotations.json",
+      "sha256" : "7c6fbcf31e6b583a35c145c6f929f727c9e6621953ed0e7e43214dbcf477c147",
+      "url" : "https:\/\/raw.githubusercontent.com\/unicode-org\/cldr-json\/refs\/tags\/49.0.0\/cldr-json\/cldr-annotations-derived-full\/annotationsDerived\/es-419\/annotations.json"
+    },
+    {
+      "name" : "annotations.json",
       "sha256" : "79667ce35fdb21e205c8e140ecbde29ef4335eca93f614a21562ddc8e76515d6",
       "url" : "https:\/\/raw.githubusercontent.com\/unicode-org\/cldr-json\/refs\/tags\/49.0.0\/cldr-json\/cldr-annotations-derived-full\/annotationsDerived\/es-MX\/annotations.json"
+    },
+    {
+      "name" : "annotations.json",
+      "sha256" : "d504c1a0db44fd17431b61bc4bcf07cf26ff1159d7d9fff9b7164736016bffd7",
+      "url" : "https:\/\/raw.githubusercontent.com\/unicode-org\/cldr-json\/refs\/tags\/49.0.0\/cldr-json\/cldr-annotations-derived-full\/annotationsDerived\/es\/annotations.json"
     },
     {
       "name" : "annotations.json",
@@ -143,8 +153,18 @@
     },
     {
       "name" : "annotations.json",
+      "sha256" : "df3c95ae55bdaee263095ecc05be9fa3bb2d0596b3c4c42106e662374a266c8b",
+      "url" : "https:\/\/raw.githubusercontent.com\/unicode-org\/cldr-json\/refs\/tags\/49.0.0\/cldr-json\/cldr-annotations-full\/annotations\/es-419\/annotations.json"
+    },
+    {
+      "name" : "annotations.json",
       "sha256" : "cd8db979dd4f94ba8362c6fa35b75defad697979dfa37dbcb1474b4abc6ef940",
       "url" : "https:\/\/raw.githubusercontent.com\/unicode-org\/cldr-json\/refs\/tags\/49.0.0\/cldr-json\/cldr-annotations-full\/annotations\/es-MX\/annotations.json"
+    },
+    {
+      "name" : "annotations.json",
+      "sha256" : "f4149459f74207b235e673f62f5671c06ac97ae53f2c1d100e1eae40e54c5306",
+      "url" : "https:\/\/raw.githubusercontent.com\/unicode-org\/cldr-json\/refs\/tags\/49.0.0\/cldr-json\/cldr-annotations-full\/annotations\/es\/annotations.json"
     },
     {
       "name" : "annotations.json",

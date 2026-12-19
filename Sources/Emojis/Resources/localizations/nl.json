@@ -19,95 +19,107 @@
       ]
     },
     "0030-FE0F-20E3" : {
-      "name" : "keycap: 0",
+      "name" : "toets: 0",
       "searchTokens" : [
-        "keycap",
         "0",
-        "keycap: 0"
+        "nul",
+        "toets",
+        "toets: 0"
       ]
     },
     "0031-FE0F-20E3" : {
-      "name" : "keycap: 1",
+      "name" : "toets: 1",
       "searchTokens" : [
-        "keycap",
         "1",
-        "keycap: 1"
+        "een",
+        "toets",
+        "toets: 1"
       ]
     },
     "0032-FE0F-20E3" : {
-      "name" : "keycap: 2",
+      "name" : "toets: 2",
       "searchTokens" : [
-        "keycap",
         "2",
-        "keycap: 2"
+        "toets",
+        "twee",
+        "toets: 2"
       ]
     },
     "0033-FE0F-20E3" : {
-      "name" : "keycap: 3",
+      "name" : "toets: 3",
       "searchTokens" : [
-        "keycap",
         "3",
-        "keycap: 3"
+        "drie",
+        "toets",
+        "toets: 3"
       ]
     },
     "0034-FE0F-20E3" : {
-      "name" : "keycap: 4",
+      "name" : "toets: 4",
       "searchTokens" : [
-        "keycap",
         "4",
-        "keycap: 4"
+        "toets",
+        "vier",
+        "toets: 4"
       ]
     },
     "0035-FE0F-20E3" : {
-      "name" : "keycap: 5",
+      "name" : "toets: 5",
       "searchTokens" : [
-        "keycap",
         "5",
-        "keycap: 5"
+        "toets",
+        "vijf",
+        "toets: 5"
       ]
     },
     "0036-FE0F-20E3" : {
-      "name" : "keycap: 6",
+      "name" : "toets: 6",
       "searchTokens" : [
-        "keycap",
         "6",
-        "keycap: 6"
+        "toets",
+        "zes",
+        "toets: 6"
       ]
     },
     "0037-FE0F-20E3" : {
-      "name" : "keycap: 7",
+      "name" : "toets: 7",
       "searchTokens" : [
-        "keycap",
         "7",
-        "keycap: 7"
+        "toets",
+        "zeven",
+        "toets: 7"
       ]
     },
     "0038-FE0F-20E3" : {
-      "name" : "keycap: 8",
+      "name" : "toets: 8",
       "searchTokens" : [
-        "keycap",
         "8",
-        "keycap: 8"
+        "acht",
+        "toets",
+        "toets: 8"
       ]
     },
     "0039-FE0F-20E3" : {
-      "name" : "keycap: 9",
+      "name" : "toets: 9",
       "searchTokens" : [
-        "keycap",
         "9",
-        "keycap: 9"
+        "negen",
+        "toets",
+        "toets: 9"
       ]
     },
     "00A9-FE0F" : {
       "name" : "copyright",
       "searchTokens" : [
+        "C",
         "copyright"
       ]
     },
     "00AE-FE0F" : {
-      "name" : "registered",
+      "name" : "gedeponeerd",
       "searchTokens" : [
-        "registered"
+        "gedeponeerd",
+        "R"
       ]
     },
     "1F004" : {
@@ -133,41 +145,41 @@
       ]
     },
     "1F170-FE0F" : {
-      "name" : "A button (blood type)",
+      "name" : "bloedgroep A",
       "searchTokens" : [
-        "A",
-        "button",
-        "blood",
-        "type",
-        "A button (blood type)"
+        "bloed",
+        "groep",
+        "knop",
+        "bloedgroep A"
       ]
     },
     "1F171-FE0F" : {
-      "name" : "B button (blood type)",
+      "name" : "bloedgroep B",
       "searchTokens" : [
         "B",
-        "button",
-        "blood",
-        "type",
-        "B button (blood type)"
+        "bloed",
+        "groep",
+        "knop",
+        "bloedgroep B"
       ]
     },
     "1F17E-FE0F" : {
-      "name" : "O button (blood type)",
+      "name" : "bloedgroep O",
       "searchTokens" : [
+        "bloed",
+        "groep",
+        "knop",
         "O",
-        "button",
-        "blood",
-        "type",
-        "O button (blood type)"
+        "bloedgroep O"
       ]
     },
     "1F17F-FE0F" : {
-      "name" : "P button",
+      "name" : "P-knop",
       "searchTokens" : [
+        "knop",
         "P",
-        "button",
-        "P button"
+        "parkeren",
+        "P-knop"
       ]
     },
     "1F18E" : {
@@ -2090,13 +2102,14 @@
       ]
     },
     "1F202-FE0F" : {
-      "name" : "Japanese “service charge” button",
+      "name" : "Japans teken voor ‘dienstenheffing’",
       "searchTokens" : [
-        "Japanese",
+        "dienstenheffing",
+        "Japans",
+        "katakana",
+        "knop",
         "service",
-        "charge",
-        "button",
-        "Japanese “service charge” button"
+        "Japans teken voor ‘dienstenheffing’"
       ]
     },
     "1F21A" : {
@@ -2175,13 +2188,14 @@
       ]
     },
     "1F237-FE0F" : {
-      "name" : "Japanese “monthly amount” button",
+      "name" : "Japans teken voor ‘maandelijks bedrag’",
       "searchTokens" : [
-        "Japanese",
-        "monthly",
-        "amount",
-        "button",
-        "Japanese “monthly amount” button"
+        "bedrag",
+        "ideogram",
+        "Japans",
+        "knop",
+        "maandelijks",
+        "Japans teken voor ‘maandelijks bedrag’"
       ]
     },
     "1F238" : {
@@ -2629,84 +2643,98 @@
     "1F321-FE0F" : {
       "name" : "thermometer",
       "searchTokens" : [
-        "thermometer"
+        "koorts",
+        "thermometer",
+        "weer"
       ]
     },
     "1F324-FE0F" : {
-      "name" : "sun behind small cloud",
+      "name" : "zon achter kleine wolk",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "small",
-        "cloud",
-        "sun behind small cloud"
+        "weer",
+        "wolk",
+        "zon",
+        "zon achter kleine wolk"
       ]
     },
     "1F325-FE0F" : {
-      "name" : "sun behind large cloud",
+      "name" : "zon achter grote wolk",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "large",
-        "cloud",
-        "sun behind large cloud"
+        "weer",
+        "wolk",
+        "zon",
+        "zon achter grote wolk"
       ]
     },
     "1F326-FE0F" : {
-      "name" : "sun behind rain cloud",
+      "name" : "zon achter regenwolk",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "rain",
-        "cloud",
-        "sun behind rain cloud"
+        "regen",
+        "weer",
+        "wolk",
+        "zon",
+        "zon achter regenwolk",
+        "zon achter wolk met regen"
       ]
     },
     "1F327-FE0F" : {
-      "name" : "cloud with rain",
+      "name" : "wolk met regen",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "rain",
-        "cloud with rain"
+        "regen",
+        "weer",
+        "wolk",
+        "wolk met regen"
       ]
     },
     "1F328-FE0F" : {
-      "name" : "cloud with snow",
+      "name" : "wolk met sneeuw",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "snow",
-        "cloud with snow"
+        "koud",
+        "sneeuw",
+        "weer",
+        "winter",
+        "wolk",
+        "wolk met sneeuw"
       ]
     },
     "1F329-FE0F" : {
-      "name" : "cloud with lightning",
+      "name" : "wolk met bliksem",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "cloud with lightning"
+        "bliksem",
+        "weer",
+        "wolk",
+        "wolk met bliksem"
       ]
     },
     "1F32A-FE0F" : {
       "name" : "tornado",
       "searchTokens" : [
-        "tornado"
+        "storm",
+        "tornado",
+        "weer",
+        "wervelwind",
+        "wolk"
       ]
     },
     "1F32B-FE0F" : {
-      "name" : "fog",
+      "name" : "mist",
       "searchTokens" : [
-        "fog"
+        "bewolkt",
+        "mist",
+        "weer",
+        "wolk"
       ]
     },
     "1F32C-FE0F" : {
-      "name" : "wind face",
+      "name" : "gezicht dat wind blaast",
       "searchTokens" : [
+        "blazen",
+        "gezicht",
+        "gezicht dat wind blaast",
+        "weer",
         "wind",
-        "face",
-        "wind face"
+        "wind met gezicht",
+        "wolk"
       ]
     },
     "1F32D" : {
@@ -2795,11 +2823,11 @@
       ]
     },
     "1F336-FE0F" : {
-      "name" : "hot pepper",
+      "name" : "hete peper",
       "searchTokens" : [
-        "hot",
-        "pepper",
-        "hot pepper"
+        "heet",
+        "peper",
+        "hete peper"
       ]
     },
     "1F337" : {
@@ -3574,14 +3602,15 @@
       ]
     },
     "1F37D-FE0F" : {
-      "name" : "fork and knife with plate",
+      "name" : "mes en vork met bord",
       "searchTokens" : [
-        "fork",
-        "and",
-        "knife",
-        "with",
-        "plate",
-        "fork and knife with plate"
+        "bord",
+        "diner",
+        "eten",
+        "koken",
+        "mes",
+        "vork",
+        "mes en vork met bord"
       ]
     },
     "1F37E" : {
@@ -3844,59 +3873,72 @@
       ]
     },
     "1F396-FE0F" : {
-      "name" : "military medal",
+      "name" : "militaire medaille",
       "searchTokens" : [
-        "military",
-        "medal",
-        "military medal"
+        "medaille",
+        "militair",
+        "militaire medaille",
+        "onderscheiding",
+        "viering"
       ]
     },
     "1F397-FE0F" : {
-      "name" : "reminder ribbon",
+      "name" : "bewustzijnslintje",
       "searchTokens" : [
-        "reminder",
-        "ribbon",
-        "reminder ribbon"
+        "bewustzijnslintje",
+        "herinnering",
+        "herinneringslintje",
+        "lintje",
+        "viering"
       ]
     },
     "1F399-FE0F" : {
-      "name" : "studio microphone",
+      "name" : "studiomicrofoon",
       "searchTokens" : [
+        "microfoon",
+        "muziek",
         "studio",
-        "microphone",
-        "studio microphone"
+        "studiomicrofoon"
       ]
     },
     "1F39A-FE0F" : {
-      "name" : "level slider",
+      "name" : "schuifregelaar",
       "searchTokens" : [
-        "level",
-        "slider",
-        "level slider"
+        "muziek",
+        "niveau",
+        "schuifje",
+        "schuifregelaar",
+        "volumeregelaar"
       ]
     },
     "1F39B-FE0F" : {
-      "name" : "control knobs",
+      "name" : "controleknoppen",
       "searchTokens" : [
-        "control",
-        "knobs",
-        "control knobs"
+        "bediening",
+        "controleknoppen",
+        "knoppen",
+        "muziek"
       ]
     },
     "1F39E-FE0F" : {
-      "name" : "film frames",
+      "name" : "filmframes",
       "searchTokens" : [
+        "bioscoop",
         "film",
-        "frames",
-        "film frames"
+        "filmframes",
+        "filmrol",
+        "films",
+        "frames"
       ]
     },
     "1F39F-FE0F" : {
-      "name" : "admission tickets",
+      "name" : "entreekaartjes",
       "searchTokens" : [
-        "admission",
-        "tickets",
-        "admission tickets"
+        "entree",
+        "entreekaartjes",
+        "kaartje",
+        "toegang",
+        "toegangskaartje"
       ]
     },
     "1F3A0" : {
@@ -4298,49 +4340,90 @@
       ]
     },
     "1F3C3-200D-2640-FE0F" : {
-      "name" : "woman running",
+      "name" : "rennende vrouw",
       "searchTokens" : [
-        "woman",
-        "running",
-        "woman running"
+        "atleet",
+        "baan",
+        "beroep",
+        "haasten",
+        "hardlopen",
+        "kom eraan",
+        "marathon",
+        "persoon",
+        "rennen",
+        "rennende vrouw",
+        "snel",
+        "sport",
+        "vlug",
+        "vrouw",
+        "werk"
       ]
     },
     "1F3C3-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman running facing right",
+      "name" : "rennende vrouw: naar rechts gericht",
       "searchTokens" : [
-        "woman",
-        "running",
-        "facing",
-        "right",
-        "woman running facing right"
+        "atleet",
+        "baan",
+        "beroep",
+        "gericht",
+        "haasten",
+        "hardlopen",
+        "kom eraan",
+        "marathon",
+        "naar",
+        "persoon",
+        "rechts",
+        "rennen",
+        "rennende vrouw",
+        "snel",
+        "sport",
+        "vlug",
+        "vrouw",
+        "werk",
+        "rennende vrouw: naar rechts gericht"
       ]
     },
     "1F3C3-200D-2642-FE0F" : {
-      "name" : "man running",
+      "name" : "rennende man",
       "searchTokens" : [
+        "hardlopen",
         "man",
-        "running",
-        "man running"
+        "marathon",
+        "rennen",
+        "rennende man"
       ]
     },
     "1F3C3-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man running facing right",
+      "name" : "rennende man: naar rechts gericht",
       "searchTokens" : [
+        "gericht",
+        "hardlopen",
         "man",
-        "running",
-        "facing",
-        "right",
-        "man running facing right"
+        "marathon",
+        "naar",
+        "rechts",
+        "rennen",
+        "rennende man",
+        "rennende man: naar rechts gericht"
       ]
     },
     "1F3C3-200D-27A1-FE0F" : {
-      "name" : "person running facing right",
+      "name" : "hardloper: naar rechts gericht",
       "searchTokens" : [
-        "person",
-        "running",
-        "facing",
-        "right",
-        "person running facing right"
+        "gericht",
+        "hardlopen",
+        "hardloper",
+        "hollen",
+        "joggen",
+        "man",
+        "marathon",
+        "naar",
+        "persoon",
+        "rechts",
+        "rennen",
+        "snel",
+        "sport",
+        "hardloper: naar rechts gericht"
       ]
     },
     "1F3C4" : {
@@ -4358,19 +4441,22 @@
       ]
     },
     "1F3C4-200D-2640-FE0F" : {
-      "name" : "woman surfing",
+      "name" : "vrouwelijke surfer",
       "searchTokens" : [
-        "woman",
-        "surfing",
-        "woman surfing"
+        "golven",
+        "sport",
+        "surfen",
+        "surfende vrouw",
+        "vrouw",
+        "vrouwelijke surfer"
       ]
     },
     "1F3C4-200D-2642-FE0F" : {
-      "name" : "man surfing",
+      "name" : "mannelijke surfer",
       "searchTokens" : [
         "man",
-        "surfing",
-        "man surfing"
+        "mannelijke surfer",
+        "surfen"
       ]
     },
     "1F3C5" : {
@@ -4444,84 +4530,111 @@
       ]
     },
     "1F3CA-200D-2640-FE0F" : {
-      "name" : "woman swimming",
+      "name" : "zwemmende vrouw",
       "searchTokens" : [
-        "woman",
-        "swimming",
-        "woman swimming"
+        "sport",
+        "vrouw",
+        "zwemmen",
+        "zwemmende vrouw",
+        "zwemster"
       ]
     },
     "1F3CA-200D-2642-FE0F" : {
-      "name" : "man swimming",
+      "name" : "zwemmende man",
       "searchTokens" : [
         "man",
-        "swimming",
-        "man swimming"
+        "zwemmen",
+        "zwemmende man"
       ]
     },
     "1F3CB-FE0F" : {
-      "name" : "person lifting weights",
+      "name" : "gewichtheffer",
       "searchTokens" : [
-        "person",
-        "lifting",
-        "weights",
-        "person lifting weights"
+        "bodybuilder",
+        "gewicht",
+        "gewichtheffer",
+        "heffer",
+        "krachtsport",
+        "krachttraining",
+        "sport",
+        "sportschool",
+        "sterk",
+        "trainen",
+        "work-out"
       ]
     },
     "1F3CB-FE0F-200D-2640-FE0F" : {
-      "name" : "woman lifting weights",
+      "name" : "vrouwelijke gewichtheffer",
       "searchTokens" : [
-        "woman",
-        "lifting",
-        "weights",
-        "woman lifting weights"
+        "gewichtheffen",
+        "gewichtheffende vrouw",
+        "sport",
+        "vrouw",
+        "vrouwelijke gewichtheffer"
       ]
     },
     "1F3CB-FE0F-200D-2642-FE0F" : {
-      "name" : "man lifting weights",
+      "name" : "mannelijke gewichtheffer",
       "searchTokens" : [
+        "gewichtheffen",
         "man",
-        "lifting",
-        "weights",
-        "man lifting weights"
+        "mannelijke gewichtheffer"
       ]
     },
     "1F3CC-FE0F" : {
-      "name" : "person golfing",
+      "name" : "golfer",
       "searchTokens" : [
-        "person",
-        "golfing",
-        "person golfing"
+        "bal",
+        "birdie",
+        "golf",
+        "golfbaan",
+        "golfbal",
+        "golfer",
+        "green",
+        "persoon die golf speelt",
+        "pga",
+        "sport"
       ]
     },
     "1F3CC-FE0F-200D-2640-FE0F" : {
-      "name" : "woman golfing",
+      "name" : "golfende vrouw",
       "searchTokens" : [
-        "woman",
-        "golfing",
-        "woman golfing"
+        "bal",
+        "drivingrange",
+        "golfen",
+        "golfende vrouw",
+        "sport",
+        "vrouw"
       ]
     },
     "1F3CC-FE0F-200D-2642-FE0F" : {
-      "name" : "man golfing",
+      "name" : "golfende man",
       "searchTokens" : [
-        "man",
-        "golfing",
-        "man golfing"
+        "golfen",
+        "golfende man",
+        "man"
       ]
     },
     "1F3CD-FE0F" : {
-      "name" : "motorcycle",
+      "name" : "motor",
       "searchTokens" : [
-        "motorcycle"
+        "motor",
+        "racen",
+        "vervoermiddel",
+        "voertuig"
       ]
     },
     "1F3CE-FE0F" : {
-      "name" : "racing car",
+      "name" : "raceauto",
       "searchTokens" : [
-        "racing",
-        "car",
-        "racing car"
+        "auto",
+        "formule 1",
+        "raceauto",
+        "racen",
+        "racewagen",
+        "vervoermiddel",
+        "voertuig",
+        "vroem"
       ]
     },
     "1F3CF" : {
@@ -4583,91 +4696,109 @@
       ]
     },
     "1F3D4-FE0F" : {
-      "name" : "snow-capped mountain",
+      "name" : "berg met besneeuwde toppen",
       "searchTokens" : [
-        "snow",
-        "capped",
-        "mountain",
-        "snow-capped mountain"
+        "berg",
+        "berg met besneeuwde toppen",
+        "koud",
+        "sneeuw"
       ]
     },
     "1F3D5-FE0F" : {
-      "name" : "camping",
+      "name" : "kamperen",
       "searchTokens" : [
-        "camping"
+        "camping",
+        "kamperen",
+        "tent"
       ]
     },
     "1F3D6-FE0F" : {
-      "name" : "beach with umbrella",
+      "name" : "strand met parasol",
       "searchTokens" : [
-        "beach",
-        "with",
-        "umbrella",
-        "beach with umbrella"
+        "parasol",
+        "strand",
+        "strand met parasol"
       ]
     },
     "1F3D7-FE0F" : {
-      "name" : "building construction",
+      "name" : "woningbouw",
       "searchTokens" : [
-        "building",
-        "construction",
-        "building construction"
+        "bouw",
+        "bouwen",
+        "haven",
+        "hijskraan",
+        "woningbouw"
       ]
     },
     "1F3D8-FE0F" : {
-      "name" : "houses",
+      "name" : "huizen",
       "searchTokens" : [
-        "houses"
+        "buurt",
+        "huis",
+        "huizen"
       ]
     },
     "1F3D9-FE0F" : {
-      "name" : "cityscape",
+      "name" : "stadsgezicht",
       "searchTokens" : [
-        "cityscape"
+        "flatgebouwen",
+        "gebouw",
+        "metropool",
+        "miljoenenstad",
+        "stad",
+        "stadsgezicht"
       ]
     },
     "1F3DA-FE0F" : {
-      "name" : "derelict house",
+      "name" : "vervallen huis",
       "searchTokens" : [
-        "derelict",
-        "house",
-        "derelict house"
+        "bouwval",
+        "gebouw",
+        "huis",
+        "vervallen",
+        "vervallen huis"
       ]
     },
     "1F3DB-FE0F" : {
-      "name" : "classical building",
+      "name" : "klassiek gebouw",
       "searchTokens" : [
-        "classical",
-        "building",
-        "classical building"
+        "gebouw",
+        "historisch gebouw",
+        "klassiek",
+        "klassieke oudheid",
+        "renaissance",
+        "rome",
+        "zuilen",
+        "klassiek gebouw"
       ]
     },
     "1F3DC-FE0F" : {
-      "name" : "desert",
+      "name" : "woestijn",
       "searchTokens" : [
-        "desert"
+        "woestijn"
       ]
     },
     "1F3DD-FE0F" : {
-      "name" : "desert island",
+      "name" : "onbewoond eiland",
       "searchTokens" : [
-        "desert",
-        "island",
-        "desert island"
+        "eiland",
+        "onbewoond",
+        "onbewoond eiland"
       ]
     },
     "1F3DE-FE0F" : {
-      "name" : "national park",
+      "name" : "nationaal park",
       "searchTokens" : [
-        "national",
-        "park",
-        "national park"
+        "nationaal park",
+        "natuurgebied",
+        "park"
       ]
     },
     "1F3DF-FE0F" : {
-      "name" : "stadium",
+      "name" : "stadion",
       "searchTokens" : [
-        "stadium"
+        "amfitheater",
+        "stadion"
       ]
     },
     "1F3E0" : {
@@ -4834,27 +4965,44 @@
       ]
     },
     "1F3F3-FE0F" : {
-      "name" : "white flag",
+      "name" : "witte vlag",
       "searchTokens" : [
-        "white",
-        "flag",
-        "white flag"
+        "vlag",
+        "wapperend",
+        "wit",
+        "witte vlag"
       ]
     },
     "1F3F3-FE0F-200D-1F308" : {
-      "name" : "rainbow flag",
+      "name" : "regenboogvlag",
       "searchTokens" : [
-        "rainbow",
-        "flag",
-        "rainbow flag"
+        "biseksueel",
+        "glbt",
+        "glbtq",
+        "homoseksueel",
+        "lesbisch",
+        "lgbt",
+        "lgbtq",
+        "lgbtqia",
+        "lhbt",
+        "pride",
+        "queer",
+        "regenboog",
+        "regenboogvlag",
+        "transgender",
+        "twijfelend",
+        "vlag"
       ]
     },
     "1F3F3-FE0F-200D-26A7-FE0F" : {
-      "name" : "transgender flag",
+      "name" : "transgendervlag",
       "searchTokens" : [
+        "lichtblauw",
+        "roze",
         "transgender",
-        "flag",
-        "transgender flag"
+        "transgendervlag",
+        "vlag",
+        "wit"
       ]
     },
     "1F3F4" : {
@@ -4867,11 +5015,13 @@
       ]
     },
     "1F3F4-200D-2620-FE0F" : {
-      "name" : "pirate flag",
+      "name" : "piratenvlag",
       "searchTokens" : [
-        "pirate",
-        "flag",
-        "pirate flag"
+        "Jolly Roger",
+        "piraat",
+        "piratenvlag",
+        "plunderen",
+        "schat"
       ]
     },
     "1F3F4-E0067-E0062-E0065-E006E-E0067-E007F" : {
@@ -4896,9 +5046,10 @@
       ]
     },
     "1F3F5-FE0F" : {
-      "name" : "rosette",
+      "name" : "rozet",
       "searchTokens" : [
-        "rosette"
+        "plant",
+        "rozet"
       ]
     },
     "1F3F7-FE0F" : {
@@ -5651,11 +5802,12 @@
       ]
     },
     "1F43B-200D-2744-FE0F" : {
-      "name" : "polar bear",
+      "name" : "ijsbeer",
       "searchTokens" : [
-        "polar",
-        "bear",
-        "polar bear"
+        "beer",
+        "ijsbeer",
+        "noordpool",
+        "wit"
       ]
     },
     "1F43C" : {
@@ -5686,9 +5838,10 @@
       ]
     },
     "1F43F-FE0F" : {
-      "name" : "chipmunk",
+      "name" : "eekhoorn",
       "searchTokens" : [
-        "chipmunk"
+        "dier",
+        "eekhoorn"
       ]
     },
     "1F440" : {
@@ -5704,19 +5857,23 @@
       ]
     },
     "1F441-FE0F" : {
-      "name" : "eye",
+      "name" : "oog",
       "searchTokens" : [
-        "eye"
+        "één oog",
+        "lichaam",
+        "oog",
+        "pupil"
       ]
     },
     "1F441-FE0F-200D-1F5E8-FE0F" : {
-      "name" : "eye in speech bubble",
+      "name" : "spraakballon met oog",
       "searchTokens" : [
-        "eye",
-        "in",
-        "speech",
-        "bubble",
-        "eye in speech bubble"
+        "ballon",
+        "bubbel",
+        "getuige",
+        "oog",
+        "spraak",
+        "spraakballon met oog"
       ]
     },
     "1F442" : {
@@ -6515,15 +6672,17 @@
       ]
     },
     "1F468-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "man with white cane facing right",
+      "name" : "man met taststok: naar rechts gericht",
       "searchTokens" : [
+        "blind",
+        "gericht",
         "man",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "man with white cane facing right"
+        "man met blindenstok",
+        "man met taststok",
+        "naar",
+        "rechts",
+        "toegankelijkheid",
+        "man met taststok: naar rechts gericht"
       ]
     },
     "1F468-200D-1F9B0" : {
@@ -6577,15 +6736,16 @@
       ]
     },
     "1F468-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "man in motorized wheelchair facing right",
+      "name" : "man in elektrische rolstoel: naar rechts gericht",
       "searchTokens" : [
+        "elektrisch",
+        "gericht",
         "man",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in motorized wheelchair facing right"
+        "naar",
+        "rechts",
+        "rolstoel",
+        "toegankelijkheid",
+        "man in elektrische rolstoel: naar rechts gericht"
       ]
     },
     "1F468-200D-1F9BD" : {
@@ -6599,58 +6759,84 @@
       ]
     },
     "1F468-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "man in manual wheelchair facing right",
+      "name" : "man in rolstoel: naar rechts gericht",
       "searchTokens" : [
+        "gericht",
+        "handmatig",
         "man",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in manual wheelchair facing right"
+        "naar",
+        "rechts",
+        "rolstoel",
+        "toegankelijkheid",
+        "man in rolstoel: naar rechts gericht"
       ]
     },
     "1F468-200D-2695-FE0F" : {
-      "name" : "man health worker",
+      "name" : "mannelijke gezondheidsmedewerker",
       "searchTokens" : [
+        "arts",
+        "gezondheid",
+        "gezondheidszorg",
         "man",
-        "health",
-        "worker",
-        "man health worker"
+        "therapeut",
+        "verpleger",
+        "werknemer",
+        "mannelijke gezondheidsmedewerker"
       ]
     },
     "1F468-200D-2696-FE0F" : {
-      "name" : "man judge",
+      "name" : "mannelijke rechter",
       "searchTokens" : [
+        "gerechtigheid",
         "man",
-        "judge",
-        "man judge"
+        "recht",
+        "rechter",
+        "weegschaal",
+        "mannelijke rechter"
       ]
     },
     "1F468-200D-2708-FE0F" : {
-      "name" : "man pilot",
+      "name" : "mannelijke piloot",
       "searchTokens" : [
         "man",
-        "pilot",
-        "man pilot"
+        "piloot",
+        "vliegtuig",
+        "mannelijke piloot"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: man, man",
+      "name" : "stel met hart: man, man",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
+        "hart",
+        "jubileum",
+        "liefde",
         "man",
-        "couple with heart: man, man"
+        "personen",
+        "relatie",
+        "romantiek",
+        "stel",
+        "stel met hart",
+        "stelletje",
+        "stelletje met hart",
+        "verliefd",
+        "stel met hart: man, man"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: man, man",
+      "name" : "kus: man, man",
       "searchTokens" : [
-        "kiss",
+        "afspraakje",
+        "date",
+        "kus",
+        "kussen",
+        "liefde",
         "man",
-        "kiss: man, man"
+        "personen",
+        "romantiek",
+        "stel",
+        "stelletje",
+        "verliefd",
+        "kus: man, man"
       ]
     },
     "1F469" : {
@@ -6925,15 +7111,17 @@
       ]
     },
     "1F469-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "woman with white cane facing right",
+      "name" : "vrouw met taststok: naar rechts gericht",
       "searchTokens" : [
-        "woman",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "woman with white cane facing right"
+        "blind",
+        "gericht",
+        "naar",
+        "rechts",
+        "toegankelijkheid",
+        "vrouw",
+        "vrouw met blindenstok",
+        "vrouw met taststok",
+        "vrouw met taststok: naar rechts gericht"
       ]
     },
     "1F469-200D-1F9B0" : {
@@ -6987,15 +7175,16 @@
       ]
     },
     "1F469-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "woman in motorized wheelchair facing right",
+      "name" : "vrouw in elektrische rolstoel: naar rechts gericht",
       "searchTokens" : [
-        "woman",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in motorized wheelchair facing right"
+        "elektrisch",
+        "gericht",
+        "naar",
+        "rechts",
+        "rolstoel",
+        "toegankelijkheid",
+        "vrouw",
+        "vrouw in elektrische rolstoel: naar rechts gericht"
       ]
     },
     "1F469-200D-1F9BD" : {
@@ -7009,78 +7198,121 @@
       ]
     },
     "1F469-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "woman in manual wheelchair facing right",
+      "name" : "vrouw in rolstoel: naar rechts gericht",
       "searchTokens" : [
-        "woman",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in manual wheelchair facing right"
+        "gericht",
+        "handmatig",
+        "naar",
+        "rechts",
+        "rolstoel",
+        "toegankelijkheid",
+        "vrouw",
+        "vrouw in rolstoel: naar rechts gericht"
       ]
     },
     "1F469-200D-2695-FE0F" : {
-      "name" : "woman health worker",
+      "name" : "gezondheidsmedewerkster",
       "searchTokens" : [
-        "woman",
-        "health",
-        "worker",
-        "woman health worker"
+        "arts",
+        "gezondheid",
+        "gezondheidszorg",
+        "therapeute",
+        "verpleegster",
+        "vrouw",
+        "werknemer",
+        "gezondheidsmedewerkster"
       ]
     },
     "1F469-200D-2696-FE0F" : {
-      "name" : "woman judge",
+      "name" : "vrouwelijke rechter",
       "searchTokens" : [
-        "woman",
-        "judge",
-        "woman judge"
+        "gerechtigheid",
+        "recht",
+        "rechter",
+        "vrouw",
+        "weegschaal",
+        "vrouwelijke rechter"
       ]
     },
     "1F469-200D-2708-FE0F" : {
-      "name" : "woman pilot",
+      "name" : "pilote",
       "searchTokens" : [
-        "woman",
-        "pilot",
-        "woman pilot"
+        "piloot",
+        "vliegtuig",
+        "vrouw",
+        "pilote"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: woman, man",
+      "name" : "stel met hart: vrouw, man",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
+        "hart",
+        "jubileum",
+        "liefde",
         "man",
-        "couple with heart: woman, man"
+        "personen",
+        "relatie",
+        "romantiek",
+        "stel",
+        "stel met hart",
+        "stelletje",
+        "stelletje met hart",
+        "verliefd",
+        "vrouw",
+        "stel met hart: vrouw, man"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F469" : {
-      "name" : "couple with heart: woman, woman",
+      "name" : "stel met hart: vrouw, vrouw",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "couple with heart: woman, woman"
+        "hart",
+        "jubileum",
+        "liefde",
+        "personen",
+        "relatie",
+        "romantiek",
+        "stel",
+        "stel met hart",
+        "stelletje",
+        "stelletje met hart",
+        "verliefd",
+        "vrouw",
+        "stel met hart: vrouw, vrouw"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: woman, man",
+      "name" : "kus: vrouw, man",
       "searchTokens" : [
-        "kiss",
-        "woman",
+        "afspraakje",
+        "date",
+        "kus",
+        "kussen",
+        "liefde",
         "man",
-        "kiss: woman, man"
+        "personen",
+        "romantiek",
+        "stel",
+        "stelletje",
+        "verliefd",
+        "vrouw",
+        "kus: vrouw, man"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F469" : {
-      "name" : "kiss: woman, woman",
+      "name" : "kus: vrouw, vrouw",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "kiss: woman, woman"
+        "afspraakje",
+        "date",
+        "kus",
+        "kussen",
+        "liefde",
+        "personen",
+        "romantiek",
+        "stel",
+        "stelletje",
+        "verliefd",
+        "vrouw",
+        "kus: vrouw, vrouw"
       ]
     },
     "1F46A" : {
@@ -7162,21 +7394,28 @@
       ]
     },
     "1F46E-200D-2640-FE0F" : {
-      "name" : "woman police officer",
+      "name" : "politievrouw",
       "searchTokens" : [
-        "woman",
-        "police",
-        "officer",
-        "woman police officer"
+        "agent",
+        "arresteren",
+        "beroep",
+        "boete",
+        "misdaad",
+        "persoon",
+        "politie",
+        "politieagente",
+        "politievrouw",
+        "vrouw",
+        "vrouwelijke politieagent"
       ]
     },
     "1F46E-200D-2642-FE0F" : {
-      "name" : "man police officer",
+      "name" : "politieman",
       "searchTokens" : [
+        "agent",
         "man",
-        "police",
-        "officer",
-        "man police officer"
+        "politie",
+        "politieman"
       ]
     },
     "1F46F" : {
@@ -7199,23 +7438,29 @@
       ]
     },
     "1F46F-200D-2640-FE0F" : {
-      "name" : "women with bunny ears",
+      "name" : "vrouwen met konijnenoren",
       "searchTokens" : [
-        "women",
-        "with",
-        "bunny",
-        "ears",
-        "women with bunny ears"
+        "danseres",
+        "feesten",
+        "konijnenoor",
+        "vrouwen",
+        "vrouwen met konijnenoren"
       ]
     },
     "1F46F-200D-2642-FE0F" : {
-      "name" : "men with bunny ears",
+      "name" : "mannen met konijnenoren",
       "searchTokens" : [
-        "men",
-        "with",
-        "bunny",
-        "ears",
-        "men with bunny ears"
+        "beste vrienden",
+        "bff",
+        "dansen",
+        "danser",
+        "feesten",
+        "feestende mannen",
+        "konijnenoor",
+        "konijnenoren",
+        "mannen",
+        "mannen met konijnenoren",
+        "twee dansers"
       ]
     },
     "1F470" : {
@@ -7228,21 +7473,19 @@
       ]
     },
     "1F470-200D-2640-FE0F" : {
-      "name" : "woman with veil",
+      "name" : "vrouw met sluier",
       "searchTokens" : [
-        "woman",
-        "with",
-        "veil",
-        "woman with veil"
+        "sluier",
+        "vrouw",
+        "vrouw met sluier"
       ]
     },
     "1F470-200D-2642-FE0F" : {
-      "name" : "man with veil",
+      "name" : "man met sluier",
       "searchTokens" : [
         "man",
-        "with",
-        "veil",
-        "man with veil"
+        "man met sluier",
+        "sluier"
       ]
     },
     "1F471" : {
@@ -7256,21 +7499,22 @@
       ]
     },
     "1F471-200D-2640-FE0F" : {
-      "name" : "woman: blond hair",
+      "name" : "vrouw met blond haar",
       "searchTokens" : [
-        "woman",
         "blond",
-        "hair",
-        "woman: blond hair"
+        "blondine",
+        "haar",
+        "vrouw",
+        "vrouw met blond haar"
       ]
     },
     "1F471-200D-2642-FE0F" : {
-      "name" : "man: blond hair",
+      "name" : "man met blond haar",
       "searchTokens" : [
-        "man",
         "blond",
-        "hair",
-        "man: blond hair"
+        "haar",
+        "man",
+        "man met blond haar"
       ]
     },
     "1F472" : {
@@ -7295,21 +7539,20 @@
       ]
     },
     "1F473-200D-2640-FE0F" : {
-      "name" : "woman wearing turban",
+      "name" : "vrouw met tulband",
       "searchTokens" : [
-        "woman",
-        "wearing",
-        "turban",
-        "woman wearing turban"
+        "dragen",
+        "tulband",
+        "vrouw",
+        "vrouw met tulband"
       ]
     },
     "1F473-200D-2642-FE0F" : {
-      "name" : "man wearing turban",
+      "name" : "man met tulband",
       "searchTokens" : [
         "man",
-        "wearing",
-        "turban",
-        "man wearing turban"
+        "man met tulband",
+        "tulband"
       ]
     },
     "1F474" : {
@@ -7365,21 +7608,26 @@
       ]
     },
     "1F477-200D-2640-FE0F" : {
-      "name" : "woman construction worker",
+      "name" : "vrouwelijke bouwvakker",
       "searchTokens" : [
-        "woman",
-        "construction",
-        "worker",
-        "woman construction worker"
+        "baan",
+        "beroep",
+        "bouw",
+        "bouwvakker",
+        "helm",
+        "persoon",
+        "vrouw",
+        "vrouwelijke bouwvakker",
+        "werk"
       ]
     },
     "1F477-200D-2642-FE0F" : {
-      "name" : "man construction worker",
+      "name" : "mannelijke bouwvakker",
       "searchTokens" : [
+        "bouw",
+        "bouwvakker",
         "man",
-        "construction",
-        "worker",
-        "man construction worker"
+        "mannelijke bouwvakker"
       ]
     },
     "1F478" : {
@@ -7536,21 +7784,29 @@
       ]
     },
     "1F481-200D-2640-FE0F" : {
-      "name" : "woman tipping hand",
+      "name" : "vrouw achter informatiebalie",
       "searchTokens" : [
-        "woman",
-        "tipping",
-        "hand",
-        "woman tipping hand"
+        "brutaal",
+        "pols knikken",
+        "vrouw",
+        "vrouw achter informatiebalie"
       ]
     },
     "1F481-200D-2642-FE0F" : {
-      "name" : "man tipping hand",
+      "name" : "man achter informatiebalie",
       "searchTokens" : [
-        "man",
-        "tipping",
+        "brutaal",
         "hand",
-        "man tipping hand"
+        "hooghartig",
+        "man",
+        "man achter informatiebalie",
+        "man knikt pols",
+        "persoon",
+        "pols knikken",
+        "polsgebaar",
+        "sarcasme",
+        "sarcastisch",
+        "uitdagend"
       ]
     },
     "1F482" : {
@@ -7563,19 +7819,22 @@
       ]
     },
     "1F482-200D-2640-FE0F" : {
-      "name" : "woman guard",
+      "name" : "vrouwelijke wachter",
       "searchTokens" : [
-        "woman",
-        "guard",
-        "woman guard"
+        "buckingham palace",
+        "londen",
+        "persoon",
+        "vrouw",
+        "vrouwelijke wachter",
+        "wachter"
       ]
     },
     "1F482-200D-2642-FE0F" : {
-      "name" : "man guard",
+      "name" : "mannelijke wachter",
       "searchTokens" : [
         "man",
-        "guard",
-        "man guard"
+        "mannelijke wachter",
+        "wachter"
       ]
     },
     "1F483" : {
@@ -7637,21 +7896,30 @@
       ]
     },
     "1F486-200D-2640-FE0F" : {
-      "name" : "woman getting massage",
+      "name" : "vrouw die hoofdmassage krijgt",
       "searchTokens" : [
-        "woman",
-        "getting",
+        "gezicht",
         "massage",
-        "woman getting massage"
+        "vrouw",
+        "vrouw die hoofdmassage krijgt"
       ]
     },
     "1F486-200D-2642-FE0F" : {
-      "name" : "man getting massage",
+      "name" : "man die hoofdmassage krijgt",
       "searchTokens" : [
+        "geduld",
+        "gezicht",
+        "gezichtmassage",
         "man",
-        "getting",
+        "man die hoofdmassage krijgt",
+        "man krijgt gezichtsmassage",
         "massage",
-        "man getting massage"
+        "masseren",
+        "ontspannen",
+        "ontspannend",
+        "persoon",
+        "relaxen",
+        "relaxing"
       ]
     },
     "1F487" : {
@@ -7671,21 +7939,25 @@
       ]
     },
     "1F487-200D-2640-FE0F" : {
-      "name" : "woman getting haircut",
+      "name" : "vrouw die wordt geknipt",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "haircut",
-        "woman getting haircut"
+        "kapsel",
+        "vrouw",
+        "vrouw die wordt geknipt"
       ]
     },
     "1F487-200D-2642-FE0F" : {
-      "name" : "man getting haircut",
+      "name" : "man die wordt geknipt",
       "searchTokens" : [
+        "haar",
+        "kapper",
+        "kapsel",
+        "knippen",
         "man",
-        "getting",
-        "haircut",
-        "man getting haircut"
+        "man die wordt geknipt",
+        "man wordt geknipt",
+        "persoon",
+        "verzorging"
       ]
     },
     "1F488" : {
@@ -9041,11 +9313,13 @@
       ]
     },
     "1F4FD-FE0F" : {
-      "name" : "film projector",
+      "name" : "filmprojector",
       "searchTokens" : [
+        "bioscoop",
         "film",
+        "filmprojector",
         "projector",
-        "film projector"
+        "video"
       ]
     },
     "1F4FF" : {
@@ -9706,15 +9980,22 @@
       ]
     },
     "1F549-FE0F" : {
-      "name" : "om",
+      "name" : "om-symbool",
       "searchTokens" : [
-        "om"
+        "hindoeïsme",
+        "om",
+        "religie",
+        "om-symbool"
       ]
     },
     "1F54A-FE0F" : {
-      "name" : "dove",
+      "name" : "duif",
       "searchTokens" : [
-        "dove"
+        "duif",
+        "ornithologie",
+        "vliegen",
+        "vogel",
+        "vrede"
       ]
     },
     "1F54B" : {
@@ -10113,81 +10394,100 @@
       ]
     },
     "1F56F-FE0F" : {
-      "name" : "candle",
+      "name" : "kaars",
       "searchTokens" : [
-        "candle"
+        "kaars",
+        "kaarslicht",
+        "licht"
       ]
     },
     "1F570-FE0F" : {
-      "name" : "mantelpiece clock",
+      "name" : "klok",
       "searchTokens" : [
-        "mantelpiece",
-        "clock",
-        "mantelpiece clock"
+        "klok",
+        "pendule",
+        "staande klok",
+        "tijd"
       ]
     },
     "1F573-FE0F" : {
-      "name" : "hole",
+      "name" : "gat",
       "searchTokens" : [
+        "gat",
         "hole"
       ]
     },
     "1F574-FE0F" : {
-      "name" : "person in suit levitating",
+      "name" : "zwevende man in pak",
       "searchTokens" : [
-        "person",
-        "in",
-        "suit",
-        "levitating",
-        "person in suit levitating"
+        "pak",
+        "persoon",
+        "zaken",
+        "zwevend",
+        "zwevende man in pak"
       ]
     },
     "1F575-FE0F" : {
       "name" : "detective",
       "searchTokens" : [
-        "detective"
+        "detective",
+        "speurder",
+        "spion"
       ]
     },
     "1F575-FE0F-200D-2640-FE0F" : {
-      "name" : "woman detective",
+      "name" : "vrouwelijke detective",
       "searchTokens" : [
-        "woman",
         "detective",
-        "woman detective"
+        "speurder",
+        "spionne",
+        "vrouw",
+        "vrouwelijke detective"
       ]
     },
     "1F575-FE0F-200D-2642-FE0F" : {
-      "name" : "man detective",
+      "name" : "mannelijke detective",
       "searchTokens" : [
-        "man",
         "detective",
-        "man detective"
+        "man",
+        "speurder",
+        "spion",
+        "mannelijke detective"
       ]
     },
     "1F576-FE0F" : {
-      "name" : "sunglasses",
+      "name" : "zonnebril",
       "searchTokens" : [
-        "sunglasses"
+        "bril",
+        "brillen",
+        "donker",
+        "oog",
+        "zonnebril"
       ]
     },
     "1F577-FE0F" : {
-      "name" : "spider",
+      "name" : "spin",
       "searchTokens" : [
-        "spider"
+        "dier",
+        "insect",
+        "spin"
       ]
     },
     "1F578-FE0F" : {
-      "name" : "spider web",
+      "name" : "spinnenweb",
       "searchTokens" : [
-        "spider",
-        "web",
-        "spider web"
+        "spin",
+        "spinnenweb",
+        "web"
       ]
     },
     "1F579-FE0F" : {
       "name" : "joystick",
       "searchTokens" : [
-        "joystick"
+        "game",
+        "joystick",
+        "videogame",
+        "videospel"
       ]
     },
     "1F57A" : {
@@ -10206,47 +10506,58 @@
       ]
     },
     "1F587-FE0F" : {
-      "name" : "linked paperclips",
+      "name" : "twee paperclips aan elkaar",
       "searchTokens" : [
-        "linked",
+        "aan elkaar",
+        "paperclip",
         "paperclips",
-        "linked paperclips"
+        "twee paperclips aan elkaar",
+        "vastgemaakt"
       ]
     },
     "1F58A-FE0F" : {
       "name" : "pen",
       "searchTokens" : [
+        "ballpoint",
+        "balpen",
         "pen"
       ]
     },
     "1F58B-FE0F" : {
-      "name" : "fountain pen",
+      "name" : "vulpen",
       "searchTokens" : [
-        "fountain",
         "pen",
-        "fountain pen"
+        "vulpen"
       ]
     },
     "1F58C-FE0F" : {
-      "name" : "paintbrush",
+      "name" : "kwast",
       "searchTokens" : [
-        "paintbrush"
+        "kwast",
+        "penseel",
+        "schilderen",
+        "schilderkwast",
+        "verven"
       ]
     },
     "1F58D-FE0F" : {
-      "name" : "crayon",
+      "name" : "krijtje",
       "searchTokens" : [
-        "crayon"
+        "krijt",
+        "krijtje",
+        "rood krijtje"
       ]
     },
     "1F590-FE0F" : {
-      "name" : "hand with fingers splayed",
+      "name" : "opgeheven hand met uitgestoken vingers",
       "searchTokens" : [
         "hand",
-        "with",
-        "fingers",
-        "splayed",
-        "hand with fingers splayed"
+        "opgeheven",
+        "stop",
+        "uitgestoken",
+        "vinger",
+        "vingers",
+        "opgeheven hand met uitgestoken vingers"
       ]
     },
     "1F595" : {
@@ -10284,159 +10595,191 @@
       ]
     },
     "1F5A5-FE0F" : {
-      "name" : "desktop computer",
+      "name" : "desktop",
       "searchTokens" : [
-        "desktop",
+        "beeldscherm",
         "computer",
-        "desktop computer"
+        "desktop",
+        "monitor"
       ]
     },
     "1F5A8-FE0F" : {
       "name" : "printer",
       "searchTokens" : [
+        "afdrukken",
+        "computer",
         "printer"
       ]
     },
     "1F5B1-FE0F" : {
-      "name" : "computer mouse",
+      "name" : "computermuis",
       "searchTokens" : [
         "computer",
-        "mouse",
-        "computer mouse"
+        "computermuis",
+        "muis"
       ]
     },
     "1F5B2-FE0F" : {
       "name" : "trackball",
       "searchTokens" : [
+        "computer",
         "trackball"
       ]
     },
     "1F5BC-FE0F" : {
-      "name" : "framed picture",
+      "name" : "lijst met afbeelding",
       "searchTokens" : [
-        "framed",
-        "picture",
-        "framed picture"
+        "afbeelding",
+        "kunst",
+        "lijst",
+        "lijst met afbeelding",
+        "museum",
+        "schilderij"
       ]
     },
     "1F5C2-FE0F" : {
-      "name" : "card index dividers",
+      "name" : "tabbladen",
       "searchTokens" : [
-        "card",
         "index",
-        "dividers",
-        "card index dividers"
+        "kaart",
+        "kaarten",
+        "tabbladen"
       ]
     },
     "1F5C3-FE0F" : {
-      "name" : "card file box",
+      "name" : "kaartenbak",
       "searchTokens" : [
-        "card",
-        "file",
-        "box",
-        "card file box"
+        "archief",
+        "bak",
+        "kaart",
+        "kaartenbak"
       ]
     },
     "1F5C4-FE0F" : {
-      "name" : "file cabinet",
+      "name" : "archiefkast",
       "searchTokens" : [
-        "file",
-        "cabinet",
-        "file cabinet"
+        "archief",
+        "archiefkast",
+        "archiveren",
+        "kast"
       ]
     },
     "1F5D1-FE0F" : {
-      "name" : "wastebasket",
+      "name" : "prullenmand",
       "searchTokens" : [
-        "wastebasket"
+        "prullenbak",
+        "prullenmand",
+        "recyclen"
       ]
     },
     "1F5D2-FE0F" : {
-      "name" : "spiral notepad",
+      "name" : "schrijfblok met spiraal",
       "searchTokens" : [
-        "spiral",
-        "notepad",
-        "spiral notepad"
+        "notitie",
+        "notitieblok",
+        "schrijfblok",
+        "schrijfblok met spiraal",
+        "spiraal"
       ]
     },
     "1F5D3-FE0F" : {
-      "name" : "spiral calendar",
+      "name" : "kalender met spiraal",
       "searchTokens" : [
-        "spiral",
-        "calendar",
-        "spiral calendar"
+        "blok",
+        "jaarkalender",
+        "kalender",
+        "kalender met spiraal",
+        "omlegkalender",
+        "spiraal"
       ]
     },
     "1F5DC-FE0F" : {
-      "name" : "clamp",
+      "name" : "lijmklem",
       "searchTokens" : [
-        "clamp"
+        "bankschroef",
+        "gereedschap",
+        "lijmklem",
+        "samendrukken"
       ]
     },
     "1F5DD-FE0F" : {
-      "name" : "old key",
+      "name" : "oude sleutel",
       "searchTokens" : [
-        "old",
-        "key",
-        "old key"
+        "aanwijzing",
+        "oud",
+        "oude sleutel",
+        "ouderwetse sleutel",
+        "sleutel",
+        "slot"
       ]
     },
     "1F5DE-FE0F" : {
-      "name" : "rolled-up newspaper",
+      "name" : "opgerolde krant",
       "searchTokens" : [
-        "rolled",
-        "up",
-        "newspaper",
-        "rolled-up newspaper"
+        "dagblad",
+        "krant",
+        "nieuws",
+        "nieuwsblad",
+        "opgerold",
+        "opgerolde krant",
+        "weekblad"
       ]
     },
     "1F5E1-FE0F" : {
-      "name" : "dagger",
+      "name" : "dolk",
       "searchTokens" : [
-        "dagger"
+        "dolk",
+        "mes",
+        "wapen"
       ]
     },
     "1F5E3-FE0F" : {
-      "name" : "speaking head",
+      "name" : "silhouet van sprekend hoofd",
       "searchTokens" : [
-        "speaking",
-        "head",
-        "speaking head"
+        "gezicht",
+        "hoofd",
+        "silhouet",
+        "spreek",
+        "spreken",
+        "silhouet van sprekend hoofd"
       ]
     },
     "1F5E8-FE0F" : {
-      "name" : "left speech bubble",
+      "name" : "spraakballon naar links",
       "searchTokens" : [
-        "left",
-        "speech",
-        "bubble",
-        "left speech bubble"
+        "dialoog",
+        "spraak",
+        "spraakballon naar links",
+        "zwarte spraakballon"
       ]
     },
     "1F5EF-FE0F" : {
-      "name" : "right anger bubble",
+      "name" : "boze spraakballon naar rechts",
       "searchTokens" : [
-        "right",
-        "anger",
-        "bubble",
-        "right anger bubble"
+        "ballon",
+        "boze spraakballon naar rechts",
+        "kwaad",
+        "tekstballon boos",
+        "woede",
+        "woedeballon",
+        "woedeballon naar rechts"
       ]
     },
     "1F5F3-FE0F" : {
-      "name" : "ballot box with ballot",
+      "name" : "stembus met stembiljet",
       "searchTokens" : [
-        "ballot",
-        "box",
-        "with",
-        "ballot box with ballot"
+        "doos",
+        "stem uitbrengen",
+        "stembus",
+        "stembus met stembiljet"
       ]
     },
     "1F5FA-FE0F" : {
-      "name" : "world map",
+      "name" : "wereldkaart",
       "searchTokens" : [
-        "world",
-        "map",
-        "world map"
+        "kaart",
+        "wereld",
+        "wereldkaart"
       ]
     },
     "1F5FB" : {
@@ -11416,12 +11759,12 @@
       ]
     },
     "1F636-200D-1F32B-FE0F" : {
-      "name" : "face in clouds",
+      "name" : "gezicht in de wolken",
       "searchTokens" : [
-        "face",
-        "in",
-        "clouds",
-        "face in clouds"
+        "afwezig",
+        "gezicht in de mist",
+        "gezicht in de wolken",
+        "hoofd in de wolken"
       ]
     },
     "1F637" : {
@@ -11595,21 +11938,27 @@
       ]
     },
     "1F642-200D-2194-FE0F" : {
-      "name" : "head shaking horizontally",
+      "name" : "hoofd dat horizontaal beweegt",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "horizontally",
-        "head shaking horizontally"
+        "bewegen",
+        "heen en weer",
+        "horizontaal",
+        "nee",
+        "schudden",
+        "van links naar rechts",
+        "hoofd dat horizontaal beweegt"
       ]
     },
     "1F642-200D-2195-FE0F" : {
-      "name" : "head shaking vertically",
+      "name" : "hoofd dat verticaal beweegt",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "vertically",
-        "head shaking vertically"
+        "bewegen",
+        "instemmen",
+        "ja",
+        "knikken",
+        "op en neer",
+        "verticaal",
+        "hoofd dat verticaal beweegt"
       ]
     },
     "1F643" : {
@@ -11649,21 +11998,27 @@
       ]
     },
     "1F645-200D-2640-FE0F" : {
-      "name" : "woman gesturing NO",
+      "name" : "vrouw die nee-gebaar maakt",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "NO",
-        "woman gesturing NO"
+        "gebaar",
+        "hand",
+        "illegaal",
+        "verboden",
+        "vrouw",
+        "vrouw die nee-gebaar maakt"
       ]
     },
     "1F645-200D-2642-FE0F" : {
-      "name" : "man gesturing NO",
+      "name" : "man die nee-gebaar maakt",
       "searchTokens" : [
+        "gebaar",
+        "hand",
+        "illegaal",
         "man",
-        "gesturing",
-        "NO",
-        "man gesturing NO"
+        "NEE",
+        "niet",
+        "verboden",
+        "man die nee-gebaar maakt"
       ]
     },
     "1F646" : {
@@ -11680,21 +12035,26 @@
       ]
     },
     "1F646-200D-2640-FE0F" : {
-      "name" : "woman gesturing OK",
+      "name" : "vrouw die OK-gebaar maakt",
       "searchTokens" : [
-        "woman",
-        "gesturing",
+        "gebaar",
+        "hand",
         "OK",
-        "woman gesturing OK"
+        "vrouw",
+        "vrouw die OK-gebaar maakt"
       ]
     },
     "1F646-200D-2642-FE0F" : {
-      "name" : "man gesturing OK",
+      "name" : "man die OK-gebaar maakt",
       "searchTokens" : [
+        "gebaar",
+        "gebaren",
+        "hand",
         "man",
-        "gesturing",
+        "oefening",
         "OK",
-        "man gesturing OK"
+        "omg",
+        "man die OK-gebaar maakt"
       ]
     },
     "1F647" : {
@@ -11714,19 +12074,33 @@
       ]
     },
     "1F647-200D-2640-FE0F" : {
-      "name" : "woman bowing",
+      "name" : "buigende vrouw",
       "searchTokens" : [
-        "woman",
-        "bowing",
-        "woman bowing"
+        "buigen",
+        "buigende vrouw",
+        "buiging",
+        "excuses",
+        "gebaar",
+        "gunst",
+        "persoon",
+        "schaamte",
+        "schuld",
+        "sorry",
+        "verontschuldigen",
+        "vrouw",
+        "vrouw die buigt"
       ]
     },
     "1F647-200D-2642-FE0F" : {
-      "name" : "man bowing",
+      "name" : "buigende man",
       "searchTokens" : [
+        "buigen",
+        "buigende man",
+        "excuses",
+        "gebaar",
+        "gunst",
         "man",
-        "bowing",
-        "man bowing"
+        "sorry"
       ]
     },
     "1F648" : {
@@ -11804,21 +12178,27 @@
       ]
     },
     "1F64B-200D-2640-FE0F" : {
-      "name" : "woman raising hand",
+      "name" : "vrouw met opgeheven hand",
       "searchTokens" : [
-        "woman",
-        "raising",
-        "hand",
-        "woman raising hand"
+        "gebaar",
+        "hand opsteken",
+        "vrouw",
+        "vrouw met opgeheven hand"
       ]
     },
     "1F64B-200D-2642-FE0F" : {
-      "name" : "man raising hand",
+      "name" : "man met opgeheven hand",
       "searchTokens" : [
+        "gebaar",
+        "hand in de lucht",
+        "hand omhoog",
+        "hand opsteken",
+        "ik weet het",
         "man",
-        "raising",
-        "hand",
-        "man raising hand"
+        "man met opgeheven hand",
+        "man met opgestoken hand",
+        "persoon",
+        "vraag"
       ]
     },
     "1F64C" : {
@@ -11851,19 +12231,25 @@
       ]
     },
     "1F64D-200D-2640-FE0F" : {
-      "name" : "woman frowning",
+      "name" : "fronsende vrouw",
       "searchTokens" : [
-        "woman",
-        "frowning",
-        "woman frowning"
+        "frons",
+        "fronsende vrouw",
+        "uitdrukking",
+        "vrouw"
       ]
     },
     "1F64D-200D-2642-FE0F" : {
-      "name" : "man frowning",
+      "name" : "fronsende man",
       "searchTokens" : [
+        "frons",
+        "fronsende man",
         "man",
-        "frowning",
-        "man frowning"
+        "ontevreden",
+        "persoon",
+        "sip",
+        "uitdrukking",
+        "verdrietig"
       ]
     },
     "1F64E" : {
@@ -11882,19 +12268,24 @@
       ]
     },
     "1F64E-200D-2640-FE0F" : {
-      "name" : "woman pouting",
+      "name" : "pruilende vrouw",
       "searchTokens" : [
-        "woman",
-        "pouting",
-        "woman pouting"
+        "pruilen",
+        "pruilende vrouw",
+        "uitdrukking",
+        "vrouw"
       ]
     },
     "1F64E-200D-2642-FE0F" : {
-      "name" : "man pouting",
+      "name" : "pruilende man",
       "searchTokens" : [
         "man",
-        "pouting",
-        "man pouting"
+        "persoon",
+        "pruilen",
+        "pruilende man",
+        "sip",
+        "uitdrukking",
+        "verdrietig"
       ]
     },
     "1F64F" : {
@@ -12322,21 +12713,30 @@
       ]
     },
     "1F6A3-200D-2640-FE0F" : {
-      "name" : "woman rowing boat",
+      "name" : "vrouw in roeiboot",
       "searchTokens" : [
-        "woman",
-        "rowing",
-        "boat",
-        "woman rowing boat"
+        "boot",
+        "cruise",
+        "kano",
+        "meer",
+        "peddel",
+        "rivier",
+        "roeiboot",
+        "roeien",
+        "roeispaan",
+        "vissen",
+        "vlot",
+        "vrouw",
+        "vrouw in roeiboot"
       ]
     },
     "1F6A3-200D-2642-FE0F" : {
-      "name" : "man rowing boat",
+      "name" : "man in roeiboot",
       "searchTokens" : [
+        "boot",
         "man",
-        "rowing",
-        "boat",
-        "man rowing boat"
+        "man in roeiboot",
+        "roeiboot"
       ]
     },
     "1F6A4" : {
@@ -12517,19 +12917,25 @@
       ]
     },
     "1F6B4-200D-2640-FE0F" : {
-      "name" : "woman biking",
+      "name" : "fietsende vrouw",
       "searchTokens" : [
-        "woman",
-        "biking",
-        "woman biking"
+        "fiets",
+        "fietsen",
+        "fietster",
+        "sport",
+        "vrouw",
+        "wielrennen",
+        "fietsende vrouw"
       ]
     },
     "1F6B4-200D-2642-FE0F" : {
-      "name" : "man biking",
+      "name" : "fietsende man",
       "searchTokens" : [
+        "fiets",
+        "fietsen",
+        "fietsende man",
         "man",
-        "biking",
-        "man biking"
+        "wielrenner"
       ]
     },
     "1F6B5" : {
@@ -12546,21 +12952,27 @@
       ]
     },
     "1F6B5-200D-2640-FE0F" : {
-      "name" : "woman mountain biking",
+      "name" : "vrouw op mountainbike",
       "searchTokens" : [
-        "woman",
-        "mountain",
-        "biking",
-        "woman mountain biking"
+        "berg",
+        "fiets",
+        "fietsen",
+        "fietster",
+        "mountainbiken",
+        "sport",
+        "vrouw",
+        "vrouw op mountainbike"
       ]
     },
     "1F6B5-200D-2642-FE0F" : {
-      "name" : "man mountain biking",
+      "name" : "man op mountainbike",
       "searchTokens" : [
+        "berg",
+        "fiets",
+        "fietsen",
+        "fietser",
         "man",
-        "mountain",
-        "biking",
-        "man mountain biking"
+        "man op mountainbike"
       ]
     },
     "1F6B6" : {
@@ -12577,49 +12989,74 @@
       ]
     },
     "1F6B6-200D-2640-FE0F" : {
-      "name" : "woman walking",
+      "name" : "wandelende vrouw",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "woman walking"
+        "kuieren",
+        "lopen",
+        "persoon",
+        "slenteren",
+        "voetganger",
+        "vrouw",
+        "wandelaar",
+        "wandelen",
+        "wandelende vrouw"
       ]
     },
     "1F6B6-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman walking facing right",
+      "name" : "wandelende vrouw: naar rechts gericht",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "facing",
-        "right",
-        "woman walking facing right"
+        "gericht",
+        "kuieren",
+        "lopen",
+        "naar",
+        "persoon",
+        "rechts",
+        "slenteren",
+        "voetganger",
+        "vrouw",
+        "wandelaar",
+        "wandelen",
+        "wandelende vrouw",
+        "wandelende vrouw: naar rechts gericht"
       ]
     },
     "1F6B6-200D-2642-FE0F" : {
-      "name" : "man walking",
+      "name" : "wandelende man",
       "searchTokens" : [
+        "lopen",
         "man",
-        "walking",
-        "man walking"
+        "wandelen",
+        "wandelende man"
       ]
     },
     "1F6B6-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man walking facing right",
+      "name" : "wandelende man: naar rechts gericht",
       "searchTokens" : [
+        "gericht",
+        "lopen",
         "man",
-        "walking",
-        "facing",
-        "right",
-        "man walking facing right"
+        "naar",
+        "rechts",
+        "wandelen",
+        "wandelende man",
+        "wandelende man: naar rechts gericht"
       ]
     },
     "1F6B6-200D-27A1-FE0F" : {
-      "name" : "person walking facing right",
+      "name" : "voetganger: naar rechts gericht",
       "searchTokens" : [
-        "person",
-        "walking",
-        "facing",
-        "right",
-        "person walking facing right"
+        "gericht",
+        "lopen",
+        "naar",
+        "persoon",
+        "rechts",
+        "slenteren",
+        "stappen",
+        "struien",
+        "voetganger",
+        "wandelaar",
+        "wandelen",
+        "voetganger: naar rechts gericht"
       ]
     },
     "1F6B7" : {
@@ -12771,12 +13208,13 @@
       ]
     },
     "1F6CB-FE0F" : {
-      "name" : "couch and lamp",
+      "name" : "bank en lamp",
       "searchTokens" : [
-        "couch",
-        "and",
+        "bank",
+        "bank en lamp",
+        "hotel",
         "lamp",
-        "couch and lamp"
+        "sofa"
       ]
     },
     "1F6CC" : {
@@ -12798,25 +13236,30 @@
       ]
     },
     "1F6CD-FE0F" : {
-      "name" : "shopping bags",
+      "name" : "boodschappentassen",
       "searchTokens" : [
-        "shopping",
-        "bags",
-        "shopping bags"
+        "boodschappentassen",
+        "hotel",
+        "tas",
+        "winkelen"
       ]
     },
     "1F6CE-FE0F" : {
-      "name" : "bellhop bell",
+      "name" : "piccolobel",
       "searchTokens" : [
-        "bellhop",
-        "bell",
-        "bellhop bell"
+        "balie",
+        "baliebel",
+        "bel",
+        "hotel",
+        "piccolobel"
       ]
     },
     "1F6CF-FE0F" : {
       "name" : "bed",
       "searchTokens" : [
-        "bed"
+        "bed",
+        "hotel",
+        "slapen"
       ]
     },
     "1F6D0" : {
@@ -12965,56 +13408,67 @@
       ]
     },
     "1F6E0-FE0F" : {
-      "name" : "hammer and wrench",
+      "name" : "hamer en moersleutel",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "wrench",
-        "hammer and wrench"
+        "gereedschap",
+        "hamer",
+        "hamer en moersleutel",
+        "klussen",
+        "moersleutel"
       ]
     },
     "1F6E1-FE0F" : {
-      "name" : "shield",
+      "name" : "schild",
       "searchTokens" : [
-        "shield"
+        "bescherming",
+        "middeleeuwen",
+        "schild",
+        "wapen"
       ]
     },
     "1F6E2-FE0F" : {
-      "name" : "oil drum",
+      "name" : "olievat",
       "searchTokens" : [
-        "oil",
-        "drum",
-        "oil drum"
+        "olie",
+        "olievat",
+        "vat"
       ]
     },
     "1F6E3-FE0F" : {
-      "name" : "motorway",
+      "name" : "snelweg",
       "searchTokens" : [
-        "motorway"
+        "autosnelweg",
+        "snelweg",
+        "weg"
       ]
     },
     "1F6E4-FE0F" : {
-      "name" : "railway track",
+      "name" : "treinspoor",
       "searchTokens" : [
-        "railway",
-        "track",
-        "railway track"
+        "spoor",
+        "trein",
+        "treinspoor"
       ]
     },
     "1F6E5-FE0F" : {
-      "name" : "motor boat",
+      "name" : "motorboot",
       "searchTokens" : [
-        "motor",
-        "boat",
-        "motor boat"
+        "boot",
+        "motorboot",
+        "vaartuig",
+        "vervoermiddel"
       ]
     },
     "1F6E9-FE0F" : {
-      "name" : "small airplane",
+      "name" : "vliegtuigje",
       "searchTokens" : [
-        "small",
-        "airplane",
-        "small airplane"
+        "jet",
+        "klein vliegtuig",
+        "luchtvaartuig",
+        "vervoermiddel",
+        "vliegmachine",
+        "vliegtuig",
+        "vliegtuigje"
       ]
     },
     "1F6EB" : {
@@ -13046,17 +13500,22 @@
       ]
     },
     "1F6F0-FE0F" : {
-      "name" : "satellite",
+      "name" : "satelliet",
       "searchTokens" : [
-        "satellite"
+        "ruimte",
+        "ruimtevaart",
+        "satelliet"
       ]
     },
     "1F6F3-FE0F" : {
-      "name" : "passenger ship",
+      "name" : "passagiersschip",
       "searchTokens" : [
-        "passenger",
-        "ship",
-        "passenger ship"
+        "passagier",
+        "passagiersschip",
+        "schip",
+        "veerboot",
+        "vervoermiddel",
+        "voertuig"
       ]
     },
     "1F6F4" : {
@@ -13598,19 +14057,35 @@
       ]
     },
     "1F926-200D-2640-FE0F" : {
-      "name" : "woman facepalming",
+      "name" : "vrouw die het gezicht met de hand bedekt",
       "searchTokens" : [
-        "woman",
-        "facepalming",
-        "woman facepalming"
+        "ergernis",
+        "facepalm",
+        "gebaar",
+        "gezicht bedekken",
+        "omg",
+        "ongeloof",
+        "ongelooflijk",
+        "persoon",
+        "schaamte",
+        "vrouw",
+        "vrouw die het gezicht met de hand bedekt"
       ]
     },
     "1F926-200D-2642-FE0F" : {
-      "name" : "man facepalming",
+      "name" : "man die het gezicht met de hand bedekt",
       "searchTokens" : [
+        "ergernis",
+        "facepalm",
+        "gebaar",
+        "gezicht bedekken",
         "man",
-        "facepalming",
-        "man facepalming"
+        "man die het gezicht met de hand bedekt",
+        "omg",
+        "ongeloof",
+        "ongelooflijk",
+        "persoon",
+        "schaamte"
       ]
     },
     "1F927" : {
@@ -13795,21 +14270,19 @@
       ]
     },
     "1F935-200D-2640-FE0F" : {
-      "name" : "woman in tuxedo",
+      "name" : "vrouw in smoking",
       "searchTokens" : [
-        "woman",
-        "in",
-        "tuxedo",
-        "woman in tuxedo"
+        "smoking",
+        "vrouw",
+        "vrouw in smoking"
       ]
     },
     "1F935-200D-2642-FE0F" : {
-      "name" : "man in tuxedo",
+      "name" : "man in smoking",
       "searchTokens" : [
         "man",
-        "in",
-        "tuxedo",
-        "man in tuxedo"
+        "man in smoking",
+        "smoking"
       ]
     },
     "1F936" : {
@@ -13840,19 +14313,35 @@
       ]
     },
     "1F937-200D-2640-FE0F" : {
-      "name" : "woman shrugging",
+      "name" : "vrouw die schouders ophaalt",
       "searchTokens" : [
-        "woman",
-        "shrugging",
-        "woman shrugging"
+        "gebaar",
+        "geen idee",
+        "onverschillig",
+        "onverschilligheid",
+        "onwetendheid",
+        "persoon",
+        "schouderophalen",
+        "twijfel",
+        "vrouw",
+        "vrouw die schouders ophaalt",
+        "weet niet"
       ]
     },
     "1F937-200D-2642-FE0F" : {
-      "name" : "man shrugging",
+      "name" : "man die schouders ophaalt",
       "searchTokens" : [
+        "gebaar",
+        "geen idee",
         "man",
-        "shrugging",
-        "man shrugging"
+        "man die schouders ophaalt",
+        "man haalt schouders op",
+        "onverschillig",
+        "onverschilligheid",
+        "onwetendheid",
+        "persoon",
+        "schouderophalen",
+        "twijfel"
       ]
     },
     "1F938" : {
@@ -13870,19 +14359,35 @@
       ]
     },
     "1F938-200D-2640-FE0F" : {
-      "name" : "woman cartwheeling",
+      "name" : "vrouw die een radslag doet",
       "searchTokens" : [
-        "woman",
-        "cartwheeling",
-        "woman cartwheeling"
+        "blij",
+        "gymnastiek",
+        "lenig",
+        "persoon",
+        "radslag",
+        "sport",
+        "turnen",
+        "turnster",
+        "vrouw",
+        "vrouw die een radslag doet",
+        "vrouw doet radslag"
       ]
     },
     "1F938-200D-2642-FE0F" : {
-      "name" : "man cartwheeling",
+      "name" : "man die een radslag doet",
       "searchTokens" : [
+        "blij",
+        "gymnastiek",
+        "lenig",
         "man",
-        "cartwheeling",
-        "man cartwheeling"
+        "man die een radslag doet",
+        "man doet radslag",
+        "persoon",
+        "radslag",
+        "sport",
+        "turnen",
+        "turner"
       ]
     },
     "1F939" : {
@@ -13901,19 +14406,27 @@
       ]
     },
     "1F939-200D-2640-FE0F" : {
-      "name" : "woman juggling",
+      "name" : "vrouw die jongleert",
       "searchTokens" : [
-        "woman",
-        "juggling",
-        "woman juggling"
+        "jongleren",
+        "jonglerende vrouw",
+        "multitasken",
+        "vrouw",
+        "vrouw die jongleert"
       ]
     },
     "1F939-200D-2642-FE0F" : {
-      "name" : "man juggling",
+      "name" : "man die jongleert",
       "searchTokens" : [
+        "ballen",
+        "goochelaar",
+        "jongleren",
+        "jonglerende man",
+        "jongleur",
         "man",
-        "juggling",
-        "man juggling"
+        "man die jongleert",
+        "multitasken",
+        "vaardigheid"
       ]
     },
     "1F93A" : {
@@ -13938,19 +14451,30 @@
       ]
     },
     "1F93C-200D-2640-FE0F" : {
-      "name" : "women wrestling",
+      "name" : "worstelende vrouwen",
       "searchTokens" : [
-        "women",
-        "wrestling",
-        "women wrestling"
+        "olympische spelen",
+        "persoon",
+        "sport",
+        "strijd",
+        "toernooi",
+        "vechten",
+        "vrouwen",
+        "worstelen",
+        "worstelende vrouwen"
       ]
     },
     "1F93C-200D-2642-FE0F" : {
-      "name" : "men wrestling",
+      "name" : "worstelende mannen",
       "searchTokens" : [
-        "men",
-        "wrestling",
-        "men wrestling"
+        "mannen",
+        "persoon",
+        "sport",
+        "strijd",
+        "toernooi",
+        "worstelaars",
+        "worstelen",
+        "worstelende mannen"
       ]
     },
     "1F93D" : {
@@ -13967,23 +14491,29 @@
       ]
     },
     "1F93D-200D-2640-FE0F" : {
-      "name" : "woman playing water polo",
+      "name" : "vrouw die waterpolo speelt",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "water",
         "polo",
-        "woman playing water polo"
+        "spelen",
+        "sport",
+        "vrouw",
+        "water",
+        "waterpolo",
+        "zwemmen",
+        "vrouw die waterpolo speelt"
       ]
     },
     "1F93D-200D-2642-FE0F" : {
-      "name" : "man playing water polo",
+      "name" : "man die waterpolo speelt",
       "searchTokens" : [
         "man",
-        "playing",
-        "water",
         "polo",
-        "man playing water polo"
+        "spelen",
+        "sport",
+        "water",
+        "waterpolo",
+        "zwemmen",
+        "man die waterpolo speelt"
       ]
     },
     "1F93E" : {
@@ -13999,21 +14529,28 @@
       ]
     },
     "1F93E-200D-2640-FE0F" : {
-      "name" : "woman playing handball",
+      "name" : "vrouw die handbal speelt",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "handball",
-        "woman playing handball"
+        "bal",
+        "gooien",
+        "handballen",
+        "handballende vrouw",
+        "sport",
+        "springen",
+        "vrouw",
+        "vrouw die handbal speelt",
+        "worp"
       ]
     },
     "1F93E-200D-2642-FE0F" : {
-      "name" : "man playing handball",
+      "name" : "man die handbal speelt",
       "searchTokens" : [
+        "handballen",
+        "handballende man",
+        "handballer",
         "man",
-        "playing",
-        "handball",
-        "man playing handball"
+        "man die handbal speelt",
+        "sport"
       ]
     },
     "1F93F" : {
@@ -15295,19 +15832,24 @@
       ]
     },
     "1F9B8-200D-2640-FE0F" : {
-      "name" : "woman superhero",
+      "name" : "vrouwelijke superheld",
       "searchTokens" : [
-        "woman",
-        "superhero",
-        "woman superhero"
+        "goed",
+        "held",
+        "heldin",
+        "superkrachten",
+        "vrouw",
+        "vrouwelijke superheld"
       ]
     },
     "1F9B8-200D-2642-FE0F" : {
-      "name" : "man superhero",
+      "name" : "mannelijke superheld",
       "searchTokens" : [
+        "goed",
+        "held",
         "man",
-        "superhero",
-        "man superhero"
+        "mannelijke superheld",
+        "superkrachten"
       ]
     },
     "1F9B9" : {
@@ -15322,19 +15864,25 @@
       ]
     },
     "1F9B9-200D-2640-FE0F" : {
-      "name" : "woman supervillain",
+      "name" : "vrouwelijke superschurk",
       "searchTokens" : [
-        "woman",
-        "supervillain",
-        "woman supervillain"
+        "boef",
+        "crimineel",
+        "slecht",
+        "superkrachten",
+        "vrouw",
+        "vrouwelijke superschurk"
       ]
     },
     "1F9B9-200D-2642-FE0F" : {
-      "name" : "man supervillain",
+      "name" : "mannelijke superschurk",
       "searchTokens" : [
+        "boef",
+        "crimineel",
         "man",
-        "supervillain",
-        "man supervillain"
+        "mannelijke superschurk",
+        "slecht",
+        "superkrachten"
       ]
     },
     "1F9BA" : {
@@ -15528,19 +16076,19 @@
       ]
     },
     "1F9CD-200D-2640-FE0F" : {
-      "name" : "woman standing",
+      "name" : "staande vrouw",
       "searchTokens" : [
-        "woman",
-        "standing",
-        "woman standing"
+        "staand",
+        "staande vrouw",
+        "vrouw"
       ]
     },
     "1F9CD-200D-2642-FE0F" : {
-      "name" : "man standing",
+      "name" : "staande man",
       "searchTokens" : [
         "man",
-        "standing",
-        "man standing"
+        "staand",
+        "staande man"
       ]
     },
     "1F9CE" : {
@@ -15554,49 +16102,56 @@
       ]
     },
     "1F9CE-200D-2640-FE0F" : {
-      "name" : "woman kneeling",
+      "name" : "knielende vrouw",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "woman kneeling"
+        "knielend",
+        "knielende vrouw",
+        "vrouw"
       ]
     },
     "1F9CE-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman kneeling facing right",
+      "name" : "knielende vrouw: naar rechts gericht",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "facing",
-        "right",
-        "woman kneeling facing right"
+        "gericht",
+        "knielend",
+        "knielende vrouw",
+        "naar",
+        "rechts",
+        "vrouw",
+        "knielende vrouw: naar rechts gericht"
       ]
     },
     "1F9CE-200D-2642-FE0F" : {
-      "name" : "man kneeling",
+      "name" : "knielende man",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "man kneeling"
+        "knielend",
+        "knielende man",
+        "man"
       ]
     },
     "1F9CE-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man kneeling facing right",
+      "name" : "knielende man: naar rechts gericht",
       "searchTokens" : [
+        "gericht",
+        "knielend",
+        "knielende man",
         "man",
-        "kneeling",
-        "facing",
-        "right",
-        "man kneeling facing right"
+        "naar",
+        "rechts",
+        "knielende man: naar rechts gericht"
       ]
     },
     "1F9CE-200D-27A1-FE0F" : {
-      "name" : "person kneeling facing right",
+      "name" : "knielende persoon: naar rechts gericht",
       "searchTokens" : [
-        "person",
-        "kneeling",
-        "facing",
-        "right",
-        "person kneeling facing right"
+        "gericht",
+        "knieën",
+        "knielen",
+        "knielend",
+        "naar",
+        "persoon",
+        "rechts",
+        "knielende persoon: naar rechts gericht"
       ]
     },
     "1F9CF" : {
@@ -15611,19 +16166,29 @@
       ]
     },
     "1F9CF-200D-2640-FE0F" : {
-      "name" : "deaf woman",
+      "name" : "dove vrouw",
       "searchTokens" : [
-        "deaf",
-        "woman",
-        "deaf woman"
+        "doof",
+        "gebaar",
+        "gebarentaal",
+        "horen",
+        "oor",
+        "toegankelijkheid",
+        "vrouw",
+        "dove vrouw"
       ]
     },
     "1F9CF-200D-2642-FE0F" : {
-      "name" : "deaf man",
+      "name" : "dove man",
       "searchTokens" : [
-        "deaf",
+        "doof",
+        "gebaar",
+        "gebarentaal",
+        "horen",
         "man",
-        "deaf man"
+        "oor",
+        "toegankelijkheid",
+        "dove man"
       ]
     },
     "1F9D0" : {
@@ -15806,15 +16371,15 @@
       ]
     },
     "1F9D1-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "person with white cane facing right",
+      "name" : "persoon met taststok: naar rechts gericht",
       "searchTokens" : [
-        "person",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "person with white cane facing right"
+        "blind",
+        "gericht",
+        "naar",
+        "persoon met taststok",
+        "rechts",
+        "toegankelijkheid",
+        "persoon met taststok: naar rechts gericht"
       ]
     },
     "1F9D1-200D-1F9B0" : {
@@ -15862,15 +16427,15 @@
       ]
     },
     "1F9D1-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "person in motorized wheelchair facing right",
+      "name" : "persoon in elektrische rolstoel: naar rechts gericht",
       "searchTokens" : [
-        "person",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in motorized wheelchair facing right"
+        "gericht",
+        "naar",
+        "persoon in elektrische rolstoel",
+        "rechts",
+        "rolstoel",
+        "toegankelijkheid",
+        "persoon in elektrische rolstoel: naar rechts gericht"
       ]
     },
     "1F9D1-200D-1F9BD" : {
@@ -15882,15 +16447,15 @@
       ]
     },
     "1F9D1-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "person in manual wheelchair facing right",
+      "name" : "persoon in rolstoel: naar rechts gericht",
       "searchTokens" : [
-        "person",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in manual wheelchair facing right"
+        "gericht",
+        "naar",
+        "persoon in rolstoel",
+        "rechts",
+        "rolstoel",
+        "toegankelijkheid",
+        "persoon in rolstoel: naar rechts gericht"
       ]
     },
     "1F9D1-200D-1F9D1-200D-1F9D2" : {
@@ -15938,23 +16503,28 @@
       ]
     },
     "1F9D1-200D-2695-FE0F" : {
-      "name" : "health worker",
+      "name" : "gezondheidsmedewerker",
       "searchTokens" : [
-        "health",
-        "worker",
-        "health worker"
+        "dokter",
+        "gezondheidsmedewerker",
+        "gezondheidszorg",
+        "therapeut",
+        "verpleegster"
       ]
     },
     "1F9D1-200D-2696-FE0F" : {
-      "name" : "judge",
+      "name" : "rechter",
       "searchTokens" : [
-        "judge"
+        "recht",
+        "rechter",
+        "weegschaal"
       ]
     },
     "1F9D1-200D-2708-FE0F" : {
-      "name" : "pilot",
+      "name" : "piloot",
       "searchTokens" : [
-        "pilot"
+        "piloot",
+        "vliegtuig"
       ]
     },
     "1F9D2" : {
@@ -15992,19 +16562,19 @@
       ]
     },
     "1F9D4-200D-2640-FE0F" : {
-      "name" : "woman: beard",
+      "name" : "vrouw: baard",
       "searchTokens" : [
-        "woman",
-        "beard",
-        "woman: beard"
+        "baard",
+        "vrouw",
+        "vrouw: baard"
       ]
     },
     "1F9D4-200D-2642-FE0F" : {
-      "name" : "man: beard",
+      "name" : "man: baard",
       "searchTokens" : [
+        "baard",
         "man",
-        "beard",
-        "man: beard"
+        "man: baard"
       ]
     },
     "1F9D5" : {
@@ -16034,23 +16604,19 @@
       ]
     },
     "1F9D6-200D-2640-FE0F" : {
-      "name" : "woman in steamy room",
+      "name" : "vrouw in ruimte vol stoom",
       "searchTokens" : [
-        "woman",
-        "in",
-        "steamy",
-        "room",
-        "woman in steamy room"
+        "sauna",
+        "stoomruimte",
+        "vrouw in ruimte vol stoom"
       ]
     },
     "1F9D6-200D-2642-FE0F" : {
-      "name" : "man in steamy room",
+      "name" : "man in ruimte vol stoom",
       "searchTokens" : [
-        "man",
-        "in",
-        "steamy",
-        "room",
-        "man in steamy room"
+        "man in ruimte vol stoom",
+        "sauna",
+        "stoomruimte"
       ]
     },
     "1F9D7" : {
@@ -16067,19 +16633,17 @@
       ]
     },
     "1F9D7-200D-2640-FE0F" : {
-      "name" : "woman climbing",
+      "name" : "klimmende vrouw",
       "searchTokens" : [
-        "woman",
-        "climbing",
-        "woman climbing"
+        "klimmende vrouw",
+        "klimmer"
       ]
     },
     "1F9D7-200D-2642-FE0F" : {
-      "name" : "man climbing",
+      "name" : "klimmende man",
       "searchTokens" : [
-        "man",
-        "climbing",
-        "man climbing"
+        "klimmende man",
+        "klimmer"
       ]
     },
     "1F9D8" : {
@@ -16096,23 +16660,19 @@
       ]
     },
     "1F9D8-200D-2640-FE0F" : {
-      "name" : "woman in lotus position",
+      "name" : "vrouw in lotushouding",
       "searchTokens" : [
-        "woman",
-        "in",
-        "lotus",
-        "position",
-        "woman in lotus position"
+        "meditatie",
+        "vrouw in lotushouding",
+        "yoga"
       ]
     },
     "1F9D8-200D-2642-FE0F" : {
-      "name" : "man in lotus position",
+      "name" : "man in lotushouding",
       "searchTokens" : [
-        "man",
-        "in",
-        "lotus",
-        "position",
-        "man in lotus position"
+        "man in lotushouding",
+        "meditatie",
+        "yoga"
       ]
     },
     "1F9D9" : {
@@ -16129,19 +16689,19 @@
       ]
     },
     "1F9D9-200D-2640-FE0F" : {
-      "name" : "woman mage",
+      "name" : "vrouwelijke magiër",
       "searchTokens" : [
-        "woman",
-        "mage",
-        "woman mage"
+        "heks",
+        "tovenares",
+        "vrouwelijke magiër"
       ]
     },
     "1F9D9-200D-2642-FE0F" : {
-      "name" : "man mage",
+      "name" : "mannelijke magiër",
       "searchTokens" : [
-        "man",
-        "mage",
-        "man mage"
+        "heksenmeester",
+        "mannelijke magiër",
+        "tovenaar"
       ]
     },
     "1F9DA" : {
@@ -16157,19 +16717,18 @@
       ]
     },
     "1F9DA-200D-2640-FE0F" : {
-      "name" : "woman fairy",
+      "name" : "vrouwelijk elfje",
       "searchTokens" : [
-        "woman",
-        "fairy",
-        "woman fairy"
+        "Titania",
+        "vrouwelijk elfje"
       ]
     },
     "1F9DA-200D-2642-FE0F" : {
-      "name" : "man fairy",
+      "name" : "mannelijk elfje",
       "searchTokens" : [
-        "man",
-        "fairy",
-        "man fairy"
+        "mannelijk elfje",
+        "Oberon",
+        "Puck"
       ]
     },
     "1F9DB" : {
@@ -16187,19 +16746,18 @@
       ]
     },
     "1F9DB-200D-2640-FE0F" : {
-      "name" : "woman vampire",
+      "name" : "vrouwelijke vampier",
       "searchTokens" : [
-        "woman",
-        "vampire",
-        "woman vampire"
+        "ondode",
+        "vrouwelijke vampier"
       ]
     },
     "1F9DB-200D-2642-FE0F" : {
-      "name" : "man vampire",
+      "name" : "mannelijke vampier",
       "searchTokens" : [
-        "man",
-        "vampire",
-        "man vampire"
+        "Dracula",
+        "mannelijke vampier",
+        "ondode"
       ]
     },
     "1F9DC" : {
@@ -16217,15 +16775,17 @@
       ]
     },
     "1F9DC-200D-2640-FE0F" : {
-      "name" : "mermaid",
+      "name" : "sirene",
       "searchTokens" : [
-        "mermaid"
+        "meermin",
+        "sirene"
       ]
     },
     "1F9DC-200D-2642-FE0F" : {
-      "name" : "merman",
+      "name" : "zeemeerman",
       "searchTokens" : [
-        "merman"
+        "Triton",
+        "zeemeerman"
       ]
     },
     "1F9DD" : {
@@ -16242,19 +16802,17 @@
       ]
     },
     "1F9DD-200D-2640-FE0F" : {
-      "name" : "woman elf",
+      "name" : "vrouwelijke elf",
       "searchTokens" : [
-        "woman",
-        "elf",
-        "woman elf"
+        "magisch",
+        "vrouwelijke elf"
       ]
     },
     "1F9DD-200D-2642-FE0F" : {
-      "name" : "man elf",
+      "name" : "mannelijke elf",
       "searchTokens" : [
-        "man",
-        "elf",
-        "man elf"
+        "magisch",
+        "mannelijke elf"
       ]
     },
     "1F9DE" : {
@@ -16272,19 +16830,17 @@
       ]
     },
     "1F9DE-200D-2640-FE0F" : {
-      "name" : "woman genie",
+      "name" : "vrouwelijke geest in de fles",
       "searchTokens" : [
-        "woman",
-        "genie",
-        "woman genie"
+        "djinn",
+        "vrouwelijke geest in de fles"
       ]
     },
     "1F9DE-200D-2642-FE0F" : {
-      "name" : "man genie",
+      "name" : "mannelijke geest in de fles",
       "searchTokens" : [
-        "man",
-        "genie",
-        "man genie"
+        "djinn",
+        "mannelijke geest in de fles"
       ]
     },
     "1F9DF" : {
@@ -16301,19 +16857,19 @@
       ]
     },
     "1F9DF-200D-2640-FE0F" : {
-      "name" : "woman zombie",
+      "name" : "vrouwelijke zombie",
       "searchTokens" : [
-        "woman",
-        "zombie",
-        "woman zombie"
+        "lopende dode",
+        "ondode",
+        "vrouwelijke zombie"
       ]
     },
     "1F9DF-200D-2642-FE0F" : {
-      "name" : "man zombie",
+      "name" : "mannelijke zombie",
       "searchTokens" : [
-        "man",
-        "zombie",
-        "man zombie"
+        "lopende dode",
+        "mannelijke zombie",
+        "ondode"
       ]
     },
     "1F9E0" : {
@@ -18271,109 +18827,125 @@
       ]
     },
     "203C-FE0F" : {
-      "name" : "double exclamation mark",
+      "name" : "dubbel uitroepteken",
       "searchTokens" : [
-        "double",
-        "exclamation",
-        "mark",
-        "double exclamation mark"
+        "!",
+        "!!",
+        "dubbel",
+        "dubbel uitroepteken",
+        "interpunctie",
+        "teken",
+        "uitroep"
       ]
     },
     "2049-FE0F" : {
-      "name" : "exclamation question mark",
+      "name" : "uitroepteken en vraagteken",
       "searchTokens" : [
-        "exclamation",
-        "question",
-        "mark",
-        "exclamation question mark"
+        "!",
+        "!?",
+        "?",
+        "interpunctie",
+        "teken",
+        "uitroep",
+        "vraag",
+        "vraagteken-uitroepteken",
+        "uitroepteken en vraagteken"
       ]
     },
     "2122-FE0F" : {
-      "name" : "trade mark",
+      "name" : "handelsmerksymbool",
       "searchTokens" : [
-        "trade",
-        "mark",
-        "trade mark"
+        "handel",
+        "handelsmerk",
+        "merk",
+        "tm",
+        "handelsmerksymbool"
       ]
     },
     "2139-FE0F" : {
-      "name" : "information",
+      "name" : "informatie",
       "searchTokens" : [
-        "information"
+        "I",
+        "informatie"
       ]
     },
     "2194-FE0F" : {
-      "name" : "left-right arrow",
+      "name" : "pijl naar links en rechts",
       "searchTokens" : [
-        "left",
-        "right",
-        "arrow",
-        "left-right arrow"
+        "pijl",
+        "pijl naar links en rechts"
       ]
     },
     "2195-FE0F" : {
-      "name" : "up-down arrow",
+      "name" : "pijl omhoog en omlaag",
       "searchTokens" : [
-        "up",
-        "down",
-        "arrow",
-        "up-down arrow"
+        "omhoog en omlaag",
+        "pijl",
+        "pijl omhoog en omlaag"
       ]
     },
     "2196-FE0F" : {
-      "name" : "up-left arrow",
+      "name" : "pijl linksomhoog",
       "searchTokens" : [
-        "up",
-        "left",
-        "arrow",
-        "up-left arrow"
+        "linksboven",
+        "noordwest",
+        "pijl",
+        "richting",
+        "windrichting",
+        "pijl linksomhoog"
       ]
     },
     "2197-FE0F" : {
-      "name" : "up-right arrow",
+      "name" : "pijl rechtsomhoog",
       "searchTokens" : [
-        "up",
-        "right",
-        "arrow",
-        "up-right arrow"
+        "noordoost",
+        "pijl",
+        "rechtsboven",
+        "richting",
+        "windrichting",
+        "pijl rechtsomhoog"
       ]
     },
     "2198-FE0F" : {
-      "name" : "down-right arrow",
+      "name" : "pijl rechtsomlaag",
       "searchTokens" : [
-        "down",
-        "right",
-        "arrow",
-        "down-right arrow"
+        "pijl",
+        "rechtsonder",
+        "richting",
+        "windrichting",
+        "zuidoost",
+        "pijl rechtsomlaag"
       ]
     },
     "2199-FE0F" : {
-      "name" : "down-left arrow",
+      "name" : "pijl linksomlaag",
       "searchTokens" : [
-        "down",
-        "left",
-        "arrow",
-        "down-left arrow"
+        "linksonder",
+        "pijl",
+        "richting",
+        "windrichting",
+        "zuidwest",
+        "pijl linksomlaag"
       ]
     },
     "21A9-FE0F" : {
-      "name" : "right arrow curving left",
+      "name" : "pijl naar rechts die naar links draait",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "left",
-        "right arrow curving left"
+        "gebogen",
+        "links",
+        "pijl",
+        "rechts",
+        "pijl naar rechts die naar links draait"
       ]
     },
     "21AA-FE0F" : {
-      "name" : "left arrow curving right",
+      "name" : "pijl naar links die naar rechts draait",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "curving",
-        "right",
-        "left arrow curving right"
+        "gebogen",
+        "links",
+        "pijl",
+        "rechts",
+        "pijl naar links die naar rechts draait"
       ]
     },
     "231A" : {
@@ -18395,17 +18967,17 @@
       ]
     },
     "2328-FE0F" : {
-      "name" : "keyboard",
+      "name" : "toetsenbord",
       "searchTokens" : [
-        "keyboard"
+        "computer",
+        "toetsenbord"
       ]
     },
     "23CF-FE0F" : {
-      "name" : "eject button",
+      "name" : "knop voor uitwerpen",
       "searchTokens" : [
-        "eject",
-        "button",
-        "eject button"
+        "knop voor uitwerpen",
+        "uitwerpen"
       ]
     },
     "23E9" : {
@@ -18452,31 +19024,40 @@
       ]
     },
     "23ED-FE0F" : {
-      "name" : "next track button",
+      "name" : "knop voor volgende nummer",
       "searchTokens" : [
-        "next",
-        "track",
-        "button",
-        "next track button"
+        "driehoek",
+        "knop",
+        "nummer",
+        "pijl",
+        "scène",
+        "volgende",
+        "knop voor volgende nummer"
       ]
     },
     "23EE-FE0F" : {
-      "name" : "last track button",
+      "name" : "knop voor vorige nummer",
       "searchTokens" : [
-        "last",
-        "track",
-        "button",
-        "last track button"
+        "driehoek",
+        "knop",
+        "laatste",
+        "nummer",
+        "pijl",
+        "scène",
+        "vorige",
+        "knop voor vorige nummer"
       ]
     },
     "23EF-FE0F" : {
-      "name" : "play or pause button",
+      "name" : "knop voor afspelen of pauzeren",
       "searchTokens" : [
-        "play",
-        "or",
-        "pause",
-        "button",
-        "play or pause button"
+        "driehoek",
+        "knop",
+        "pauzeren",
+        "pijl",
+        "rechts",
+        "spelen",
+        "knop voor afspelen of pauzeren"
       ]
     },
     "23F0" : {
@@ -18491,15 +19072,18 @@
     "23F1-FE0F" : {
       "name" : "stopwatch",
       "searchTokens" : [
-        "stopwatch"
+        "klok",
+        "stopwatch",
+        "timer"
       ]
     },
     "23F2-FE0F" : {
-      "name" : "timer clock",
+      "name" : "keukenwekker",
       "searchTokens" : [
-        "timer",
-        "clock",
-        "timer clock"
+        "keukenwekker",
+        "klok",
+        "kookwekker",
+        "timer"
       ]
     },
     "23F3" : {
@@ -18513,87 +19097,101 @@
       ]
     },
     "23F8-FE0F" : {
-      "name" : "pause button",
+      "name" : "pauzeknop",
       "searchTokens" : [
-        "pause",
-        "button",
-        "pause button"
+        "dubbel",
+        "knop",
+        "pauze",
+        "streep",
+        "verticaal",
+        "pauzeknop"
       ]
     },
     "23F9-FE0F" : {
-      "name" : "stop button",
+      "name" : "knop voor stoppen",
       "searchTokens" : [
-        "stop",
-        "button",
-        "stop button"
+        "knop voor stoppen",
+        "stoppen",
+        "vierkant"
       ]
     },
     "23FA-FE0F" : {
-      "name" : "record button",
+      "name" : "knop voor opnemen",
       "searchTokens" : [
-        "record",
-        "button",
-        "record button"
+        "knop",
+        "opnemen",
+        "rondje",
+        "knop voor opnemen"
       ]
     },
     "24C2-FE0F" : {
-      "name" : "circled M",
+      "name" : "M in cirkel",
       "searchTokens" : [
-        "circled",
+        "cirkel",
+        "in cirkel",
         "M",
-        "circled M"
+        "M in cirkel"
       ]
     },
     "25AA-FE0F" : {
-      "name" : "black small square",
+      "name" : "klein zwart vierkant",
       "searchTokens" : [
-        "black",
-        "small",
-        "square",
-        "black small square"
+        "geometrisch",
+        "klein",
+        "vierkant",
+        "zwart",
+        "klein zwart vierkant"
       ]
     },
     "25AB-FE0F" : {
-      "name" : "white small square",
+      "name" : "klein wit vierkant",
       "searchTokens" : [
-        "white",
-        "small",
-        "square",
-        "white small square"
+        "geometrisch",
+        "klein",
+        "vierkant",
+        "wit",
+        "klein wit vierkant"
       ]
     },
     "25B6-FE0F" : {
-      "name" : "play button",
+      "name" : "knop voor afspelen",
       "searchTokens" : [
-        "play",
-        "button",
-        "play button"
+        "afspelen",
+        "driehoek",
+        "knop",
+        "pijl",
+        "rechts",
+        "knop voor afspelen"
       ]
     },
     "25C0-FE0F" : {
-      "name" : "reverse button",
+      "name" : "knop voor terugspoelen",
       "searchTokens" : [
-        "reverse",
-        "button",
-        "reverse button"
+        "achteruit",
+        "driehoek",
+        "knop",
+        "links",
+        "pijl",
+        "knop voor terugspoelen"
       ]
     },
     "25FB-FE0F" : {
-      "name" : "white medium square",
+      "name" : "middelgroot wit vierkant",
       "searchTokens" : [
-        "white",
-        "medium",
-        "square",
-        "white medium square"
+        "middelgroot",
+        "vierkant",
+        "wit",
+        "middelgroot wit vierkant"
       ]
     },
     "25FC-FE0F" : {
-      "name" : "black medium square",
+      "name" : "middelgroot zwart vierkant",
       "searchTokens" : [
-        "black",
-        "medium",
-        "square",
-        "black medium square"
+        "geometrisch",
+        "middelgroot",
+        "vierkant",
+        "zwart",
+        "middelgroot zwart vierkant"
       ]
     },
     "25FD" : {
@@ -18617,48 +19215,71 @@
       ]
     },
     "2600-FE0F" : {
-      "name" : "sun",
+      "name" : "zon",
       "searchTokens" : [
-        "sun"
+        "felle zon",
+        "helder",
+        "stralen",
+        "weer",
+        "zon",
+        "zonnig"
       ]
     },
     "2601-FE0F" : {
-      "name" : "cloud",
+      "name" : "wolk",
       "searchTokens" : [
-        "cloud"
+        "weer",
+        "wolk"
       ]
     },
     "2602-FE0F" : {
-      "name" : "umbrella",
+      "name" : "paraplu",
       "searchTokens" : [
-        "umbrella"
+        "geopende paraplu",
+        "kleding",
+        "open paraplu",
+        "paraplu",
+        "regen",
+        "weer"
       ]
     },
     "2603-FE0F" : {
-      "name" : "snowman",
+      "name" : "sneeuwpop",
       "searchTokens" : [
-        "snowman"
+        "koud",
+        "sneeuw",
+        "sneeuwpop",
+        "weer"
       ]
     },
     "2604-FE0F" : {
-      "name" : "comet",
+      "name" : "komeet",
       "searchTokens" : [
-        "comet"
+        "komeet",
+        "ruimte",
+        "vuurbal"
       ]
     },
     "260E-FE0F" : {
-      "name" : "telephone",
+      "name" : "telefoon",
       "searchTokens" : [
-        "telephone"
+        "rode telefoon met hoorn",
+        "telefoon",
+        "vaste telefoon"
       ]
     },
     "2611-FE0F" : {
-      "name" : "check box with check",
+      "name" : "vinkje in vak",
       "searchTokens" : [
+        "✓",
         "check",
-        "box",
-        "with",
-        "check box with check"
+        "klaar",
+        "stem",
+        "uit",
+        "vak",
+        "vink",
+        "vinkje",
+        "vinkje in vak"
       ]
     },
     "2614" : {
@@ -18689,113 +19310,143 @@
       ]
     },
     "2618-FE0F" : {
-      "name" : "shamrock",
+      "name" : "klavertjedrie",
       "searchTokens" : [
-        "shamrock"
+        "Iers",
+        "klavertjedrie",
+        "plant"
       ]
     },
     "261D-FE0F" : {
-      "name" : "index pointing up",
+      "name" : "omhoog wijzende wijsvinger",
       "searchTokens" : [
-        "index",
-        "pointing",
-        "up",
-        "index pointing up"
+        "dit",
+        "hand",
+        "omhoog",
+        "vinger",
+        "wijs",
+        "wijsvinger",
+        "wijzen",
+        "omhoog wijzende wijsvinger"
       ]
     },
     "2620-FE0F" : {
-      "name" : "skull and crossbones",
+      "name" : "doodshoofd met gekruiste beenderen",
       "searchTokens" : [
-        "skull",
-        "and",
-        "crossbones",
-        "skull and crossbones"
+        "bot",
+        "dood",
+        "doodshoofd",
+        "gekruiste botten",
+        "gezicht",
+        "monster",
+        "schedel",
+        "doodshoofd met gekruiste beenderen"
       ]
     },
     "2622-FE0F" : {
-      "name" : "radioactive",
+      "name" : "radioactief",
       "searchTokens" : [
-        "radioactive"
+        "radioactief",
+        "teken"
       ]
     },
     "2623-FE0F" : {
-      "name" : "biohazard",
+      "name" : "biologisch gevaar",
       "searchTokens" : [
-        "biohazard"
+        "biologisch gevaar",
+        "teken"
       ]
     },
     "2626-FE0F" : {
-      "name" : "orthodox cross",
+      "name" : "russisch kruis",
       "searchTokens" : [
+        "Christelijk",
+        "kruis",
         "orthodox",
-        "cross",
-        "orthodox cross"
+        "religie",
+        "russisch kruis"
       ]
     },
     "262A-FE0F" : {
-      "name" : "star and crescent",
+      "name" : "wassende maan en ster",
       "searchTokens" : [
-        "star",
-        "and",
-        "crescent",
-        "star and crescent"
+        "islam",
+        "moslim",
+        "ramadan",
+        "religie",
+        "ster",
+        "wassende maan",
+        "wassende maan en ster"
       ]
     },
     "262E-FE0F" : {
-      "name" : "peace symbol",
+      "name" : "vredessymbool",
       "searchTokens" : [
-        "peace",
-        "symbol",
-        "peace symbol"
+        "helend",
+        "symbool",
+        "vrede",
+        "vredig",
+        "vredessymbool"
       ]
     },
     "262F-FE0F" : {
-      "name" : "yin yang",
+      "name" : "yin en yang",
       "searchTokens" : [
-        "yin",
+        "leven",
+        "moeilijk",
+        "religie",
+        "tao",
+        "taoist",
+        "totaal",
         "yang",
-        "yin yang"
+        "yin",
+        "yin en yang"
       ]
     },
     "2638-FE0F" : {
-      "name" : "wheel of dharma",
+      "name" : "wiel van dharma",
       "searchTokens" : [
-        "wheel",
-        "of",
+        "Boeddhistisch",
         "dharma",
-        "wheel of dharma"
+        "religie",
+        "wiel",
+        "wiel van dharma"
       ]
     },
     "2639-FE0F" : {
-      "name" : "frowning face",
+      "name" : "fronsend gezicht",
       "searchTokens" : [
-        "frowning",
-        "face",
-        "frowning face"
+        "fronsen",
+        "fronsend",
+        "gezicht",
+        "verdrietig",
+        "fronsend gezicht"
       ]
     },
     "263A-FE0F" : {
-      "name" : "smiling face",
+      "name" : "lachend gezicht",
       "searchTokens" : [
-        "smiling",
-        "face",
-        "smiling face"
+        "blij",
+        "gezicht",
+        "lach",
+        "lachen",
+        "omtrek",
+        "ontspannen",
+        "lachend gezicht"
       ]
     },
     "2640-FE0F" : {
-      "name" : "female sign",
+      "name" : "vrouwelijkheidssymbool",
       "searchTokens" : [
-        "female",
-        "sign",
-        "female sign"
+        "vrouw",
+        "vrouwelijkheidssymbool"
       ]
     },
     "2642-FE0F" : {
-      "name" : "male sign",
+      "name" : "mannelijkheidssymbool",
       "searchTokens" : [
-        "male",
-        "sign",
-        "male sign"
+        "man",
+        "mannelijkheidssymbool"
       ]
     },
     "2648" : {
@@ -18925,65 +19576,79 @@
       ]
     },
     "265F-FE0F" : {
-      "name" : "chess pawn",
+      "name" : "pion",
       "searchTokens" : [
-        "chess",
-        "pawn",
-        "chess pawn"
+        "pion",
+        "schaken",
+        "slachtoffer",
+        "waardeloos"
       ]
     },
     "2660-FE0F" : {
-      "name" : "spade suit",
+      "name" : "schoppen",
       "searchTokens" : [
-        "spade",
-        "suit",
-        "spade suit"
+        "kaart",
+        "kaarten",
+        "schoppen",
+        "spel"
       ]
     },
     "2663-FE0F" : {
-      "name" : "club suit",
+      "name" : "klaveren",
       "searchTokens" : [
-        "club",
-        "suit",
-        "club suit"
+        "kaart",
+        "kaarten",
+        "klaver",
+        "klaveren",
+        "spel"
       ]
     },
     "2665-FE0F" : {
-      "name" : "heart suit",
+      "name" : "harten",
       "searchTokens" : [
-        "heart",
-        "suit",
-        "heart suit"
+        "hart",
+        "harten",
+        "kaart",
+        "kaarten",
+        "spel"
       ]
     },
     "2666-FE0F" : {
-      "name" : "diamond suit",
+      "name" : "ruiten",
       "searchTokens" : [
-        "diamond",
-        "suit",
-        "diamond suit"
+        "kaart",
+        "kaarten",
+        "ruit",
+        "ruiten",
+        "spel",
+        "vorm"
       ]
     },
     "2668-FE0F" : {
-      "name" : "hot springs",
+      "name" : "warmwaterbronnen",
       "searchTokens" : [
-        "hot",
-        "springs",
-        "hot springs"
+        "bronnen",
+        "stomend",
+        "warm",
+        "warmwaterbronnen"
       ]
     },
     "267B-FE0F" : {
-      "name" : "recycling symbol",
+      "name" : "recycling-symbool",
       "searchTokens" : [
+        "recycle",
         "recycling",
-        "symbol",
-        "recycling symbol"
+        "symbool",
+        "recycling-symbool"
       ]
     },
     "267E-FE0F" : {
-      "name" : "infinity",
+      "name" : "oneindig",
       "searchTokens" : [
-        "infinity"
+        "eeuwig",
+        "grenzeloos",
+        "oneindig",
+        "universeel"
       ]
     },
     "267F" : {
@@ -18997,12 +19662,14 @@
       ]
     },
     "2692-FE0F" : {
-      "name" : "hammer and pick",
+      "name" : "twee hamers",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "pick",
-        "hammer and pick"
+        "gereedschap",
+        "hamer",
+        "hamer en pikhouweel",
+        "hamers",
+        "pikhouweel",
+        "twee hamers"
       ]
     },
     "2693" : {
@@ -19014,62 +19681,80 @@
       ]
     },
     "2694-FE0F" : {
-      "name" : "crossed swords",
+      "name" : "gekruiste zwaarden",
       "searchTokens" : [
-        "crossed",
-        "swords",
-        "crossed swords"
+        "degens gekruist",
+        "gekruist",
+        "gekruiste zwaarden",
+        "wapen",
+        "zwaarden"
       ]
     },
     "2695-FE0F" : {
-      "name" : "medical symbol",
+      "name" : "esculaap",
       "searchTokens" : [
-        "medical",
-        "symbol",
-        "medical symbol"
+        "esculaap",
+        "medicijnen",
+        "medisch",
+        "staf",
+        "symbool"
       ]
     },
     "2696-FE0F" : {
-      "name" : "balance scale",
+      "name" : "weegschaal",
       "searchTokens" : [
-        "balance",
-        "scale",
-        "balance scale"
+        "balans",
+        "dierenriem",
+        "gerechtigheid",
+        "gewichten",
+        "horoscoop",
+        "Libra",
+        "recht",
+        "sterrenbeeld",
+        "weegschaal",
+        "weegschaal in balans"
       ]
     },
     "2697-FE0F" : {
-      "name" : "alembic",
+      "name" : "distilleerkolf",
       "searchTokens" : [
-        "alembic"
+        "distilleerkolf",
+        "gereedschap",
+        "scheikunde"
       ]
     },
     "2699-FE0F" : {
-      "name" : "gear",
+      "name" : "tandwiel",
       "searchTokens" : [
-        "gear"
+        "gereedschap",
+        "instellingen",
+        "radertje",
+        "tandrad",
+        "tandwiel"
       ]
     },
     "269B-FE0F" : {
-      "name" : "atom symbol",
+      "name" : "atoomsymbool",
       "searchTokens" : [
-        "atom",
-        "symbol",
-        "atom symbol"
+        "atheïst",
+        "atoom",
+        "symbool",
+        "atoomsymbool"
       ]
     },
     "269C-FE0F" : {
-      "name" : "fleur-de-lis",
+      "name" : "fleur de lis",
       "searchTokens" : [
-        "fleur",
-        "de",
-        "lis",
-        "fleur-de-lis"
+        "fleur-de-lis",
+        "ridders",
+        "fleur de lis"
       ]
     },
     "26A0-FE0F" : {
-      "name" : "warning",
+      "name" : "waarschuwing",
       "searchTokens" : [
-        "warning"
+        "voorzichtig",
+        "waarschuwing"
       ]
     },
     "26A1" : {
@@ -19087,11 +19772,10 @@
       ]
     },
     "26A7-FE0F" : {
-      "name" : "transgender symbol",
+      "name" : "transgendersymbool",
       "searchTokens" : [
         "transgender",
-        "symbol",
-        "transgender symbol"
+        "transgendersymbool"
       ]
     },
     "26AA" : {
@@ -19113,17 +19797,21 @@
       ]
     },
     "26B0-FE0F" : {
-      "name" : "coffin",
+      "name" : "doodskist",
       "searchTokens" : [
-        "coffin"
+        "dood",
+        "doodskist",
+        "kist",
+        "vampier"
       ]
     },
     "26B1-FE0F" : {
-      "name" : "funeral urn",
+      "name" : "urn",
       "searchTokens" : [
-        "funeral",
-        "urn",
-        "funeral urn"
+        "as",
+        "begrafenis",
+        "dood",
+        "urn"
       ]
     },
     "26BD" : {
@@ -19165,14 +19853,13 @@
       ]
     },
     "26C8-FE0F" : {
-      "name" : "cloud with lightning and rain",
+      "name" : "wolk met bliksem en regen",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "and",
-        "rain",
-        "cloud with lightning and rain"
+        "onweer",
+        "regen",
+        "weer",
+        "wolk",
+        "wolk met bliksem en regen"
       ]
     },
     "26CE" : {
@@ -19189,33 +19876,42 @@
       ]
     },
     "26CF-FE0F" : {
-      "name" : "pick",
+      "name" : "pikhouweel",
       "searchTokens" : [
-        "pick"
+        "gereedschap",
+        "mijnbouw",
+        "pikhouweel"
       ]
     },
     "26D1-FE0F" : {
-      "name" : "rescue worker’s helmet",
+      "name" : "helm van reddingswerker",
       "searchTokens" : [
-        "rescue",
-        "worker",
-        "s",
-        "helmet",
-        "rescue worker’s helmet"
+        "gezicht",
+        "helm",
+        "hoed",
+        "hulp",
+        "kruis",
+        "redding",
+        "werknemer",
+        "helm van reddingswerker"
       ]
     },
     "26D3-FE0F" : {
-      "name" : "chains",
+      "name" : "kettingen",
       "searchTokens" : [
-        "chains"
+        "ketting",
+        "kettingen"
       ]
     },
     "26D3-FE0F-200D-1F4A5" : {
-      "name" : "broken chain",
+      "name" : "gebroken ketting",
       "searchTokens" : [
-        "broken",
-        "chain",
-        "broken chain"
+        "boeien",
+        "breek",
+        "gebroken",
+        "ketting",
+        "vrijheid",
+        "gebroken ketting"
       ]
     },
     "26D4" : {
@@ -19234,11 +19930,16 @@
       ]
     },
     "26E9-FE0F" : {
-      "name" : "shinto shrine",
+      "name" : "shinto-tempel",
       "searchTokens" : [
+        "geloof",
+        "japans",
+        "poort",
+        "religie",
         "shinto",
-        "shrine",
-        "shinto shrine"
+        "shinto-tempel",
+        "tempel",
+        "torii"
       ]
     },
     "26EA" : {
@@ -19253,18 +19954,19 @@
       ]
     },
     "26F0-FE0F" : {
-      "name" : "mountain",
+      "name" : "berg",
       "searchTokens" : [
-        "mountain"
+        "berg"
       ]
     },
     "26F1-FE0F" : {
-      "name" : "umbrella on ground",
+      "name" : "strandparasol",
       "searchTokens" : [
-        "umbrella",
-        "on",
-        "ground",
-        "umbrella on ground"
+        "parasol",
+        "parasol op de grond",
+        "regen",
+        "strandparasol",
+        "zon"
       ]
     },
     "26F2" : {
@@ -19283,9 +19985,12 @@
       ]
     },
     "26F4-FE0F" : {
-      "name" : "ferry",
+      "name" : "veerboot",
       "searchTokens" : [
-        "ferry"
+        "boot",
+        "passagier",
+        "veerboot",
+        "veerpont"
       ]
     },
     "26F5" : {
@@ -19301,44 +20006,55 @@
       ]
     },
     "26F7-FE0F" : {
-      "name" : "skier",
+      "name" : "skiër",
       "searchTokens" : [
-        "skier"
+        "ski",
+        "skiër",
+        "sneeuw"
       ]
     },
     "26F8-FE0F" : {
-      "name" : "ice skate",
+      "name" : "schaats",
       "searchTokens" : [
-        "ice",
-        "skate",
-        "ice skate"
+        "ijs",
+        "kunstschaatsen",
+        "schaats",
+        "schaatsen",
+        "sport",
+        "witte schaats"
       ]
     },
     "26F9-FE0F" : {
-      "name" : "person bouncing ball",
+      "name" : "basketbalspeler",
       "searchTokens" : [
-        "person",
-        "bouncing",
-        "ball",
-        "person bouncing ball"
+        "bal",
+        "basketbal",
+        "basketballer",
+        "basketbalspeler",
+        "dribbelen",
+        "NBA",
+        "persoon met bal",
+        "sport",
+        "vrije worp"
       ]
     },
     "26F9-FE0F-200D-2640-FE0F" : {
-      "name" : "woman bouncing ball",
+      "name" : "basketbalster",
       "searchTokens" : [
-        "woman",
-        "bouncing",
-        "ball",
-        "woman bouncing ball"
+        "bal",
+        "basketbal",
+        "basketbalster",
+        "sport",
+        "vrouw",
+        "vrouw met bal"
       ]
     },
     "26F9-FE0F-200D-2642-FE0F" : {
-      "name" : "man bouncing ball",
+      "name" : "basketballer",
       "searchTokens" : [
-        "man",
-        "bouncing",
-        "ball",
-        "man bouncing ball"
+        "bal",
+        "basketballer",
+        "man"
       ]
     },
     "26FA" : {
@@ -19360,9 +20076,11 @@
       ]
     },
     "2702-FE0F" : {
-      "name" : "scissors",
+      "name" : "schaar",
       "searchTokens" : [
-        "scissors"
+        "gereedschap",
+        "knippen",
+        "schaar"
       ]
     },
     "2705" : {
@@ -19382,15 +20100,23 @@
       ]
     },
     "2708-FE0F" : {
-      "name" : "airplane",
+      "name" : "vliegtuig",
       "searchTokens" : [
-        "airplane"
+        "luchtvaartuig",
+        "reizen",
+        "vervoermiddel",
+        "vliegen",
+        "vliegmachine",
+        "vliegtuig"
       ]
     },
     "2709-FE0F" : {
-      "name" : "envelope",
+      "name" : "envelop",
       "searchTokens" : [
-        "envelope"
+        "brief",
+        "e-mail",
+        "envelop",
+        "mail"
       ]
     },
     "270A" : {
@@ -19418,64 +20144,83 @@
       ]
     },
     "270C-FE0F" : {
-      "name" : "victory hand",
+      "name" : "winnende hand",
       "searchTokens" : [
-        "victory",
         "hand",
-        "victory hand"
+        "peace",
+        "twee vingers",
+        "v",
+        "vredesteken",
+        "winnende hand"
       ]
     },
     "270D-FE0F" : {
-      "name" : "writing hand",
+      "name" : "schrijvende hand",
       "searchTokens" : [
-        "writing",
         "hand",
-        "writing hand"
+        "schrijf",
+        "schrijven",
+        "schrijvende hand"
       ]
     },
     "270F-FE0F" : {
-      "name" : "pencil",
+      "name" : "potlood",
       "searchTokens" : [
-        "pencil"
+        "potlood"
       ]
     },
     "2712-FE0F" : {
-      "name" : "black nib",
+      "name" : "kroontjespen met zwarte punt",
       "searchTokens" : [
-        "black",
-        "nib",
-        "black nib"
+        "kroontjespen met zwarte punt",
+        "pen",
+        "punt",
+        "vulpen"
       ]
     },
     "2714-FE0F" : {
-      "name" : "check mark",
+      "name" : "vinkje",
       "searchTokens" : [
+        "✓",
+        "afgevinkt",
         "check",
-        "mark",
-        "check mark"
+        "dikgedrukt",
+        "klaar",
+        "teken",
+        "vinkje"
       ]
     },
     "2716-FE0F" : {
-      "name" : "multiply",
+      "name" : "vermenigvuldigen",
       "searchTokens" : [
-        "multiply"
+        "×",
+        "annuleren",
+        "teken",
+        "vermenigvuldigen",
+        "x"
       ]
     },
     "271D-FE0F" : {
-      "name" : "latin cross",
+      "name" : "christelijk kruis",
       "searchTokens" : [
-        "latin",
-        "cross",
-        "latin cross"
+        "christelijk",
+        "christus",
+        "kruis",
+        "Latijns",
+        "religie",
+        "christelijk kruis"
       ]
     },
     "2721-FE0F" : {
-      "name" : "star of David",
+      "name" : "davidster",
       "searchTokens" : [
-        "star",
-        "of",
         "David",
-        "star of David"
+        "Jodendom",
+        "Jood",
+        "Joods",
+        "religie",
+        "ster",
+        "davidster"
       ]
     },
     "2728" : {
@@ -19489,33 +20234,37 @@
       ]
     },
     "2733-FE0F" : {
-      "name" : "eight-spoked asterisk",
+      "name" : "achtpuntige asterisk",
       "searchTokens" : [
-        "eight",
-        "spoked",
+        "*",
+        "achtpuntig",
         "asterisk",
-        "eight-spoked asterisk"
+        "achtpuntige asterisk"
       ]
     },
     "2734-FE0F" : {
-      "name" : "eight-pointed star",
+      "name" : "achtpuntige ster",
       "searchTokens" : [
-        "eight",
-        "pointed",
-        "star",
-        "eight-pointed star"
+        "*",
+        "achtpuntige",
+        "ster",
+        "achtpuntige ster"
       ]
     },
     "2744-FE0F" : {
-      "name" : "snowflake",
+      "name" : "sneeuwvlok",
       "searchTokens" : [
-        "snowflake"
+        "koud",
+        "sneeuw",
+        "sneeuwvlok",
+        "weer"
       ]
     },
     "2747-FE0F" : {
-      "name" : "sparkle",
+      "name" : "sprankeling",
       "searchTokens" : [
-        "sparkle"
+        "*",
+        "sprankeling"
       ]
     },
     "274C" : {
@@ -19592,36 +20341,49 @@
       ]
     },
     "2763-FE0F" : {
-      "name" : "heart exclamation",
+      "name" : "hart als uitroepteken",
       "searchTokens" : [
-        "heart",
-        "exclamation",
-        "heart exclamation"
+        "hart met druppel eronder",
+        "interpunctie",
+        "leesteken",
+        "punctuatie",
+        "teken",
+        "uitroep",
+        "uitroepteken",
+        "uitroepteken met hart",
+        "hart als uitroepteken"
       ]
     },
     "2764-FE0F" : {
-      "name" : "red heart",
+      "name" : "rood hart",
       "searchTokens" : [
-        "red",
-        "heart",
-        "red heart"
+        "emotie",
+        "hart",
+        "liefde",
+        "rood hart"
       ]
     },
     "2764-FE0F-200D-1F525" : {
-      "name" : "heart on fire",
+      "name" : "hart in vuur en vlam",
       "searchTokens" : [
-        "heart",
-        "on",
-        "fire",
-        "heart on fire"
+        "branden",
+        "hart",
+        "hart in vuur en vlam",
+        "heilig hart",
+        "liefde",
+        "lust"
       ]
     },
     "2764-FE0F-200D-1FA79" : {
-      "name" : "mending heart",
+      "name" : "helend hart",
       "searchTokens" : [
-        "mending",
-        "heart",
-        "mending heart"
+        "gezond",
+        "gezonder",
+        "helend",
+        "helend hart",
+        "herstellen",
+        "herstellend",
+        "verbeterend"
       ]
     },
     "2795" : {
@@ -19654,11 +20416,14 @@
       ]
     },
     "27A1-FE0F" : {
-      "name" : "right arrow",
+      "name" : "pijl naar rechts",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "right arrow"
+        "oost",
+        "pijl",
+        "rechts",
+        "richting",
+        "windrichting",
+        "pijl naar rechts"
       ]
     },
     "27B0" : {
@@ -19680,47 +20445,55 @@
       ]
     },
     "2934-FE0F" : {
-      "name" : "right arrow curving up",
+      "name" : "pijl naar rechts die omhoog draait",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "up",
-        "right arrow curving up"
+        "omhoog",
+        "pijl",
+        "pijl naar rechts die omhoog draait",
+        "rechts"
       ]
     },
     "2935-FE0F" : {
-      "name" : "right arrow curving down",
+      "name" : "pijl naar rechts die omlaag draait",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "down",
-        "right arrow curving down"
+        "gebogen",
+        "omlaag",
+        "pijl",
+        "rechts",
+        "pijl naar rechts die omlaag draait"
       ]
     },
     "2B05-FE0F" : {
-      "name" : "left arrow",
+      "name" : "pijl naar links",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "left arrow"
+        "links",
+        "pijl",
+        "richting",
+        "west",
+        "windrichting",
+        "pijl naar links"
       ]
     },
     "2B06-FE0F" : {
-      "name" : "up arrow",
+      "name" : "pijl omhoog",
       "searchTokens" : [
-        "up",
-        "arrow",
-        "up arrow"
+        "noord",
+        "omhoog",
+        "pijl",
+        "richting",
+        "windrichting",
+        "pijl omhoog"
       ]
     },
     "2B07-FE0F" : {
-      "name" : "down arrow",
+      "name" : "pijl omlaag",
       "searchTokens" : [
-        "down",
-        "arrow",
-        "down arrow"
+        "omlaag",
+        "pijl",
+        "richting",
+        "windrichting",
+        "zuid",
+        "pijl omlaag"
       ]
     },
     "2B1B" : {
@@ -19763,38 +20536,41 @@
       ]
     },
     "3030-FE0F" : {
-      "name" : "wavy dash",
+      "name" : "golvend streepje",
       "searchTokens" : [
-        "wavy",
-        "dash",
-        "wavy dash"
+        "golvend",
+        "interpunctie",
+        "streepje",
+        "golvend streepje"
       ]
     },
     "303D-FE0F" : {
-      "name" : "part alternation mark",
+      "name" : "rolwisselingsmarkering",
       "searchTokens" : [
-        "part",
-        "alternation",
-        "mark",
-        "part alternation mark"
+        "markering",
+        "rolwisseling",
+        "rolwisselingsmarkering",
+        "teken"
       ]
     },
     "3297-FE0F" : {
-      "name" : "Japanese “congratulations” button",
+      "name" : "Japans teken voor ‘gefeliciteerd’",
       "searchTokens" : [
-        "Japanese",
-        "congratulations",
-        "button",
-        "Japanese “congratulations” button"
+        "gefeliciteerd",
+        "ideogram",
+        "Japans",
+        "knop",
+        "Japans teken voor ‘gefeliciteerd’"
       ]
     },
     "3299-FE0F" : {
-      "name" : "Japanese “secret” button",
+      "name" : "Japans teken voor ‘geheim’",
       "searchTokens" : [
-        "Japanese",
-        "secret",
-        "button",
-        "Japanese “secret” button"
+        "geheim",
+        "ideogram",
+        "Japans",
+        "knop",
+        "Japans teken voor ‘geheim’"
       ]
     }
   },

@@ -20,95 +20,112 @@
       ]
     },
     "0030-FE0F-20E3" : {
-      "name" : "keycap: 0",
+      "name" : "कीकैप: 0",
       "searchTokens" : [
-        "keycap",
         "0",
-        "keycap: 0"
+        "कीकैप",
+        "शून्य",
+        "कीकैप: 0"
       ]
     },
     "0031-FE0F-20E3" : {
-      "name" : "keycap: 1",
+      "name" : "कीकैप: 1",
       "searchTokens" : [
-        "keycap",
         "1",
-        "keycap: 1"
+        "एक",
+        "कीकैप",
+        "कीकैप: 1"
       ]
     },
     "0032-FE0F-20E3" : {
-      "name" : "keycap: 2",
+      "name" : "कीकैप: 2",
       "searchTokens" : [
-        "keycap",
         "2",
-        "keycap: 2"
+        "कीकैप",
+        "दो",
+        "कीकैप: 2"
       ]
     },
     "0033-FE0F-20E3" : {
-      "name" : "keycap: 3",
+      "name" : "कीकैप: 3",
       "searchTokens" : [
-        "keycap",
         "3",
-        "keycap: 3"
+        "कीकैप",
+        "तीन",
+        "कीकैप: 3"
       ]
     },
     "0034-FE0F-20E3" : {
-      "name" : "keycap: 4",
+      "name" : "कीकैप: 4",
       "searchTokens" : [
-        "keycap",
         "4",
-        "keycap: 4"
+        "कीकैप",
+        "चार",
+        "कीकैप: 4"
       ]
     },
     "0035-FE0F-20E3" : {
-      "name" : "keycap: 5",
+      "name" : "कीकैप: 5",
       "searchTokens" : [
-        "keycap",
         "5",
-        "keycap: 5"
+        "कीकैप",
+        "पाँच",
+        "कीकैप: 5"
       ]
     },
     "0036-FE0F-20E3" : {
-      "name" : "keycap: 6",
+      "name" : "कीकैप: 6",
       "searchTokens" : [
-        "keycap",
         "6",
-        "keycap: 6"
+        "कीकैप",
+        "छह",
+        "कीकैप: 6"
       ]
     },
     "0037-FE0F-20E3" : {
-      "name" : "keycap: 7",
+      "name" : "कीकैप: 7",
       "searchTokens" : [
-        "keycap",
         "7",
-        "keycap: 7"
+        "कीकैप",
+        "सात",
+        "कीकैप: 7"
       ]
     },
     "0038-FE0F-20E3" : {
-      "name" : "keycap: 8",
+      "name" : "कीकैप: 8",
       "searchTokens" : [
-        "keycap",
         "8",
-        "keycap: 8"
+        "आठ",
+        "कीकैप",
+        "कीकैप: 8"
       ]
     },
     "0039-FE0F-20E3" : {
-      "name" : "keycap: 9",
+      "name" : "कीकैप: 9",
       "searchTokens" : [
-        "keycap",
         "9",
-        "keycap: 9"
+        "कीकैप",
+        "नौ",
+        "कीकैप: 9"
       ]
     },
     "00A9-FE0F" : {
-      "name" : "copyright",
+      "name" : "कॉपीराइट",
       "searchTokens" : [
-        "copyright"
+        "कॉपीराइट",
+        "कॉपीराइट चिह्न"
       ]
     },
     "00AE-FE0F" : {
-      "name" : "registered",
+      "name" : "पंजीकृत चिह्न",
       "searchTokens" : [
-        "registered"
+        "पंजीकरण",
+        "पंजीकृत",
+        "पंजीकृत चिह्न",
+        "रजिस्टर",
+        "रजिस्टरी",
+        "रजिस्टरेशन",
+        "रजिस्टर्ड"
       ]
     },
     "1F004" : {
@@ -132,41 +149,50 @@
       ]
     },
     "1F170-FE0F" : {
-      "name" : "A button (blood type)",
+      "name" : "A बटन (खून का प्रकार)",
       "searchTokens" : [
-        "A",
-        "button",
-        "blood",
-        "type",
-        "A button (blood type)"
+        "A बटन (खून का प्रकार)",
+        "ए",
+        "खून",
+        "प्रकार ए",
+        "बटन",
+        "रक्त प्रकार",
+        "रक्त प्रकार ए"
       ]
     },
     "1F171-FE0F" : {
-      "name" : "B button (blood type)",
+      "name" : "B बटन (रक्त प्रकार)",
       "searchTokens" : [
         "B",
-        "button",
-        "blood",
-        "type",
-        "B button (blood type)"
+        "B बटन (रक्त प्रकार)",
+        "खून",
+        "प्रकार बी",
+        "बी",
+        "बी बटन",
+        "रक्त प्रकार",
+        "रक्त प्रकार बी"
       ]
     },
     "1F17E-FE0F" : {
-      "name" : "O button (blood type)",
+      "name" : "O बटन (खून का प्रकार)",
       "searchTokens" : [
-        "O",
-        "button",
-        "blood",
-        "type",
-        "O button (blood type)"
+        "O बटन (खून का प्रकार)",
+        "ओ",
+        "खून",
+        "चौकोर में ओ बटन",
+        "प्रकार ओ",
+        "रक्त प्रकार",
+        "रक्त प्रकार ओ"
       ]
     },
     "1F17F-FE0F" : {
-      "name" : "P button",
+      "name" : "चौकोर में पी बटन, पार्किंग",
       "searchTokens" : [
-        "P",
-        "button",
-        "P button"
+        "चौकोर में पी बटन",
+        "चौकोर में पी बटन, पार्किंग",
+        "पार्किंग",
+        "पार्किंग लॉट",
+        "बटन"
       ]
     },
     "1F18E" : {
@@ -2102,13 +2128,13 @@
       ]
     },
     "1F202-FE0F" : {
-      "name" : "Japanese “service charge” button",
+      "name" : "जापानी सर्विस चार्ज बटन",
       "searchTokens" : [
-        "Japanese",
-        "service",
-        "charge",
-        "button",
-        "Japanese “service charge” button"
+        "जापानी",
+        "जापानी \"सर्विस चार्ज\" बटन",
+        "जापानी सर्विस चार्ज बटन",
+        "बटन",
+        "सर्विस चार्ज"
       ]
     },
     "1F21A" : {
@@ -2185,13 +2211,12 @@
       ]
     },
     "1F237-FE0F" : {
-      "name" : "Japanese “monthly amount” button",
+      "name" : "जापानी “मासिक शुल्क” बटन",
       "searchTokens" : [
-        "Japanese",
-        "monthly",
-        "amount",
-        "button",
-        "Japanese “monthly amount” button"
+        "“मासिक शुल्क”",
+        "जापानी",
+        "जापानी “मासिक शुल्क” बटन",
+        "मासिक राशि"
       ]
     },
     "1F238" : {
@@ -2588,86 +2613,80 @@
       ]
     },
     "1F321-FE0F" : {
-      "name" : "thermometer",
+      "name" : "थर्मामीटर",
       "searchTokens" : [
-        "thermometer"
+        "थर्मामीटर",
+        "मौसम"
       ]
     },
     "1F324-FE0F" : {
-      "name" : "sun behind small cloud",
+      "name" : "छोटे बादल के पीछे सूर्य",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "small",
-        "cloud",
-        "sun behind small cloud"
+        "छोटे बादल के पीछे सूर्य",
+        "मौसम"
       ]
     },
     "1F325-FE0F" : {
-      "name" : "sun behind large cloud",
+      "name" : "बड़े बादल के पीछे सूर्य",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "large",
-        "cloud",
-        "sun behind large cloud"
+        "बड़े बादल के पीछे सूरज",
+        "बड़े बादल के पीछे सूर्य",
+        "मौसम"
       ]
     },
     "1F326-FE0F" : {
-      "name" : "sun behind rain cloud",
+      "name" : "बारिश वाले बादल के पीछे",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "rain",
-        "cloud",
-        "sun behind rain cloud"
+        "बादलों में छिपा सूरज",
+        "बारिश और सूरज",
+        "बारिश वाले बादल के पीछे",
+        "मौसम",
+        "सूरज"
       ]
     },
     "1F327-FE0F" : {
-      "name" : "cloud with rain",
+      "name" : "बारिश के साथ बादल",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "rain",
-        "cloud with rain"
+        "बारिश के साथ बादल",
+        "मौसम"
       ]
     },
     "1F328-FE0F" : {
-      "name" : "cloud with snow",
+      "name" : "बर्फ़ के साथ बादल",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "snow",
-        "cloud with snow"
+        "बर्फ के साथ बादल",
+        "बर्फ़ के साथ बादल",
+        "मौसम"
       ]
     },
     "1F329-FE0F" : {
-      "name" : "cloud with lightning",
+      "name" : "बिजली के साथ बादल",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "cloud with lightning"
+        "बिजली के साथ बादल",
+        "मौसम"
       ]
     },
     "1F32A-FE0F" : {
-      "name" : "tornado",
+      "name" : "तूफ़ान",
       "searchTokens" : [
-        "tornado"
+        "तूफ़ान",
+        "मौसम"
       ]
     },
     "1F32B-FE0F" : {
-      "name" : "fog",
+      "name" : "कोहरा",
       "searchTokens" : [
-        "fog"
+        "कोहरा",
+        "मौसम"
       ]
     },
     "1F32C-FE0F" : {
-      "name" : "wind face",
+      "name" : "तिरछा चेहरा",
       "searchTokens" : [
-        "wind",
-        "face",
-        "wind face"
+        "चेहरा",
+        "तिरछा चेहरा",
+        "बादल",
+        "हवा"
       ]
     },
     "1F32D" : {
@@ -2744,11 +2763,12 @@
       ]
     },
     "1F336-FE0F" : {
-      "name" : "hot pepper",
+      "name" : "तीखी मिर्च",
       "searchTokens" : [
-        "hot",
-        "pepper",
-        "hot pepper"
+        "तीखी",
+        "पौधा",
+        "मिर्च",
+        "तीखी मिर्च"
       ]
     },
     "1F337" : {
@@ -3493,14 +3513,14 @@
       ]
     },
     "1F37D-FE0F" : {
-      "name" : "fork and knife with plate",
+      "name" : "प्लेट के साथ काँटा और छुरी",
       "searchTokens" : [
-        "fork",
-        "and",
-        "knife",
-        "with",
-        "plate",
-        "fork and knife with plate"
+        "काँटा",
+        "कांटा",
+        "खाना बनाना",
+        "चाकू",
+        "प्लेट",
+        "प्लेट के साथ काँटा और छुरी"
       ]
     },
     "1F37E" : {
@@ -3743,59 +3763,67 @@
       ]
     },
     "1F396-FE0F" : {
-      "name" : "military medal",
+      "name" : "सेना का पदक, पदक",
       "searchTokens" : [
-        "military",
-        "medal",
-        "military medal"
+        "पदक",
+        "पुरस्कार",
+        "सेना",
+        "सेना का पदक",
+        "सेना का पदक, पदक"
       ]
     },
     "1F397-FE0F" : {
-      "name" : "reminder ribbon",
+      "name" : "रिमाइंडर रिबन",
       "searchTokens" : [
-        "reminder",
-        "ribbon",
-        "reminder ribbon"
+        "उत्सव",
+        "फीता",
+        "रिमाइंडर रिबन"
       ]
     },
     "1F399-FE0F" : {
-      "name" : "studio microphone",
+      "name" : "स्टूडियो माइक्रोफ़ोन",
       "searchTokens" : [
-        "studio",
-        "microphone",
-        "studio microphone"
+        "माइक",
+        "माइक्रोफ़ोन",
+        "संगीत",
+        "स्टूडियो",
+        "स्टूडियो माइक्रोफ़ोन"
       ]
     },
     "1F39A-FE0F" : {
-      "name" : "level slider",
+      "name" : "लेवल स्लाइडर",
       "searchTokens" : [
-        "level",
-        "slider",
-        "level slider"
+        "लेवल स्लाइडर",
+        "संगीत",
+        "स्तर",
+        "स्लाइडर"
       ]
     },
     "1F39B-FE0F" : {
-      "name" : "control knobs",
+      "name" : "कंट्रोल नॉब",
       "searchTokens" : [
-        "control",
-        "knobs",
-        "control knobs"
+        "कंट्रोल",
+        "नियंत्रण",
+        "नॉब",
+        "संगीत",
+        "कंट्रोल नॉब"
       ]
     },
     "1F39E-FE0F" : {
-      "name" : "film frames",
+      "name" : "फ़िल्म फ़्रेम",
       "searchTokens" : [
-        "film",
-        "frames",
-        "film frames"
+        "फ़िल्म",
+        "फ़िल्म फ़्रेम",
+        "मूवी",
+        "सिनेमा"
       ]
     },
     "1F39F-FE0F" : {
-      "name" : "admission tickets",
+      "name" : "प्रवेश टिकट, टिकट",
       "searchTokens" : [
-        "admission",
-        "tickets",
-        "admission tickets"
+        "टिकट",
+        "प्रवेश टिकट",
+        "प्रवेश टिकट, टिकट"
       ]
     },
     "1F3A0" : {
@@ -4177,49 +4205,79 @@
       ]
     },
     "1F3C3-200D-2640-FE0F" : {
-      "name" : "woman running",
+      "name" : "दौड़ती हुई महिला",
       "searchTokens" : [
-        "woman",
-        "running",
-        "woman running"
+        "आ रहा हूँ",
+        "औरत दौड़ रही",
+        "जल्दी",
+        "दौड़ रही",
+        "दौड़ती हुई महिला",
+        "भागना",
+        "महिला",
+        "मैराथन",
+        "रेसिंग"
       ]
     },
     "1F3C3-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman running facing right",
+      "name" : "दौड़ती हुई महिला: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "woman",
-        "running",
-        "facing",
-        "right",
-        "woman running facing right"
+        "आ रहा हूँ",
+        "ओर",
+        "औरत दौड़ रही",
+        "घुमाए",
+        "चेहरा",
+        "जल्दी",
+        "दाईं",
+        "दौड़ रही",
+        "दौड़ती हुई महिला",
+        "भागना",
+        "महिला",
+        "मैराथन",
+        "रेसिंग",
+        "दौड़ती हुई महिला: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F3C3-200D-2642-FE0F" : {
-      "name" : "man running",
+      "name" : "दौड़ता हुआ पुरुष",
       "searchTokens" : [
-        "man",
-        "running",
-        "man running"
+        "दौड़ रहा",
+        "दौड़ता हुआ पुरुष",
+        "पुरुष",
+        "मैराथन",
+        "रेसिंग"
       ]
     },
     "1F3C3-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man running facing right",
+      "name" : "दौड़ता हुआ पुरुष: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "man",
-        "running",
-        "facing",
-        "right",
-        "man running facing right"
+        "ओर",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "दौड़ रहा",
+        "दौड़ता हुआ पुरुष",
+        "पुरुष",
+        "मैराथन",
+        "रेसिंग",
+        "दौड़ता हुआ पुरुष: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F3C3-200D-27A1-FE0F" : {
-      "name" : "person running facing right",
+      "name" : "दौड़ता हुआ व्यक्ति: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "person",
-        "running",
-        "facing",
-        "right",
-        "person running facing right"
+        "ओर",
+        "खेल",
+        "घुमाए",
+        "चेहरा",
+        "जल्दी",
+        "दाईं",
+        "दौड़",
+        "दौड़ लगाता आदमी",
+        "दौड़ता हुआ व्यक्ति",
+        "मैराथन",
+        "रेस",
+        "स्पीड",
+        "दौड़ता हुआ व्यक्ति: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F3C4" : {
@@ -4236,19 +4294,23 @@
       ]
     },
     "1F3C4-200D-2640-FE0F" : {
-      "name" : "woman surfing",
+      "name" : "सर्फ़िंग करती महिला",
       "searchTokens" : [
-        "woman",
-        "surfing",
-        "woman surfing"
+        "खेल",
+        "महासागर",
+        "महिला",
+        "समुंद्र",
+        "सर्फिंग",
+        "सर्फ़िंग करती महिला"
       ]
     },
     "1F3C4-200D-2642-FE0F" : {
-      "name" : "man surfing",
+      "name" : "सर्फ़िंग करता पुरुष",
       "searchTokens" : [
-        "man",
-        "surfing",
-        "man surfing"
+        "आदमी",
+        "पुरुष",
+        "सर्फ़िंग",
+        "सर्फ़िंग करता पुरुष"
       ]
     },
     "1F3C5" : {
@@ -4316,84 +4378,101 @@
       ]
     },
     "1F3CA-200D-2640-FE0F" : {
-      "name" : "woman swimming",
+      "name" : "तैरती हुई महिला",
       "searchTokens" : [
-        "woman",
-        "swimming",
-        "woman swimming"
+        "खेल",
+        "तैरती हुई महिला",
+        "तैरना",
+        "महिला",
+        "महिला तैराक"
       ]
     },
     "1F3CA-200D-2642-FE0F" : {
-      "name" : "man swimming",
+      "name" : "तैरता हुआ पुरुष",
       "searchTokens" : [
-        "man",
-        "swimming",
-        "man swimming"
+        "आदमी",
+        "तैरता हुआ पुरुष",
+        "तैरना",
+        "पुरुष"
       ]
     },
     "1F3CB-FE0F" : {
-      "name" : "person lifting weights",
+      "name" : "भार उठाता हुआ व्यक्ति",
       "searchTokens" : [
-        "person",
-        "lifting",
-        "weights",
-        "person lifting weights"
+        "पावरलिफ़्टिंग",
+        "बॉडी बिल्डर",
+        "भार",
+        "भार उठाता आदमी",
+        "भार उठाता हुआ व्यक्ति",
+        "भारी",
+        "भारोत्तोलक",
+        "वज़न",
+        "वर्कआउट",
+        "वेटलिफ़्टर"
       ]
     },
     "1F3CB-FE0F-200D-2640-FE0F" : {
-      "name" : "woman lifting weights",
+      "name" : "भार उठाती हुई महिला",
       "searchTokens" : [
-        "woman",
-        "lifting",
-        "weights",
-        "woman lifting weights"
+        "भार उठाती हुई महिला",
+        "भारोत्तोलन",
+        "महिला"
       ]
     },
     "1F3CB-FE0F-200D-2642-FE0F" : {
-      "name" : "man lifting weights",
+      "name" : "भार उठाता हुआ पुरुष",
       "searchTokens" : [
-        "man",
-        "lifting",
-        "weights",
-        "man lifting weights"
+        "आदमी",
+        "पुरुष",
+        "भार उठाता हुआ पुरुष",
+        "भारोत्तोलन"
       ]
     },
     "1F3CC-FE0F" : {
-      "name" : "person golfing",
+      "name" : "गोल्फ़ खेलता व्यक्ति",
       "searchTokens" : [
-        "person",
-        "golfing",
-        "person golfing"
+        "गेंद",
+        "गोल्फ़",
+        "गोल्फ़ का खिलाड़ी",
+        "गोल्फ़ खेलता आदमी",
+        "गोल्फ़ खेलता व्यक्ति",
+        "गोल्फ़र",
+        "बॉल",
+        "शॉट"
       ]
     },
     "1F3CC-FE0F-200D-2640-FE0F" : {
-      "name" : "woman golfing",
+      "name" : "गोल्फ़ खेलती महिला",
       "searchTokens" : [
-        "woman",
-        "golfing",
-        "woman golfing"
+        "गोल्फ",
+        "गोल्फ खेलती महिला",
+        "गोल्फ़ खेलती महिला",
+        "महिला"
       ]
     },
     "1F3CC-FE0F-200D-2642-FE0F" : {
-      "name" : "man golfing",
+      "name" : "गोल्फ़ खेलता पुरुष",
       "searchTokens" : [
-        "man",
-        "golfing",
-        "man golfing"
+        "आदमी",
+        "गोल्फ",
+        "गोल्फ़ खेलता पुरुष",
+        "पुरुष"
       ]
     },
     "1F3CD-FE0F" : {
-      "name" : "motorcycle",
+      "name" : "मोटर साइकिल",
       "searchTokens" : [
-        "motorcycle"
+        "बाइक",
+        "मोटर साइकिल",
+        "रेसिंग"
       ]
     },
     "1F3CE-FE0F" : {
-      "name" : "racing car",
+      "name" : "रेसिंग कार",
       "searchTokens" : [
-        "racing",
-        "car",
-        "racing car"
+        "कार",
+        "गाडी",
+        "रेसिंग कार"
       ]
     },
     "1F3CF" : {
@@ -4444,91 +4523,102 @@
       ]
     },
     "1F3D4-FE0F" : {
-      "name" : "snow-capped mountain",
+      "name" : "बर्फीले शिखर वाला पर्वत, बर्फ",
       "searchTokens" : [
-        "snow",
-        "capped",
-        "mountain",
-        "snow-capped mountain"
+        "बर्फ",
+        "बर्फीले शिखर वाला पर्वत",
+        "बर्फीले शिखर वाला पर्वत, बर्फ"
       ]
     },
     "1F3D5-FE0F" : {
-      "name" : "camping",
+      "name" : "तंबू, तंबू लगाना",
       "searchTokens" : [
-        "camping"
+        "कैंपिंग",
+        "तंबू",
+        "तंबू लगाना",
+        "तंबू, तंबू लगाना"
       ]
     },
     "1F3D6-FE0F" : {
-      "name" : "beach with umbrella",
+      "name" : "छाते के साथ समुद्री किनारा, छाता",
       "searchTokens" : [
-        "beach",
-        "with",
-        "umbrella",
-        "beach with umbrella"
+        "छाता",
+        "छाते के साथ समुद्री किनारा",
+        "छाते के साथ समुद्री किनारा, छाता"
       ]
     },
     "1F3D7-FE0F" : {
-      "name" : "building construction",
+      "name" : "भवन निर्माण",
       "searchTokens" : [
-        "building",
-        "construction",
-        "building construction"
+        "निर्माण",
+        "भवन निर्माण"
       ]
     },
     "1F3D8-FE0F" : {
-      "name" : "houses",
+      "name" : "घर की इमारतें, भवन",
       "searchTokens" : [
-        "houses"
+        "घर",
+        "घर की इमारतें",
+        "घर की इमारतें, भवन",
+        "भवन",
+        "मकान"
       ]
     },
     "1F3D9-FE0F" : {
-      "name" : "cityscape",
+      "name" : "शहर का दृश्य",
       "searchTokens" : [
-        "cityscape"
+        "इमारत",
+        "नगर",
+        "शहर",
+        "शहर का दृश्य"
       ]
     },
     "1F3DA-FE0F" : {
-      "name" : "derelict house",
+      "name" : "वीरान घर का भवन, अकेली इमारत",
       "searchTokens" : [
-        "derelict",
-        "house",
-        "derelict house"
+        "अकेली इमारत",
+        "परित्यक्त",
+        "परित्यक्त घर",
+        "वीरान घर",
+        "वीरान घर का भवन",
+        "वीरान घर का भवन, अकेली इमारत"
       ]
     },
     "1F3DB-FE0F" : {
-      "name" : "classical building",
+      "name" : "उत्कृष्ट इमारत",
       "searchTokens" : [
-        "classical",
-        "building",
-        "classical building"
+        "उत्कृष्ट",
+        "उत्कृष्ट इमारत"
       ]
     },
     "1F3DC-FE0F" : {
-      "name" : "desert",
+      "name" : "रेगिस्तान, मरुस्थल",
       "searchTokens" : [
-        "desert"
+        "मरुस्थल",
+        "रेगिस्तान",
+        "रेगिस्तान, मरुस्थल"
       ]
     },
     "1F3DD-FE0F" : {
-      "name" : "desert island",
+      "name" : "रेगिस्तान में द्वीप, द्वीप",
       "searchTokens" : [
-        "desert",
-        "island",
-        "desert island"
+        "द्वीप",
+        "रेगिस्तान में द्वीप",
+        "रेगिस्तान में द्वीप, द्वीप"
       ]
     },
     "1F3DE-FE0F" : {
-      "name" : "national park",
+      "name" : "राष्ट्रीय उद्यान",
       "searchTokens" : [
-        "national",
-        "park",
-        "national park"
+        "उद्यान",
+        "बगीचा",
+        "राष्ट्रीय उद्यान"
       ]
     },
     "1F3DF-FE0F" : {
-      "name" : "stadium",
+      "name" : "स्टेडियम",
       "searchTokens" : [
-        "stadium"
+        "स्टेडियम"
       ]
     },
     "1F3E0" : {
@@ -4711,27 +4801,33 @@
       ]
     },
     "1F3F3-FE0F" : {
-      "name" : "white flag",
+      "name" : "सफेद झंडा",
       "searchTokens" : [
-        "white",
-        "flag",
-        "white flag"
+        "लहराता",
+        "लहराता सफ़ेद झंडा",
+        "सफेद झंडा",
+        "सफ़ेद झंडा"
       ]
     },
     "1F3F3-FE0F-200D-1F308" : {
-      "name" : "rainbow flag",
+      "name" : "इंद्रधनुषी झंडा",
       "searchTokens" : [
-        "rainbow",
-        "flag",
-        "rainbow flag"
+        "इंद्रधनुष",
+        "इंद्रधनुषी झंडा",
+        "उभयलिंगी",
+        "एलजीबीटी",
+        "झंडा",
+        "ट्रांसजेंडर",
+        "प्राइड",
+        "समलैंगिक"
       ]
     },
     "1F3F3-FE0F-200D-26A7-FE0F" : {
-      "name" : "transgender flag",
+      "name" : "ट्रांसजेंडर झंडा",
       "searchTokens" : [
-        "transgender",
-        "flag",
-        "transgender flag"
+        "झंडा",
+        "ट्रांसजेंडर",
+        "ट्रांसजेंडर झंडा"
       ]
     },
     "1F3F4" : {
@@ -4743,11 +4839,13 @@
       ]
     },
     "1F3F4-200D-2620-FE0F" : {
-      "name" : "pirate flag",
+      "name" : "समुद्री दस्यु का झंडा",
       "searchTokens" : [
-        "pirate",
-        "flag",
-        "pirate flag"
+        "खजाना",
+        "जॉली रोजर",
+        "लूट",
+        "समुद्री डाकू",
+        "समुद्री दस्यु का झंडा"
       ]
     },
     "1F3F4-E0067-E0062-E0065-E006E-E0067-E007F" : {
@@ -4772,15 +4870,20 @@
       ]
     },
     "1F3F5-FE0F" : {
-      "name" : "rosette",
+      "name" : "पुष्प, रिबन का पुष्प",
       "searchTokens" : [
-        "rosette"
+        "गुलाबवत्",
+        "पुष्प",
+        "पुष्प, रिबन का पुष्प",
+        "पौधे",
+        "रिबन का पुष्प"
       ]
     },
     "1F3F7-FE0F" : {
-      "name" : "label",
+      "name" : "लेबल",
       "searchTokens" : [
-        "label"
+        "नाम",
+        "लेबल"
       ]
     },
     "1F3F8" : {
@@ -5419,11 +5522,12 @@
       ]
     },
     "1F43B-200D-2744-FE0F" : {
-      "name" : "polar bear",
+      "name" : "ध्रुवीय भालू",
       "searchTokens" : [
-        "polar",
-        "bear",
-        "polar bear"
+        "आर्कटिक",
+        "ध्रुवीय भालू",
+        "भालू",
+        "सफेद"
       ]
     },
     "1F43C" : {
@@ -5455,9 +5559,10 @@
       ]
     },
     "1F43F-FE0F" : {
-      "name" : "chipmunk",
+      "name" : "गिलहरी",
       "searchTokens" : [
-        "chipmunk"
+        "गिलहरी",
+        "चीपमक"
       ]
     },
     "1F440" : {
@@ -5469,19 +5574,21 @@
       ]
     },
     "1F441-FE0F" : {
-      "name" : "eye",
+      "name" : "आँख",
       "searchTokens" : [
-        "eye"
+        "आँख",
+        "आंख",
+        "एक आँख",
+        "शरीर"
       ]
     },
     "1F441-FE0F-200D-1F5E8-FE0F" : {
-      "name" : "eye in speech bubble",
+      "name" : "स्पीच बबल में आंख",
       "searchTokens" : [
-        "eye",
-        "in",
-        "speech",
-        "bubble",
-        "eye in speech bubble"
+        "आंख",
+        "गवाह",
+        "स्पीच बबल",
+        "स्पीच बबल में आंख"
       ]
     },
     "1F442" : {
@@ -6288,15 +6395,19 @@
       ]
     },
     "1F468-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "man with white cane facing right",
+      "name" : "छड़ी लिया हुआ आदमी: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "man",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "man with white cane facing right"
+        "अंधा",
+        "आदमी",
+        "ओर",
+        "घुमाए",
+        "चेहरा",
+        "छड़ी लिए हुए आदमी",
+        "छड़ी लिए हुए दिव्यांग आदमी",
+        "छड़ी लिया हुआ आदमी",
+        "दाईं",
+        "दिव्यांग",
+        "छड़ी लिया हुआ आदमी: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F468-200D-1F9B0" : {
@@ -6353,15 +6464,17 @@
       ]
     },
     "1F468-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "man in motorized wheelchair facing right",
+      "name" : "मोटर व्हीलचेयर पर बैठा आदमी: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "man",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in motorized wheelchair facing right"
+        "आदमी",
+        "ओर",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "मोटर व्हीलचेयर",
+        "मोटर व्हीलचेयर पर बैठा आदमी",
+        "व्हीलचेयर",
+        "मोटर व्हीलचेयर पर बैठा आदमी: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F468-200D-1F9BD" : {
@@ -6374,58 +6487,76 @@
       ]
     },
     "1F468-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "man in manual wheelchair facing right",
+      "name" : "हस्तचालित व्हीलचेयर पर बैठा आदमी: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "man",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in manual wheelchair facing right"
+        "आदमी",
+        "ओर",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "व्हीलचेयर",
+        "हस्तचालित व्हीलचेयर पर बैठा आदमी",
+        "हाथ से चलने वाली व्हीलचेयर पर बैठा हुआ आदमी",
+        "हस्तचालित व्हीलचेयर पर बैठा आदमी: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F468-200D-2695-FE0F" : {
-      "name" : "man health worker",
+      "name" : "पुरुष स्वास्थ्य कार्यकर्ता",
       "searchTokens" : [
-        "man",
-        "health",
-        "worker",
-        "man health worker"
+        "चिकित्सक",
+        "डॉक्टर",
+        "नर्स",
+        "पुरुष",
+        "पुरुष स्वास्थ्य कार्यकर्ता",
+        "स्वास्थ्य कार्यकर्ता",
+        "हकीम"
       ]
     },
     "1F468-200D-2696-FE0F" : {
-      "name" : "man judge",
+      "name" : "न्यायाधीश",
       "searchTokens" : [
-        "man",
-        "judge",
-        "man judge"
+        "आदमी",
+        "तराजू",
+        "न्याय",
+        "न्यायाधीश",
+        "पुरुष"
       ]
     },
     "1F468-200D-2708-FE0F" : {
-      "name" : "man pilot",
+      "name" : "पुरुष पायलट",
       "searchTokens" : [
-        "man",
-        "pilot",
-        "man pilot"
+        "आदमी",
+        "पायलट",
+        "पुरुष",
+        "विमान",
+        "पुरुष पायलट"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: man, man",
+      "name" : "दिल वाली जोड़ी: पुरुष, पुरुष",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "man",
-        "couple with heart: man, man"
+        "जोड़ी",
+        "दिल",
+        "दिल वाली जोड़ी",
+        "पुरुष",
+        "प्यार",
+        "प्रेम",
+        "युगल",
+        "लोग",
+        "दिल वाली जोड़ी: पुरुष, पुरुष"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: man, man",
+      "name" : "चुंबन: पुरुष, पुरुष",
       "searchTokens" : [
-        "kiss",
-        "man",
-        "kiss: man, man"
+        "चुंबन",
+        "चूमना",
+        "दिल",
+        "पुरुष",
+        "प्यार",
+        "युगल",
+        "लोग",
+        "चुंबन: पुरुष, पुरुष"
       ]
     },
     "1F469" : {
@@ -6734,15 +6865,21 @@
       ]
     },
     "1F469-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "woman with white cane facing right",
+      "name" : "छड़ी पकड़ी हुई औरत: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "woman",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "woman with white cane facing right"
+        "अंधी",
+        "ओर",
+        "औरत",
+        "घुमाए",
+        "चेहरा",
+        "छड़ी पकड़ी हुई औरत",
+        "छड़ी पकड़े हुए दिव्यांग महिला",
+        "छड़ी पकड़े हुए महिला",
+        "छड़ी लिए हुए दिव्यांग महिला",
+        "दाईं",
+        "दिव्यांग",
+        "महिला",
+        "छड़ी पकड़ी हुई औरत: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F469-200D-1F9B0" : {
@@ -6801,15 +6938,19 @@
       ]
     },
     "1F469-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "woman in motorized wheelchair facing right",
+      "name" : "मोटर व्हीलचेयर पर बैठी औरत: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "woman",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in motorized wheelchair facing right"
+        "ओर",
+        "औरत",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "महिला",
+        "मोटर व्हीलचेयर",
+        "मोटर व्हीलचेयर पर बैठी औरत",
+        "मोटर व्हीलचेयर पर बैठी महिला",
+        "व्हीलचेयर",
+        "मोटर व्हीलचेयर पर बैठी औरत: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F469-200D-1F9BD" : {
@@ -6825,78 +6966,105 @@
       ]
     },
     "1F469-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "woman in manual wheelchair facing right",
+      "name" : "हस्तचालित व्हीलचेयर पर बैठी औरत: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "woman",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in manual wheelchair facing right"
+        "ओर",
+        "औरत",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "महिला",
+        "व्हीलचेयर",
+        "सुगम्यता",
+        "हस्तचालित व्हीलचेयर पर बैठी औरत",
+        "हाथ से चलने वाली व्हीलचेयर",
+        "हाथ से चलने वाली व्हीलचेयर पर बैठी लड़की",
+        "हस्तचालित व्हीलचेयर पर बैठी औरत: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F469-200D-2695-FE0F" : {
-      "name" : "woman health worker",
+      "name" : "महिला स्वास्थ्य कार्यकर्ता",
       "searchTokens" : [
-        "woman",
-        "health",
-        "worker",
-        "woman health worker"
+        "चिकित्सक",
+        "चिकिसक",
+        "डॉक्टर",
+        "नर्स",
+        "महिला",
+        "महिला स्वास्थ्य कार्यकर्ता"
       ]
     },
     "1F469-200D-2696-FE0F" : {
-      "name" : "woman judge",
+      "name" : "महिला न्यायाधीश",
       "searchTokens" : [
-        "woman",
-        "judge",
-        "woman judge"
+        "तराजू",
+        "न्यायाधीश",
+        "महिला",
+        "महिला न्यायाधीश"
       ]
     },
     "1F469-200D-2708-FE0F" : {
-      "name" : "woman pilot",
+      "name" : "महिला पायलट",
       "searchTokens" : [
-        "woman",
-        "pilot",
-        "woman pilot"
+        "पायलट",
+        "महिला",
+        "विमान",
+        "महिला पायलट"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: woman, man",
+      "name" : "दिल वाली जोड़ी: महिला, पुरुष",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "man",
-        "couple with heart: woman, man"
+        "जोड़ी",
+        "दिल",
+        "दिल वाली जोड़ी",
+        "पुरुष",
+        "प्यार",
+        "प्रेम",
+        "महिला",
+        "युगल",
+        "लोग",
+        "दिल वाली जोड़ी: महिला, पुरुष"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F469" : {
-      "name" : "couple with heart: woman, woman",
+      "name" : "दिल वाली जोड़ी: महिला, महिला",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "couple with heart: woman, woman"
+        "जोड़ी",
+        "दिल",
+        "दिल वाली जोड़ी",
+        "प्यार",
+        "प्रेम",
+        "महिला",
+        "युगल",
+        "लोग",
+        "दिल वाली जोड़ी: महिला, महिला"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: woman, man",
+      "name" : "चुंबन: महिला, पुरुष",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "man",
-        "kiss: woman, man"
+        "चुंबन",
+        "चूमना",
+        "दिल",
+        "पुरुष",
+        "प्यार",
+        "महिला",
+        "युगल",
+        "लोग",
+        "चुंबन: महिला, पुरुष"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F469" : {
-      "name" : "kiss: woman, woman",
+      "name" : "चुंबन: महिला, महिला",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "kiss: woman, woman"
+        "चुंबन",
+        "चूमना",
+        "दिल",
+        "प्यार",
+        "महिला",
+        "युगल",
+        "लोग",
+        "चुंबन: महिला, महिला"
       ]
     },
     "1F46A" : {
@@ -6966,21 +7134,26 @@
       ]
     },
     "1F46E-200D-2640-FE0F" : {
-      "name" : "woman police officer",
+      "name" : "महिला पुलिस अधिकारी",
       "searchTokens" : [
-        "woman",
-        "police",
-        "officer",
-        "woman police officer"
+        "अधिकारी",
+        "ऑफ़िसर",
+        "कानून",
+        "गिरफ़्तार",
+        "पुलिस",
+        "महिला",
+        "वर्दी में पुलिस",
+        "महिला पुलिस अधिकारी"
       ]
     },
     "1F46E-200D-2642-FE0F" : {
-      "name" : "man police officer",
+      "name" : "पुरुष पुलिस अधिकारी",
       "searchTokens" : [
-        "man",
-        "police",
-        "officer",
-        "man police officer"
+        "अधिकारी",
+        "आदमी",
+        "पुरुष",
+        "पुलिस",
+        "पुरुष पुलिस अधिकारी"
       ]
     },
     "1F46F" : {
@@ -6999,23 +7172,25 @@
       ]
     },
     "1F46F-200D-2640-FE0F" : {
-      "name" : "women with bunny ears",
+      "name" : "खरगोश के कान वाली महिलाएँ",
       "searchTokens" : [
-        "women",
-        "with",
-        "bunny",
-        "ears",
-        "women with bunny ears"
+        "खरगोश के कान",
+        "खरगोश के कान वाली महिलाएँ",
+        "नर्तकी",
+        "पार्टीबाजी",
+        "महिला"
       ]
     },
     "1F46F-200D-2642-FE0F" : {
-      "name" : "men with bunny ears",
+      "name" : "खरगोश के कान वाले पुरुष",
       "searchTokens" : [
-        "men",
-        "with",
-        "bunny",
-        "ears",
-        "men with bunny ears"
+        "खरगोश के कान",
+        "खरगोश के कान वाले पुरुष",
+        "नर्तकी",
+        "पार्टीबाजी",
+        "पुरुष",
+        "पुरुषों",
+        "समारोह"
       ]
     },
     "1F470" : {
@@ -7031,21 +7206,19 @@
       ]
     },
     "1F470-200D-2640-FE0F" : {
-      "name" : "woman with veil",
+      "name" : "घूंघट वाली महिला",
       "searchTokens" : [
-        "woman",
-        "with",
-        "veil",
-        "woman with veil"
+        "घूंघट",
+        "घूंघट वाली महिला",
+        "महि‍ला"
       ]
     },
     "1F470-200D-2642-FE0F" : {
-      "name" : "man with veil",
+      "name" : "पर्दे वाला आदमी",
       "searchTokens" : [
-        "man",
-        "with",
-        "veil",
-        "man with veil"
+        "आदमी",
+        "पर्दा",
+        "पर्दे वाला आदमी"
       ]
     },
     "1F471" : {
@@ -7061,21 +7234,20 @@
       ]
     },
     "1F471-200D-2640-FE0F" : {
-      "name" : "woman: blond hair",
+      "name" : "सुनहरे बालों वाली औरत",
       "searchTokens" : [
-        "woman",
-        "blond",
-        "hair",
-        "woman: blond hair"
+        "गोरी",
+        "महिला",
+        "सुनहरे बालों वाली औरत"
       ]
     },
     "1F471-200D-2642-FE0F" : {
-      "name" : "man: blond hair",
+      "name" : "सुनहरे बालों वाला पुरुष",
       "searchTokens" : [
-        "man",
-        "blond",
-        "hair",
-        "man: blond hair"
+        "आदमी",
+        "गोरा",
+        "पुरुष",
+        "सुनहरे बालों वाला पुरुष"
       ]
     },
     "1F472" : {
@@ -7101,21 +7273,20 @@
       ]
     },
     "1F473-200D-2640-FE0F" : {
-      "name" : "woman wearing turban",
+      "name" : "पगड़ी वाली महिला",
       "searchTokens" : [
-        "woman",
-        "wearing",
-        "turban",
-        "woman wearing turban"
+        "औरत",
+        "पगड़ी",
+        "पगड़ी वाली महिला"
       ]
     },
     "1F473-200D-2642-FE0F" : {
-      "name" : "man wearing turban",
+      "name" : "पगड़ी वाला पुरुष",
       "searchTokens" : [
-        "man",
-        "wearing",
-        "turban",
-        "man wearing turban"
+        "आदमी",
+        "पगड़ी",
+        "पगड़ी वाला पुरुष",
+        "पुरुष"
       ]
     },
     "1F474" : {
@@ -7163,21 +7334,22 @@
       ]
     },
     "1F477-200D-2640-FE0F" : {
-      "name" : "woman construction worker",
+      "name" : "महिला निर्माण मजदूर",
       "searchTokens" : [
-        "woman",
-        "construction",
-        "worker",
-        "woman construction worker"
+        "निर्माण",
+        "मज़दूर",
+        "महिला",
+        "महिला निर्माण मजदूर"
       ]
     },
     "1F477-200D-2642-FE0F" : {
-      "name" : "man construction worker",
+      "name" : "पुरुष निर्माण मजदूर",
       "searchTokens" : [
-        "man",
-        "construction",
-        "worker",
-        "man construction worker"
+        "आदमी",
+        "निर्माण",
+        "पुरुष",
+        "पुरुष निर्माण मजदूर",
+        "मज़दूर"
       ]
     },
     "1F478" : {
@@ -7290,21 +7462,27 @@
       ]
     },
     "1F481-200D-2640-FE0F" : {
-      "name" : "woman tipping hand",
+      "name" : "सूचना देती महिला",
       "searchTokens" : [
-        "woman",
-        "tipping",
-        "hand",
-        "woman tipping hand"
+        "औरत",
+        "टिपिंग",
+        "महिला",
+        "सूचना देती महिला",
+        "सॅसी"
       ]
     },
     "1F481-200D-2642-FE0F" : {
-      "name" : "man tipping hand",
+      "name" : "सूचना देता पुरुष",
       "searchTokens" : [
-        "man",
-        "tipping",
-        "hand",
-        "man tipping hand"
+        "जानकारी",
+        "टिपिंग",
+        "पुरुष",
+        "व्यंग्य",
+        "व्यंग्यात्मक",
+        "सूचना",
+        "सूचना देता पुरुष",
+        "सॅसी",
+        "हाथ"
       ]
     },
     "1F482" : {
@@ -7317,19 +7495,21 @@
       ]
     },
     "1F482-200D-2640-FE0F" : {
-      "name" : "woman guard",
+      "name" : "महिला गार्ड",
       "searchTokens" : [
-        "woman",
-        "guard",
-        "woman guard"
+        "गार्ड",
+        "महिला",
+        "रक्षक",
+        "महिला गार्ड"
       ]
     },
     "1F482-200D-2642-FE0F" : {
-      "name" : "man guard",
+      "name" : "पुरुष गार्ड",
       "searchTokens" : [
-        "man",
-        "guard",
-        "man guard"
+        "आदमी",
+        "गार्ड",
+        "पुरुष",
+        "पुरुष गार्ड"
       ]
     },
     "1F483" : {
@@ -7383,21 +7563,24 @@
       ]
     },
     "1F486-200D-2640-FE0F" : {
-      "name" : "woman getting massage",
+      "name" : "मालिश करवाती महिला",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "massage",
-        "woman getting massage"
+        "चेहरा",
+        "महिला",
+        "मालिश",
+        "मालिश करवाती महिला"
       ]
     },
     "1F486-200D-2642-FE0F" : {
-      "name" : "man getting massage",
+      "name" : "मालिश करवाता पुरुष",
       "searchTokens" : [
-        "man",
-        "getting",
-        "massage",
-        "man getting massage"
+        "आदमी",
+        "आराम",
+        "चेहरा",
+        "तनाव",
+        "पुरुष",
+        "मालिश",
+        "मालिश करवाता पुरुष"
       ]
     },
     "1F487" : {
@@ -7414,21 +7597,23 @@
       ]
     },
     "1F487-200D-2640-FE0F" : {
-      "name" : "woman getting haircut",
+      "name" : "बाल कटवाती हुई महिला",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "haircut",
-        "woman getting haircut"
+        "बाल कटवाती हुई महिला",
+        "बाल कटवाने",
+        "महिला"
       ]
     },
     "1F487-200D-2642-FE0F" : {
-      "name" : "man getting haircut",
+      "name" : "बाल कटवाता हुआ पुरुष",
       "searchTokens" : [
-        "man",
-        "getting",
-        "haircut",
-        "man getting haircut"
+        "आदमी",
+        "नाई",
+        "पुरुष",
+        "बाल कटवाता हुआ पुरुष",
+        "बाल कटवाना",
+        "बाल कटवाने",
+        "सुंदर"
       ]
     },
     "1F488" : {
@@ -8606,11 +8791,12 @@
       ]
     },
     "1F4FD-FE0F" : {
-      "name" : "film projector",
+      "name" : "फ़िल्म प्रोजेक्टर",
       "searchTokens" : [
-        "film",
-        "projector",
-        "film projector"
+        "फ़िल्म",
+        "फ़िल्म प्रोजेक्टर",
+        "वीडियो",
+        "सिनेमा"
       ]
     },
     "1F4FF" : {
@@ -9217,15 +9403,19 @@
       ]
     },
     "1F549-FE0F" : {
-      "name" : "om",
+      "name" : "ॐ",
       "searchTokens" : [
-        "om"
+        "ॐ",
+        "ओम",
+        "धर्म",
+        "हिंदू"
       ]
     },
     "1F54A-FE0F" : {
-      "name" : "dove",
+      "name" : "कबूतर",
       "searchTokens" : [
-        "dove"
+        "कबूतर",
+        "पक्षी"
       ]
     },
     "1F54B" : {
@@ -9498,81 +9688,94 @@
       ]
     },
     "1F56F-FE0F" : {
-      "name" : "candle",
+      "name" : "मोमबत्ती",
       "searchTokens" : [
-        "candle"
+        "प्रकाश",
+        "मोमबत्ती"
       ]
     },
     "1F570-FE0F" : {
-      "name" : "mantelpiece clock",
+      "name" : "मेंटलपीस घड़ी",
       "searchTokens" : [
-        "mantelpiece",
-        "clock",
-        "mantelpiece clock"
+        "घड़ी",
+        "मेंटलपीस घड़ी",
+        "समय"
       ]
     },
     "1F573-FE0F" : {
-      "name" : "hole",
+      "name" : "छिद्र",
       "searchTokens" : [
-        "hole"
+        "गड्ढा",
+        "छिद्र",
+        "छेद"
       ]
     },
     "1F574-FE0F" : {
-      "name" : "person in suit levitating",
+      "name" : "सूट वाला व्यक्ति",
       "searchTokens" : [
-        "person",
-        "in",
-        "suit",
-        "levitating",
-        "person in suit levitating"
+        "व्यक्ति",
+        "व्यवसाय",
+        "सूट वाला व्यक्ति"
       ]
     },
     "1F575-FE0F" : {
-      "name" : "detective",
+      "name" : "जासूस",
       "searchTokens" : [
-        "detective"
+        "गुप्तचर",
+        "जासूस"
       ]
     },
     "1F575-FE0F-200D-2640-FE0F" : {
-      "name" : "woman detective",
+      "name" : "महिला जासूस",
       "searchTokens" : [
-        "woman",
-        "detective",
-        "woman detective"
+        "गुप्तचर",
+        "जासूस",
+        "महिला",
+        "महिला जासूस"
       ]
     },
     "1F575-FE0F-200D-2642-FE0F" : {
-      "name" : "man detective",
+      "name" : "पुरुष जासूस",
       "searchTokens" : [
-        "man",
-        "detective",
-        "man detective"
+        "आदमी",
+        "गुप्तचर",
+        "जासूस",
+        "पुरुष",
+        "पुरुष जासूस"
       ]
     },
     "1F576-FE0F" : {
-      "name" : "sunglasses",
+      "name" : "धूप का चश्मा",
       "searchTokens" : [
-        "sunglasses"
+        "अंधेरा",
+        "आईवियर",
+        "आंख",
+        "चश्मा",
+        "धूप का चश्मा"
       ]
     },
     "1F577-FE0F" : {
-      "name" : "spider",
+      "name" : "मकड़ी",
       "searchTokens" : [
-        "spider"
+        "कीट",
+        "मकड़ी"
       ]
     },
     "1F578-FE0F" : {
-      "name" : "spider web",
+      "name" : "मकड़ी का जाला",
       "searchTokens" : [
-        "spider",
-        "web",
-        "spider web"
+        "जाला",
+        "मकड़ी का जाला"
       ]
     },
     "1F579-FE0F" : {
-      "name" : "joystick",
+      "name" : "जॉयस्टिक, गेम, वीडियो गेम",
       "searchTokens" : [
-        "joystick"
+        "खेल",
+        "गेम",
+        "जॉयस्टिक",
+        "जॉयस्टिक, गेम, वीडियो गेम",
+        "वीडियो गेम"
       ]
     },
     "1F57A" : {
@@ -9587,47 +9790,57 @@
       ]
     },
     "1F587-FE0F" : {
-      "name" : "linked paperclips",
+      "name" : "लिंक किए गए पेपरक्लिप",
       "searchTokens" : [
-        "linked",
-        "paperclips",
-        "linked paperclips"
+        "पेपरक्लिप",
+        "लिंक",
+        "लिंक किए गए पेपरक्लिप"
       ]
     },
     "1F58A-FE0F" : {
-      "name" : "pen",
+      "name" : "बॉलपेन",
       "searchTokens" : [
-        "pen"
+        "कलम",
+        "पेन",
+        "बॉल प्वाइंट",
+        "बॉलपेन"
       ]
     },
     "1F58B-FE0F" : {
-      "name" : "fountain pen",
+      "name" : "फ़ाउंटन पेन",
       "searchTokens" : [
-        "fountain",
-        "pen",
-        "fountain pen"
+        "कलम",
+        "पेन",
+        "फ़ाउंटन",
+        "स्याही पेन",
+        "फ़ाउंटन पेन"
       ]
     },
     "1F58C-FE0F" : {
-      "name" : "paintbrush",
+      "name" : "पेंटब्रश",
       "searchTokens" : [
-        "paintbrush"
+        "चित्रकारी",
+        "तूलिका",
+        "पेंटब्रश",
+        "पेंटिंग"
       ]
     },
     "1F58D-FE0F" : {
-      "name" : "crayon",
+      "name" : "क्रेयॉन",
       "searchTokens" : [
-        "crayon"
+        "क्रेयॉन",
+        "चित्रांकनी",
+        "मोम के रंग"
       ]
     },
     "1F590-FE0F" : {
-      "name" : "hand with fingers splayed",
+      "name" : "फैली हुई अँगुलियों वाला उठा हुआ हाथ",
       "searchTokens" : [
-        "hand",
-        "with",
-        "fingers",
-        "splayed",
-        "hand with fingers splayed"
+        "फैली हुई अँगुलियों वाला उठा हुआ हाथ",
+        "बस",
+        "रोकना",
+        "हाथ",
+        "हाथ का पंजा"
       ]
     },
     "1F595" : {
@@ -9663,159 +9876,182 @@
       ]
     },
     "1F5A5-FE0F" : {
-      "name" : "desktop computer",
+      "name" : "डेस्कटॉप",
       "searchTokens" : [
-        "desktop",
-        "computer",
-        "desktop computer"
+        "कंप्यूटर",
+        "डेस्कटॉप",
+        "संगणक"
       ]
     },
     "1F5A8-FE0F" : {
-      "name" : "printer",
+      "name" : "प्रिंटर",
       "searchTokens" : [
-        "printer"
+        "कंप्यूटर",
+        "छापनेवाला यंत्र",
+        "प्रिंटर"
       ]
     },
     "1F5B1-FE0F" : {
-      "name" : "computer mouse",
+      "name" : "माउस",
       "searchTokens" : [
-        "computer",
-        "mouse",
-        "computer mouse"
+        "कंप्यूटर",
+        "माउस"
       ]
     },
     "1F5B2-FE0F" : {
-      "name" : "trackball",
+      "name" : "ट्रैकबॉल",
       "searchTokens" : [
-        "trackball"
+        "कंप्यूटर",
+        "ट्रैकबॉल"
       ]
     },
     "1F5BC-FE0F" : {
-      "name" : "framed picture",
+      "name" : "फ़्रेम वाला चित्र",
       "searchTokens" : [
-        "framed",
-        "picture",
-        "framed picture"
+        "कला",
+        "चित्र",
+        "पेंटिंग",
+        "फ़्रेम वाला चित्र",
+        "संग्रहालय"
       ]
     },
     "1F5C2-FE0F" : {
-      "name" : "card index dividers",
+      "name" : "कार्ड इंडेक्स डिवाइडर",
       "searchTokens" : [
-        "card",
-        "index",
-        "dividers",
-        "card index dividers"
+        "अनुक्रम",
+        "कार्ड",
+        "कार्ड इंडेक्स डिवाइडर",
+        "विभाजक",
+        "सूची"
       ]
     },
     "1F5C3-FE0F" : {
-      "name" : "card file box",
+      "name" : "कार्ड फ़ाइल बॉक्स",
       "searchTokens" : [
-        "card",
-        "file",
-        "box",
-        "card file box"
+        "कार्ड",
+        "डिब्बा",
+        "पेटी",
+        "फ़ाइल",
+        "बॉक्स",
+        "कार्ड फ़ाइल बॉक्स"
       ]
     },
     "1F5C4-FE0F" : {
-      "name" : "file cabinet",
+      "name" : "फ़ाइल कैबिनेट",
       "searchTokens" : [
-        "file",
-        "cabinet",
-        "file cabinet"
+        "कैबिनेट",
+        "फ़ाइल",
+        "संदूक",
+        "फ़ाइल कैबिनेट"
       ]
     },
     "1F5D1-FE0F" : {
-      "name" : "wastebasket",
+      "name" : "कचरा पेटी",
       "searchTokens" : [
-        "wastebasket"
+        "कचरा पेटी",
+        "कचरे की टोकरी",
+        "रद्दी की टोकरी"
       ]
     },
     "1F5D2-FE0F" : {
-      "name" : "spiral notepad",
+      "name" : "स्पाइरल नोटपैड",
       "searchTokens" : [
-        "spiral",
-        "notepad",
-        "spiral notepad"
+        "नोट",
+        "पैड",
+        "स्पाइरल नोटपैड"
       ]
     },
     "1F5D3-FE0F" : {
-      "name" : "spiral calendar",
+      "name" : "स्पाइरल कैलेंडर",
       "searchTokens" : [
-        "spiral",
-        "calendar",
-        "spiral calendar"
+        "कैलेंडर",
+        "पैड",
+        "स्पाइरल",
+        "स्पाइरल कैलेंडर"
       ]
     },
     "1F5DC-FE0F" : {
-      "name" : "clamp",
+      "name" : "क्लैंप",
       "searchTokens" : [
-        "clamp"
+        "उपकरण",
+        "कंप्रेस",
+        "क्लंप",
+        "क्लैंप",
+        "टूल",
+        "दबाना"
       ]
     },
     "1F5DD-FE0F" : {
-      "name" : "old key",
+      "name" : "पुरानी चाबी",
       "searchTokens" : [
-        "old",
-        "key",
-        "old key"
+        "चाबी",
+        "ताला",
+        "पुराना",
+        "पुरानी चाबी",
+        "संकेत"
       ]
     },
     "1F5DE-FE0F" : {
-      "name" : "rolled-up newspaper",
+      "name" : "रोल किया हुआ समाचारपत्र",
       "searchTokens" : [
-        "rolled",
-        "up",
-        "newspaper",
-        "rolled-up newspaper"
+        "अख़बार",
+        "पेपर",
+        "मोड़ा हुआ समाचार-पत्र",
+        "मोड़ा हुआ समाचारपत्र",
+        "रोल किया हुआ समाचारपत्र",
+        "समाचार",
+        "समाचार-पत्र",
+        "समाचारपत्र"
       ]
     },
     "1F5E1-FE0F" : {
-      "name" : "dagger",
+      "name" : "कटार",
       "searchTokens" : [
-        "dagger"
+        "कटार",
+        "छुरी",
+        "हथियार"
       ]
     },
     "1F5E3-FE0F" : {
-      "name" : "speaking head",
+      "name" : "बोलता चेहरा",
       "searchTokens" : [
-        "speaking",
-        "head",
-        "speaking head"
+        "चेहरे का आकार",
+        "बोलता चेहरा"
       ]
     },
     "1F5E8-FE0F" : {
-      "name" : "left speech bubble",
+      "name" : "बायाँ स्पीच बबल",
       "searchTokens" : [
-        "left",
-        "speech",
-        "bubble",
-        "left speech bubble"
+        "बायाँ स्पीच बबल",
+        "बोली",
+        "संवाद"
       ]
     },
     "1F5EF-FE0F" : {
-      "name" : "right anger bubble",
+      "name" : "दायाँ गुस्से वाला बबल",
       "searchTokens" : [
-        "right",
-        "anger",
-        "bubble",
-        "right anger bubble"
+        "गुब्बारा",
+        "गुस्सा",
+        "दायाँ गुस्से वाला बबल",
+        "पागल",
+        "बबल"
       ]
     },
     "1F5F3-FE0F" : {
-      "name" : "ballot box with ballot",
+      "name" : "मतपत्र के साथ मतपेटी",
       "searchTokens" : [
-        "ballot",
-        "box",
-        "with",
-        "ballot box with ballot"
+        "डिब्बा",
+        "बॉक्स",
+        "मतदान",
+        "मतपत्र के साथ मतपेटी"
       ]
     },
     "1F5FA-FE0F" : {
-      "name" : "world map",
+      "name" : "विश्व मानचित्र, विश्व",
       "searchTokens" : [
-        "world",
-        "map",
-        "world map"
+        "विश्व",
+        "विश्व मानचित्र",
+        "विश्व मानचित्र, विश्व"
       ]
     },
     "1F5FB" : {
@@ -10540,12 +10776,14 @@
       ]
     },
     "1F636-200D-1F32B-FE0F" : {
-      "name" : "face in clouds",
+      "name" : "बादलों से ढँका चेहरा",
       "searchTokens" : [
-        "face",
-        "in",
-        "clouds",
-        "face in clouds"
+        "अनमना",
+        "अन्यमनस्क",
+        "खयालों में गुम",
+        "खोया-खोया",
+        "धुएँ से घिरा चेहरा",
+        "बादलों से ढँका चेहरा"
       ]
     },
     "1F637" : {
@@ -10699,21 +10937,19 @@
       ]
     },
     "1F642-200D-2194-FE0F" : {
-      "name" : "head shaking horizontally",
+      "name" : "इनकार का इशारा करता हुआ सिर",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "horizontally",
-        "head shaking horizontally"
+        "इनकार",
+        "इनकार का इशारा करता हुआ सिर",
+        "नहीं"
       ]
     },
     "1F642-200D-2195-FE0F" : {
-      "name" : "head shaking vertically",
+      "name" : "हामी भरने का इशारा करता हुआ सिर",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "vertically",
-        "head shaking vertically"
+        "हां",
+        "हामी भरना",
+        "हामी भरने का इशारा करता हुआ सिर"
       ]
     },
     "1F643" : {
@@ -10757,21 +10993,33 @@
       ]
     },
     "1F645-200D-2640-FE0F" : {
-      "name" : "woman gesturing NO",
+      "name" : "नहीं कहती हुई महिला",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "NO",
-        "woman gesturing NO"
+        "इशारा",
+        "कोई",
+        "ठीक नहीं",
+        "नहीं कहती हुई महिला",
+        "निषिद्ध",
+        "मना किया",
+        "महिला",
+        "हाथ"
       ]
     },
     "1F645-200D-2642-FE0F" : {
-      "name" : "man gesturing NO",
+      "name" : "नहीं कहता हुआ पुरुष",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "NO",
-        "man gesturing NO"
+        "आदमी",
+        "इशारा",
+        "कोई",
+        "ठीक नहीं",
+        "नहीं",
+        "नहीं कहता हुआ पुरुष",
+        "ना",
+        "निषिद्ध",
+        "पुरुष",
+        "मना करना",
+        "मना किया",
+        "हाथ"
       ]
     },
     "1F646" : {
@@ -10791,21 +11039,27 @@
       ]
     },
     "1F646-200D-2640-FE0F" : {
-      "name" : "woman gesturing OK",
+      "name" : "ठीक है कहती हुई महिला",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "OK",
-        "woman gesturing OK"
+        "इशारा",
+        "ठीक",
+        "ठीक है कहती हुई महिला",
+        "महिला",
+        "हाथ"
       ]
     },
     "1F646-200D-2642-FE0F" : {
-      "name" : "man gesturing OK",
+      "name" : "ठीक है कहता हुआ पुरुष",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "OK",
-        "man gesturing OK"
+        "आदमी",
+        "इशारा",
+        "ठीक",
+        "ठीक है",
+        "ठीक है कहता हुआ पुरुष",
+        "ठीक है का संकेत देता पुरुष",
+        "पुरुष",
+        "व्यायाम",
+        "हाथ"
       ]
     },
     "1F647" : {
@@ -10827,19 +11081,28 @@
       ]
     },
     "1F647-200D-2640-FE0F" : {
-      "name" : "woman bowing",
+      "name" : "सर झुकाती महिला",
       "searchTokens" : [
-        "woman",
-        "bowing",
-        "woman bowing"
+        "इशारा",
+        "एहसान",
+        "क्षमा करें",
+        "झुकने",
+        "महिला",
+        "माफी",
+        "सर झुकाती महिला"
       ]
     },
     "1F647-200D-2642-FE0F" : {
-      "name" : "man bowing",
+      "name" : "सर झुकाता पुरुष",
       "searchTokens" : [
-        "man",
-        "bowing",
-        "man bowing"
+        "आदमी",
+        "इशारा",
+        "एहसान",
+        "झुकने",
+        "पुरुष",
+        "माफ़ कीजिये",
+        "माफी",
+        "सर झुकाता पुरुष"
       ]
     },
     "1F648" : {
@@ -10893,21 +11156,25 @@
       ]
     },
     "1F64B-200D-2640-FE0F" : {
-      "name" : "woman raising hand",
+      "name" : "हाथ उठाई हुई महिला",
       "searchTokens" : [
-        "woman",
-        "raising",
-        "hand",
-        "woman raising hand"
+        "इशारा",
+        "महिला",
+        "हाथ उठाई हुई महिला",
+        "हाथ उठाने"
       ]
     },
     "1F64B-200D-2642-FE0F" : {
-      "name" : "man raising hand",
+      "name" : "हाथ उठाया हुआ पुरुष",
       "searchTokens" : [
-        "man",
-        "raising",
-        "hand",
-        "man raising hand"
+        "आदमी",
+        "इशारा",
+        "ऊपर उठा हाथ",
+        "पुरुष",
+        "प्रश्न",
+        "हाथ",
+        "हाथ उठाया हुआ पुरुष",
+        "हाथ ऊपर उठाना"
       ]
     },
     "1F64C" : {
@@ -10937,19 +11204,25 @@
       ]
     },
     "1F64D-200D-2640-FE0F" : {
-      "name" : "woman frowning",
+      "name" : "नाक–भौं चढ़ाई महिला",
       "searchTokens" : [
-        "woman",
-        "frowning",
-        "woman frowning"
+        "इशारा",
+        "नाक–भौं चढ़ाई",
+        "नाक–भौं चढ़ाई महिला",
+        "महिला"
       ]
     },
     "1F64D-200D-2642-FE0F" : {
-      "name" : "man frowning",
+      "name" : "नाक-भौं चढ़ाया पुरुष",
       "searchTokens" : [
-        "man",
-        "frowning",
-        "man frowning"
+        "आदमी",
+        "इशारा",
+        "नाक-भौं चढ़ाया पुरुष",
+        "नाक–भौं चढ़ाना",
+        "नाक–भौं चढ़ाया",
+        "नाक–भौं चढ़ाया आदमी",
+        "परेशान",
+        "पुरुष"
       ]
     },
     "1F64E" : {
@@ -10967,19 +11240,24 @@
       ]
     },
     "1F64E-200D-2640-FE0F" : {
-      "name" : "woman pouting",
+      "name" : "होठ निकली हुई महिला",
       "searchTokens" : [
-        "woman",
-        "pouting",
-        "woman pouting"
+        "इशारा",
+        "औरत",
+        "महिला",
+        "होठ निकली हुई महिला",
+        "होठ निकाला"
       ]
     },
     "1F64E-200D-2642-FE0F" : {
-      "name" : "man pouting",
+      "name" : "होठ निकाला हुआ पुरुष",
       "searchTokens" : [
-        "man",
-        "pouting",
-        "man pouting"
+        "आदमी",
+        "इशारा",
+        "इशारे",
+        "पुरुष",
+        "होठ निकाला",
+        "होठ निकाला हुआ पुरुष"
       ]
     },
     "1F64F" : {
@@ -11355,21 +11633,23 @@
       ]
     },
     "1F6A3-200D-2640-FE0F" : {
-      "name" : "woman rowing boat",
+      "name" : "चप्पू से नाव चलाती महिला",
       "searchTokens" : [
-        "woman",
-        "rowing",
-        "boat",
-        "woman rowing boat"
+        "चप्पू से नाव चलाती महिला",
+        "झील",
+        "नदी",
+        "नाव",
+        "नौका",
+        "महिला"
       ]
     },
     "1F6A3-200D-2642-FE0F" : {
-      "name" : "man rowing boat",
+      "name" : "चप्पू से नाव चलाता पुरुष",
       "searchTokens" : [
-        "man",
-        "rowing",
-        "boat",
-        "man rowing boat"
+        "आदमी",
+        "चप्पू से नाव चलाता पुरुष",
+        "नाव",
+        "पुरुष"
       ]
     },
     "1F6A4" : {
@@ -11548,19 +11828,26 @@
       ]
     },
     "1F6B4-200D-2640-FE0F" : {
-      "name" : "woman biking",
+      "name" : "साइकिल चलाती महिला",
       "searchTokens" : [
-        "woman",
-        "biking",
-        "woman biking"
+        "आदमी",
+        "खेल",
+        "बाइकिंग",
+        "महिला",
+        "साइकिल",
+        "साइकिल चलाती महिला",
+        "साइकिल चालक"
       ]
     },
     "1F6B4-200D-2642-FE0F" : {
-      "name" : "man biking",
+      "name" : "साइकिल चलाता पुरुष",
       "searchTokens" : [
-        "man",
-        "biking",
-        "man biking"
+        "आदमी",
+        "पुरुष",
+        "बाइकिंग",
+        "साइकिल",
+        "साइकिल चलाता पुरुष",
+        "साइकिल चालक"
       ]
     },
     "1F6B5" : {
@@ -11577,21 +11864,28 @@
       ]
     },
     "1F6B5-200D-2640-FE0F" : {
-      "name" : "woman mountain biking",
+      "name" : "पहाड़ पर साइकिल चलाती महिला",
       "searchTokens" : [
-        "woman",
-        "mountain",
-        "biking",
-        "woman mountain biking"
+        "खेल",
+        "पहाड़",
+        "पहाड़ पर साइकिल चलाती महिला",
+        "बाइक",
+        "महिला",
+        "साइकल चलाना",
+        "साइकिल",
+        "साइकिल चालक"
       ]
     },
     "1F6B5-200D-2642-FE0F" : {
-      "name" : "man mountain biking",
+      "name" : "पहाड़ पर साइकिल चलाता पुरुष",
       "searchTokens" : [
-        "man",
-        "mountain",
-        "biking",
-        "man mountain biking"
+        "दमी",
+        "पर्वत",
+        "पहाड़ पर साइकिल चलाता पुरुष",
+        "पुरुष",
+        "बाइक",
+        "साइकिल",
+        "साइकिल चालक"
       ]
     },
     "1F6B6" : {
@@ -11606,49 +11900,69 @@
       ]
     },
     "1F6B6-200D-2640-FE0F" : {
-      "name" : "woman walking",
+      "name" : "पैदल चलती महिला",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "woman walking"
+        "चढना",
+        "चलती हुई महिला",
+        "चलना",
+        "पैदल चलती महिला",
+        "महिला"
       ]
     },
     "1F6B6-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman walking facing right",
+      "name" : "पैदल चलती महिला: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "facing",
-        "right",
-        "woman walking facing right"
+        "ओर",
+        "घुमाए",
+        "चढना",
+        "चलती हुई महिला",
+        "चलना",
+        "चेहरा",
+        "दाईं",
+        "पैदल चलती महिला",
+        "महिला",
+        "पैदल चलती महिला: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F6B6-200D-2642-FE0F" : {
-      "name" : "man walking",
+      "name" : "पैदल चलता पुरुष",
       "searchTokens" : [
-        "man",
-        "walking",
-        "man walking"
+        "आदमी",
+        "चढना",
+        "चलना",
+        "पुरुष",
+        "पैदल चलता पुरुष"
       ]
     },
     "1F6B6-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man walking facing right",
+      "name" : "पैदल चलता पुरुष: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "man",
-        "walking",
-        "facing",
-        "right",
-        "man walking facing right"
+        "आदमी",
+        "ओर",
+        "घुमाए",
+        "चढना",
+        "चलना",
+        "चेहरा",
+        "दाईं",
+        "पुरुष",
+        "पैदल चलता पुरुष",
+        "पैदल चलता पुरुष: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F6B6-200D-27A1-FE0F" : {
-      "name" : "person walking facing right",
+      "name" : "पैदल चलता व्यक्ति: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "person",
-        "walking",
-        "facing",
-        "right",
-        "person walking facing right"
+        "ओर",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "पैदल",
+        "पैदल चलता आदमी",
+        "पैदल चलता व्यक्ति",
+        "पैदल चाल",
+        "मॉर्निंग वॉक",
+        "सैर",
+        "पैदल चलता व्यक्ति: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F6B7" : {
@@ -11793,12 +12107,12 @@
       ]
     },
     "1F6CB-FE0F" : {
-      "name" : "couch and lamp",
+      "name" : "सोफ़ा और लैंप",
       "searchTokens" : [
-        "couch",
-        "and",
-        "lamp",
-        "couch and lamp"
+        "लैंप",
+        "सोफ़ा",
+        "सोफ़ा और लैंप",
+        "होटल"
       ]
     },
     "1F6CC" : {
@@ -11820,25 +12134,28 @@
       ]
     },
     "1F6CD-FE0F" : {
-      "name" : "shopping bags",
+      "name" : "शॉपिंग बैग",
       "searchTokens" : [
-        "shopping",
-        "bags",
-        "shopping bags"
+        "खरीदारी",
+        "बैग",
+        "शॉपिंग बैग",
+        "होटल"
       ]
     },
     "1F6CE-FE0F" : {
-      "name" : "bellhop bell",
+      "name" : "बेलहॉप घंटी, होटल",
       "searchTokens" : [
-        "bellhop",
-        "bell",
-        "bellhop bell"
+        "घंटी",
+        "बेलहॉप घंटी",
+        "बेलहॉप घंटी, होटल",
+        "होटल"
       ]
     },
     "1F6CF-FE0F" : {
-      "name" : "bed",
+      "name" : "बिस्तर",
       "searchTokens" : [
-        "bed"
+        "बिस्तर",
+        "होटल"
       ]
     },
     "1F6D0" : {
@@ -11980,56 +12297,61 @@
       ]
     },
     "1F6E0-FE0F" : {
-      "name" : "hammer and wrench",
+      "name" : "हथौड़ा और पाना",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "wrench",
-        "hammer and wrench"
+        "उपकरण",
+        "टूल",
+        "रैंच",
+        "हथौड़ा और पाना"
       ]
     },
     "1F6E1-FE0F" : {
-      "name" : "shield",
+      "name" : "ढाल",
       "searchTokens" : [
-        "shield"
+        "ढाल",
+        "हथियार"
       ]
     },
     "1F6E2-FE0F" : {
-      "name" : "oil drum",
+      "name" : "तेल की टंकी, तेल",
       "searchTokens" : [
-        "oil",
-        "drum",
-        "oil drum"
+        "तेल",
+        "तेल की टंकी",
+        "तेल की टंकी, तेल"
       ]
     },
     "1F6E3-FE0F" : {
-      "name" : "motorway",
+      "name" : "मोटरवे",
       "searchTokens" : [
-        "motorway"
+        "मोटर का रास्ता",
+        "मोटरवे",
+        "सड़क",
+        "हाइवे"
       ]
     },
     "1F6E4-FE0F" : {
-      "name" : "railway track",
+      "name" : "रेल की पटरी, ट्रेन",
       "searchTokens" : [
-        "railway",
-        "track",
-        "railway track"
+        "ट्रेन",
+        "रेल की पटरी",
+        "रेल की पटरी, ट्रेन"
       ]
     },
     "1F6E5-FE0F" : {
-      "name" : "motor boat",
+      "name" : "मोटर बोट",
       "searchTokens" : [
-        "motor",
-        "boat",
-        "motor boat"
+        "नाव",
+        "मोटर बोट",
+        "मोटरबोट",
+        "वाहन"
       ]
     },
     "1F6E9-FE0F" : {
-      "name" : "small airplane",
+      "name" : "छोटा हवाई जहाज़",
       "searchTokens" : [
-        "small",
-        "airplane",
-        "small airplane"
+        "छोटा हवाई जहाज़",
+        "वाहन",
+        "हवाई जहाज़"
       ]
     },
     "1F6EB" : {
@@ -12051,17 +12373,21 @@
       ]
     },
     "1F6F0-FE0F" : {
-      "name" : "satellite",
+      "name" : "उपग्रह, अंतरिक्ष",
       "searchTokens" : [
-        "satellite"
+        "अंतरिक्ष",
+        "उपग्रह",
+        "उपग्रह, अंतरिक्ष",
+        "वाहन"
       ]
     },
     "1F6F3-FE0F" : {
-      "name" : "passenger ship",
+      "name" : "यात्री जहाज",
       "searchTokens" : [
-        "passenger",
-        "ship",
-        "passenger ship"
+        "जहाज",
+        "यात्री",
+        "वाहन",
+        "यात्री जहाज"
       ]
     },
     "1F6F4" : {
@@ -12601,19 +12927,33 @@
       ]
     },
     "1F926-200D-2640-FE0F" : {
-      "name" : "woman facepalming",
+      "name" : "माथे पर हाथ रखी हुई महिला",
       "searchTokens" : [
-        "woman",
-        "facepalming",
-        "woman facepalming"
+        "अविश्वास",
+        "ओह माय गॉड",
+        "क्रोध",
+        "परेशान महिला",
+        "महिला",
+        "माथे पर हाथ",
+        "माथे पर हाथ रखी हुई महिला",
+        "माथे पे हाथ",
+        "शॉक",
+        "हैरानी"
       ]
     },
     "1F926-200D-2642-FE0F" : {
-      "name" : "man facepalming",
+      "name" : "माथे पर हाथ रखा हुआ पुरुष",
       "searchTokens" : [
-        "man",
-        "facepalming",
-        "man facepalming"
+        "अविश्वास",
+        "आदमी",
+        "ओह माय गॉड",
+        "क्रोध",
+        "परेशान आदमी",
+        "पुरुष",
+        "माथे पर हाथ",
+        "माथे पर हाथ रखा हुआ पुरुष",
+        "माथे पे हाथ",
+        "शॉक"
       ]
     },
     "1F927" : {
@@ -12788,21 +13128,19 @@
       ]
     },
     "1F935-200D-2640-FE0F" : {
-      "name" : "woman in tuxedo",
+      "name" : "सूट-बूट में औरत",
       "searchTokens" : [
-        "woman",
-        "in",
-        "tuxedo",
-        "woman in tuxedo"
+        "औरत",
+        "सूट-बूट",
+        "सूट-बूट में औरत"
       ]
     },
     "1F935-200D-2642-FE0F" : {
-      "name" : "man in tuxedo",
+      "name" : "सूट-बूट में आदमी",
       "searchTokens" : [
-        "man",
-        "in",
-        "tuxedo",
-        "man in tuxedo"
+        "आदमी",
+        "सूट-बूट",
+        "सूट-बूट में आदमी"
       ]
     },
     "1F936" : {
@@ -12834,19 +13172,36 @@
       ]
     },
     "1F937-200D-2640-FE0F" : {
-      "name" : "woman shrugging",
+      "name" : "महिला का कंधा उचकाना",
       "searchTokens" : [
-        "woman",
-        "shrugging",
-        "woman shrugging"
+        "अज्ञान",
+        "उदासीनता",
+        "कंधे उचकाती महिला",
+        "पता नहीं",
+        "महिला",
+        "महिला का कंधा उचकाना",
+        "मुझे क्या पता",
+        "शायद",
+        "संदेह",
+        "हिलाना",
+        "हो सकता है"
       ]
     },
     "1F937-200D-2642-FE0F" : {
-      "name" : "man shrugging",
+      "name" : "कंधा उचकाता पुरुष",
       "searchTokens" : [
-        "man",
-        "shrugging",
-        "man shrugging"
+        "अज्ञान",
+        "आदमी",
+        "उदासीनता",
+        "कंधा उचकाता आदमी",
+        "कंधा उचकाता पुरुष",
+        "कंधे उचकाने की क्रिया",
+        "क्या पता",
+        "पुरुष",
+        "मुझे नहीं पता",
+        "शायद",
+        "संदेह",
+        "हो सकता है"
       ]
     },
     "1F938" : {
@@ -12865,19 +13220,33 @@
       ]
     },
     "1F938-200D-2640-FE0F" : {
-      "name" : "woman cartwheeling",
+      "name" : "कलाबाज़ी करती महिला",
       "searchTokens" : [
-        "woman",
-        "cartwheeling",
-        "woman cartwheeling"
+        "एक्टिव",
+        "कलाबाज़ी",
+        "कलाबाज़ी करती महिला",
+        "खुश",
+        "खेल",
+        "गाड़ी का पहिया",
+        "जिमनास्टिक्स",
+        "महिला",
+        "व्यक्ति"
       ]
     },
     "1F938-200D-2642-FE0F" : {
-      "name" : "man cartwheeling",
+      "name" : "कलाबाज़ी करता पुरुष",
       "searchTokens" : [
-        "man",
-        "cartwheeling",
-        "man cartwheeling"
+        "आदमी",
+        "एक्टिव",
+        "कलाबाज़ी",
+        "कलाबाज़ी करता पुरुष",
+        "खुश",
+        "खेल",
+        "गाड़ी का पहिया",
+        "जिमनास्टिक्स",
+        "पुरुष",
+        "फ़्लिप",
+        "व्यक्ति"
       ]
     },
     "1F939" : {
@@ -12897,19 +13266,26 @@
       ]
     },
     "1F939-200D-2640-FE0F" : {
-      "name" : "woman juggling",
+      "name" : "करतब दिखाती महिला",
       "searchTokens" : [
-        "woman",
-        "juggling",
-        "woman juggling"
+        "कई काम एक साथ",
+        "करतब दिखाती महिला",
+        "करतब दिखाने",
+        "महिला"
       ]
     },
     "1F939-200D-2642-FE0F" : {
-      "name" : "man juggling",
+      "name" : "करतब दिखाता पुरुष",
       "searchTokens" : [
-        "man",
-        "juggling",
-        "man juggling"
+        "कई काम एक साथ",
+        "करतब दिखाता आदमी",
+        "करतब दिखाता पुरुष",
+        "करतब दिखाने",
+        "पुरुष",
+        "बैलेंस",
+        "मल्टीटास्क करता आदमी",
+        "मैनेज",
+        "संतुलन का खेल"
       ]
     },
     "1F93A" : {
@@ -12934,19 +13310,28 @@
       ]
     },
     "1F93C-200D-2640-FE0F" : {
-      "name" : "women wrestling",
+      "name" : "महिला पहलवान",
       "searchTokens" : [
-        "women",
-        "wrestling",
-        "women wrestling"
+        "कुश्ती",
+        "खेल",
+        "पहलवान",
+        "पहलवानी",
+        "महिला",
+        "महिलाएँ",
+        "महिलाओं",
+        "व्यक्ति",
+        "महिला पहलवान"
       ]
     },
     "1F93C-200D-2642-FE0F" : {
-      "name" : "men wrestling",
+      "name" : "पुरुष पहलवान",
       "searchTokens" : [
-        "men",
-        "wrestling",
-        "men wrestling"
+        "कुश्ती",
+        "खिलाड़ी",
+        "पहलवान",
+        "पुरुष पहलवान",
+        "रेसलिंग",
+        "रेसलिंग टूर्नामेंट"
       ]
     },
     "1F93D" : {
@@ -12966,23 +13351,31 @@
       ]
     },
     "1F93D-200D-2640-FE0F" : {
-      "name" : "woman playing water polo",
+      "name" : "वाटर पोलो खेलती महिला",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "water",
-        "polo",
-        "woman playing water polo"
+        "खेल",
+        "तैराकी",
+        "महिला",
+        "महिला तैराक",
+        "वाटर पोलो",
+        "वाटर पोलो खेलती महिला",
+        "वॉटर पोलो",
+        "वॉटर पोलो खेलती महिला",
+        "स्विमिंग"
       ]
     },
     "1F93D-200D-2642-FE0F" : {
-      "name" : "man playing water polo",
+      "name" : "वाटर पोलो खेलता पुरुष",
       "searchTokens" : [
-        "man",
-        "playing",
-        "water",
-        "polo",
-        "man playing water polo"
+        "आदमी",
+        "खेल",
+        "तैराक",
+        "तैराकी",
+        "पुरुष",
+        "वाटर पोलो",
+        "वाटर पोलो खेलता पुरुष",
+        "वॉटर पोलो",
+        "स्विमिंग"
       ]
     },
     "1F93E" : {
@@ -12999,21 +13392,25 @@
       ]
     },
     "1F93E-200D-2640-FE0F" : {
-      "name" : "woman playing handball",
+      "name" : "हैंडबॉल खेलती महिला",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "handball",
-        "woman playing handball"
+        "कैच",
+        "खिलाड़ी",
+        "गेंद",
+        "महिला",
+        "हैंडबाल",
+        "हैंडबॉल",
+        "हैंडबॉल खेलती महिला"
       ]
     },
     "1F93E-200D-2642-FE0F" : {
-      "name" : "man playing handball",
+      "name" : "हैंडबॉल खेलता पुरुष",
       "searchTokens" : [
-        "man",
-        "playing",
-        "handball",
-        "man playing handball"
+        "खेल",
+        "गेंद",
+        "पुरुष",
+        "हैंडबाल",
+        "हैंडबॉल खेलता पुरुष"
       ]
     },
     "1F93F" : {
@@ -14379,19 +14776,24 @@
       ]
     },
     "1F9B8-200D-2640-FE0F" : {
-      "name" : "woman superhero",
+      "name" : "महिला सुपरहीरो",
       "searchTokens" : [
-        "woman",
-        "superhero",
-        "woman superhero"
+        "बढ़िया",
+        "महिला",
+        "महिला सुपरहीरो",
+        "सुपरपॉवर",
+        "हीरो",
+        "हीरोइन"
       ]
     },
     "1F9B8-200D-2642-FE0F" : {
-      "name" : "man superhero",
+      "name" : "पुरुष सुपरहीरो",
       "searchTokens" : [
-        "man",
-        "superhero",
-        "man superhero"
+        "पुरुष",
+        "पुरुष सुपरहीरो",
+        "बढ़िया",
+        "सुपरपॉवर",
+        "हीरो"
       ]
     },
     "1F9B9" : {
@@ -14409,19 +14811,25 @@
       ]
     },
     "1F9B9-200D-2640-FE0F" : {
-      "name" : "woman supervillain",
+      "name" : "महिला सुपरविलेन",
       "searchTokens" : [
-        "woman",
-        "supervillain",
-        "woman supervillain"
+        "अपराधी",
+        "बुराई",
+        "महिला",
+        "महिला सुपरविलेन",
+        "विलेन",
+        "सुपरपॉवर"
       ]
     },
     "1F9B9-200D-2642-FE0F" : {
-      "name" : "man supervillain",
+      "name" : "पुरुष सुपरविलेन",
       "searchTokens" : [
-        "man",
-        "supervillain",
-        "man supervillain"
+        "अपराधी",
+        "पुरुष",
+        "पुरुष सुपरविलेन",
+        "बुराई",
+        "विलेन",
+        "सुपरपॉवर"
       ]
     },
     "1F9BA" : {
@@ -14641,19 +15049,17 @@
       ]
     },
     "1F9CD-200D-2640-FE0F" : {
-      "name" : "woman standing",
+      "name" : "खड़ी औरत",
       "searchTokens" : [
-        "woman",
-        "standing",
-        "woman standing"
+        "औरत",
+        "खड़ी औरत"
       ]
     },
     "1F9CD-200D-2642-FE0F" : {
-      "name" : "man standing",
+      "name" : "खड़ा आदमी",
       "searchTokens" : [
-        "man",
-        "standing",
-        "man standing"
+        "आदमी",
+        "खड़ा आदमी"
       ]
     },
     "1F9CE" : {
@@ -14670,49 +15076,63 @@
       ]
     },
     "1F9CE-200D-2640-FE0F" : {
-      "name" : "woman kneeling",
+      "name" : "औरत घुटनों के बल",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "woman kneeling"
+        "औरत घुटनों के बल",
+        "घुटनों के बल बैठी महिला",
+        "महिला"
       ]
     },
     "1F9CE-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman kneeling facing right",
+      "name" : "औरत घुटनों के बल: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "facing",
-        "right",
-        "woman kneeling facing right"
+        "ओर",
+        "औरत घुटनों के बल",
+        "घुटनों के बल बैठी महिला",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "महिला",
+        "औरत घुटनों के बल: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F9CE-200D-2642-FE0F" : {
-      "name" : "man kneeling",
+      "name" : "आदमी घुटनों के बल",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "man kneeling"
+        "आदमी",
+        "आदमी घुटने टेककर",
+        "आदमी घुटनों के बल"
       ]
     },
     "1F9CE-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man kneeling facing right",
+      "name" : "आदमी घुटनों के बल: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "facing",
-        "right",
-        "man kneeling facing right"
+        "आदमी",
+        "आदमी घुटने टेककर",
+        "आदमी घुटनों के बल",
+        "ओर",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "आदमी घुटनों के बल: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F9CE-200D-27A1-FE0F" : {
-      "name" : "person kneeling facing right",
+      "name" : "घुटनों के बल बैठा व्यक्ति: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "person",
-        "kneeling",
-        "facing",
-        "right",
-        "person kneeling facing right"
+        "ओर",
+        "घुटने टेक",
+        "घुटने टेककर",
+        "घुटनों के बल",
+        "घुटनों के बल बैठा व्यक्ति",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "ध्यान",
+        "नमाज़",
+        "प्रार्थना",
+        "साधना",
+        "घुटनों के बल बैठा व्यक्ति: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F9CF" : {
@@ -14731,19 +15151,25 @@
       ]
     },
     "1F9CF-200D-2640-FE0F" : {
-      "name" : "deaf woman",
+      "name" : "बहरी औरत",
       "searchTokens" : [
-        "deaf",
-        "woman",
-        "deaf woman"
+        "कान",
+        "कान से सुनना",
+        "न सुनना",
+        "बहरा",
+        "बहरी औरत",
+        "सुनना"
       ]
     },
     "1F9CF-200D-2642-FE0F" : {
-      "name" : "deaf man",
+      "name" : "बहरा आदमी",
       "searchTokens" : [
-        "deaf",
-        "man",
-        "deaf man"
+        "कान",
+        "कान से सुनना",
+        "न सुनना",
+        "बहरा",
+        "बहरा आदमी",
+        "सुनना"
       ]
     },
     "1F9D0" : {
@@ -14939,15 +15365,17 @@
       ]
     },
     "1F9D1-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "person with white cane facing right",
+      "name" : "छड़ी पकड़ा हुआ आदमी: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "person",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "person with white cane facing right"
+        "ओर",
+        "घुमाए",
+        "चेहरा",
+        "छड़ी पकड़ा हुआ आदमी",
+        "दाईं",
+        "नेत्रहीन",
+        "सफ़ेद छड़ी पकड़ा हुआ आदमी",
+        "सुलभता",
+        "छड़ी पकड़ा हुआ आदमी: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F9D1-200D-1F9B0" : {
@@ -15003,15 +15431,16 @@
       ]
     },
     "1F9D1-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "person in motorized wheelchair facing right",
+      "name" : "मोटर व्हीलचेयर पर बैठा व्यक्ति: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "person",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in motorized wheelchair facing right"
+        "ओर",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "मोटर व्हीलचेयर पर बैठा व्यक्ति",
+        "व्हीलचेयर",
+        "सुलभता",
+        "मोटर व्हीलचेयर पर बैठा व्यक्ति: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F9D1-200D-1F9BD" : {
@@ -15023,15 +15452,16 @@
       ]
     },
     "1F9D1-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "person in manual wheelchair facing right",
+      "name" : "हस्तचालित व्हीलचेयर पर बैठा व्यक्ति: दाईं ओर चेहरा घुमाए",
       "searchTokens" : [
-        "person",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in manual wheelchair facing right"
+        "ओर",
+        "घुमाए",
+        "चेहरा",
+        "दाईं",
+        "व्हीलचेयर",
+        "सुलभता",
+        "हस्तचालित व्हीलचेयर पर बैठा व्यक्ति",
+        "हस्तचालित व्हीलचेयर पर बैठा व्यक्ति: दाईं ओर चेहरा घुमाए"
       ]
     },
     "1F9D1-200D-1F9D1-200D-1F9D2" : {
@@ -15077,23 +15507,28 @@
       ]
     },
     "1F9D1-200D-2695-FE0F" : {
-      "name" : "health worker",
+      "name" : "स्वास्थ्य कार्यकर्ता",
       "searchTokens" : [
-        "health",
-        "worker",
-        "health worker"
+        "डॉक्टर",
+        "थैरेपिस्ट",
+        "नर्स",
+        "स्वास्थ्य कार्यकर्ता",
+        "स्वास्थ्य देखभाल"
       ]
     },
     "1F9D1-200D-2696-FE0F" : {
-      "name" : "judge",
+      "name" : "जज",
       "searchTokens" : [
-        "judge"
+        "जज",
+        "न्याय",
+        "न्यायाधीश"
       ]
     },
     "1F9D1-200D-2708-FE0F" : {
-      "name" : "pilot",
+      "name" : "पायलट",
       "searchTokens" : [
-        "pilot"
+        "पायलट",
+        "प्लेन"
       ]
     },
     "1F9D2" : {
@@ -15123,19 +15558,19 @@
       ]
     },
     "1F9D4-200D-2640-FE0F" : {
-      "name" : "woman: beard",
+      "name" : "महिला: दाढ़ी",
       "searchTokens" : [
-        "woman",
-        "beard",
-        "woman: beard"
+        "दाढ़ी",
+        "महिला",
+        "महिला: दाढ़ी"
       ]
     },
     "1F9D4-200D-2642-FE0F" : {
-      "name" : "man: beard",
+      "name" : "आदमी: दाढ़ी",
       "searchTokens" : [
-        "man",
-        "beard",
-        "man: beard"
+        "आदमी",
+        "आदमी: दाढ़ी",
+        "दाढ़ी"
       ]
     },
     "1F9D5" : {
@@ -15164,23 +15599,19 @@
       ]
     },
     "1F9D6-200D-2640-FE0F" : {
-      "name" : "woman in steamy room",
+      "name" : "भाप से भरे कमरे में कोई महिला",
       "searchTokens" : [
-        "woman",
-        "in",
-        "steamy",
-        "room",
-        "woman in steamy room"
+        "भाप कक्ष",
+        "भाप से भरे कमरे में कोई महिला",
+        "सॉना"
       ]
     },
     "1F9D6-200D-2642-FE0F" : {
-      "name" : "man in steamy room",
+      "name" : "भाप से भरे कमरे में कोई पुरुष",
       "searchTokens" : [
-        "man",
-        "in",
-        "steamy",
-        "room",
-        "man in steamy room"
+        "भाप से भरे कमरे में कोई पुरुष",
+        "सॉना",
+        "स्टीम रूम"
       ]
     },
     "1F9D7" : {
@@ -15198,19 +15629,17 @@
       ]
     },
     "1F9D7-200D-2640-FE0F" : {
-      "name" : "woman climbing",
+      "name" : "चढ़ाई करती हुई महिला",
       "searchTokens" : [
-        "woman",
-        "climbing",
-        "woman climbing"
+        "चढ़ने वाला",
+        "चढ़ाई करती हुई महिला"
       ]
     },
     "1F9D7-200D-2642-FE0F" : {
-      "name" : "man climbing",
+      "name" : "चढ़ाई करता हुआ पुरुष",
       "searchTokens" : [
-        "man",
-        "climbing",
-        "man climbing"
+        "चढ़ने वाला",
+        "चढ़ाई करता हुआ पुरुष"
       ]
     },
     "1F9D8" : {
@@ -15227,23 +15656,19 @@
       ]
     },
     "1F9D8-200D-2640-FE0F" : {
-      "name" : "woman in lotus position",
+      "name" : "पद्मासन में बैठी महिला",
       "searchTokens" : [
-        "woman",
-        "in",
-        "lotus",
-        "position",
-        "woman in lotus position"
+        "ध्यान",
+        "पद्मासन में बैठी महिला",
+        "योग"
       ]
     },
     "1F9D8-200D-2642-FE0F" : {
-      "name" : "man in lotus position",
+      "name" : "पद्मासन में बैठा पुरुष",
       "searchTokens" : [
-        "man",
-        "in",
-        "lotus",
-        "position",
-        "man in lotus position"
+        "ध्यान",
+        "पद्मासन में बैठा पुरुष",
+        "योग"
       ]
     },
     "1F9D9" : {
@@ -15261,19 +15686,19 @@
       ]
     },
     "1F9D9-200D-2640-FE0F" : {
-      "name" : "woman mage",
+      "name" : "करामाती महिला",
       "searchTokens" : [
-        "woman",
-        "mage",
-        "woman mage"
+        "करामाती महिला",
+        "जादूगरनी",
+        "भूतसाधिका"
       ]
     },
     "1F9D9-200D-2642-FE0F" : {
-      "name" : "man mage",
+      "name" : "करामाती पुरुष",
       "searchTokens" : [
-        "man",
-        "mage",
-        "man mage"
+        "करामाती पुरुष",
+        "जादूगर",
+        "भूतसाधक"
       ]
     },
     "1F9DA" : {
@@ -15290,19 +15715,18 @@
       ]
     },
     "1F9DA-200D-2640-FE0F" : {
-      "name" : "woman fairy",
+      "name" : "अप्सरा",
       "searchTokens" : [
-        "woman",
-        "fairy",
-        "woman fairy"
+        "अप्सरा",
+        "टाइटैनिया"
       ]
     },
     "1F9DA-200D-2642-FE0F" : {
-      "name" : "man fairy",
+      "name" : "देवदूत",
       "searchTokens" : [
-        "man",
-        "fairy",
-        "man fairy"
+        "ऑबेरॉन",
+        "देवदूत",
+        "पक"
       ]
     },
     "1F9DB" : {
@@ -15319,19 +15743,18 @@
       ]
     },
     "1F9DB-200D-2640-FE0F" : {
-      "name" : "woman vampire",
+      "name" : "महिला वैम्पायर",
       "searchTokens" : [
-        "woman",
-        "vampire",
-        "woman vampire"
+        "मर कर भी जीवित",
+        "महिला वैम्पायर"
       ]
     },
     "1F9DB-200D-2642-FE0F" : {
-      "name" : "man vampire",
+      "name" : "पुरुष वैम्पायर",
       "searchTokens" : [
-        "man",
-        "vampire",
-        "man vampire"
+        "ड्रैक्युला",
+        "पुरुष वैम्पायर",
+        "मर कर भी जीवित"
       ]
     },
     "1F9DC" : {
@@ -15348,15 +15771,17 @@
       ]
     },
     "1F9DC-200D-2640-FE0F" : {
-      "name" : "mermaid",
+      "name" : "मत्स्यकन्या",
       "searchTokens" : [
-        "mermaid"
+        "मत्स्यकन्या",
+        "मत्स्यस्त्री"
       ]
     },
     "1F9DC-200D-2642-FE0F" : {
-      "name" : "merman",
+      "name" : "मत्स्यपुरुष",
       "searchTokens" : [
-        "merman"
+        "ट्राइटन",
+        "मत्स्यपुरुष"
       ]
     },
     "1F9DD" : {
@@ -15371,19 +15796,17 @@
       ]
     },
     "1F9DD-200D-2640-FE0F" : {
-      "name" : "woman elf",
+      "name" : "जादुई स्त्री",
       "searchTokens" : [
-        "woman",
-        "elf",
-        "woman elf"
+        "जादुई",
+        "जादुई स्त्री"
       ]
     },
     "1F9DD-200D-2642-FE0F" : {
-      "name" : "man elf",
+      "name" : "जादुई पुरुष",
       "searchTokens" : [
-        "man",
-        "elf",
-        "man elf"
+        "जादुई",
+        "जादुई पुरुष"
       ]
     },
     "1F9DE" : {
@@ -15397,19 +15820,17 @@
       ]
     },
     "1F9DE-200D-2640-FE0F" : {
-      "name" : "woman genie",
+      "name" : "स्त्री जिन्न",
       "searchTokens" : [
-        "woman",
-        "genie",
-        "woman genie"
+        "जिन्न",
+        "स्त्री जिन्न"
       ]
     },
     "1F9DE-200D-2642-FE0F" : {
-      "name" : "man genie",
+      "name" : "पुरुष जिन्न",
       "searchTokens" : [
-        "man",
-        "genie",
-        "man genie"
+        "जिन्न",
+        "पुरुष जिन्न"
       ]
     },
     "1F9DF" : {
@@ -15424,19 +15845,19 @@
       ]
     },
     "1F9DF-200D-2640-FE0F" : {
-      "name" : "woman zombie",
+      "name" : "महिला ज़ॉम्बी",
       "searchTokens" : [
-        "woman",
-        "zombie",
-        "woman zombie"
+        "मर कर भी जीवित",
+        "महिला ज़ॉम्बी",
+        "वॉकिंग डेड"
       ]
     },
     "1F9DF-200D-2642-FE0F" : {
-      "name" : "man zombie",
+      "name" : "पुरुष ज़ॉम्बी",
       "searchTokens" : [
-        "man",
-        "zombie",
-        "man zombie"
+        "पुरुष ज़ॉम्बी",
+        "मर कर भी जीवित",
+        "वॉकिंग डेड"
       ]
     },
     "1F9E0" : {
@@ -17655,109 +18076,115 @@
       ]
     },
     "203C-FE0F" : {
-      "name" : "double exclamation mark",
+      "name" : "दोहरा विस्मयादिबोधक चिह्न",
       "searchTokens" : [
-        "double",
-        "exclamation",
-        "mark",
-        "double exclamation mark"
+        "चिह्न",
+        "चिह्न विचार",
+        "दोहरा विस्मयादिबोधक चिह्न",
+        "विस्मयादिबोधक"
       ]
     },
     "2049-FE0F" : {
-      "name" : "exclamation question mark",
+      "name" : "विस्मयादिबोधक प्रश्न चिह्न",
       "searchTokens" : [
-        "exclamation",
-        "question",
-        "mark",
-        "exclamation question mark"
+        "चिह्न",
+        "चिह्न विचार",
+        "प्रश्न",
+        "विराम चिह्न",
+        "विस्मयादिबोधक",
+        "विस्मयादिबोधक प्रश्न चिह्न"
       ]
     },
     "2122-FE0F" : {
-      "name" : "trade mark",
+      "name" : "ट्रेड मार्क चिह्न",
       "searchTokens" : [
-        "trade",
-        "mark",
-        "trade mark"
+        "चिह्न",
+        "ट्रेड मार्क चिह्न",
+        "ट्रेडमार्क",
+        "व्यापार चिह्न"
       ]
     },
     "2139-FE0F" : {
-      "name" : "information",
+      "name" : "सूचना",
       "searchTokens" : [
-        "information"
+        "i",
+        "अक्षर आई",
+        "आई",
+        "जानकारी",
+        "सूचना"
       ]
     },
     "2194-FE0F" : {
-      "name" : "left-right arrow",
+      "name" : "बाएँ-दाएँ तीर",
       "searchTokens" : [
-        "left",
-        "right",
-        "arrow",
-        "left-right arrow"
+        "तीर",
+        "बाएँ-दाएँ तीर"
       ]
     },
     "2195-FE0F" : {
-      "name" : "up-down arrow",
+      "name" : "ऊपर-नीचे तीर",
       "searchTokens" : [
-        "up",
-        "down",
-        "arrow",
-        "up-down arrow"
+        "ऊपर-नीचे तीर",
+        "तीर"
       ]
     },
     "2196-FE0F" : {
-      "name" : "up-left arrow",
+      "name" : "ऊपर-बायाँ तीर",
       "searchTokens" : [
-        "up",
-        "left",
-        "arrow",
-        "up-left arrow"
+        "इंटरकार्डिनल",
+        "उत्तर पश्चिम",
+        "उत्तर-पश्चिम दिशा",
+        "ऊपर-बायाँ तीर",
+        "ऊपर-बायां तीर",
+        "दिशा"
       ]
     },
     "2197-FE0F" : {
-      "name" : "up-right arrow",
+      "name" : "ऊपर-दायाँ तीर",
       "searchTokens" : [
-        "up",
-        "right",
-        "arrow",
-        "up-right arrow"
+        "इंटरकार्डिनल",
+        "उत्तर-पूर्व दिशा",
+        "उत्तरपूर्व दिशा",
+        "ऊपर-दायाँ तीर",
+        "दिशा"
       ]
     },
     "2198-FE0F" : {
-      "name" : "down-right arrow",
+      "name" : "नीचे-दायाँ तीर",
       "searchTokens" : [
-        "down",
-        "right",
-        "arrow",
-        "down-right arrow"
+        "इंटरकार्डिनल",
+        "दक्षिण-पूर्व दिशा",
+        "दक्षिणपूर्व",
+        "दिशा",
+        "नीचे-दायाँ तीर",
+        "नीचे-दायां तीर"
       ]
     },
     "2199-FE0F" : {
-      "name" : "down-left arrow",
+      "name" : "नीचे-बायाँ तीर",
       "searchTokens" : [
-        "down",
-        "left",
-        "arrow",
-        "down-left arrow"
+        "इंटरकार्डिनल",
+        "दक्षिण-पश्चिम दिशा",
+        "दक्षिणपश्चिम",
+        "दिशा",
+        "नीचे-बायाँ तीर",
+        "नीचे-बायां तीर"
       ]
     },
     "21A9-FE0F" : {
-      "name" : "right arrow curving left",
+      "name" : "बाईं ओर मुड़ा दायाँ तीर",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "left",
-        "right arrow curving left"
+        "तीर",
+        "बाईं ओर मुड़ने वाला दायां तीर",
+        "बाईं ओर मुड़ा दायाँ तीर"
       ]
     },
     "21AA-FE0F" : {
-      "name" : "left arrow curving right",
+      "name" : "दाईं ओर मुड़ा बायाँ तीर",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "curving",
-        "right",
-        "left arrow curving right"
+        "तीर",
+        "दाईं ओर मुड़ने वाला बायां तीर",
+        "दाईं ओर मुड़ा बायाँ तीर"
       ]
     },
     "231A" : {
@@ -17780,17 +18207,18 @@
       ]
     },
     "2328-FE0F" : {
-      "name" : "keyboard",
+      "name" : "कीबोर्ड",
       "searchTokens" : [
-        "keyboard"
+        "कंप्यूटर",
+        "कीबोर्ड"
       ]
     },
     "23CF-FE0F" : {
-      "name" : "eject button",
+      "name" : "इजेक्ट बटन",
       "searchTokens" : [
-        "eject",
-        "button",
-        "eject button"
+        "इजेक्ट बटन",
+        "निकालें",
+        "निकालें बटन"
       ]
     },
     "23E9" : {
@@ -17835,31 +18263,41 @@
       ]
     },
     "23ED-FE0F" : {
-      "name" : "next track button",
+      "name" : "अगला ट्रैक बटन",
       "searchTokens" : [
-        "next",
-        "track",
-        "button",
-        "next track button"
+        "अगला ट्रैक",
+        "अगला ट्रैक बटन",
+        "अगला दृश्य",
+        "अगले दृश्य",
+        "तीर",
+        "त्रिकोण",
+        "त्रिभुज"
       ]
     },
     "23EE-FE0F" : {
-      "name" : "last track button",
+      "name" : "पिछला ट्रैक बटन",
       "searchTokens" : [
-        "last",
-        "track",
-        "button",
-        "last track button"
+        "तीर",
+        "त्रिकोण",
+        "दोहरा रीवाइंड तीर",
+        "पिछला ट्रैक",
+        "पिछला ट्रैक बटन",
+        "पिछला दृश्य",
+        "रीवाइंड"
       ]
     },
     "23EF-FE0F" : {
-      "name" : "play or pause button",
+      "name" : "प्ले और पॉज़ बटन",
       "searchTokens" : [
-        "play",
-        "or",
-        "pause",
-        "button",
-        "play or pause button"
+        "चलाएँ",
+        "चलाएं",
+        "तीर",
+        "त्रिकोण",
+        "पॉज़",
+        "प्ले",
+        "प्ले और पॉज़ बटन",
+        "प्ले या पॉज़ बटन",
+        "रोकें"
       ]
     },
     "23F0" : {
@@ -17872,17 +18310,19 @@
       ]
     },
     "23F1-FE0F" : {
-      "name" : "stopwatch",
+      "name" : "स्टॉपवॉच",
       "searchTokens" : [
-        "stopwatch"
+        "घड़ी",
+        "समय",
+        "स्टॉपवॉच"
       ]
     },
     "23F2-FE0F" : {
-      "name" : "timer clock",
+      "name" : "टाइमर घड़ी",
       "searchTokens" : [
-        "timer",
-        "clock",
-        "timer clock"
+        "घड़ी",
+        "टाइमर घड़ी",
+        "समय"
       ]
     },
     "23F3" : {
@@ -17901,87 +18341,100 @@
       ]
     },
     "23F8-FE0F" : {
-      "name" : "pause button",
+      "name" : "पॉज़ बटन",
       "searchTokens" : [
-        "pause",
-        "button",
-        "pause button"
+        "दोहरा",
+        "पॉज़ बटन",
+        "बार",
+        "रोकें",
+        "रोकें बटन",
+        "लंबवत",
+        "स्थिर बटन"
       ]
     },
     "23F9-FE0F" : {
-      "name" : "stop button",
+      "name" : "रोकें बटन",
       "searchTokens" : [
-        "stop",
-        "button",
-        "stop button"
+        "रोकें",
+        "रोकें बटन",
+        "वर्ग"
       ]
     },
     "23FA-FE0F" : {
-      "name" : "record button",
+      "name" : "रिकॉर्ड बटन",
       "searchTokens" : [
-        "record",
-        "button",
-        "record button"
+        "रिकॉर्ड",
+        "रिकॉर्ड बटन",
+        "वृत्त"
       ]
     },
     "24C2-FE0F" : {
-      "name" : "circled M",
+      "name" : "वृत्त के भीतर M",
       "searchTokens" : [
-        "circled",
-        "M",
-        "circled M"
+        "m",
+        "म",
+        "वृत्त",
+        "वृत्त के भीतर M"
       ]
     },
     "25AA-FE0F" : {
-      "name" : "black small square",
+      "name" : "काला छोटा वर्ग",
       "searchTokens" : [
-        "black",
-        "small",
-        "square",
-        "black small square"
+        "काला छोटा वर्ग",
+        "ज्यामिति",
+        "वर्ग"
       ]
     },
     "25AB-FE0F" : {
-      "name" : "white small square",
+      "name" : "सफ़ेद छोटा वर्ग",
       "searchTokens" : [
-        "white",
-        "small",
-        "square",
-        "white small square"
+        "ज्यामिति",
+        "ज्यामिती",
+        "सफेद छोटा वर्ग",
+        "सफ़ेद छोटा वर्ग"
       ]
     },
     "25B6-FE0F" : {
-      "name" : "play button",
+      "name" : "प्ले बटन",
       "searchTokens" : [
-        "play",
-        "button",
-        "play button"
+        "चलाएं बटन",
+        "त्रिकोण",
+        "त्रिभुज",
+        "दाहिना",
+        "प्ले बटन"
       ]
     },
     "25C0-FE0F" : {
-      "name" : "reverse button",
+      "name" : "पीछे जाएँ बटन",
       "searchTokens" : [
-        "reverse",
-        "button",
-        "reverse button"
+        "तीर",
+        "त्रिकोण",
+        "त्रिभुज",
+        "पीछे जाएँ",
+        "पीछे जाएँ बटन",
+        "बाईं",
+        "बाई ओर",
+        "बाएँ",
+        "बायाँ",
+        "रिवर्स",
+        "वापस जाएँ"
       ]
     },
     "25FB-FE0F" : {
-      "name" : "white medium square",
+      "name" : "सफ़ेद मध्यम वर्ग",
       "searchTokens" : [
-        "white",
-        "medium",
-        "square",
-        "white medium square"
+        "ज्यामिति",
+        "वर्ग",
+        "सफेद मध्यम वर्ग",
+        "सफ़ेद मध्यम वर्ग"
       ]
     },
     "25FC-FE0F" : {
-      "name" : "black medium square",
+      "name" : "काला मध्यम वर्ग",
       "searchTokens" : [
-        "black",
-        "medium",
-        "square",
-        "black medium square"
+        "काला मध्यम वर्ग",
+        "ज्यामिति",
+        "ज्यामितिक"
       ]
     },
     "25FD" : {
@@ -18003,48 +18456,63 @@
       ]
     },
     "2600-FE0F" : {
-      "name" : "sun",
+      "name" : "सूर्य",
       "searchTokens" : [
-        "sun"
+        "किरणें",
+        "मौसम",
+        "सूर्य"
       ]
     },
     "2601-FE0F" : {
-      "name" : "cloud",
+      "name" : "बादल",
       "searchTokens" : [
-        "cloud"
+        "बादल",
+        "मौसम"
       ]
     },
     "2602-FE0F" : {
-      "name" : "umbrella",
+      "name" : "छाता",
       "searchTokens" : [
-        "umbrella"
+        "खुला छाता",
+        "छाता",
+        "बारिश",
+        "मौसम",
+        "वर्षा"
       ]
     },
     "2603-FE0F" : {
-      "name" : "snowman",
+      "name" : "स्नोमैन",
       "searchTokens" : [
-        "snowman"
+        "बर्फ",
+        "बर्फ़",
+        "मौसम",
+        "शीत",
+        "स्नोमैन"
       ]
     },
     "2604-FE0F" : {
-      "name" : "comet",
+      "name" : "धूमकेतु, अंतरिक्ष",
       "searchTokens" : [
-        "comet"
+        "अंतरिक्ष",
+        "धूमकेतु",
+        "धूमकेतु, अंतरिक्ष"
       ]
     },
     "260E-FE0F" : {
-      "name" : "telephone",
+      "name" : "टेलीफ़ोन",
       "searchTokens" : [
-        "telephone"
+        "टेलीफ़ोन",
+        "दूरभाष",
+        "फ़ोन"
       ]
     },
     "2611-FE0F" : {
-      "name" : "check box with check",
+      "name" : "चेक के साथ मतपत्र, मतपत्र",
       "searchTokens" : [
-        "check",
-        "box",
-        "with",
-        "check box with check"
+        "चेक के साथ मतपत्र",
+        "चेक के साथ मतपत्र, मतपत्र",
+        "बॉक्स",
+        "मतपत्र"
       ]
     },
     "2614" : {
@@ -18068,113 +18536,132 @@
       ]
     },
     "2618-FE0F" : {
-      "name" : "shamrock",
+      "name" : "शैमरॉक",
       "searchTokens" : [
-        "shamrock"
+        "तिपतिया",
+        "तीन पत्तियां",
+        "पत्ता",
+        "पौधा",
+        "शैमरॉक"
       ]
     },
     "261D-FE0F" : {
-      "name" : "index pointing up",
+      "name" : "ऊपर की ओर इशारा करती तर्जनी",
       "searchTokens" : [
-        "index",
-        "pointing",
-        "up",
-        "index pointing up"
+        "उंगली",
+        "ऊपर",
+        "ऊपर इशारा करती हुई उंगली",
+        "ऊपर की ओर इशारा करती तर्जनी",
+        "पॉइंट",
+        "शरीर",
+        "सूचकांक",
+        "हाथ"
       ]
     },
     "2620-FE0F" : {
-      "name" : "skull and crossbones",
+      "name" : "खतरे या मौत का निशान",
       "searchTokens" : [
-        "skull",
-        "and",
-        "crossbones",
-        "skull and crossbones"
+        "खतरे का निशान",
+        "खतरे या मौत का निशान",
+        "खोपड़ी",
+        "मरा हुआ",
+        "मृत्यु"
       ]
     },
     "2622-FE0F" : {
-      "name" : "radioactive",
+      "name" : "रेडियो सक्रिय",
       "searchTokens" : [
-        "radioactive"
+        "पंखा",
+        "रेडियो",
+        "रेडियो एक्टिव",
+        "रेडियो सक्रिय"
       ]
     },
     "2623-FE0F" : {
-      "name" : "biohazard",
+      "name" : "जैवसंकट",
       "searchTokens" : [
-        "biohazard"
+        "जैवसंकट",
+        "बायोहाज़र्ड",
+        "संकेत"
       ]
     },
     "2626-FE0F" : {
-      "name" : "orthodox cross",
+      "name" : "ऑर्थडॉक्स क्रॉस",
       "searchTokens" : [
-        "orthodox",
-        "cross",
-        "orthodox cross"
+        "ईसाई",
+        "ऑर्थडॉक्स क्रॉस",
+        "क्रॉस",
+        "धर्म"
       ]
     },
     "262A-FE0F" : {
-      "name" : "star and crescent",
+      "name" : "चाँद और तारा",
       "searchTokens" : [
-        "star",
-        "and",
-        "crescent",
-        "star and crescent"
+        "इस्लाम",
+        "चाँद और तारा",
+        "चांद और तारा",
+        "धर्म"
       ]
     },
     "262E-FE0F" : {
-      "name" : "peace symbol",
+      "name" : "शांति का प्रतीक",
       "searchTokens" : [
-        "peace",
-        "symbol",
-        "peace symbol"
+        "शांति",
+        "शांति का प्रतीक"
       ]
     },
     "262F-FE0F" : {
-      "name" : "yin yang",
+      "name" : "यिंग यांग",
       "searchTokens" : [
-        "yin",
-        "yang",
-        "yin yang"
+        "ताओ",
+        "ताओवादी",
+        "धर्म",
+        "यांग",
+        "यिंग",
+        "यिंग यांग"
       ]
     },
     "2638-FE0F" : {
-      "name" : "wheel of dharma",
+      "name" : "धर्म चक्र",
       "searchTokens" : [
-        "wheel",
-        "of",
-        "dharma",
-        "wheel of dharma"
+        "चक्र",
+        "धर्म",
+        "बौद्ध",
+        "धर्म चक्र"
       ]
     },
     "2639-FE0F" : {
-      "name" : "frowning face",
+      "name" : "अधिक क्रोधित चेहरा",
       "searchTokens" : [
-        "frowning",
-        "face",
-        "frowning face"
+        "अधिक क्रोधित चेहरा",
+        "उदास",
+        "चेहरा"
       ]
     },
     "263A-FE0F" : {
-      "name" : "smiling face",
+      "name" : "मुस्काता चेहरा",
       "searchTokens" : [
-        "smiling",
-        "face",
-        "smiling face"
+        "खुश",
+        "चेहरा",
+        "मुस्काता चेहरा",
+        "शर्म से लाल चेहरा",
+        "स्माइली",
+        "हँसता चेहरा"
       ]
     },
     "2640-FE0F" : {
-      "name" : "female sign",
+      "name" : "मादा चिह्न",
       "searchTokens" : [
-        "female",
-        "sign",
-        "female sign"
+        "औरत",
+        "मादा चिह्न"
       ]
     },
     "2642-FE0F" : {
-      "name" : "male sign",
+      "name" : "नर चिह्न",
       "searchTokens" : [
-        "male",
-        "sign",
-        "male sign"
+        "आदमी",
+        "नर चिह्न",
+        "पुरुष"
       ]
     },
     "2648" : {
@@ -18274,65 +18761,73 @@
       ]
     },
     "265F-FE0F" : {
-      "name" : "chess pawn",
+      "name" : "शतरंज का प्यादा",
       "searchTokens" : [
-        "chess",
-        "pawn",
-        "chess pawn"
+        "प्यादा",
+        "शतरंज का प्यादा"
       ]
     },
     "2660-FE0F" : {
-      "name" : "spade suit",
+      "name" : "हुकुम का पत्ता",
       "searchTokens" : [
-        "spade",
-        "suit",
-        "spade suit"
+        "कार्ड",
+        "ताश",
+        "हुकुम का पत्ता"
       ]
     },
     "2663-FE0F" : {
-      "name" : "club suit",
+      "name" : "चिड़िया का पत्ता",
       "searchTokens" : [
-        "club",
-        "suit",
-        "club suit"
+        "कार्ड",
+        "चिड़िया का पत्ता",
+        "ताश"
       ]
     },
     "2665-FE0F" : {
-      "name" : "heart suit",
+      "name" : "पान का पत्ता",
       "searchTokens" : [
-        "heart",
-        "suit",
-        "heart suit"
+        "कार्ड",
+        "ताश",
+        "पान का पत्ता",
+        "पाँन का पत्ता",
+        "लाल दिल"
       ]
     },
     "2666-FE0F" : {
-      "name" : "diamond suit",
+      "name" : "ईंट का पत्ता",
       "searchTokens" : [
-        "diamond",
-        "suit",
-        "diamond suit"
+        "ईंट का पत्ता",
+        "कार्ड",
+        "ताश"
       ]
     },
     "2668-FE0F" : {
-      "name" : "hot springs",
+      "name" : "गरम सोता",
       "searchTokens" : [
-        "hot",
-        "springs",
-        "hot springs"
+        "गरम सोता",
+        "गर्म",
+        "भाप युक्त"
       ]
     },
     "267B-FE0F" : {
-      "name" : "recycling symbol",
+      "name" : "पुनर्चक्रीकरण प्रतीक, रीसाइक्लिंग, वैश्विक, चिह्न",
       "searchTokens" : [
-        "recycling",
-        "symbol",
-        "recycling symbol"
+        "चिह्न",
+        "ठोस वैश्विक पुनर्चक्रीकरण प्रतीक",
+        "पुनरावृत्ति",
+        "पुनर्चक्रीकरण प्रतीक",
+        "पुनर्चक्रीकरण प्रतीक, रीसाइक्लिंग, वैश्विक, चिह्न",
+        "रीसाइक्लिंग",
+        "वैश्विक"
       ]
     },
     "267E-FE0F" : {
-      "name" : "infinity",
+      "name" : "अनंत",
       "searchTokens" : [
-        "infinity"
+        "अनंत",
+        "अपार",
+        "सार्वभौमिक",
+        "हमेशा"
       ]
     },
     "267F" : {
@@ -18345,12 +18840,10 @@
       ]
     },
     "2692-FE0F" : {
-      "name" : "hammer and pick",
+      "name" : "हथौड़ा और कुल्हाड़ी",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "pick",
-        "hammer and pick"
+        "टूल",
+        "हथौड़ा और कुल्हाड़ी"
       ]
     },
     "2693" : {
@@ -18365,62 +18858,69 @@
       ]
     },
     "2694-FE0F" : {
-      "name" : "crossed swords",
+      "name" : "क्रॉस बनाती तलवारें",
       "searchTokens" : [
-        "crossed",
-        "swords",
-        "crossed swords"
+        "क्रॉस बनाती तलवारें",
+        "तलवारें",
+        "हथियार"
       ]
     },
     "2695-FE0F" : {
-      "name" : "medical symbol",
+      "name" : "चिकित्सा प्रतीक",
       "searchTokens" : [
-        "medical",
-        "symbol",
-        "medical symbol"
+        "कर्मचारी",
+        "चिकित्सा",
+        "चिकित्सा प्रतीक"
       ]
     },
     "2696-FE0F" : {
-      "name" : "balance scale",
+      "name" : "तराजू",
       "searchTokens" : [
-        "balance",
-        "scale",
-        "balance scale"
+        "तराजू",
+        "तुला",
+        "न्याय",
+        "राशि",
+        "संतुलन"
       ]
     },
     "2697-FE0F" : {
-      "name" : "alembic",
+      "name" : "रासायनिक उपकरण",
       "searchTokens" : [
-        "alembic"
+        "उपकरण",
+        "टूल",
+        "रसायन",
+        "रासायनिक उपकरण"
       ]
     },
     "2699-FE0F" : {
-      "name" : "gear",
+      "name" : "गियर",
       "searchTokens" : [
-        "gear"
+        "उपकरण",
+        "गियर",
+        "टूल"
       ]
     },
     "269B-FE0F" : {
-      "name" : "atom symbol",
+      "name" : "अणु चिह्न",
       "searchTokens" : [
-        "atom",
-        "symbol",
-        "atom symbol"
+        "अणु",
+        "अणु चिह्न",
+        "नास्तिक"
       ]
     },
     "269C-FE0F" : {
-      "name" : "fleur-de-lis",
+      "name" : "कुमुदिनी का फूल",
       "searchTokens" : [
-        "fleur",
-        "de",
-        "lis",
-        "fleur-de-lis"
+        "कुमुदिनी का फूल",
+        "शूरवीर"
       ]
     },
     "26A0-FE0F" : {
-      "name" : "warning",
+      "name" : "चेतावनी",
       "searchTokens" : [
-        "warning"
+        "चेतावनी",
+        "चेतावनी का चिह्न",
+        "सावधान"
       ]
     },
     "26A1" : {
@@ -18437,11 +18937,10 @@
       ]
     },
     "26A7-FE0F" : {
-      "name" : "transgender symbol",
+      "name" : "ट्रांसजेंडर चिह्न",
       "searchTokens" : [
-        "transgender",
-        "symbol",
-        "transgender symbol"
+        "ट्रांसजेंडर",
+        "ट्रांसजेंडर चिह्न"
       ]
     },
     "26AA" : {
@@ -18463,17 +18962,20 @@
       ]
     },
     "26B0-FE0F" : {
-      "name" : "coffin",
+      "name" : "ताबूत",
       "searchTokens" : [
-        "coffin"
+        "ताबूत",
+        "मृत्यु"
       ]
     },
     "26B1-FE0F" : {
-      "name" : "funeral urn",
+      "name" : "अस्थि कलश",
       "searchTokens" : [
-        "funeral",
-        "urn",
-        "funeral urn"
+        "अंतिम संस्कार",
+        "अस्थि कलश",
+        "दाह-संस्कार",
+        "मृत्यु",
+        "राख"
       ]
     },
     "26BD" : {
@@ -18518,14 +19020,10 @@
       ]
     },
     "26C8-FE0F" : {
-      "name" : "cloud with lightning and rain",
+      "name" : "बारिश और बिजली के साथ बादल",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "and",
-        "rain",
-        "cloud with lightning and rain"
+        "बारिश और बिजली के साथ बादल",
+        "मौसम"
       ]
     },
     "26CE" : {
@@ -18537,33 +19035,38 @@
       ]
     },
     "26CF-FE0F" : {
-      "name" : "pick",
+      "name" : "कुदाली",
       "searchTokens" : [
-        "pick"
+        "कुदाली",
+        "कुल्हाड़ी",
+        "खनन",
+        "खनन टूल"
       ]
     },
     "26D1-FE0F" : {
-      "name" : "rescue worker’s helmet",
+      "name" : "सफेद क्रॉस वाला हेलमेट",
       "searchTokens" : [
-        "rescue",
-        "worker",
-        "s",
-        "helmet",
-        "rescue worker’s helmet"
+        "सफेद क्रॉस वाला हेलमेट",
+        "सहायता"
       ]
     },
     "26D3-FE0F" : {
-      "name" : "chains",
+      "name" : "ज़ंजीर",
       "searchTokens" : [
-        "chains"
+        "ज़ंजीर",
+        "शृंखला",
+        "सांकल"
       ]
     },
     "26D3-FE0F-200D-1F4A5" : {
-      "name" : "broken chain",
+      "name" : "टूटी हुई ज़ंजीर",
       "searchTokens" : [
-        "broken",
-        "chain",
-        "broken chain"
+        "आज़ादी",
+        "कड़ी",
+        "ज़ंजीर",
+        "टूटना",
+        "टूटी हुई ज़ंजीर",
+        "तोड़ना"
       ]
     },
     "26D4" : {
@@ -18577,11 +19080,13 @@
       ]
     },
     "26E9-FE0F" : {
-      "name" : "shinto shrine",
+      "name" : "शिंटो श्राइन, जापानी धर्म स्थल",
       "searchTokens" : [
-        "shinto",
-        "shrine",
-        "shinto shrine"
+        "जापानी धर्म स्थल",
+        "धर्म",
+        "शिंटो मंदिर",
+        "शिंटो श्राइन",
+        "शिंटो श्राइन, जापानी धर्म स्थल"
       ]
     },
     "26EA" : {
@@ -18597,18 +19102,20 @@
       ]
     },
     "26F0-FE0F" : {
-      "name" : "mountain",
+      "name" : "पहाड़",
       "searchTokens" : [
-        "mountain"
+        "पर्वत",
+        "पहाड़"
       ]
     },
     "26F1-FE0F" : {
-      "name" : "umbrella on ground",
+      "name" : "जमीन पर छाता",
       "searchTokens" : [
-        "umbrella",
-        "on",
-        "ground",
-        "umbrella on ground"
+        "छाता",
+        "जमीन पर छाता",
+        "बारिश",
+        "मौसम",
+        "सूरज"
       ]
     },
     "26F2" : {
@@ -18630,9 +19137,10 @@
       ]
     },
     "26F4-FE0F" : {
-      "name" : "ferry",
+      "name" : "नौका",
       "searchTokens" : [
-        "ferry"
+        "नाव",
+        "नौका"
       ]
     },
     "26F5" : {
@@ -18650,44 +19158,51 @@
       ]
     },
     "26F7-FE0F" : {
-      "name" : "skier",
+      "name" : "स्की खिलाड़ी",
       "searchTokens" : [
-        "skier"
+        "बर्फ",
+        "बर्फ के खेल",
+        "स्की",
+        "स्की खिलाड़ी"
       ]
     },
     "26F8-FE0F" : {
-      "name" : "ice skate",
+      "name" : "आइस स्केट, स्केट",
       "searchTokens" : [
-        "ice",
-        "skate",
-        "ice skate"
+        "आइस स्केट",
+        "आइस स्केट, स्केट",
+        "बर्फ",
+        "स्केट"
       ]
     },
     "26F9-FE0F" : {
-      "name" : "person bouncing ball",
+      "name" : "गेंद से खेलता व्यक्ति",
       "searchTokens" : [
-        "person",
-        "bouncing",
-        "ball",
-        "person bouncing ball"
+        "एथलेटिक",
+        "खिलाड़ी",
+        "खेल",
+        "गेंद से खेलता व्यक्ति",
+        "चैंपियनशिप",
+        "पुरुष खिलाड़ी",
+        "बास्केटबॉल",
+        "बॉल"
       ]
     },
     "26F9-FE0F-200D-2640-FE0F" : {
-      "name" : "woman bouncing ball",
+      "name" : "गेंद से खेलती महिला",
       "searchTokens" : [
-        "woman",
-        "bouncing",
-        "ball",
-        "woman bouncing ball"
+        "गेंद",
+        "गेंद से खेलती महिला",
+        "महिला"
       ]
     },
     "26F9-FE0F-200D-2642-FE0F" : {
-      "name" : "man bouncing ball",
+      "name" : "गेंद से खेलता पुरुष",
       "searchTokens" : [
-        "man",
-        "bouncing",
-        "ball",
-        "man bouncing ball"
+        "आदमी",
+        "गेंद",
+        "गेंद से खेलता पुरुष",
+        "पुरुष"
       ]
     },
     "26FA" : {
@@ -18712,9 +19227,11 @@
       ]
     },
     "2702-FE0F" : {
-      "name" : "scissors",
+      "name" : "कैंची",
       "searchTokens" : [
-        "scissors"
+        "काटना",
+        "कैंची",
+        "टूल"
       ]
     },
     "2705" : {
@@ -18731,15 +19248,19 @@
       ]
     },
     "2708-FE0F" : {
-      "name" : "airplane",
+      "name" : "हवाई जहाज़",
       "searchTokens" : [
-        "airplane"
+        "उड़ान",
+        "वाहन",
+        "हवाई जहाज़"
       ]
     },
     "2709-FE0F" : {
-      "name" : "envelope",
+      "name" : "लिफ़ाफ़ा",
       "searchTokens" : [
-        "envelope"
+        "ईमेल",
+        "मेल",
+        "लिफ़ाफ़ा"
       ]
     },
     "270A" : {
@@ -18760,64 +19281,76 @@
       ]
     },
     "270C-FE0F" : {
-      "name" : "victory hand",
+      "name" : "विजयी हाथ",
       "searchTokens" : [
-        "victory",
-        "hand",
-        "victory hand"
+        "कैंची",
+        "जीत",
+        "विजय",
+        "विजयी हाथ",
+        "हाथ"
       ]
     },
     "270D-FE0F" : {
-      "name" : "writing hand",
+      "name" : "लिखता हुआ हाथ",
       "searchTokens" : [
-        "writing",
-        "hand",
-        "writing hand"
+        "लिखता हुआ हाथ",
+        "लिखना",
+        "लिखने वाला हाथ",
+        "शरीर",
+        "हाथ"
       ]
     },
     "270F-FE0F" : {
-      "name" : "pencil",
+      "name" : "पेंसिल",
       "searchTokens" : [
-        "pencil"
+        "पेंसिल"
       ]
     },
     "2712-FE0F" : {
-      "name" : "black nib",
+      "name" : "काली निब",
       "searchTokens" : [
-        "black",
-        "nib",
-        "black nib"
+        "कलम",
+        "काली निब",
+        "काली नोक",
+        "निब",
+        "नोक",
+        "पेन"
       ]
     },
     "2714-FE0F" : {
-      "name" : "check mark",
+      "name" : "बड़ा चेक मार्क",
       "searchTokens" : [
-        "check",
-        "mark",
-        "check mark"
+        "चेक",
+        "चेकमार्क",
+        "बड़ा चेक मार्क",
+        "मार्क"
       ]
     },
     "2716-FE0F" : {
-      "name" : "multiply",
+      "name" : "गुणा",
       "searchTokens" : [
-        "multiply"
+        "x",
+        "गुणन",
+        "गुणा",
+        "बड़ा क्रॉस चिह्न"
       ]
     },
     "271D-FE0F" : {
-      "name" : "latin cross",
+      "name" : "लैटिन क्रॉस",
       "searchTokens" : [
-        "latin",
-        "cross",
-        "latin cross"
+        "ईसाई",
+        "धर्म",
+        "लैटिन क्रॉस"
       ]
     },
     "2721-FE0F" : {
-      "name" : "star of David",
+      "name" : "यहूदी धर्म का चिह्न",
       "searchTokens" : [
-        "star",
-        "of",
-        "David",
-        "star of David"
+        "डेविड",
+        "तारा",
+        "धर्म",
+        "यहूदी",
+        "यहूदी धर्म का चिह्न"
       ]
     },
     "2728" : {
@@ -18831,33 +19364,39 @@
       ]
     },
     "2733-FE0F" : {
-      "name" : "eight-spoked asterisk",
+      "name" : "आठ सिरों वाला तारक चिह्न",
       "searchTokens" : [
-        "eight",
-        "spoked",
-        "asterisk",
-        "eight-spoked asterisk"
+        "आठ सिरों वाला तारक चिह्न",
+        "चिह्न",
+        "तारांकन",
+        "तारे का चिहन"
       ]
     },
     "2734-FE0F" : {
-      "name" : "eight-pointed star",
+      "name" : "आठ किनारों वाला तारा",
       "searchTokens" : [
-        "eight",
-        "pointed",
-        "star",
-        "eight-pointed star"
+        "आठ किनारों वाला तारा",
+        "चिह्न",
+        "तारा"
       ]
     },
     "2744-FE0F" : {
-      "name" : "snowflake",
+      "name" : "शीत, बर्फ़",
       "searchTokens" : [
-        "snowflake"
+        "बर्फ",
+        "बर्फ़",
+        "मौसम",
+        "शीत",
+        "शीत, बर्फ़"
       ]
     },
     "2747-FE0F" : {
-      "name" : "sparkle",
+      "name" : "जगमगाहट",
       "searchTokens" : [
-        "sparkle"
+        "चिंगारी",
+        "चिह्न",
+        "जगमगाहट",
+        "तमतमाना"
       ]
     },
     "274C" : {
@@ -18921,36 +19460,40 @@
       ]
     },
     "2763-FE0F" : {
-      "name" : "heart exclamation",
+      "name" : "विस्मय चिह्न वाला दिल",
       "searchTokens" : [
-        "heart",
-        "exclamation",
-        "heart exclamation"
+        "गहना",
+        "भारी दिल विस्मयादिबोधक",
+        "विस्मय चिह्न वाला दिल",
+        "विस्मयादिबोधक"
       ]
     },
     "2764-FE0F" : {
-      "name" : "red heart",
+      "name" : "लाल दिल",
       "searchTokens" : [
-        "red",
-        "heart",
-        "red heart"
+        "दिल",
+        "लाल दिल"
       ]
     },
     "2764-FE0F-200D-1F525" : {
-      "name" : "heart on fire",
+      "name" : "दिल जलना",
       "searchTokens" : [
-        "heart",
-        "on",
-        "fire",
-        "heart on fire"
+        "जलना",
+        "जला हुआ दिल",
+        "दिल",
+        "प्यार",
+        "दिल जलना"
       ]
     },
     "2764-FE0F-200D-1FA79" : {
-      "name" : "mending heart",
+      "name" : "दिल बहलाना",
       "searchTokens" : [
-        "mending",
-        "heart",
-        "mending heart"
+        "ठीक",
+        "ठीक होना",
+        "दिल की मरम्मत",
+        "दिल बहलाना",
+        "सुधरना",
+        "स्वस्थ"
       ]
     },
     "2795" : {
@@ -18985,11 +19528,13 @@
       ]
     },
     "27A1-FE0F" : {
-      "name" : "right arrow",
+      "name" : "दायाँ तीर",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "right arrow"
+        "कार्डिनल",
+        "तीर",
+        "दायाँ तीर",
+        "दिशा",
+        "पूर्व दिशा"
       ]
     },
     "27B0" : {
@@ -19011,47 +19556,52 @@
       ]
     },
     "2934-FE0F" : {
-      "name" : "right arrow curving up",
+      "name" : "ऊपर की ओर मुड़ा दायाँ तीर",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "up",
-        "right arrow curving up"
+        "ऊपर की ओर मुड़ा दायाँ तीर",
+        "तीर",
+        "दाहिने तीर ऊपर की तरफ"
       ]
     },
     "2935-FE0F" : {
-      "name" : "right arrow curving down",
+      "name" : "नीचे की ओर मुड़ा दायाँ तीर",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "down",
-        "right arrow curving down"
+        "तीर",
+        "दाहिने तीर नीचे की तरफ",
+        "निचे",
+        "नीचे की ओर मुड़ा दायाँ तीर"
       ]
     },
     "2B05-FE0F" : {
-      "name" : "left arrow",
+      "name" : "बायाँ तीर",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "left arrow"
+        "कार्डिनल",
+        "तीर",
+        "दिशा",
+        "पश्चिम",
+        "बायाँ तीर",
+        "बायां तीर"
       ]
     },
     "2B06-FE0F" : {
-      "name" : "up arrow",
+      "name" : "उर्ध्वमुखी तीर",
       "searchTokens" : [
-        "up",
-        "arrow",
-        "up arrow"
+        "उत्तर",
+        "उर्ध्वमुखी तीर",
+        "ऊपर तीर",
+        "कार्डिनल",
+        "तीर",
+        "दिशा"
       ]
     },
     "2B07-FE0F" : {
-      "name" : "down arrow",
+      "name" : "नीचे तीर",
       "searchTokens" : [
-        "down",
-        "arrow",
-        "down arrow"
+        "कार्डिनल",
+        "दक्षिण",
+        "दिशा",
+        "नीचे",
+        "नीचे तीर"
       ]
     },
     "2B1B" : {
@@ -19088,38 +19638,43 @@
       ]
     },
     "3030-FE0F" : {
-      "name" : "wavy dash",
+      "name" : "लहरिल डैश",
       "searchTokens" : [
-        "wavy",
-        "dash",
-        "wavy dash"
+        "चिह्न विचार",
+        "डैश",
+        "लहराती",
+        "लहरिल",
+        "लहरिल डैश"
       ]
     },
     "303D-FE0F" : {
-      "name" : "part alternation mark",
+      "name" : "भाग परिवर्तन चिह्न",
       "searchTokens" : [
-        "part",
-        "alternation",
-        "mark",
-        "part alternation mark"
+        "एक भाग",
+        "चिह्न",
+        "निशान",
+        "भाग परिवर्तन चिह्न"
       ]
     },
     "3297-FE0F" : {
-      "name" : "Japanese “congratulations” button",
+      "name" : "जापानी “बधाई” बटन",
       "searchTokens" : [
-        "Japanese",
-        "congratulations",
-        "button",
-        "Japanese “congratulations” button"
+        "अभिनंदन",
+        "जापानी",
+        "बधाई",
+        "मुबारकबाद",
+        "शुभकामना",
+        "जापानी “बधाई” बटन"
       ]
     },
     "3299-FE0F" : {
-      "name" : "Japanese “secret” button",
+      "name" : "जापानी “गुप्त” बटन",
       "searchTokens" : [
-        "Japanese",
-        "secret",
-        "button",
-        "Japanese “secret” button"
+        "अप्रकाश्य",
+        "गुप्त",
+        "गोपनीय",
+        "जापानी",
+        "जापानी “गुप्त” बटन"
       ]
     }
   },

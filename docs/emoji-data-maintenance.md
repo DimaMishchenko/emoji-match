@@ -27,6 +27,12 @@ New product synonyms belong in the maintained file.
 
 The current snapshot is Unicode Emoji 18.0 / CLDR JSON 49.0.0, 20 locales, 1,932 bases/components
 and 2,040 tone variants. Concrete source URLs and SHA-256 values live in `metadata.json`.
+Annotation lookup tries exact and selector-free keys while preserving original sequences.
+`es-MX` inherits missing entries from `es-419` and `es`, which supply data without becoming
+additional bundled locales. The shared model helper checks the current English lexical
+digest separately from the original V1 model input digest. It reproduces the Unicode
+fallback wording used for selector sequences at export. Keep the two contracts distinct
+until the next coordinated model export.
 From repository root, regenerate into an automatically cleaned temporary directory and compare:
 
 ```sh

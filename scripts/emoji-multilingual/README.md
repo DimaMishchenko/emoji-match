@@ -49,7 +49,9 @@ PYTHON=/absolute/path/to/venv/bin/python zsh scripts/emoji-multilingual/verify_t
 Export reuses an existing model package but rewrites index/tokenizer/parity resources. Remove the
 package explicitly before an intentional model reconversion. Preserve packaged attribution files.
 The shared descriptor helper derives canonical English descriptors from `Sources/Emojis/Resources`
-and asserts the shipped descriptor SHA256 before model work. Reference verification checks every
+and verifies the shipped descriptor SHA256 before model work. It reproduces the Unicode fallback
+wording used at export for selector sequences except the hash and asterisk keycaps, and verifies
+the updated English CLDR search data independently. Reference verification checks every
 index row and probe vector against PyTorch within 1e-5. Tokenizer probes cover normalization-map
 changes, combining marks, seeded Unicode strings, special tokens and long inputs.
 

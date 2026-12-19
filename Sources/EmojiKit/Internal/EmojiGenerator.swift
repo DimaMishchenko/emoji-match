@@ -69,7 +69,9 @@ internal struct EmojiGenerator {
         GeneratedMetadata.SourceFile(name: $0.name, url: $0.url.absoluteString, sha256: $0.sha256)
       }
 
+    var seenURLs = Set<String>()
     let sortedSourceFiles = sourceFiles.sorted { ($0.url, $0.name) < ($1.url, $1.name) }
+      .filter { seenURLs.insert($0.url).inserted }
     let generatedAt = generationDate(
       paths: paths, release: release, locales: selectedLocales, sourceFiles: sortedSourceFiles)
     let bundle = GeneratedBundle(
@@ -128,6 +130,16 @@ internal struct EmojiGenerator {
     return Date()
   }
 
+  /// Mexican Spanish annotations contain regional overrides. Resolve their language
+  /// parents without exposing additional locales to app code.
+  internal static func parentLocales(for locale: String) -> [String] {
+    switch locale {
+    case "es-MX": ["es-419", "es"]
+    case "es-419": ["es"]
+    default: []
+    }
+  }
+
   private func generateLocalizations(
     locales: [String],
     emojis: [GeneratedBaseEmoji],
@@ -142,7 +154,8 @@ internal struct EmojiGenerator {
     var derivedByLocale: [String: [String: GeneratedLocalizationEntry]] = [:]
     var sourceFilesByLocale: [String: [EmojiDataFile]] = [:]
 
-    for locale in locales {
+    let inputs = Set(locales + locales.flatMap(Self.parentLocales))
+    for locale in inputs.sorted() {
       let files = try await dataLoader.fetchLocalizationSources(locale: locale, release: release)
       let direct = try localizationEntries(
         in: files,
@@ -171,24 +184,24 @@ internal struct EmojiGenerator {
         locale: "en",
         direct: directByLocale["en"] ?? [:],
         derived: derivedByLocale["en"] ?? [:],
-        english: nil
+        fallback: nil
       )
     }
     results["en"] = (englishEntries, sourceFilesByLocale["en"] ?? [])
 
     for locale in locales where locale != "en" {
+      let chain = [locale] + Self.parentLocales(for: locale)
       var entries: [String: GeneratedLocalizationEntry] = [:]
       for emoji in sortedEmojis {
-        entries[emoji.id] = try effectiveLocalization(
-          for: emoji,
-          locale: locale,
-          direct: directByLocale[locale] ?? [:],
-          derived: derivedByLocale[locale] ?? [:],
-          english: englishEntries[emoji.id]
-        )
+        var fallback = englishEntries[emoji.id]
+        for source in chain.reversed() {
+          fallback = try effectiveLocalization(
+            for: emoji, locale: source, direct: directByLocale[source] ?? [:],
+            derived: derivedByLocale[source] ?? [:], fallback: fallback)
+        }
+        entries[emoji.id] = fallback
       }
-
-      results[locale] = (entries, sourceFilesByLocale[locale] ?? [])
+      results[locale] = (entries, chain.flatMap { sourceFilesByLocale[$0] ?? [] })
     }
 
     return results
@@ -227,7 +240,7 @@ internal struct EmojiGenerator {
     locale: String,
     direct: [String: GeneratedLocalizationEntry],
     derived: [String: GeneratedLocalizationEntry],
-    english: GeneratedLocalizationEntry?
+    fallback: GeneratedLocalizationEntry?
   ) throws -> GeneratedLocalizationEntry {
     let directEntry = localizationEntry(for: emoji.id, in: direct)
     let derivedEntry = localizationEntry(for: emoji.id, in: derived)
@@ -242,10 +255,10 @@ internal struct EmojiGenerator {
       )
     }
 
-    if locale != "en", let english {
+    if locale != "en", let fallback {
       return GeneratedLocalizationEntry(
-        name: english.name,
-        searchTokens: stableDeduplicatedTokens(english.searchTokens + [english.name])
+        name: fallback.name,
+        searchTokens: stableDeduplicatedTokens(fallback.searchTokens + [fallback.name])
       )
     }
 
@@ -258,6 +271,13 @@ internal struct EmojiGenerator {
   ) -> GeneratedLocalizationEntry? {
     if let exact = entries[emojiID] {
       return exact
+    }
+
+    // CLDR commonly omits presentation selectors, including inside ZWJ sequences.
+    // Normalize only the annotation lookup, never the ID or the emitted value.
+    if emojiID.contains("FE0F") {
+      let key = emojiID.split(separator: "-").filter { $0 != "FE0F" }.joined(separator: "-")
+      if let unqualified = entries[key] { return unqualified }
     }
 
     if let alias = localizationAlias(for: emojiID) {

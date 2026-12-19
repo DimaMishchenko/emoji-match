@@ -17,95 +17,106 @@
       ]
     },
     "0030-FE0F-20E3" : {
-      "name" : "keycap: 0",
+      "name" : "按键: 0",
       "searchTokens" : [
-        "keycap",
         "0",
-        "keycap: 0"
+        "按键",
+        "零",
+        "按键: 0"
       ]
     },
     "0031-FE0F-20E3" : {
-      "name" : "keycap: 1",
+      "name" : "按键: 1",
       "searchTokens" : [
-        "keycap",
         "1",
-        "keycap: 1"
+        "一",
+        "按键",
+        "按键: 1"
       ]
     },
     "0032-FE0F-20E3" : {
-      "name" : "keycap: 2",
+      "name" : "按键: 2",
       "searchTokens" : [
-        "keycap",
         "2",
-        "keycap: 2"
+        "二",
+        "按键",
+        "按键: 2"
       ]
     },
     "0033-FE0F-20E3" : {
-      "name" : "keycap: 3",
+      "name" : "按键: 3",
       "searchTokens" : [
-        "keycap",
         "3",
-        "keycap: 3"
+        "三",
+        "按键",
+        "按键: 3"
       ]
     },
     "0034-FE0F-20E3" : {
-      "name" : "keycap: 4",
+      "name" : "按键: 4",
       "searchTokens" : [
-        "keycap",
         "4",
-        "keycap: 4"
+        "四",
+        "按键",
+        "按键: 4"
       ]
     },
     "0035-FE0F-20E3" : {
-      "name" : "keycap: 5",
+      "name" : "按键: 5",
       "searchTokens" : [
-        "keycap",
         "5",
-        "keycap: 5"
+        "五",
+        "按键",
+        "按键: 5"
       ]
     },
     "0036-FE0F-20E3" : {
-      "name" : "keycap: 6",
+      "name" : "按键: 6",
       "searchTokens" : [
-        "keycap",
         "6",
-        "keycap: 6"
+        "六",
+        "按键",
+        "按键: 6"
       ]
     },
     "0037-FE0F-20E3" : {
-      "name" : "keycap: 7",
+      "name" : "按键: 7",
       "searchTokens" : [
-        "keycap",
         "7",
-        "keycap: 7"
+        "七",
+        "按键",
+        "按键: 7"
       ]
     },
     "0038-FE0F-20E3" : {
-      "name" : "keycap: 8",
+      "name" : "按键: 8",
       "searchTokens" : [
-        "keycap",
         "8",
-        "keycap: 8"
+        "八",
+        "按键",
+        "按键: 8"
       ]
     },
     "0039-FE0F-20E3" : {
-      "name" : "keycap: 9",
+      "name" : "按键: 9",
       "searchTokens" : [
-        "keycap",
         "9",
-        "keycap: 9"
+        "九",
+        "按键",
+        "按键: 9"
       ]
     },
     "00A9-FE0F" : {
-      "name" : "copyright",
+      "name" : "版权",
       "searchTokens" : [
-        "copyright"
+        "版权"
       ]
     },
     "00AE-FE0F" : {
-      "name" : "registered",
+      "name" : "注册",
       "searchTokens" : [
-        "registered"
+        "注册",
+        "注册标记"
       ]
     },
     "1F004" : {
@@ -133,41 +144,47 @@
       ]
     },
     "1F170-FE0F" : {
-      "name" : "A button (blood type)",
+      "name" : "A型血",
       "searchTokens" : [
-        "A",
-        "button",
-        "blood",
-        "type",
-        "A button (blood type)"
+        "a",
+        "A型血",
+        "字母a",
+        "按钮",
+        "血型",
+        "血液"
       ]
     },
     "1F171-FE0F" : {
-      "name" : "B button (blood type)",
+      "name" : "B型血",
       "searchTokens" : [
+        "b",
         "B",
-        "button",
-        "blood",
-        "type",
-        "B button (blood type)"
+        "B型血",
+        "按钮",
+        "血型",
+        "血液"
       ]
     },
     "1F17E-FE0F" : {
-      "name" : "O button (blood type)",
+      "name" : "O 型血",
       "searchTokens" : [
-        "O",
-        "button",
-        "blood",
-        "type",
-        "O button (blood type)"
+        "o",
+        "O 型血",
+        "O型血",
+        "字母o",
+        "按钮",
+        "血型",
+        "血液"
       ]
     },
     "1F17F-FE0F" : {
-      "name" : "P button",
+      "name" : "停车按钮",
       "searchTokens" : [
-        "P",
-        "button",
-        "P button"
+        "p",
+        "停车",
+        "停车按钮",
+        "按键",
+        "泊车"
       ]
     },
     "1F18E" : {
@@ -2109,13 +2126,18 @@
       ]
     },
     "1F202-FE0F" : {
-      "name" : "Japanese “service charge” button",
+      "name" : "日文的“服务费”按钮",
       "searchTokens" : [
-        "Japanese",
-        "service",
-        "charge",
-        "button",
-        "Japanese “service charge” button"
+        "sa",
+        "按键",
+        "收费",
+        "日文",
+        "日文sa",
+        "日文的“服务费”按钮",
+        "日语",
+        "服务",
+        "服务费",
+        "片假名"
       ]
     },
     "1F21A" : {
@@ -2212,13 +2234,16 @@
       ]
     },
     "1F237-FE0F" : {
-      "name" : "Japanese “monthly amount” button",
+      "name" : "日文的“月总量”按钮",
       "searchTokens" : [
-        "Japanese",
-        "monthly",
-        "amount",
-        "button",
-        "Japanese “monthly amount” button"
+        "按键",
+        "日文",
+        "日文的“月总量”按钮",
+        "日本",
+        "月",
+        "月度",
+        "统计",
+        "表意文字"
       ]
     },
     "1F238" : {
@@ -2598,86 +2623,99 @@
       ]
     },
     "1F321-FE0F" : {
-      "name" : "thermometer",
+      "name" : "温度计",
       "searchTokens" : [
-        "thermometer"
+        "天气",
+        "气温",
+        "温度",
+        "温度计"
       ]
     },
     "1F324-FE0F" : {
-      "name" : "sun behind small cloud",
+      "name" : "晴偶有云",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "small",
-        "cloud",
-        "sun behind small cloud"
+        "云",
+        "天气",
+        "太阳",
+        "少云",
+        "晴",
+        "晴偶有云",
+        "阴"
       ]
     },
     "1F325-FE0F" : {
-      "name" : "sun behind large cloud",
+      "name" : "多云",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "large",
-        "cloud",
-        "sun behind large cloud"
+        "云",
+        "多云",
+        "太阳",
+        "泠",
+        "阴"
       ]
     },
     "1F326-FE0F" : {
-      "name" : "sun behind rain cloud",
+      "name" : "晴转雨",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "rain",
-        "cloud",
-        "sun behind rain cloud"
+        "下雨",
+        "云",
+        "天气",
+        "太阳",
+        "晴时多云偶阵雨",
+        "晴转雨",
+        "雨"
       ]
     },
     "1F327-FE0F" : {
-      "name" : "cloud with rain",
+      "name" : "下雨",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "rain",
-        "cloud with rain"
+        "下雨",
+        "云",
+        "天气",
+        "雨"
       ]
     },
     "1F328-FE0F" : {
-      "name" : "cloud with snow",
+      "name" : "下雪",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "snow",
-        "cloud with snow"
+        "下雪",
+        "云",
+        "天气",
+        "雪"
       ]
     },
     "1F329-FE0F" : {
-      "name" : "cloud with lightning",
+      "name" : "打雷",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "cloud with lightning"
+        "云",
+        "天气",
+        "打雷",
+        "闪电",
+        "雷"
       ]
     },
     "1F32A-FE0F" : {
-      "name" : "tornado",
+      "name" : "龙卷风",
       "searchTokens" : [
-        "tornado"
+        "云",
+        "天气",
+        "旋风",
+        "龙卷风"
       ]
     },
     "1F32B-FE0F" : {
-      "name" : "fog",
+      "name" : "雾",
       "searchTokens" : [
-        "fog"
+        "云",
+        "雾",
+        "霾"
       ]
     },
     "1F32C-FE0F" : {
-      "name" : "wind face",
+      "name" : "大风",
       "searchTokens" : [
-        "wind",
-        "face",
-        "wind face"
+        "大风",
+        "狂风",
+        "风吹"
       ]
     },
     "1F32D" : {
@@ -2760,11 +2798,11 @@
       ]
     },
     "1F336-FE0F" : {
-      "name" : "hot pepper",
+      "name" : "红辣椒",
       "searchTokens" : [
-        "hot",
-        "pepper",
-        "hot pepper"
+        "红辣椒",
+        "辣",
+        "辣椒"
       ]
     },
     "1F337" : {
@@ -3513,14 +3551,17 @@
       ]
     },
     "1F37D-FE0F" : {
-      "name" : "fork and knife with plate",
+      "name" : "餐具",
       "searchTokens" : [
-        "fork",
-        "and",
-        "knife",
-        "with",
-        "plate",
-        "fork and knife with plate"
+        "做菜",
+        "刀",
+        "刀叉与盘",
+        "叉",
+        "晚餐",
+        "烹饪",
+        "盘",
+        "西餐",
+        "餐具"
       ]
     },
     "1F37E" : {
@@ -3757,59 +3798,76 @@
       ]
     },
     "1F396-FE0F" : {
-      "name" : "military medal",
+      "name" : "军功章",
       "searchTokens" : [
-        "military",
-        "medal",
-        "military medal"
+        "军功章",
+        "军队",
+        "勋章",
+        "奖章"
       ]
     },
     "1F397-FE0F" : {
-      "name" : "reminder ribbon",
+      "name" : "提示丝带",
       "searchTokens" : [
-        "reminder",
-        "ribbon",
-        "reminder ribbon"
+        "丝带",
+        "庆典",
+        "庆祝",
+        "提示丝带",
+        "暗示",
+        "飘带"
       ]
     },
     "1F399-FE0F" : {
-      "name" : "studio microphone",
+      "name" : "录音室麦克风",
       "searchTokens" : [
-        "studio",
-        "microphone",
-        "studio microphone"
+        "录音室",
+        "录音室麦克风",
+        "音乐",
+        "麦",
+        "麦克",
+        "麦克风"
       ]
     },
     "1F39A-FE0F" : {
-      "name" : "level slider",
+      "name" : "电平滑块",
       "searchTokens" : [
-        "level",
-        "slider",
-        "level slider"
+        "滑块",
+        "电平",
+        "电平滑块",
+        "调节",
+        "调节滑块",
+        "音乐",
+        "音量"
       ]
     },
     "1F39B-FE0F" : {
-      "name" : "control knobs",
+      "name" : "控制旋钮",
       "searchTokens" : [
-        "control",
-        "knobs",
-        "control knobs"
+        "控制",
+        "控制旋钮",
+        "旋钮",
+        "调节",
+        "音乐"
       ]
     },
     "1F39E-FE0F" : {
-      "name" : "film frames",
+      "name" : "影片帧",
       "searchTokens" : [
-        "film",
-        "frames",
-        "film frames"
+        "帧",
+        "影片帧",
+        "电影",
+        "电影胶卷",
+        "电影胶片",
+        "胶卷",
+        "胶片"
       ]
     },
     "1F39F-FE0F" : {
-      "name" : "admission tickets",
+      "name" : "入场券",
       "searchTokens" : [
-        "admission",
-        "tickets",
-        "admission tickets"
+        "入场券",
+        "票",
+        "门票"
       ]
     },
     "1F3A0" : {
@@ -4185,49 +4243,66 @@
       ]
     },
     "1F3C3-200D-2640-FE0F" : {
-      "name" : "woman running",
+      "name" : "女生跑步",
       "searchTokens" : [
-        "woman",
-        "running",
-        "woman running"
+        "冲刺",
+        "女",
+        "女生跑步",
+        "比赛",
+        "跑",
+        "跑步",
+        "马拉松"
       ]
     },
     "1F3C3-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman running facing right",
+      "name" : "女生跑步: 面向右边",
       "searchTokens" : [
-        "woman",
-        "running",
-        "facing",
-        "right",
-        "woman running facing right"
+        "冲刺",
+        "女",
+        "女生跑步",
+        "比赛",
+        "跑",
+        "跑步",
+        "面向右边",
+        "马拉松",
+        "女生跑步: 面向右边"
       ]
     },
     "1F3C3-200D-2642-FE0F" : {
-      "name" : "man running",
+      "name" : "男生跑步",
       "searchTokens" : [
-        "man",
-        "running",
-        "man running"
+        "男",
+        "男生跑步",
+        "跑",
+        "马拉松"
       ]
     },
     "1F3C3-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man running facing right",
+      "name" : "男生跑步: 面向右边",
       "searchTokens" : [
-        "man",
-        "running",
-        "facing",
-        "right",
-        "man running facing right"
+        "男",
+        "男生跑步",
+        "跑",
+        "面向右边",
+        "马拉松",
+        "男生跑步: 面向右边"
       ]
     },
     "1F3C3-200D-27A1-FE0F" : {
-      "name" : "person running facing right",
+      "name" : "跑步者: 面向右边",
       "searchTokens" : [
-        "person",
-        "running",
-        "facing",
-        "right",
-        "person running facing right"
+        "匆忙",
+        "向前冲",
+        "奔跑",
+        "快跑",
+        "赛跑",
+        "跑步",
+        "跑步者",
+        "跑路",
+        "闪人",
+        "面向右边",
+        "马拉松",
+        "跑步者: 面向右边"
       ]
     },
     "1F3C4" : {
@@ -4246,19 +4321,20 @@
       ]
     },
     "1F3C4-200D-2640-FE0F" : {
-      "name" : "woman surfing",
+      "name" : "女生冲浪",
       "searchTokens" : [
-        "woman",
-        "surfing",
-        "woman surfing"
+        "冲浪",
+        "女",
+        "女生冲浪",
+        "海滩"
       ]
     },
     "1F3C4-200D-2642-FE0F" : {
-      "name" : "man surfing",
+      "name" : "男生冲浪",
       "searchTokens" : [
-        "man",
-        "surfing",
-        "man surfing"
+        "冲浪",
+        "男",
+        "男生冲浪"
       ]
     },
     "1F3C5" : {
@@ -4323,84 +4399,101 @@
       ]
     },
     "1F3CA-200D-2640-FE0F" : {
-      "name" : "woman swimming",
+      "name" : "女生游泳",
       "searchTokens" : [
-        "woman",
-        "swimming",
-        "woman swimming"
+        "女",
+        "女生游泳",
+        "游泳"
       ]
     },
     "1F3CA-200D-2642-FE0F" : {
-      "name" : "man swimming",
+      "name" : "男生游泳",
       "searchTokens" : [
-        "man",
-        "swimming",
-        "man swimming"
+        "游泳",
+        "男",
+        "男生游泳"
       ]
     },
     "1F3CB-FE0F" : {
-      "name" : "person lifting weights",
+      "name" : "举重",
       "searchTokens" : [
-        "person",
-        "lifting",
-        "weights",
-        "person lifting weights"
+        "举重",
+        "举重的人",
+        "举重运动员",
+        "举铁",
+        "健美者",
+        "力量举重",
+        "杠铃",
+        "硬拉",
+        "训练",
+        "运动"
       ]
     },
     "1F3CB-FE0F-200D-2640-FE0F" : {
-      "name" : "woman lifting weights",
+      "name" : "女生举重",
       "searchTokens" : [
-        "woman",
-        "lifting",
-        "weights",
-        "woman lifting weights"
+        "举重",
+        "女",
+        "女生举重",
+        "训练"
       ]
     },
     "1F3CB-FE0F-200D-2642-FE0F" : {
-      "name" : "man lifting weights",
+      "name" : "男生举重",
       "searchTokens" : [
-        "man",
-        "lifting",
-        "weights",
-        "man lifting weights"
+        "举重",
+        "男",
+        "男生举重"
       ]
     },
     "1F3CC-FE0F" : {
-      "name" : "person golfing",
+      "name" : "打高尔夫的人",
       "searchTokens" : [
-        "person",
-        "golfing",
-        "person golfing"
+        "pga",
+        "小鸟球",
+        "打高尔夫的人",
+        "推杆进球",
+        "球",
+        "球座",
+        "球穴区",
+        "球童",
+        "职业高尔夫协会",
+        "运动",
+        "高尔夫"
       ]
     },
     "1F3CC-FE0F-200D-2640-FE0F" : {
-      "name" : "woman golfing",
+      "name" : "女生打高尔夫",
       "searchTokens" : [
-        "woman",
-        "golfing",
-        "woman golfing"
+        "女",
+        "女生打高尔夫",
+        "高尔夫",
+        "高尔夫练球场"
       ]
     },
     "1F3CC-FE0F-200D-2642-FE0F" : {
-      "name" : "man golfing",
+      "name" : "男生打高尔夫",
       "searchTokens" : [
-        "man",
-        "golfing",
-        "man golfing"
+        "男",
+        "男生打高尔夫",
+        "高尔夫"
       ]
     },
     "1F3CD-FE0F" : {
-      "name" : "motorcycle",
+      "name" : "摩托车",
       "searchTokens" : [
-        "motorcycle"
+        "摩托",
+        "摩托车",
+        "赛车"
       ]
     },
     "1F3CE-FE0F" : {
-      "name" : "racing car",
+      "name" : "赛车",
       "searchTokens" : [
-        "racing",
-        "car",
-        "racing car"
+        "汽车",
+        "疾驰",
+        "赛车",
+        "跑车"
       ]
     },
     "1F3CF" : {
@@ -4449,91 +4542,112 @@
       ]
     },
     "1F3D4-FE0F" : {
-      "name" : "snow-capped mountain",
+      "name" : "雪山",
       "searchTokens" : [
-        "snow",
-        "capped",
-        "mountain",
-        "snow-capped mountain"
+        "冷",
+        "山",
+        "泠",
+        "雪",
+        "雪封山头",
+        "雪山",
+        "雪顶"
       ]
     },
     "1F3D5-FE0F" : {
-      "name" : "camping",
+      "name" : "露营",
       "searchTokens" : [
-        "camping"
+        "帐篷",
+        "露营"
       ]
     },
     "1F3D6-FE0F" : {
-      "name" : "beach with umbrella",
+      "name" : "沙滩伞",
       "searchTokens" : [
-        "beach",
-        "with",
-        "umbrella",
-        "beach with umbrella"
+        "伞",
+        "有伞的海滩",
+        "沙滩",
+        "沙滩伞",
+        "海滩",
+        "阳伞"
       ]
     },
     "1F3D7-FE0F" : {
-      "name" : "building construction",
+      "name" : "建筑施工",
       "searchTokens" : [
-        "building",
-        "construction",
-        "building construction"
+        "兴建",
+        "建筑施工",
+        "施工"
       ]
     },
     "1F3D8-FE0F" : {
-      "name" : "houses",
+      "name" : "房屋建筑",
       "searchTokens" : [
-        "houses"
+        "住宅",
+        "小区",
+        "房",
+        "房子",
+        "房屋建筑"
       ]
     },
     "1F3D9-FE0F" : {
-      "name" : "cityscape",
+      "name" : "城市风光",
       "searchTokens" : [
-        "cityscape"
+        "城市",
+        "城市风光",
+        "都市",
+        "都市景观",
+        "高楼大厦"
       ]
     },
     "1F3DA-FE0F" : {
-      "name" : "derelict house",
+      "name" : "废墟",
       "searchTokens" : [
-        "derelict",
-        "house",
-        "derelict house"
+        "废墟",
+        "废屋",
+        "荒宅",
+        "荒废",
+        "鬼屋"
       ]
     },
     "1F3DB-FE0F" : {
-      "name" : "classical building",
+      "name" : "古典建筑",
       "searchTokens" : [
-        "classical",
-        "building",
-        "classical building"
+        "古典",
+        "古典建筑",
+        "古建筑"
       ]
     },
     "1F3DC-FE0F" : {
-      "name" : "desert",
+      "name" : "沙漠",
       "searchTokens" : [
-        "desert"
+        "沙漠",
+        "荒漠"
       ]
     },
     "1F3DD-FE0F" : {
-      "name" : "desert island",
+      "name" : "无人荒岛",
       "searchTokens" : [
-        "desert",
-        "island",
-        "desert island"
+        "岛",
+        "无人荒岛",
+        "沙滩孤岛",
+        "沙漠",
+        "荒岛"
       ]
     },
     "1F3DE-FE0F" : {
-      "name" : "national park",
+      "name" : "国家公园",
       "searchTokens" : [
-        "national",
-        "park",
-        "national park"
+        "公园",
+        "国家公园",
+        "自然",
+        "风景"
       ]
     },
     "1F3DF-FE0F" : {
-      "name" : "stadium",
+      "name" : "体育馆",
       "searchTokens" : [
-        "stadium"
+        "体育馆",
+        "竞技场"
       ]
     },
     "1F3E0" : {
@@ -4705,27 +4819,37 @@
       ]
     },
     "1F3F3-FE0F" : {
-      "name" : "white flag",
+      "name" : "白旗",
       "searchTokens" : [
-        "white",
-        "flag",
-        "white flag"
+        "举白旗",
+        "摇白旗",
+        "白旗",
+        "白色旗子",
+        "白色旗帜"
       ]
     },
     "1F3F3-FE0F-200D-1F308" : {
-      "name" : "rainbow flag",
+      "name" : "彩虹旗",
       "searchTokens" : [
-        "rainbow",
-        "flag",
-        "rainbow flag"
+        "双性",
+        "同性",
+        "多色",
+        "彩虹",
+        "彩虹旗",
+        "旗",
+        "旗帜",
+        "跨性别"
       ]
     },
     "1F3F3-FE0F-200D-26A7-FE0F" : {
-      "name" : "transgender flag",
+      "name" : "跨性别旗",
       "searchTokens" : [
-        "transgender",
-        "flag",
-        "transgender flag"
+        "旗帜",
+        "浅蓝色",
+        "白色",
+        "粉红色",
+        "跨性别",
+        "跨性别旗"
       ]
     },
     "1F3F4" : {
@@ -4740,11 +4864,13 @@
       ]
     },
     "1F3F4-200D-2620-FE0F" : {
-      "name" : "pirate flag",
+      "name" : "海盗旗",
       "searchTokens" : [
-        "pirate",
-        "flag",
-        "pirate flag"
+        "掠夺",
+        "海上",
+        "海盗旗",
+        "财宝",
+        "骷髅"
       ]
     },
     "1F3F4-E0067-E0062-E0065-E006E-E0067-E007F" : {
@@ -4769,15 +4895,22 @@
       ]
     },
     "1F3F5-FE0F" : {
-      "name" : "rosette",
+      "name" : "圆形花饰",
       "searchTokens" : [
-        "rosette"
+        "光荣花",
+        "圆形花饰",
+        "植物",
+        "花",
+        "花圈"
       ]
     },
     "1F3F7-FE0F" : {
-      "name" : "label",
+      "name" : "标签",
       "searchTokens" : [
-        "label"
+        "吊牌",
+        "标签",
+        "标记",
+        "行李牌"
       ]
     },
     "1F3F8" : {
@@ -5422,11 +5555,12 @@
       ]
     },
     "1F43B-200D-2744-FE0F" : {
-      "name" : "polar bear",
+      "name" : "北极熊",
       "searchTokens" : [
-        "polar",
-        "bear",
-        "polar bear"
+        "北极",
+        "北极熊",
+        "熊",
+        "白色"
       ]
     },
     "1F43C" : {
@@ -5462,9 +5596,11 @@
       ]
     },
     "1F43F-FE0F" : {
-      "name" : "chipmunk",
+      "name" : "松鼠",
       "searchTokens" : [
-        "chipmunk"
+        "松鼠",
+        "花栗鼠",
+        "金花鼠"
       ]
     },
     "1F440" : {
@@ -5478,19 +5614,22 @@
       ]
     },
     "1F441-FE0F" : {
-      "name" : "eye",
+      "name" : "眼睛",
       "searchTokens" : [
-        "eye"
+        "单眼",
+        "看",
+        "眼",
+        "眼睛",
+        "身体"
       ]
     },
     "1F441-FE0F-200D-1F5E8-FE0F" : {
-      "name" : "eye in speech bubble",
+      "name" : "眼睛对话框",
       "searchTokens" : [
-        "eye",
-        "in",
-        "speech",
-        "bubble",
-        "eye in speech bubble"
+        "对话框",
+        "目擊",
+        "眼睛",
+        "眼睛对话框"
       ]
     },
     "1F442" : {
@@ -6235,15 +6374,18 @@
       ]
     },
     "1F468-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "man with white cane facing right",
+      "name" : "拄盲杖的男人: 面向右边",
       "searchTokens" : [
-        "man",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "man with white cane facing right"
+        "拄盲杖的男人",
+        "拐杖",
+        "无障碍",
+        "男",
+        "男人",
+        "男子",
+        "盲",
+        "盲人",
+        "面向右边",
+        "拄盲杖的男人: 面向右边"
       ]
     },
     "1F468-200D-1F9B0" : {
@@ -6303,15 +6445,17 @@
       ]
     },
     "1F468-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "man in motorized wheelchair facing right",
+      "name" : "坐电动轮椅的男人: 面向右边",
       "searchTokens" : [
-        "man",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in motorized wheelchair facing right"
+        "坐电动轮椅的男人",
+        "无障碍",
+        "电动",
+        "男",
+        "男人",
+        "男子",
+        "轮椅",
+        "面向右边",
+        "坐电动轮椅的男人: 面向右边"
       ]
     },
     "1F468-200D-1F9BD" : {
@@ -6327,58 +6471,75 @@
       ]
     },
     "1F468-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "man in manual wheelchair facing right",
+      "name" : "坐手动轮椅的男人: 面向右边",
       "searchTokens" : [
-        "man",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in manual wheelchair facing right"
+        "坐手动轮椅的男人",
+        "手动",
+        "无障碍",
+        "男",
+        "男人",
+        "男子",
+        "轮椅",
+        "面向右边",
+        "坐手动轮椅的男人: 面向右边"
       ]
     },
     "1F468-200D-2695-FE0F" : {
-      "name" : "man health worker",
+      "name" : "男医生",
       "searchTokens" : [
-        "man",
-        "health",
-        "worker",
-        "man health worker"
+        "医护人员",
+        "医生",
+        "护士",
+        "治疗师",
+        "男",
+        "男人",
+        "男医生",
+        "男治疗师"
       ]
     },
     "1F468-200D-2696-FE0F" : {
-      "name" : "man judge",
+      "name" : "男法官",
       "searchTokens" : [
-        "man",
-        "judge",
-        "man judge"
+        "正义",
+        "法官",
+        "法律",
+        "男",
+        "男法官"
       ]
     },
     "1F468-200D-2708-FE0F" : {
-      "name" : "man pilot",
+      "name" : "男飞行员",
       "searchTokens" : [
-        "man",
-        "pilot",
-        "man pilot"
+        "机长",
+        "男",
+        "男飞行员",
+        "飞机",
+        "飞行员"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: man, man",
+      "name" : "情侣: 男人男人",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "man",
-        "couple with heart: man, man"
+        "恋爱",
+        "情侣",
+        "浪漫",
+        "男人",
+        "红心",
+        "约会",
+        "情侣: 男人男人"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: man, man",
+      "name" : "亲吻: 男人男人",
       "searchTokens" : [
-        "kiss",
-        "man",
-        "kiss: man, man"
+        "亲吻",
+        "宝贝",
+        "情侣",
+        "接吻",
+        "浪漫",
+        "男人",
+        "约会",
+        "亲吻: 男人男人"
       ]
     },
     "1F469" : {
@@ -6680,15 +6841,18 @@
       ]
     },
     "1F469-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "woman with white cane facing right",
+      "name" : "拄盲杖的女人: 面向右边",
       "searchTokens" : [
-        "woman",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "woman with white cane facing right"
+        "女",
+        "女人",
+        "女性",
+        "拄盲杖的女人",
+        "拐杖",
+        "无障碍",
+        "盲",
+        "盲人",
+        "面向右边",
+        "拄盲杖的女人: 面向右边"
       ]
     },
     "1F469-200D-1F9B0" : {
@@ -6748,15 +6912,17 @@
       ]
     },
     "1F469-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "woman in motorized wheelchair facing right",
+      "name" : "坐电动轮椅的女人: 面向右边",
       "searchTokens" : [
-        "woman",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in motorized wheelchair facing right"
+        "坐电动轮椅的女人",
+        "女",
+        "女人",
+        "女子",
+        "无障碍",
+        "电动",
+        "轮椅",
+        "面向右边",
+        "坐电动轮椅的女人: 面向右边"
       ]
     },
     "1F469-200D-1F9BD" : {
@@ -6772,78 +6938,102 @@
       ]
     },
     "1F469-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "woman in manual wheelchair facing right",
+      "name" : "坐手动轮椅的女人: 面向右边",
       "searchTokens" : [
-        "woman",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in manual wheelchair facing right"
+        "坐手动轮椅的女人",
+        "女",
+        "女人",
+        "女子",
+        "手动",
+        "无障碍",
+        "轮椅",
+        "面向右边",
+        "坐手动轮椅的女人: 面向右边"
       ]
     },
     "1F469-200D-2695-FE0F" : {
-      "name" : "woman health worker",
+      "name" : "女医生",
       "searchTokens" : [
-        "woman",
-        "health",
-        "worker",
-        "woman health worker"
+        "医护人员",
+        "医生",
+        "女",
+        "女人",
+        "女医生",
+        "女治疗师",
+        "护士",
+        "治疗师"
       ]
     },
     "1F469-200D-2696-FE0F" : {
-      "name" : "woman judge",
+      "name" : "女法官",
       "searchTokens" : [
-        "woman",
-        "judge",
-        "woman judge"
+        "女",
+        "女法官",
+        "正义",
+        "法官",
+        "法律"
       ]
     },
     "1F469-200D-2708-FE0F" : {
-      "name" : "woman pilot",
+      "name" : "女飞行员",
       "searchTokens" : [
-        "woman",
-        "pilot",
-        "woman pilot"
+        "女",
+        "女飞行员",
+        "机长",
+        "飞机",
+        "飞行员"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: woman, man",
+      "name" : "情侣: 女人男人",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "man",
-        "couple with heart: woman, man"
+        "女人",
+        "恋爱",
+        "情侣",
+        "浪漫",
+        "男人",
+        "红心",
+        "约会",
+        "情侣: 女人男人"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F469" : {
-      "name" : "couple with heart: woman, woman",
+      "name" : "情侣: 女人女人",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "couple with heart: woman, woman"
+        "女人",
+        "恋爱",
+        "情侣",
+        "浪漫",
+        "红心",
+        "约会",
+        "情侣: 女人女人"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: woman, man",
+      "name" : "亲吻: 女人男人",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "man",
-        "kiss: woman, man"
+        "亲吻",
+        "女人",
+        "宝贝",
+        "情侣",
+        "接吻",
+        "浪漫",
+        "男人",
+        "约会",
+        "亲吻: 女人男人"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F469" : {
-      "name" : "kiss: woman, woman",
+      "name" : "亲吻: 女人女人",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "kiss: woman, woman"
+        "亲吻",
+        "女人",
+        "宝贝",
+        "情侣",
+        "接吻",
+        "浪漫",
+        "约会",
+        "亲吻: 女人女人"
       ]
     },
     "1F46A" : {
@@ -6903,21 +7093,28 @@
       ]
     },
     "1F46E-200D-2640-FE0F" : {
-      "name" : "woman police officer",
+      "name" : "女警察",
       "searchTokens" : [
-        "woman",
-        "police",
-        "officer",
-        "woman police officer"
+        "交警",
+        "公安",
+        "卧底",
+        "女",
+        "女警察",
+        "武警",
+        "法警",
+        "警官",
+        "警察",
+        "警方",
+        "逮捕"
       ]
     },
     "1F46E-200D-2642-FE0F" : {
-      "name" : "man police officer",
+      "name" : "男警察",
       "searchTokens" : [
-        "man",
-        "police",
-        "officer",
-        "man police officer"
+        "男",
+        "男警察",
+        "警官",
+        "警察"
       ]
     },
     "1F46F" : {
@@ -6939,23 +7136,27 @@
       ]
     },
     "1F46F-200D-2640-FE0F" : {
-      "name" : "women with bunny ears",
+      "name" : "兔女郎",
       "searchTokens" : [
-        "women",
-        "with",
-        "bunny",
-        "ears",
-        "women with bunny ears"
+        "兔女郎",
+        "兔耳朵",
+        "女生派对",
+        "派对",
+        "聚会",
+        "跳舞"
       ]
     },
     "1F46F-200D-2642-FE0F" : {
-      "name" : "men with bunny ears",
+      "name" : "兔先生",
       "searchTokens" : [
-        "men",
-        "with",
-        "bunny",
-        "ears",
-        "men with bunny ears"
+        "兔先生",
+        "兔耳朵",
+        "同好",
+        "永远的好朋友",
+        "派对",
+        "男生派对",
+        "聚会",
+        "跳舞"
       ]
     },
     "1F470" : {
@@ -6971,21 +7172,19 @@
       ]
     },
     "1F470-200D-2640-FE0F" : {
-      "name" : "woman with veil",
+      "name" : "戴头纱的女人",
       "searchTokens" : [
-        "woman",
-        "with",
-        "veil",
-        "woman with veil"
+        "头纱",
+        "女人",
+        "戴头纱的女人"
       ]
     },
     "1F470-200D-2642-FE0F" : {
-      "name" : "man with veil",
+      "name" : "戴头纱的男人",
       "searchTokens" : [
-        "man",
-        "with",
-        "veil",
-        "man with veil"
+        "头纱",
+        "戴头纱的男人",
+        "男人"
       ]
     },
     "1F471" : {
@@ -6998,21 +7197,19 @@
       ]
     },
     "1F471-200D-2640-FE0F" : {
-      "name" : "woman: blond hair",
+      "name" : "金发女",
       "searchTokens" : [
-        "woman",
-        "blond",
-        "hair",
-        "woman: blond hair"
+        "女",
+        "金发",
+        "金发女"
       ]
     },
     "1F471-200D-2642-FE0F" : {
-      "name" : "man: blond hair",
+      "name" : "金发男",
       "searchTokens" : [
-        "man",
-        "blond",
-        "hair",
-        "man: blond hair"
+        "男",
+        "金发",
+        "金发男"
       ]
     },
     "1F472" : {
@@ -7032,21 +7229,20 @@
       ]
     },
     "1F473-200D-2640-FE0F" : {
-      "name" : "woman wearing turban",
+      "name" : "戴头巾的女人",
       "searchTokens" : [
-        "woman",
-        "wearing",
-        "turban",
-        "woman wearing turban"
+        "头巾",
+        "女",
+        "戴头巾的女人",
+        "特本"
       ]
     },
     "1F473-200D-2642-FE0F" : {
-      "name" : "man wearing turban",
+      "name" : "戴头巾的男人",
       "searchTokens" : [
-        "man",
-        "wearing",
-        "turban",
-        "man wearing turban"
+        "头巾",
+        "戴头巾的男人",
+        "男"
       ]
     },
     "1F474" : {
@@ -7093,21 +7289,22 @@
       ]
     },
     "1F477-200D-2640-FE0F" : {
-      "name" : "woman construction worker",
+      "name" : "女建筑工人",
       "searchTokens" : [
-        "woman",
-        "construction",
-        "worker",
-        "woman construction worker"
+        "头盔",
+        "女",
+        "女建筑工人",
+        "工人",
+        "建筑"
       ]
     },
     "1F477-200D-2642-FE0F" : {
-      "name" : "man construction worker",
+      "name" : "男建筑工人",
       "searchTokens" : [
-        "man",
-        "construction",
-        "worker",
-        "man construction worker"
+        "工人",
+        "建筑",
+        "男",
+        "男建筑工人"
       ]
     },
     "1F478" : {
@@ -7239,21 +7436,21 @@
       ]
     },
     "1F481-200D-2640-FE0F" : {
-      "name" : "woman tipping hand",
+      "name" : "前台女",
       "searchTokens" : [
-        "woman",
-        "tipping",
-        "hand",
-        "woman tipping hand"
+        "前台",
+        "前台女",
+        "女"
       ]
     },
     "1F481-200D-2642-FE0F" : {
-      "name" : "man tipping hand",
+      "name" : "前台男",
       "searchTokens" : [
-        "man",
-        "tipping",
-        "hand",
-        "man tipping hand"
+        "前台",
+        "前台男",
+        "嘲讽",
+        "小费",
+        "男"
       ]
     },
     "1F482" : {
@@ -7267,19 +7464,23 @@
       ]
     },
     "1F482-200D-2640-FE0F" : {
-      "name" : "woman guard",
+      "name" : "女卫兵",
       "searchTokens" : [
-        "woman",
-        "guard",
-        "woman guard"
+        "卫兵",
+        "卫士",
+        "女",
+        "女卫兵",
+        "守卫"
       ]
     },
     "1F482-200D-2642-FE0F" : {
-      "name" : "man guard",
+      "name" : "男卫兵",
       "searchTokens" : [
-        "man",
-        "guard",
-        "man guard"
+        "卫兵",
+        "卫士",
+        "守卫",
+        "男",
+        "男卫兵"
       ]
     },
     "1F483" : {
@@ -7336,21 +7537,21 @@
       ]
     },
     "1F486-200D-2640-FE0F" : {
-      "name" : "woman getting massage",
+      "name" : "女生按摩",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "massage",
-        "woman getting massage"
+        "女",
+        "女生按摩",
+        "按摩"
       ]
     },
     "1F486-200D-2642-FE0F" : {
-      "name" : "man getting massage",
+      "name" : "男生按摩",
       "searchTokens" : [
-        "man",
-        "getting",
-        "massage",
-        "man getting massage"
+        "头痛",
+        "按摩",
+        "男",
+        "男生按摩",
+        "脸"
       ]
     },
     "1F487" : {
@@ -7369,21 +7570,21 @@
       ]
     },
     "1F487-200D-2640-FE0F" : {
-      "name" : "woman getting haircut",
+      "name" : "女生理发",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "haircut",
-        "woman getting haircut"
+        "剪头",
+        "女",
+        "女生理发",
+        "理发"
       ]
     },
     "1F487-200D-2642-FE0F" : {
-      "name" : "man getting haircut",
+      "name" : "男生理发",
       "searchTokens" : [
-        "man",
-        "getting",
-        "haircut",
-        "man getting haircut"
+        "剪头",
+        "理发",
+        "男",
+        "男生理发"
       ]
     },
     "1F488" : {
@@ -8705,11 +8906,14 @@
       ]
     },
     "1F4FD-FE0F" : {
-      "name" : "film projector",
+      "name" : "电影放映机",
       "searchTokens" : [
-        "film",
-        "projector",
-        "film projector"
+        "影片",
+        "投影仪",
+        "放映机",
+        "电影",
+        "电影放映机",
+        "视频"
       ]
     },
     "1F4FF" : {
@@ -9412,15 +9616,24 @@
       ]
     },
     "1F549-FE0F" : {
-      "name" : "om",
+      "name" : "奥姆",
       "searchTokens" : [
-        "om"
+        "印度",
+        "印度教",
+        "唵",
+        "奥姆",
+        "宗教"
       ]
     },
     "1F54A-FE0F" : {
-      "name" : "dove",
+      "name" : "鸽",
       "searchTokens" : [
-        "dove"
+        "和平",
+        "和平象征",
+        "飞翔",
+        "鸟",
+        "鸽",
+        "鸽子"
       ]
     },
     "1F54B" : {
@@ -9712,81 +9925,101 @@
       ]
     },
     "1F56F-FE0F" : {
-      "name" : "candle",
+      "name" : "蜡烛",
       "searchTokens" : [
-        "candle"
+        "光",
+        "烛光",
+        "烛火",
+        "照明",
+        "燃烧",
+        "蜡烛"
       ]
     },
     "1F570-FE0F" : {
-      "name" : "mantelpiece clock",
+      "name" : "座钟",
       "searchTokens" : [
-        "mantelpiece",
-        "clock",
-        "mantelpiece clock"
+        "台钟",
+        "壁炉钟",
+        "座钟",
+        "时钟"
       ]
     },
     "1F573-FE0F" : {
-      "name" : "hole",
+      "name" : "洞",
       "searchTokens" : [
-        "hole"
+        "井盖",
+        "坑",
+        "洞",
+        "陷阱"
       ]
     },
     "1F574-FE0F" : {
-      "name" : "person in suit levitating",
+      "name" : "西装革履的人",
       "searchTokens" : [
-        "person",
-        "in",
-        "suit",
-        "levitating",
-        "person in suit levitating"
+        "商务",
+        "正装",
+        "男",
+        "西装革履",
+        "西装革履的人"
       ]
     },
     "1F575-FE0F" : {
-      "name" : "detective",
+      "name" : "侦探",
       "searchTokens" : [
-        "detective"
+        "侦探",
+        "特工",
+        "男",
+        "间谍"
       ]
     },
     "1F575-FE0F-200D-2640-FE0F" : {
-      "name" : "woman detective",
+      "name" : "女侦探",
       "searchTokens" : [
-        "woman",
-        "detective",
-        "woman detective"
+        "侦探",
+        "女",
+        "女侦探",
+        "特工",
+        "间谍"
       ]
     },
     "1F575-FE0F-200D-2642-FE0F" : {
-      "name" : "man detective",
+      "name" : "男侦探",
       "searchTokens" : [
-        "man",
-        "detective",
-        "man detective"
+        "侦探",
+        "男",
+        "男侦探",
+        "间谍"
       ]
     },
     "1F576-FE0F" : {
-      "name" : "sunglasses",
+      "name" : "墨镜",
       "searchTokens" : [
-        "sunglasses"
+        "太阳镜",
+        "墨镜"
       ]
     },
     "1F577-FE0F" : {
-      "name" : "spider",
+      "name" : "蜘蛛",
       "searchTokens" : [
-        "spider"
+        "昆虫",
+        "蜘蛛"
       ]
     },
     "1F578-FE0F" : {
-      "name" : "spider web",
+      "name" : "蜘蛛网",
       "searchTokens" : [
-        "spider",
-        "web",
-        "spider web"
+        "蛛网",
+        "蜘蛛",
+        "蜘蛛网"
       ]
     },
     "1F579-FE0F" : {
-      "name" : "joystick",
+      "name" : "游戏操控杆",
       "searchTokens" : [
-        "joystick"
+        "操控杆",
+        "游戏",
+        "游戏操控杆",
+        "电子游戏"
       ]
     },
     "1F57A" : {
@@ -9801,47 +10034,63 @@
       ]
     },
     "1F587-FE0F" : {
-      "name" : "linked paperclips",
+      "name" : "连起来的两个回形针",
       "searchTokens" : [
-        "linked",
-        "paperclips",
-        "linked paperclips"
+        "万字夹",
+        "回形针",
+        "回纹针",
+        "曲别针",
+        "纸夹",
+        "连接",
+        "连接的回形针",
+        "连起来的两个回形针"
       ]
     },
     "1F58A-FE0F" : {
-      "name" : "pen",
+      "name" : "笔",
       "searchTokens" : [
-        "pen"
+        "原子笔",
+        "圆珠笔",
+        "油笔",
+        "笔"
       ]
     },
     "1F58B-FE0F" : {
-      "name" : "fountain pen",
+      "name" : "钢笔",
       "searchTokens" : [
-        "fountain",
-        "pen",
-        "fountain pen"
+        "写字",
+        "硬笔",
+        "笔",
+        "钢笔"
       ]
     },
     "1F58C-FE0F" : {
-      "name" : "paintbrush",
+      "name" : "画笔",
       "searchTokens" : [
-        "paintbrush"
+        "刷",
+        "毛笔",
+        "画刷",
+        "画笔",
+        "笔刷"
       ]
     },
     "1F58D-FE0F" : {
-      "name" : "crayon",
+      "name" : "蜡笔",
       "searchTokens" : [
-        "crayon"
+        "油画棒",
+        "画棒",
+        "蜡笔"
       ]
     },
     "1F590-FE0F" : {
-      "name" : "hand with fingers splayed",
+      "name" : "手掌",
       "searchTokens" : [
-        "hand",
-        "with",
-        "fingers",
-        "splayed",
-        "hand with fingers splayed"
+        "举起张开的手掌",
+        "击掌",
+        "布",
+        "手",
+        "手掌",
+        "禁止"
       ]
     },
     "1F595" : {
@@ -9876,159 +10125,216 @@
       ]
     },
     "1F5A5-FE0F" : {
-      "name" : "desktop computer",
+      "name" : "台式电脑",
       "searchTokens" : [
-        "desktop",
-        "computer",
-        "desktop computer"
+        "PC",
+        "个人电脑",
+        "台式",
+        "台式电脑",
+        "显示器",
+        "显示屏",
+        "电脑",
+        "计算机"
       ]
     },
     "1F5A8-FE0F" : {
-      "name" : "printer",
+      "name" : "打印机",
       "searchTokens" : [
-        "printer"
+        "印刷机",
+        "喷墨打印",
+        "复印",
+        "打印",
+        "打印机",
+        "扫描",
+        "激光打印"
       ]
     },
     "1F5B1-FE0F" : {
-      "name" : "computer mouse",
+      "name" : "电脑鼠标",
       "searchTokens" : [
-        "computer",
-        "mouse",
-        "computer mouse"
+        "有线鼠标",
+        "激光鼠标",
+        "点击",
+        "点按",
+        "电脑",
+        "电脑鼠标",
+        "鼠标"
       ]
     },
     "1F5B2-FE0F" : {
-      "name" : "trackball",
+      "name" : "轨迹球",
       "searchTokens" : [
-        "trackball"
+        "有线鼠标",
+        "电脑",
+        "轨迹球",
+        "追踪球",
+        "鼠标"
       ]
     },
     "1F5BC-FE0F" : {
-      "name" : "framed picture",
+      "name" : "带框的画",
       "searchTokens" : [
-        "framed",
-        "picture",
-        "framed picture"
+        "加框的照片",
+        "博物馆",
+        "带框的画",
+        "框",
+        "照片",
+        "画",
+        "画框",
+        "艺术"
       ]
     },
     "1F5C2-FE0F" : {
-      "name" : "card index dividers",
+      "name" : "索引分隔文件夹",
       "searchTokens" : [
-        "card",
-        "index",
-        "dividers",
-        "card index dividers"
+        "分隔",
+        "分隔卡",
+        "文件夹",
+        "索引",
+        "索引分隔文件夹",
+        "隔板"
       ]
     },
     "1F5C3-FE0F" : {
-      "name" : "card file box",
+      "name" : "卡片盒",
       "searchTokens" : [
-        "card",
-        "file",
-        "box",
-        "card file box"
+        "卡片",
+        "卡片盒",
+        "存档",
+        "文件",
+        "标签",
+        "档案",
+        "箱",
+        "索引"
       ]
     },
     "1F5C4-FE0F" : {
-      "name" : "file cabinet",
+      "name" : "文件柜",
       "searchTokens" : [
-        "file",
-        "cabinet",
-        "file cabinet"
+        "存档",
+        "归档",
+        "收纳",
+        "文件柜",
+        "柜",
+        "档案"
       ]
     },
     "1F5D1-FE0F" : {
-      "name" : "wastebasket",
+      "name" : "垃圾桶",
       "searchTokens" : [
-        "wastebasket"
+        "垃圾",
+        "垃圾桶",
+        "垃圾篓",
+        "废纸篓"
       ]
     },
     "1F5D2-FE0F" : {
-      "name" : "spiral notepad",
+      "name" : "线圈本",
       "searchTokens" : [
-        "spiral",
-        "notepad",
-        "spiral notepad"
+        "文具",
+        "笔记本",
+        "线圈",
+        "线圈本",
+        "记事本"
       ]
     },
     "1F5D3-FE0F" : {
-      "name" : "spiral calendar",
+      "name" : "线圈日历",
       "searchTokens" : [
-        "spiral",
-        "calendar",
-        "spiral calendar"
+        "日历",
+        "日期",
+        "线圈",
+        "线圈日历",
+        "记事本"
       ]
     },
     "1F5DC-FE0F" : {
-      "name" : "clamp",
+      "name" : "夹钳",
       "searchTokens" : [
-        "clamp"
+        "压缩",
+        "夹具",
+        "夹钳",
+        "工具",
+        "机械",
+        "紧固"
       ]
     },
     "1F5DD-FE0F" : {
-      "name" : "old key",
+      "name" : "老式钥匙",
       "searchTokens" : [
-        "old",
-        "key",
-        "old key"
+        "古老的钥匙",
+        "旧钥匙",
+        "线索",
+        "老式钥匙",
+        "钥匙"
       ]
     },
     "1F5DE-FE0F" : {
-      "name" : "rolled-up newspaper",
+      "name" : "报纸卷",
       "searchTokens" : [
-        "rolled",
-        "up",
-        "newspaper",
-        "rolled-up newspaper"
+        "卷起",
+        "卷起的报纸",
+        "报纸",
+        "报纸卷",
+        "新闻",
+        "纸"
       ]
     },
     "1F5E1-FE0F" : {
-      "name" : "dagger",
+      "name" : "匕首",
       "searchTokens" : [
-        "dagger"
+        "剑",
+        "匕首",
+        "武器",
+        "短刀",
+        "短剑"
       ]
     },
     "1F5E3-FE0F" : {
-      "name" : "speaking head",
+      "name" : "说话",
       "searchTokens" : [
-        "speaking",
-        "head",
-        "speaking head"
+        "剪影",
+        "头",
+        "脸",
+        "讲话",
+        "说话",
+        "说话头"
       ]
     },
     "1F5E8-FE0F" : {
-      "name" : "left speech bubble",
+      "name" : "朝左的话语气泡",
       "searchTokens" : [
-        "left",
-        "speech",
-        "bubble",
-        "left speech bubble"
+        "对话框",
+        "朝左的话语气泡",
+        "话语"
       ]
     },
     "1F5EF-FE0F" : {
-      "name" : "right anger bubble",
+      "name" : "愤怒话语气泡",
       "searchTokens" : [
-        "right",
-        "anger",
-        "bubble",
-        "right anger bubble"
+        "右倾愤怒对话框",
+        "对话框",
+        "愤怒",
+        "愤怒话语气泡"
       ]
     },
     "1F5F3-FE0F" : {
-      "name" : "ballot box with ballot",
+      "name" : "投票箱",
       "searchTokens" : [
-        "ballot",
-        "box",
-        "with",
-        "ballot box with ballot"
+        "投票",
+        "投票箱",
+        "盒子",
+        "票箱",
+        "选举",
+        "选票"
       ]
     },
     "1F5FA-FE0F" : {
-      "name" : "world map",
+      "name" : "世界地图",
       "searchTokens" : [
-        "world",
-        "map",
-        "world map"
+        "世界",
+        "世界地图",
+        "地图"
       ]
     },
     "1F5FB" : {
@@ -10754,12 +11060,9 @@
       ]
     },
     "1F636-200D-1F32B-FE0F" : {
-      "name" : "face in clouds",
+      "name" : "迷茫",
       "searchTokens" : [
-        "face",
-        "in",
-        "clouds",
-        "face in clouds"
+        "迷茫"
       ]
     },
     "1F637" : {
@@ -10910,21 +11213,18 @@
       ]
     },
     "1F642-200D-2194-FE0F" : {
-      "name" : "head shaking horizontally",
+      "name" : "左右摇头",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "horizontally",
-        "head shaking horizontally"
+        "否定",
+        "左右摇头",
+        "摇头"
       ]
     },
     "1F642-200D-2195-FE0F" : {
-      "name" : "head shaking vertically",
+      "name" : "上下点头",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "vertically",
-        "head shaking vertically"
+        "上下点头",
+        "点头，肯定"
       ]
     },
     "1F643" : {
@@ -10964,21 +11264,23 @@
       ]
     },
     "1F645-200D-2640-FE0F" : {
-      "name" : "woman gesturing NO",
+      "name" : "禁止手势女",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "NO",
-        "woman gesturing NO"
+        "不行",
+        "反对",
+        "女",
+        "禁止",
+        "禁止手势女"
       ]
     },
     "1F645-200D-2642-FE0F" : {
-      "name" : "man gesturing NO",
+      "name" : "禁止手势男",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "NO",
-        "man gesturing NO"
+        "不行",
+        "反对",
+        "男",
+        "禁止",
+        "禁止手势男"
       ]
     },
     "1F646" : {
@@ -10996,21 +11298,28 @@
       ]
     },
     "1F646-200D-2640-FE0F" : {
-      "name" : "woman gesturing OK",
+      "name" : "OK手势女",
       "searchTokens" : [
-        "woman",
-        "gesturing",
         "OK",
-        "woman gesturing OK"
+        "OK手势女",
+        "可以",
+        "同意",
+        "女",
+        "好的"
       ]
     },
     "1F646-200D-2642-FE0F" : {
-      "name" : "man gesturing OK",
+      "name" : "OK手势男",
       "searchTokens" : [
-        "man",
-        "gesturing",
+        "ok",
         "OK",
-        "man gesturing OK"
+        "ok手势男",
+        "OK手势男",
+        "可以",
+        "同意",
+        "好的",
+        "男",
+        "运动"
       ]
     },
     "1F647" : {
@@ -11030,19 +11339,25 @@
       ]
     },
     "1F647-200D-2640-FE0F" : {
-      "name" : "woman bowing",
+      "name" : "女生鞠躬",
       "searchTokens" : [
-        "woman",
-        "bowing",
-        "woman bowing"
+        "不好意思",
+        "女",
+        "女生鞠躬",
+        "对不起",
+        "道歉",
+        "静思",
+        "鞠躬"
       ]
     },
     "1F647-200D-2642-FE0F" : {
-      "name" : "man bowing",
+      "name" : "男生鞠躬",
       "searchTokens" : [
-        "man",
-        "bowing",
-        "man bowing"
+        "不好意思",
+        "对不起",
+        "男",
+        "男生鞠躬",
+        "道歉"
       ]
     },
     "1F648" : {
@@ -11096,21 +11411,21 @@
       ]
     },
     "1F64B-200D-2640-FE0F" : {
-      "name" : "woman raising hand",
+      "name" : "女生举手",
       "searchTokens" : [
-        "woman",
-        "raising",
-        "hand",
-        "woman raising hand"
+        "举手",
+        "女",
+        "女生举手"
       ]
     },
     "1F64B-200D-2642-FE0F" : {
-      "name" : "man raising hand",
+      "name" : "男生举手",
       "searchTokens" : [
-        "man",
-        "raising",
-        "hand",
-        "man raising hand"
+        "举手",
+        "发问",
+        "手势",
+        "男",
+        "男生举手"
       ]
     },
     "1F64C" : {
@@ -11139,19 +11454,22 @@
       ]
     },
     "1F64D-200D-2640-FE0F" : {
-      "name" : "woman frowning",
+      "name" : "皱眉女",
       "searchTokens" : [
-        "woman",
-        "frowning",
-        "woman frowning"
+        "不开心",
+        "女",
+        "皱眉",
+        "皱眉女"
       ]
     },
     "1F64D-200D-2642-FE0F" : {
-      "name" : "man frowning",
+      "name" : "皱眉男",
       "searchTokens" : [
-        "man",
-        "frowning",
-        "man frowning"
+        "不开心",
+        "男",
+        "皱眉",
+        "皱眉男",
+        "表情"
       ]
     },
     "1F64E" : {
@@ -11172,19 +11490,22 @@
       ]
     },
     "1F64E-200D-2640-FE0F" : {
-      "name" : "woman pouting",
+      "name" : "撅嘴女",
       "searchTokens" : [
-        "woman",
-        "pouting",
-        "woman pouting"
+        "不开心",
+        "噘嘴",
+        "女",
+        "撅嘴女"
       ]
     },
     "1F64E-200D-2642-FE0F" : {
-      "name" : "man pouting",
+      "name" : "撅嘴男",
       "searchTokens" : [
-        "man",
-        "pouting",
-        "man pouting"
+        "不开心",
+        "噘嘴",
+        "撅嘴男",
+        "男",
+        "表情"
       ]
     },
     "1F64F" : {
@@ -11542,21 +11863,23 @@
       ]
     },
     "1F6A3-200D-2640-FE0F" : {
-      "name" : "woman rowing boat",
+      "name" : "女生划船",
       "searchTokens" : [
-        "woman",
-        "rowing",
-        "boat",
-        "woman rowing boat"
+        "划船",
+        "划艇",
+        "女",
+        "女生划船",
+        "船"
       ]
     },
     "1F6A3-200D-2642-FE0F" : {
-      "name" : "man rowing boat",
+      "name" : "男生划船",
       "searchTokens" : [
-        "man",
-        "rowing",
-        "boat",
-        "man rowing boat"
+        "划船",
+        "划艇",
+        "男",
+        "男生划船",
+        "船"
       ]
     },
     "1F6A4" : {
@@ -11746,19 +12069,24 @@
       ]
     },
     "1F6B4-200D-2640-FE0F" : {
-      "name" : "woman biking",
+      "name" : "女生骑自行车",
       "searchTokens" : [
-        "woman",
-        "biking",
-        "woman biking"
+        "单车",
+        "女",
+        "女生骑自行车",
+        "女生骑车",
+        "自行车",
+        "骑车"
       ]
     },
     "1F6B4-200D-2642-FE0F" : {
-      "name" : "man biking",
+      "name" : "男生骑自行车",
       "searchTokens" : [
-        "man",
-        "biking",
-        "man biking"
+        "单车",
+        "男",
+        "男生骑自行车",
+        "自行车",
+        "骑车"
       ]
     },
     "1F6B5" : {
@@ -11779,21 +12107,25 @@
       ]
     },
     "1F6B5-200D-2640-FE0F" : {
-      "name" : "woman mountain biking",
+      "name" : "女生骑山地车",
       "searchTokens" : [
-        "woman",
-        "mountain",
-        "biking",
-        "woman mountain biking"
+        "单车",
+        "女",
+        "女生骑山地车",
+        "山地车",
+        "自行车",
+        "骑车"
       ]
     },
     "1F6B5-200D-2642-FE0F" : {
-      "name" : "man mountain biking",
+      "name" : "男生骑山地车",
       "searchTokens" : [
-        "man",
-        "mountain",
-        "biking",
-        "man mountain biking"
+        "单车",
+        "山地车",
+        "男",
+        "男生骑山地车",
+        "自行车",
+        "骑山地车的人"
       ]
     },
     "1F6B6" : {
@@ -11812,49 +12144,68 @@
       ]
     },
     "1F6B6-200D-2640-FE0F" : {
-      "name" : "woman walking",
+      "name" : "女行人",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "woman walking"
+        "女",
+        "女行人",
+        "徒步",
+        "漫步",
+        "缓行",
+        "走",
+        "走路",
+        "路人"
       ]
     },
     "1F6B6-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman walking facing right",
+      "name" : "女行人: 面向右边",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "facing",
-        "right",
-        "woman walking facing right"
+        "女",
+        "女行人",
+        "徒步",
+        "漫步",
+        "缓行",
+        "走",
+        "走路",
+        "路人",
+        "面向右边",
+        "女行人: 面向右边"
       ]
     },
     "1F6B6-200D-2642-FE0F" : {
-      "name" : "man walking",
+      "name" : "男行人",
       "searchTokens" : [
-        "man",
-        "walking",
-        "man walking"
+        "徒步",
+        "男",
+        "男行人",
+        "走路"
       ]
     },
     "1F6B6-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man walking facing right",
+      "name" : "男行人: 面向右边",
       "searchTokens" : [
-        "man",
-        "walking",
-        "facing",
-        "right",
-        "man walking facing right"
+        "徒步",
+        "男",
+        "男行人",
+        "走路",
+        "面向右边",
+        "男行人: 面向右边"
       ]
     },
     "1F6B6-200D-27A1-FE0F" : {
-      "name" : "person walking facing right",
+      "name" : "行人: 面向右边",
       "searchTokens" : [
-        "person",
-        "walking",
-        "facing",
-        "right",
-        "person walking facing right"
+        "压马路",
+        "徒步",
+        "散步",
+        "昂首阔步",
+        "竞走",
+        "行人",
+        "行走的人",
+        "走路",
+        "远足",
+        "闲逛",
+        "面向右边",
+        "行人: 面向右边"
       ]
     },
     "1F6B7" : {
@@ -12002,12 +12353,13 @@
       ]
     },
     "1F6CB-FE0F" : {
-      "name" : "couch and lamp",
+      "name" : "沙发和灯",
       "searchTokens" : [
-        "couch",
-        "and",
-        "lamp",
-        "couch and lamp"
+        "家",
+        "沙发",
+        "沙发和灯",
+        "灯",
+        "阅读"
       ]
     },
     "1F6CC" : {
@@ -12022,25 +12374,34 @@
       ]
     },
     "1F6CD-FE0F" : {
-      "name" : "shopping bags",
+      "name" : "购物袋",
       "searchTokens" : [
-        "shopping",
-        "bags",
-        "shopping bags"
+        "包",
+        "袋",
+        "购物",
+        "购物袋",
+        "逛街"
       ]
     },
     "1F6CE-FE0F" : {
-      "name" : "bellhop bell",
+      "name" : "服务铃",
       "searchTokens" : [
-        "bellhop",
-        "bell",
-        "bellhop bell"
+        "服务铃",
+        "行李员",
+        "酒店",
+        "铃"
       ]
     },
     "1F6CF-FE0F" : {
-      "name" : "bed",
+      "name" : "床",
       "searchTokens" : [
-        "bed"
+        "宾馆",
+        "床",
+        "床垫",
+        "床铺",
+        "睡",
+        "睡眠",
+        "睡觉"
       ]
     },
     "1F6D0" : {
@@ -12187,56 +12548,61 @@
       ]
     },
     "1F6E0-FE0F" : {
-      "name" : "hammer and wrench",
+      "name" : "锤子与扳手",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "wrench",
-        "hammer and wrench"
+        "工具",
+        "扳手",
+        "铁锤",
+        "锤子",
+        "锤子与扳手"
       ]
     },
     "1F6E1-FE0F" : {
-      "name" : "shield",
+      "name" : "盾牌",
       "searchTokens" : [
-        "shield"
+        "武器",
+        "盾",
+        "盾牌",
+        "防御"
       ]
     },
     "1F6E2-FE0F" : {
-      "name" : "oil drum",
+      "name" : "石油桶",
       "searchTokens" : [
-        "oil",
-        "drum",
-        "oil drum"
+        "桶",
+        "油桶",
+        "石油",
+        "石油桶"
       ]
     },
     "1F6E3-FE0F" : {
-      "name" : "motorway",
+      "name" : "高速公路",
       "searchTokens" : [
-        "motorway"
+        "公路",
+        "高速公路"
       ]
     },
     "1F6E4-FE0F" : {
-      "name" : "railway track",
+      "name" : "铁轨",
       "searchTokens" : [
-        "railway",
-        "track",
-        "railway track"
+        "火车",
+        "铁路",
+        "铁轨"
       ]
     },
     "1F6E5-FE0F" : {
-      "name" : "motor boat",
+      "name" : "摩托艇",
       "searchTokens" : [
-        "motor",
-        "boat",
-        "motor boat"
+        "摩托艇",
+        "船"
       ]
     },
     "1F6E9-FE0F" : {
-      "name" : "small airplane",
+      "name" : "小型飞机",
       "searchTokens" : [
-        "small",
-        "airplane",
-        "small airplane"
+        "小型飞机",
+        "小飞机",
+        "飞机"
       ]
     },
     "1F6EB" : {
@@ -12265,17 +12631,18 @@
       ]
     },
     "1F6F0-FE0F" : {
-      "name" : "satellite",
+      "name" : "卫星",
       "searchTokens" : [
-        "satellite"
+        "卫星",
+        "太空"
       ]
     },
     "1F6F3-FE0F" : {
-      "name" : "passenger ship",
+      "name" : "客轮",
       "searchTokens" : [
-        "passenger",
-        "ship",
-        "passenger ship"
+        "客船",
+        "客轮",
+        "旅客"
       ]
     },
     "1F6F4" : {
@@ -12808,19 +13175,37 @@
       ]
     },
     "1F926-200D-2640-FE0F" : {
-      "name" : "woman facepalming",
+      "name" : "女生捂脸",
       "searchTokens" : [
-        "woman",
-        "facepalming",
-        "woman facepalming"
+        "女",
+        "女子捂脸",
+        "女生捂脸",
+        "尴尬",
+        "恼怒",
+        "我的天哪",
+        "扶额",
+        "捂脸",
+        "无奈",
+        "无语",
+        "难以置信",
+        "震惊"
       ]
     },
     "1F926-200D-2642-FE0F" : {
-      "name" : "man facepalming",
+      "name" : "男生捂脸",
       "searchTokens" : [
-        "man",
-        "facepalming",
-        "man facepalming"
+        "尴尬",
+        "恼怒",
+        "我的天哪",
+        "扶额",
+        "捂脸",
+        "无奈",
+        "无语",
+        "男",
+        "男子捂脸",
+        "男生捂脸",
+        "难以置信",
+        "震惊"
       ]
     },
     "1F927" : {
@@ -12993,21 +13378,19 @@
       ]
     },
     "1F935-200D-2640-FE0F" : {
-      "name" : "woman in tuxedo",
+      "name" : "穿礼服的女人",
       "searchTokens" : [
-        "woman",
-        "in",
-        "tuxedo",
-        "woman in tuxedo"
+        "女人",
+        "礼服",
+        "穿礼服的女人"
       ]
     },
     "1F935-200D-2642-FE0F" : {
-      "name" : "man in tuxedo",
+      "name" : "穿礼服的男人",
       "searchTokens" : [
-        "man",
-        "in",
-        "tuxedo",
-        "man in tuxedo"
+        "男人",
+        "礼服",
+        "穿礼服的男人"
       ]
     },
     "1F936" : {
@@ -13035,19 +13418,37 @@
       ]
     },
     "1F937-200D-2640-FE0F" : {
-      "name" : "woman shrugging",
+      "name" : "女生耸肩",
       "searchTokens" : [
-        "woman",
-        "shrugging",
-        "woman shrugging"
+        "不关心",
+        "不知道",
+        "天晓得",
+        "女",
+        "女子耸肩",
+        "女生耸肩",
+        "怀疑",
+        "我哪知",
+        "我猜的",
+        "无所谓",
+        "无视",
+        "耸肩"
       ]
     },
     "1F937-200D-2642-FE0F" : {
-      "name" : "man shrugging",
+      "name" : "男生耸肩",
       "searchTokens" : [
-        "man",
-        "shrugging",
-        "man shrugging"
+        "不关心",
+        "不知道",
+        "天晓得",
+        "怀疑",
+        "我哪知",
+        "我猜的",
+        "无所谓",
+        "无视",
+        "男",
+        "男子耸肩",
+        "男生耸肩",
+        "耸肩"
       ]
     },
     "1F938" : {
@@ -13065,19 +13466,33 @@
       ]
     },
     "1F938-200D-2640-FE0F" : {
-      "name" : "woman cartwheeling",
+      "name" : "女生侧手翻",
       "searchTokens" : [
-        "woman",
-        "cartwheeling",
-        "woman cartwheeling"
+        "体操",
+        "侧手翻",
+        "兴奋",
+        "女",
+        "女子侧手翻",
+        "女生侧手翻",
+        "快乐",
+        "杂技",
+        "活泼",
+        "翻筋斗"
       ]
     },
     "1F938-200D-2642-FE0F" : {
-      "name" : "man cartwheeling",
+      "name" : "男生侧手翻",
       "searchTokens" : [
-        "man",
-        "cartwheeling",
-        "man cartwheeling"
+        "体操",
+        "侧手翻",
+        "兴奋",
+        "快乐",
+        "杂技",
+        "活泼",
+        "男",
+        "男子侧手翻",
+        "男生侧手翻",
+        "翻筋斗"
       ]
     },
     "1F939" : {
@@ -13097,19 +13512,28 @@
       ]
     },
     "1F939-200D-2640-FE0F" : {
-      "name" : "woman juggling",
+      "name" : "女生抛接杂耍",
       "searchTokens" : [
-        "woman",
-        "juggling",
-        "woman juggling"
+        "女",
+        "女生抛接杂耍",
+        "杂技",
+        "杂耍",
+        "颠球"
       ]
     },
     "1F939-200D-2642-FE0F" : {
-      "name" : "man juggling",
+      "name" : "男生抛接杂耍",
       "searchTokens" : [
-        "man",
-        "juggling",
-        "man juggling"
+        "一心多用",
+        "平衡艺术",
+        "抛接球",
+        "操纵",
+        "杂技",
+        "杂耍",
+        "男",
+        "男子",
+        "男生抛接杂耍",
+        "颠球"
       ]
     },
     "1F93A" : {
@@ -13138,19 +13562,33 @@
       ]
     },
     "1F93C-200D-2640-FE0F" : {
-      "name" : "women wrestling",
+      "name" : "女生摔跤",
       "searchTokens" : [
-        "women",
-        "wrestling",
-        "women wrestling"
+        "女",
+        "女子摔跤",
+        "女生摔跤",
+        "对决",
+        "打架",
+        "搏斗",
+        "摔跤",
+        "摔跤比赛",
+        "擂台争霸",
+        "运动"
       ]
     },
     "1F93C-200D-2642-FE0F" : {
-      "name" : "men wrestling",
+      "name" : "男生摔跤",
       "searchTokens" : [
-        "men",
-        "wrestling",
-        "men wrestling"
+        "对决",
+        "打架",
+        "搏斗",
+        "摔跤",
+        "摔跤比赛",
+        "擂台争霸",
+        "男",
+        "男子摔跤",
+        "男生摔跤",
+        "运动"
       ]
     },
     "1F93D" : {
@@ -13166,23 +13604,29 @@
       ]
     },
     "1F93D-200D-2640-FE0F" : {
-      "name" : "woman playing water polo",
+      "name" : "女生玩水球",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "water",
-        "polo",
-        "woman playing water polo"
+        "女",
+        "女子玩水球",
+        "女生玩水球",
+        "水上足球",
+        "水上运动",
+        "水球",
+        "游泳",
+        "马可波罗游戏"
       ]
     },
     "1F93D-200D-2642-FE0F" : {
-      "name" : "man playing water polo",
+      "name" : "男生玩水球",
       "searchTokens" : [
-        "man",
-        "playing",
-        "water",
-        "polo",
-        "man playing water polo"
+        "水上足球",
+        "水上运动",
+        "水球",
+        "游泳",
+        "男",
+        "男子玩水球",
+        "男生玩水球",
+        "马可波罗游戏"
       ]
     },
     "1F93E" : {
@@ -13202,21 +13646,29 @@
       ]
     },
     "1F93E-200D-2640-FE0F" : {
-      "name" : "woman playing handball",
+      "name" : "女生玩手球",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "handball",
-        "woman playing handball"
+        "女",
+        "女子玩手球",
+        "女生玩手球",
+        "手球",
+        "扔",
+        "投球",
+        "抛",
+        "接球",
+        "犯规投球",
+        "球",
+        "运动",
+        "高球"
       ]
     },
     "1F93E-200D-2642-FE0F" : {
-      "name" : "man playing handball",
+      "name" : "男生玩手球",
       "searchTokens" : [
-        "man",
-        "playing",
-        "handball",
-        "man playing handball"
+        "墙手球",
+        "手球",
+        "男",
+        "男生玩手球"
       ]
     },
     "1F93F" : {
@@ -14496,19 +14948,23 @@
       ]
     },
     "1F9B8-200D-2640-FE0F" : {
-      "name" : "woman superhero",
+      "name" : "女超级英雄",
       "searchTokens" : [
-        "woman",
-        "superhero",
-        "woman superhero"
+        "女人",
+        "女超级英雄",
+        "好人",
+        "英雄",
+        "超能力"
       ]
     },
     "1F9B8-200D-2642-FE0F" : {
-      "name" : "man superhero",
+      "name" : "男超级英雄",
       "searchTokens" : [
-        "man",
-        "superhero",
-        "man superhero"
+        "好人",
+        "男人",
+        "男超级英雄",
+        "英雄",
+        "超能力"
       ]
     },
     "1F9B9" : {
@@ -14526,19 +14982,23 @@
       ]
     },
     "1F9B9-200D-2640-FE0F" : {
-      "name" : "woman supervillain",
+      "name" : "女超级大坏蛋",
       "searchTokens" : [
-        "woman",
-        "supervillain",
-        "woman supervillain"
+        "坏蛋",
+        "女人",
+        "女超级大坏蛋",
+        "罪犯",
+        "超能力"
       ]
     },
     "1F9B9-200D-2642-FE0F" : {
-      "name" : "man supervillain",
+      "name" : "男超级大坏蛋",
       "searchTokens" : [
-        "man",
-        "supervillain",
-        "man supervillain"
+        "坏蛋",
+        "男人",
+        "男超级大坏蛋",
+        "罪犯",
+        "超能力"
       ]
     },
     "1F9BA" : {
@@ -14741,19 +15201,21 @@
       ]
     },
     "1F9CD-200D-2640-FE0F" : {
-      "name" : "woman standing",
+      "name" : "站立的女人",
       "searchTokens" : [
-        "woman",
-        "standing",
-        "woman standing"
+        "女",
+        "站着",
+        "站立",
+        "站立的女人"
       ]
     },
     "1F9CD-200D-2642-FE0F" : {
-      "name" : "man standing",
+      "name" : "站立的男人",
       "searchTokens" : [
-        "man",
-        "standing",
-        "man standing"
+        "男",
+        "站着",
+        "站立",
+        "站立的男人"
       ]
     },
     "1F9CE" : {
@@ -14766,49 +15228,54 @@
       ]
     },
     "1F9CE-200D-2640-FE0F" : {
-      "name" : "woman kneeling",
+      "name" : "跪下的女人",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "woman kneeling"
+        "下跪",
+        "女",
+        "跪下的女人",
+        "跪坐"
       ]
     },
     "1F9CE-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman kneeling facing right",
+      "name" : "跪下的女人: 面向右边",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "facing",
-        "right",
-        "woman kneeling facing right"
+        "下跪",
+        "女",
+        "跪下的女人",
+        "跪坐",
+        "面向右边",
+        "跪下的女人: 面向右边"
       ]
     },
     "1F9CE-200D-2642-FE0F" : {
-      "name" : "man kneeling",
+      "name" : "跪下的男人",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "man kneeling"
+        "下跪",
+        "男",
+        "跪下的男人",
+        "跪坐"
       ]
     },
     "1F9CE-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man kneeling facing right",
+      "name" : "跪下的男人: 面向右边",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "facing",
-        "right",
-        "man kneeling facing right"
+        "下跪",
+        "男",
+        "跪下的男人",
+        "跪坐",
+        "面向右边",
+        "跪下的男人: 面向右边"
       ]
     },
     "1F9CE-200D-27A1-FE0F" : {
-      "name" : "person kneeling facing right",
+      "name" : "下跪者: 面向右边",
       "searchTokens" : [
-        "person",
-        "kneeling",
-        "facing",
-        "right",
-        "person kneeling facing right"
+        "下跪",
+        "下跪者",
+        "跪下",
+        "跪坐",
+        "面向右边",
+        "下跪者: 面向右边"
       ]
     },
     "1F9CF" : {
@@ -14825,19 +15292,23 @@
       ]
     },
     "1F9CF-200D-2640-FE0F" : {
-      "name" : "deaf woman",
+      "name" : "失聪的女人",
       "searchTokens" : [
-        "deaf",
-        "woman",
-        "deaf woman"
+        "听力障碍",
+        "失聪的女人",
+        "女",
+        "耳朵",
+        "聋"
       ]
     },
     "1F9CF-200D-2642-FE0F" : {
-      "name" : "deaf man",
+      "name" : "失聪的男人",
       "searchTokens" : [
-        "deaf",
-        "man",
-        "deaf man"
+        "听力障碍",
+        "失聪的男人",
+        "男",
+        "耳朵",
+        "聋"
       ]
     },
     "1F9D0" : {
@@ -15020,15 +15491,13 @@
       ]
     },
     "1F9D1-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "person with white cane facing right",
+      "name" : "拄盲杖的人: 面向右边",
       "searchTokens" : [
-        "person",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "person with white cane facing right"
+        "拄盲杖的人",
+        "无障碍",
+        "盲",
+        "面向右边",
+        "拄盲杖的人: 面向右边"
       ]
     },
     "1F9D1-200D-1F9B0" : {
@@ -15084,15 +15553,13 @@
       ]
     },
     "1F9D1-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "person in motorized wheelchair facing right",
+      "name" : "坐电动轮椅的人: 面向右边",
       "searchTokens" : [
-        "person",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in motorized wheelchair facing right"
+        "坐电动轮椅的人",
+        "无障碍",
+        "轮椅",
+        "面向右边",
+        "坐电动轮椅的人: 面向右边"
       ]
     },
     "1F9D1-200D-1F9BD" : {
@@ -15104,15 +15571,13 @@
       ]
     },
     "1F9D1-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "person in manual wheelchair facing right",
+      "name" : "坐手动轮椅的人: 面向右边",
       "searchTokens" : [
-        "person",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in manual wheelchair facing right"
+        "坐手动轮椅的人",
+        "无障碍",
+        "轮椅",
+        "面向右边",
+        "坐手动轮椅的人: 面向右边"
       ]
     },
     "1F9D1-200D-1F9D1-200D-1F9D2" : {
@@ -15165,23 +15630,26 @@
       ]
     },
     "1F9D1-200D-2695-FE0F" : {
-      "name" : "health worker",
+      "name" : "卫生工作者",
       "searchTokens" : [
-        "health",
-        "worker",
-        "health worker"
+        "医生",
+        "卫生工作者",
+        "护士",
+        "治疗师"
       ]
     },
     "1F9D1-200D-2696-FE0F" : {
-      "name" : "judge",
+      "name" : "法官",
       "searchTokens" : [
-        "judge"
+        "法官",
+        "法律"
       ]
     },
     "1F9D1-200D-2708-FE0F" : {
-      "name" : "pilot",
+      "name" : "飞行员",
       "searchTokens" : [
-        "pilot"
+        "飞机",
+        "飞行员"
       ]
     },
     "1F9D2" : {
@@ -15224,19 +15692,19 @@
       ]
     },
     "1F9D4-200D-2640-FE0F" : {
-      "name" : "woman: beard",
+      "name" : "有络腮胡子的女人",
       "searchTokens" : [
-        "woman",
-        "beard",
-        "woman: beard"
+        "女人",
+        "有络腮胡子的女人",
+        "胡子"
       ]
     },
     "1F9D4-200D-2642-FE0F" : {
-      "name" : "man: beard",
+      "name" : "有络腮胡子的男人",
       "searchTokens" : [
-        "man",
-        "beard",
-        "man: beard"
+        "有络腮胡子的男人",
+        "男人",
+        "胡子"
       ]
     },
     "1F9D5" : {
@@ -15262,23 +15730,19 @@
       ]
     },
     "1F9D6-200D-2640-FE0F" : {
-      "name" : "woman in steamy room",
+      "name" : "蒸房里的女人",
       "searchTokens" : [
-        "woman",
-        "in",
-        "steamy",
-        "room",
-        "woman in steamy room"
+        "女性桑拿",
+        "桑拿",
+        "蒸房里的女人"
       ]
     },
     "1F9D6-200D-2642-FE0F" : {
-      "name" : "man in steamy room",
+      "name" : "蒸房里的男人",
       "searchTokens" : [
-        "man",
-        "in",
-        "steamy",
-        "room",
-        "man in steamy room"
+        "桑拿",
+        "蒸房里的男人",
+        "男性桑拿"
       ]
     },
     "1F9D7" : {
@@ -15294,19 +15758,17 @@
       ]
     },
     "1F9D7-200D-2640-FE0F" : {
-      "name" : "woman climbing",
+      "name" : "攀爬的女人",
       "searchTokens" : [
-        "woman",
-        "climbing",
-        "woman climbing"
+        "攀爬的女人",
+        "登山者"
       ]
     },
     "1F9D7-200D-2642-FE0F" : {
-      "name" : "man climbing",
+      "name" : "攀爬的男人",
       "searchTokens" : [
-        "man",
-        "climbing",
-        "man climbing"
+        "攀爬的男人",
+        "登山者"
       ]
     },
     "1F9D8" : {
@@ -15323,23 +15785,20 @@
       ]
     },
     "1F9D8-200D-2640-FE0F" : {
-      "name" : "woman in lotus position",
+      "name" : "盘腿的女人",
       "searchTokens" : [
-        "woman",
-        "in",
-        "lotus",
-        "position",
-        "woman in lotus position"
+        "尼姑",
+        "比丘尼",
+        "瑜伽女",
+        "盘腿的女人"
       ]
     },
     "1F9D8-200D-2642-FE0F" : {
-      "name" : "man in lotus position",
+      "name" : "盘腿的男人",
       "searchTokens" : [
-        "man",
-        "in",
-        "lotus",
-        "position",
-        "man in lotus position"
+        "和尚",
+        "瑜伽男",
+        "盘腿的男人"
       ]
     },
     "1F9D9" : {
@@ -15359,19 +15818,19 @@
       ]
     },
     "1F9D9-200D-2640-FE0F" : {
-      "name" : "woman mage",
+      "name" : "女法师",
       "searchTokens" : [
-        "woman",
-        "mage",
-        "woman mage"
+        "女巫",
+        "女法师",
+        "女魔术师"
       ]
     },
     "1F9D9-200D-2642-FE0F" : {
-      "name" : "man mage",
+      "name" : "男法师",
       "searchTokens" : [
-        "man",
-        "mage",
-        "man mage"
+        "男巫",
+        "男法师",
+        "男魔术师"
       ]
     },
     "1F9DA" : {
@@ -15385,19 +15844,21 @@
       ]
     },
     "1F9DA-200D-2640-FE0F" : {
-      "name" : "woman fairy",
+      "name" : "仙女",
       "searchTokens" : [
-        "woman",
-        "fairy",
-        "woman fairy"
+        "仙女",
+        "女精灵",
+        "妖精王后"
       ]
     },
     "1F9DA-200D-2642-FE0F" : {
-      "name" : "man fairy",
+      "name" : "仙人",
       "searchTokens" : [
-        "man",
-        "fairy",
-        "man fairy"
+        "仙人",
+        "仙男",
+        "天卫十五",
+        "天卫四",
+        "男精灵"
       ]
     },
     "1F9DB" : {
@@ -15414,19 +15875,17 @@
       ]
     },
     "1F9DB-200D-2640-FE0F" : {
-      "name" : "woman vampire",
+      "name" : "女吸血鬼",
       "searchTokens" : [
-        "woman",
-        "vampire",
-        "woman vampire"
+        "女不死族",
+        "女吸血鬼"
       ]
     },
     "1F9DB-200D-2642-FE0F" : {
-      "name" : "man vampire",
+      "name" : "男吸血鬼",
       "searchTokens" : [
-        "man",
-        "vampire",
-        "man vampire"
+        "男不死族",
+        "男吸血鬼"
       ]
     },
     "1F9DC" : {
@@ -15445,15 +15904,17 @@
       ]
     },
     "1F9DC-200D-2640-FE0F" : {
-      "name" : "mermaid",
+      "name" : "美人鱼",
       "searchTokens" : [
-        "mermaid"
+        "女人鱼",
+        "美人鱼"
       ]
     },
     "1F9DC-200D-2642-FE0F" : {
-      "name" : "merman",
+      "name" : "男人鱼",
       "searchTokens" : [
-        "merman"
+        "特里同",
+        "男人鱼"
       ]
     },
     "1F9DD" : {
@@ -15467,19 +15928,17 @@
       ]
     },
     "1F9DD-200D-2640-FE0F" : {
-      "name" : "woman elf",
+      "name" : "女小精灵",
       "searchTokens" : [
-        "woman",
-        "elf",
-        "woman elf"
+        "女小精灵",
+        "女性魔术"
       ]
     },
     "1F9DD-200D-2642-FE0F" : {
-      "name" : "man elf",
+      "name" : "男小精灵",
       "searchTokens" : [
-        "man",
-        "elf",
-        "man elf"
+        "男小精灵",
+        "男性魔术"
       ]
     },
     "1F9DE" : {
@@ -15499,19 +15958,17 @@
       ]
     },
     "1F9DE-200D-2640-FE0F" : {
-      "name" : "woman genie",
+      "name" : "女妖怪",
       "searchTokens" : [
-        "woman",
-        "genie",
-        "woman genie"
+        "女妖怪",
+        "女神灵"
       ]
     },
     "1F9DE-200D-2642-FE0F" : {
-      "name" : "man genie",
+      "name" : "男妖怪",
       "searchTokens" : [
-        "man",
-        "genie",
-        "man genie"
+        "男妖怪",
+        "男神灵"
       ]
     },
     "1F9DF" : {
@@ -15526,19 +15983,17 @@
       ]
     },
     "1F9DF-200D-2640-FE0F" : {
-      "name" : "woman zombie",
+      "name" : "女僵尸",
       "searchTokens" : [
-        "woman",
-        "zombie",
-        "woman zombie"
+        "女僵尸",
+        "女行尸走肉"
       ]
     },
     "1F9DF-200D-2642-FE0F" : {
-      "name" : "man zombie",
+      "name" : "男僵尸",
       "searchTokens" : [
-        "man",
-        "zombie",
-        "man zombie"
+        "男僵尸",
+        "男行尸走肉"
       ]
     },
     "1F9E0" : {
@@ -17534,109 +17989,128 @@
       ]
     },
     "203C-FE0F" : {
-      "name" : "double exclamation mark",
+      "name" : "双感叹号",
       "searchTokens" : [
-        "double",
-        "exclamation",
-        "mark",
-        "double exclamation mark"
+        "！",
+        "！！",
+        "两个",
+        "双叹号",
+        "双感叹号",
+        "叹号",
+        "吃惊",
+        "标点符号"
       ]
     },
     "2049-FE0F" : {
-      "name" : "exclamation question mark",
+      "name" : "感叹疑问号",
       "searchTokens" : [
-        "exclamation",
-        "question",
-        "mark",
-        "exclamation question mark"
+        "！",
+        "！？",
+        "？",
+        "叹号",
+        "叹号加问号",
+        "吃惊",
+        "感叹疑问号",
+        "标点符号",
+        "疑问惊叹号",
+        "问号"
       ]
     },
     "2122-FE0F" : {
-      "name" : "trade mark",
+      "name" : "商标",
       "searchTokens" : [
-        "trade",
-        "mark",
-        "trade mark"
+        "产品",
+        "商标",
+        "标志"
       ]
     },
     "2139-FE0F" : {
-      "name" : "information",
+      "name" : "信息",
       "searchTokens" : [
-        "information"
+        "信息",
+        "信息中心",
+        "查询",
+        "资料"
       ]
     },
     "2194-FE0F" : {
-      "name" : "left-right arrow",
+      "name" : "左右箭头",
       "searchTokens" : [
-        "left",
-        "right",
-        "arrow",
-        "left-right arrow"
+        "左右",
+        "左右箭头",
+        "箭头"
       ]
     },
     "2195-FE0F" : {
-      "name" : "up-down arrow",
+      "name" : "上下箭头",
       "searchTokens" : [
-        "up",
-        "down",
-        "arrow",
-        "up-down arrow"
+        "上下",
+        "上下箭头",
+        "箭头"
       ]
     },
     "2196-FE0F" : {
-      "name" : "up-left arrow",
+      "name" : "左上箭头",
       "searchTokens" : [
-        "up",
-        "left",
-        "arrow",
-        "up-left arrow"
+        "左上",
+        "左上箭头",
+        "方向",
+        "标识",
+        "箭头",
+        "西北"
       ]
     },
     "2197-FE0F" : {
-      "name" : "up-right arrow",
+      "name" : "右上箭头",
       "searchTokens" : [
-        "up",
-        "right",
-        "arrow",
-        "up-right arrow"
+        "东北",
+        "右上",
+        "右上箭头",
+        "方位",
+        "方向",
+        "标识",
+        "箭头"
       ]
     },
     "2198-FE0F" : {
-      "name" : "down-right arrow",
+      "name" : "右下箭头",
       "searchTokens" : [
-        "down",
-        "right",
-        "arrow",
-        "down-right arrow"
+        "东南",
+        "右下",
+        "右下箭头",
+        "方位",
+        "方向",
+        "标识",
+        "箭头"
       ]
     },
     "2199-FE0F" : {
-      "name" : "down-left arrow",
+      "name" : "左下箭头",
       "searchTokens" : [
-        "down",
-        "left",
-        "arrow",
-        "down-left arrow"
+        "左下",
+        "左下箭头",
+        "方向",
+        "标识",
+        "箭头",
+        "西南"
       ]
     },
     "21A9-FE0F" : {
-      "name" : "right arrow curving left",
+      "name" : "右转弯箭头",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "left",
-        "right arrow curving left"
+        "右转弯",
+        "右转弯箭头",
+        "向左弯曲的右箭头",
+        "箭头"
       ]
     },
     "21AA-FE0F" : {
-      "name" : "left arrow curving right",
+      "name" : "左转弯箭头",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "curving",
-        "right",
-        "left arrow curving right"
+        "向右弯曲的左箭头",
+        "左转弯",
+        "左转弯箭头",
+        "箭头"
       ]
     },
     "231A" : {
@@ -17657,17 +18131,21 @@
       ]
     },
     "2328-FE0F" : {
-      "name" : "keyboard",
+      "name" : "键盘",
       "searchTokens" : [
-        "keyboard"
+        "打字",
+        "按键",
+        "电脑",
+        "输入",
+        "键盘"
       ]
     },
     "23CF-FE0F" : {
-      "name" : "eject button",
+      "name" : "推出按钮",
       "searchTokens" : [
-        "eject",
-        "button",
-        "eject button"
+        "向上三角",
+        "弹出",
+        "推出按钮"
       ]
     },
     "23E9" : {
@@ -17711,31 +18189,37 @@
       ]
     },
     "23ED-FE0F" : {
-      "name" : "next track button",
+      "name" : "下一个音轨按钮",
       "searchTokens" : [
-        "next",
-        "track",
-        "button",
-        "next track button"
+        "三角",
+        "下一个",
+        "下一个音轨按钮",
+        "下一曲",
+        "下一首",
+        "往后",
+        "箭头"
       ]
     },
     "23EE-FE0F" : {
-      "name" : "last track button",
+      "name" : "上一个音轨按钮",
       "searchTokens" : [
-        "last",
-        "track",
-        "button",
-        "last track button"
+        "三角",
+        "上一个",
+        "上一个音轨按钮",
+        "上一曲",
+        "上一首",
+        "箭头"
       ]
     },
     "23EF-FE0F" : {
-      "name" : "play or pause button",
+      "name" : "播放或暂停按钮",
       "searchTokens" : [
-        "play",
-        "or",
-        "pause",
-        "button",
-        "play or pause button"
+        "三角",
+        "向右",
+        "播放",
+        "播放或暂停",
+        "播放或暂停按钮",
+        "暂停"
       ]
     },
     "23F0" : {
@@ -17748,17 +18232,21 @@
       ]
     },
     "23F1-FE0F" : {
-      "name" : "stopwatch",
+      "name" : "秒表",
       "searchTokens" : [
-        "stopwatch"
+        "码表",
+        "秒表",
+        "计时",
+        "计时器"
       ]
     },
     "23F2-FE0F" : {
-      "name" : "timer clock",
+      "name" : "定时器",
       "searchTokens" : [
-        "timer",
-        "clock",
-        "timer clock"
+        "定时器",
+        "时间",
+        "计时",
+        "计时器"
       ]
     },
     "23F3" : {
@@ -17772,87 +18260,108 @@
       ]
     },
     "23F8-FE0F" : {
-      "name" : "pause button",
+      "name" : "暂停按钮",
       "searchTokens" : [
-        "pause",
-        "button",
-        "pause button"
+        "停止",
+        "双条形",
+        "暂停",
+        "暂停按钮"
       ]
     },
     "23F9-FE0F" : {
-      "name" : "stop button",
+      "name" : "停止按钮",
       "searchTokens" : [
-        "stop",
-        "button",
-        "stop button"
+        "停止",
+        "停止按钮",
+        "方形",
+        "正方形",
+        "终止"
       ]
     },
     "23FA-FE0F" : {
-      "name" : "record button",
+      "name" : "录制按钮",
       "searchTokens" : [
-        "record",
-        "button",
-        "record button"
+        "制作",
+        "圆",
+        "录像",
+        "录制",
+        "录制按钮",
+        "录音"
       ]
     },
     "24C2-FE0F" : {
-      "name" : "circled M",
+      "name" : "圆圈包围的M",
       "searchTokens" : [
-        "circled",
-        "M",
-        "circled M"
+        "m",
+        "圆圈包围的M",
+        "圈",
+        "字母",
+        "米"
       ]
     },
     "25AA-FE0F" : {
-      "name" : "black small square",
+      "name" : "黑色小方块",
       "searchTokens" : [
-        "black",
-        "small",
-        "square",
-        "black small square"
+        "几何",
+        "几何图形",
+        "小",
+        "方形",
+        "正方形",
+        "黑色",
+        "黑色小方块"
       ]
     },
     "25AB-FE0F" : {
-      "name" : "white small square",
+      "name" : "白色小方块",
       "searchTokens" : [
-        "white",
-        "small",
-        "square",
-        "white small square"
+        "小",
+        "方形",
+        "正方形",
+        "白色",
+        "白色小方块"
       ]
     },
     "25B6-FE0F" : {
-      "name" : "play button",
+      "name" : "播放按钮",
       "searchTokens" : [
-        "play",
-        "button",
-        "play button"
+        "三角",
+        "右",
+        "向右",
+        "播放",
+        "播放按钮",
+        "箭头"
       ]
     },
     "25C0-FE0F" : {
-      "name" : "reverse button",
+      "name" : "倒退按钮",
       "searchTokens" : [
-        "reverse",
-        "button",
-        "reverse button"
+        "三角",
+        "倒转",
+        "倒退按钮",
+        "后退",
+        "向左",
+        "左"
       ]
     },
     "25FB-FE0F" : {
-      "name" : "white medium square",
+      "name" : "白色中方块",
       "searchTokens" : [
-        "white",
-        "medium",
-        "square",
-        "white medium square"
+        "中等",
+        "方形",
+        "正方形",
+        "白色",
+        "白色中方块"
       ]
     },
     "25FC-FE0F" : {
-      "name" : "black medium square",
+      "name" : "黑色中方块",
       "searchTokens" : [
-        "black",
-        "medium",
-        "square",
-        "black medium square"
+        "中等",
+        "几何",
+        "方形",
+        "正方形",
+        "黑色",
+        "黑色中方块"
       ]
     },
     "25FD" : {
@@ -17876,48 +18385,71 @@
       ]
     },
     "2600-FE0F" : {
-      "name" : "sun",
+      "name" : "太阳",
       "searchTokens" : [
-        "sun"
+        "光线",
+        "太阳",
+        "晴",
+        "晴天",
+        "阳光明媚",
+        "阳光普照"
       ]
     },
     "2601-FE0F" : {
-      "name" : "cloud",
+      "name" : "云",
       "searchTokens" : [
-        "cloud"
+        "云",
+        "云彩",
+        "云朵",
+        "天气",
+        "阴"
       ]
     },
     "2602-FE0F" : {
-      "name" : "umbrella",
+      "name" : "伞",
       "searchTokens" : [
-        "umbrella"
+        "伞",
+        "雨",
+        "雨伞"
       ]
     },
     "2603-FE0F" : {
-      "name" : "snowman",
+      "name" : "雪与雪人",
       "searchTokens" : [
-        "snowman"
+        "泠",
+        "雪",
+        "雪与雪人",
+        "雪人"
       ]
     },
     "2604-FE0F" : {
-      "name" : "comet",
+      "name" : "彗星",
       "searchTokens" : [
-        "comet"
+        "太空",
+        "彗星"
       ]
     },
     "260E-FE0F" : {
-      "name" : "telephone",
+      "name" : "电话",
       "searchTokens" : [
-        "telephone"
+        "固定电话",
+        "固话",
+        "座机",
+        "电话"
       ]
     },
     "2611-FE0F" : {
-      "name" : "check box with check",
+      "name" : "勾选框",
       "searchTokens" : [
-        "check",
-        "box",
-        "with",
-        "check box with check"
+        "做好",
+        "勾号",
+        "勾选",
+        "勾选框",
+        "复选框",
+        "带勾方格",
+        "打勾",
+        "搞定",
+        "选票"
       ]
     },
     "2614" : {
@@ -17942,113 +18474,144 @@
       ]
     },
     "2618-FE0F" : {
-      "name" : "shamrock",
+      "name" : "三叶草",
       "searchTokens" : [
-        "shamrock"
+        "三叶草",
+        "爱尔兰",
+        "苜蓿",
+        "酢浆草"
       ]
     },
     "261D-FE0F" : {
-      "name" : "index pointing up",
+      "name" : "食指向上指",
       "searchTokens" : [
-        "index",
-        "pointing",
-        "up",
-        "index pointing up"
+        "向上指",
+        "手",
+        "指上",
+        "食指",
+        "食指向上指"
       ]
     },
     "2620-FE0F" : {
-      "name" : "skull and crossbones",
+      "name" : "骷髅",
       "searchTokens" : [
-        "skull",
-        "and",
-        "crossbones",
-        "skull and crossbones"
+        "交叉股骨",
+        "头骨",
+        "妖怪",
+        "怪物",
+        "死亡",
+        "海盗",
+        "脸",
+        "骨头",
+        "骷髅"
       ]
     },
     "2622-FE0F" : {
-      "name" : "radioactive",
+      "name" : "辐射",
       "searchTokens" : [
-        "radioactive"
+        "放射性",
+        "标识",
+        "辐射"
       ]
     },
     "2623-FE0F" : {
-      "name" : "biohazard",
+      "name" : "生物危害",
       "searchTokens" : [
-        "biohazard"
+        "动物",
+        "当心感染",
+        "污染",
+        "生物危害",
+        "警告"
       ]
     },
     "2626-FE0F" : {
-      "name" : "orthodox cross",
+      "name" : "东正教十字架",
       "searchTokens" : [
-        "orthodox",
-        "cross",
-        "orthodox cross"
+        "东正教",
+        "东正教十字架",
+        "十字架",
+        "基督",
+        "宗教",
+        "正教会十字"
       ]
     },
     "262A-FE0F" : {
-      "name" : "star and crescent",
+      "name" : "星月",
       "searchTokens" : [
-        "star",
-        "and",
-        "crescent",
-        "star and crescent"
+        "伊斯兰",
+        "宗教",
+        "斋戒月",
+        "星月",
+        "穆斯林"
       ]
     },
     "262E-FE0F" : {
-      "name" : "peace symbol",
+      "name" : "和平符号",
       "searchTokens" : [
-        "peace",
-        "symbol",
-        "peace symbol"
+        "和平",
+        "和平符号"
       ]
     },
     "262F-FE0F" : {
-      "name" : "yin yang",
+      "name" : "阴阳",
       "searchTokens" : [
-        "yin",
-        "yang",
-        "yin yang"
+        "太极",
+        "宗教",
+        "道",
+        "道教",
+        "阳",
+        "阴",
+        "阴阳"
       ]
     },
     "2638-FE0F" : {
-      "name" : "wheel of dharma",
+      "name" : "法轮",
       "searchTokens" : [
-        "wheel",
-        "of",
-        "dharma",
-        "wheel of dharma"
+        "佛",
+        "宗教",
+        "法轮",
+        "舵",
+        "轮盘",
+        "达摩"
       ]
     },
     "2639-FE0F" : {
-      "name" : "frowning face",
+      "name" : "不满",
       "searchTokens" : [
-        "frowning",
-        "face",
-        "frowning face"
+        "不满",
+        "不爽",
+        "不高兴",
+        "委屈",
+        "皱眉",
+        "皱眉的脸",
+        "脸"
       ]
     },
     "263A-FE0F" : {
-      "name" : "smiling face",
+      "name" : "微笑",
       "searchTokens" : [
-        "smiling",
-        "face",
-        "smiling face"
+        "呵呵",
+        "开心",
+        "微笑",
+        "放松",
+        "笑",
+        "脸"
       ]
     },
     "2640-FE0F" : {
-      "name" : "female sign",
+      "name" : "女性符号",
       "searchTokens" : [
-        "female",
-        "sign",
-        "female sign"
+        "女性符号",
+        "符号",
+        "雌性"
       ]
     },
     "2642-FE0F" : {
-      "name" : "male sign",
+      "name" : "男性符号",
       "searchTokens" : [
-        "male",
-        "sign",
-        "male sign"
+        "男性符号",
+        "符号",
+        "雄性"
       ]
     },
     "2648" : {
@@ -18160,65 +18723,81 @@
       ]
     },
     "265F-FE0F" : {
-      "name" : "chess pawn",
+      "name" : "兵",
       "searchTokens" : [
-        "chess",
-        "pawn",
-        "chess pawn"
+        "兵",
+        "受骗者",
+        "国际象棋",
+        "牺牲品"
       ]
     },
     "2660-FE0F" : {
-      "name" : "spade suit",
+      "name" : "黑桃",
       "searchTokens" : [
-        "spade",
-        "suit",
-        "spade suit"
+        "扑克",
+        "牌",
+        "葵扇",
+        "黑桃",
+        "黑桃花色"
       ]
     },
     "2663-FE0F" : {
-      "name" : "club suit",
+      "name" : "梅花",
       "searchTokens" : [
-        "club",
-        "suit",
-        "club suit"
+        "扑克",
+        "梅花",
+        "梅花花色",
+        "牌",
+        "草花"
       ]
     },
     "2665-FE0F" : {
-      "name" : "heart suit",
+      "name" : "红桃",
       "searchTokens" : [
-        "heart",
-        "suit",
-        "heart suit"
+        "扑克",
+        "牌",
+        "红心",
+        "红桃",
+        "红桃花色"
       ]
     },
     "2666-FE0F" : {
-      "name" : "diamond suit",
+      "name" : "方片",
       "searchTokens" : [
-        "diamond",
-        "suit",
-        "diamond suit"
+        "扑克",
+        "方块",
+        "方片",
+        "牌",
+        "牌局"
       ]
     },
     "2668-FE0F" : {
-      "name" : "hot springs",
+      "name" : "温泉",
       "searchTokens" : [
-        "hot",
-        "springs",
-        "hot springs"
+        "水",
+        "泉",
+        "温泉",
+        "热气腾腾",
+        "蒸汽"
       ]
     },
     "267B-FE0F" : {
-      "name" : "recycling symbol",
+      "name" : "回收标志",
       "searchTokens" : [
-        "recycling",
-        "symbol",
-        "recycling symbol"
+        "再利用",
+        "再生",
+        "回收",
+        "回收标志",
+        "循环"
       ]
     },
     "267E-FE0F" : {
-      "name" : "infinity",
+      "name" : "无穷大",
       "searchTokens" : [
-        "infinity"
+        "宇宙",
+        "无尽",
+        "无穷大",
+        "极大"
       ]
     },
     "267F" : {
@@ -18233,12 +18812,12 @@
       ]
     },
     "2692-FE0F" : {
-      "name" : "hammer and pick",
+      "name" : "锤子与镐",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "pick",
-        "hammer and pick"
+        "工具",
+        "铁镐",
+        "锤子",
+        "锤子与镐"
       ]
     },
     "2693" : {
@@ -18250,62 +18829,83 @@
       ]
     },
     "2694-FE0F" : {
-      "name" : "crossed swords",
+      "name" : "交叉放置的剑",
       "searchTokens" : [
-        "crossed",
-        "swords",
-        "crossed swords"
+        "交叉",
+        "交叉放置的剑",
+        "剑",
+        "十字",
+        "双剑",
+        "战死",
+        "武器"
       ]
     },
     "2695-FE0F" : {
-      "name" : "medical symbol",
+      "name" : "医疗标志",
       "searchTokens" : [
-        "medical",
-        "symbol",
-        "medical symbol"
+        "医学",
+        "医疗",
+        "医疗标志",
+        "蛇杖",
+        "阿斯克勒庇俄斯",
+        "阿斯克勒庇俄斯蛇杖"
       ]
     },
     "2696-FE0F" : {
-      "name" : "balance scale",
+      "name" : "天平",
       "searchTokens" : [
-        "balance",
-        "scale",
-        "balance scale"
+        "公平",
+        "公正",
+        "天平",
+        "天秤",
+        "天秤座",
+        "星座",
+        "正义",
+        "法律"
       ]
     },
     "2697-FE0F" : {
-      "name" : "alembic",
+      "name" : "蒸馏器",
       "searchTokens" : [
-        "alembic"
+        "净化",
+        "化学",
+        "实验",
+        "工具",
+        "蒸馏",
+        "蒸馏器"
       ]
     },
     "2699-FE0F" : {
-      "name" : "gear",
+      "name" : "齿轮",
       "searchTokens" : [
-        "gear"
+        "传动",
+        "工具",
+        "机械",
+        "零件",
+        "齿轮"
       ]
     },
     "269B-FE0F" : {
-      "name" : "atom symbol",
+      "name" : "原子符号",
       "searchTokens" : [
-        "atom",
-        "symbol",
-        "atom symbol"
+        "原子",
+        "原子符号",
+        "无神论",
+        "物质"
       ]
     },
     "269C-FE0F" : {
-      "name" : "fleur-de-lis",
+      "name" : "百合花饰",
       "searchTokens" : [
-        "fleur",
-        "de",
-        "lis",
-        "fleur-de-lis"
+        "百合花饰",
+        "鸢尾花"
       ]
     },
     "26A0-FE0F" : {
-      "name" : "warning",
+      "name" : "警告",
       "searchTokens" : [
-        "warning"
+        "小心",
+        "警告"
       ]
     },
     "26A1" : {
@@ -18318,11 +18918,10 @@
       ]
     },
     "26A7-FE0F" : {
-      "name" : "transgender symbol",
+      "name" : "跨性别符号",
       "searchTokens" : [
-        "transgender",
-        "symbol",
-        "transgender symbol"
+        "跨性别",
+        "跨性别符号"
       ]
     },
     "26AA" : {
@@ -18345,17 +18944,27 @@
       ]
     },
     "26B0-FE0F" : {
-      "name" : "coffin",
+      "name" : "棺材",
       "searchTokens" : [
-        "coffin"
+        "埋葬",
+        "棺材",
+        "死亡",
+        "灵柩",
+        "葬礼",
+        "陵墓"
       ]
     },
     "26B1-FE0F" : {
-      "name" : "funeral urn",
+      "name" : "骨灰缸",
       "searchTokens" : [
-        "funeral",
-        "urn",
-        "funeral urn"
+        "丧礼",
+        "死亡",
+        "瓮",
+        "缸",
+        "葬礼",
+        "骨灰",
+        "骨灰缸",
+        "骨灰罐"
       ]
     },
     "26BD" : {
@@ -18397,14 +19006,14 @@
       ]
     },
     "26C8-FE0F" : {
-      "name" : "cloud with lightning and rain",
+      "name" : "雷阵雨",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "and",
-        "rain",
-        "cloud with lightning and rain"
+        "暴风雨",
+        "阵雨",
+        "雨",
+        "雷",
+        "雷暴",
+        "雷阵雨"
       ]
     },
     "26CE" : {
@@ -18417,33 +19026,44 @@
       ]
     },
     "26CF-FE0F" : {
-      "name" : "pick",
+      "name" : "铁镐",
       "searchTokens" : [
-        "pick"
+        "工具",
+        "采矿",
+        "铁镐",
+        "鹤嘴锄"
       ]
     },
     "26D1-FE0F" : {
-      "name" : "rescue worker’s helmet",
+      "name" : "白十字头盔",
       "searchTokens" : [
-        "rescue",
-        "worker",
-        "s",
-        "helmet",
-        "rescue worker’s helmet"
+        "十字",
+        "头盔",
+        "安全帽",
+        "救援人员头盔",
+        "白十字头盔",
+        "脸"
       ]
     },
     "26D3-FE0F" : {
-      "name" : "chains",
+      "name" : "链条",
       "searchTokens" : [
-        "chains"
+        "铁链",
+        "链",
+        "链条",
+        "锁链"
       ]
     },
     "26D3-FE0F-200D-1F4A5" : {
-      "name" : "broken chain",
+      "name" : "断链",
       "searchTokens" : [
-        "broken",
-        "chain",
-        "broken chain"
+        "手铐",
+        "断开",
+        "断开的链条",
+        "断链",
+        "自由",
+        "链",
+        "链条"
       ]
     },
     "26D4" : {
@@ -18458,11 +19078,12 @@
       ]
     },
     "26E9-FE0F" : {
-      "name" : "shinto shrine",
+      "name" : "神社",
       "searchTokens" : [
-        "shinto",
-        "shrine",
-        "shinto shrine"
+        "宗教",
+        "日本",
+        "神社",
+        "神道教"
       ]
     },
     "26EA" : {
@@ -18476,18 +19097,20 @@
       ]
     },
     "26F0-FE0F" : {
-      "name" : "mountain",
+      "name" : "山",
       "searchTokens" : [
-        "mountain"
+        "山",
+        "峰"
       ]
     },
     "26F1-FE0F" : {
-      "name" : "umbrella on ground",
+      "name" : "阳伞",
       "searchTokens" : [
-        "umbrella",
-        "on",
-        "ground",
-        "umbrella on ground"
+        "下雨",
+        "伞",
+        "地上的阳伞",
+        "太阳",
+        "阳伞"
       ]
     },
     "26F2" : {
@@ -18508,9 +19131,12 @@
       ]
     },
     "26F4-FE0F" : {
-      "name" : "ferry",
+      "name" : "渡轮",
       "searchTokens" : [
-        "ferry"
+        "旅客",
+        "渡船",
+        "渡轮",
+        "轮船"
       ]
     },
     "26F5" : {
@@ -18523,44 +19149,57 @@
       ]
     },
     "26F7-FE0F" : {
-      "name" : "skier",
+      "name" : "滑雪的人",
       "searchTokens" : [
-        "skier"
+        "滑雪",
+        "滑雪的人",
+        "雪"
       ]
     },
     "26F8-FE0F" : {
-      "name" : "ice skate",
+      "name" : "滑冰",
       "searchTokens" : [
-        "ice",
-        "skate",
-        "ice skate"
+        "冰刀",
+        "溜冰",
+        "滑冰"
       ]
     },
     "26F9-FE0F" : {
-      "name" : "person bouncing ball",
+      "name" : "玩球",
       "searchTokens" : [
-        "person",
-        "bouncing",
-        "ball",
-        "person bouncing ball"
+        "体育",
+        "全网无阻",
+        "打球",
+        "游戏",
+        "玩",
+        "玩球",
+        "球",
+        "篮球",
+        "篮球运动员",
+        "罚球",
+        "运动",
+        "运球",
+        "锦标赛"
       ]
     },
     "26F9-FE0F-200D-2640-FE0F" : {
-      "name" : "woman bouncing ball",
+      "name" : "女生玩球",
       "searchTokens" : [
-        "woman",
-        "bouncing",
-        "ball",
-        "woman bouncing ball"
+        "女",
+        "女生打篮球",
+        "女生玩球",
+        "游戏",
+        "玩",
+        "球",
+        "篮球"
       ]
     },
     "26F9-FE0F-200D-2642-FE0F" : {
-      "name" : "man bouncing ball",
+      "name" : "男生玩球",
       "searchTokens" : [
-        "man",
-        "bouncing",
-        "ball",
-        "man bouncing ball"
+        "球",
+        "男",
+        "男生玩球"
       ]
     },
     "26FA" : {
@@ -18582,9 +19221,14 @@
       ]
     },
     "2702-FE0F" : {
-      "name" : "scissors",
+      "name" : "剪刀",
       "searchTokens" : [
-        "scissors"
+        "修剪",
+        "剪",
+        "剪刀",
+        "剪子",
+        "剪裁",
+        "工具"
       ]
     },
     "2705" : {
@@ -18600,15 +19244,24 @@
       ]
     },
     "2708-FE0F" : {
-      "name" : "airplane",
+      "name" : "飞机",
       "searchTokens" : [
-        "airplane"
+        "喷气机",
+        "旅行",
+        "飞机",
+        "飞行"
       ]
     },
     "2709-FE0F" : {
-      "name" : "envelope",
+      "name" : "信封",
       "searchTokens" : [
-        "envelope"
+        "信件",
+        "信封",
+        "信息",
+        "来信",
+        "电子邮件",
+        "电邮",
+        "邮件"
       ]
     },
     "270A" : {
@@ -18635,64 +19288,89 @@
       ]
     },
     "270C-FE0F" : {
-      "name" : "victory hand",
+      "name" : "胜利手势",
       "searchTokens" : [
-        "victory",
-        "hand",
-        "victory hand"
+        "V",
+        "和平",
+        "成功",
+        "手",
+        "胜利",
+        "胜利手势"
       ]
     },
     "270D-FE0F" : {
-      "name" : "writing hand",
+      "name" : "写字",
       "searchTokens" : [
-        "writing",
-        "hand",
-        "writing hand"
+        "写",
+        "写字",
+        "手",
+        "笔"
       ]
     },
     "270F-FE0F" : {
-      "name" : "pencil",
+      "name" : "铅笔",
       "searchTokens" : [
-        "pencil"
+        "橡皮",
+        "橡皮擦",
+        "画画",
+        "画笔",
+        "笔",
+        "绘画",
+        "铅笔"
       ]
     },
     "2712-FE0F" : {
-      "name" : "black nib",
+      "name" : "钢笔尖",
       "searchTokens" : [
-        "black",
-        "nib",
-        "black nib"
+        "写字",
+        "硬笔",
+        "笔",
+        "笔尖",
+        "钢笔",
+        "钢笔尖",
+        "黑色笔尖"
       ]
     },
     "2714-FE0F" : {
-      "name" : "check mark",
+      "name" : "勾号",
       "searchTokens" : [
-        "check",
-        "mark",
-        "check mark"
+        "勾号",
+        "对勾",
+        "打勾",
+        "正确",
+        "符号"
       ]
     },
     "2716-FE0F" : {
-      "name" : "multiply",
+      "name" : "乘",
       "searchTokens" : [
-        "multiply"
+        "x",
+        "乘",
+        "乘号",
+        "取消",
+        "相乘",
+        "符号"
       ]
     },
     "271D-FE0F" : {
-      "name" : "latin cross",
+      "name" : "十字架",
       "searchTokens" : [
-        "latin",
-        "cross",
-        "latin cross"
+        "十字架",
+        "基督",
+        "天主教",
+        "宗教"
       ]
     },
     "2721-FE0F" : {
-      "name" : "star of David",
+      "name" : "六芒星",
       "searchTokens" : [
-        "star",
-        "of",
-        "David",
-        "star of David"
+        "六芒星",
+        "六角星",
+        "大卫之星",
+        "大卫星",
+        "宗教",
+        "犹太",
+        "犹太教"
       ]
     },
     "2728" : {
@@ -18706,33 +19384,37 @@
       ]
     },
     "2733-FE0F" : {
-      "name" : "eight-spoked asterisk",
+      "name" : "八轮辐星号",
       "searchTokens" : [
-        "eight",
-        "spoked",
-        "asterisk",
-        "eight-spoked asterisk"
+        "八芒星",
+        "八轮辐星号",
+        "星号"
       ]
     },
     "2734-FE0F" : {
-      "name" : "eight-pointed star",
+      "name" : "八角星",
       "searchTokens" : [
-        "eight",
-        "pointed",
-        "star",
-        "eight-pointed star"
+        "八角星",
+        "星",
+        "符号"
       ]
     },
     "2744-FE0F" : {
-      "name" : "snowflake",
+      "name" : "雪花",
       "searchTokens" : [
-        "snowflake"
+        "冷",
+        "天气",
+        "雪",
+        "雪花"
       ]
     },
     "2747-FE0F" : {
-      "name" : "sparkle",
+      "name" : "火花",
       "searchTokens" : [
-        "sparkle"
+        "火花",
+        "烟火",
+        "闪光",
+        "闪耀"
       ]
     },
     "274C" : {
@@ -18809,36 +19491,38 @@
       ]
     },
     "2763-FE0F" : {
-      "name" : "heart exclamation",
+      "name" : "心叹号",
       "searchTokens" : [
-        "heart",
-        "exclamation",
-        "heart exclamation"
+        "叹号",
+        "心动",
+        "心叹号",
+        "标点符号"
       ]
     },
     "2764-FE0F" : {
-      "name" : "red heart",
+      "name" : "红心",
       "searchTokens" : [
-        "red",
-        "heart",
-        "red heart"
+        "心",
+        "爱",
+        "红心"
       ]
     },
     "2764-FE0F-200D-1F525" : {
-      "name" : "heart on fire",
+      "name" : "火上之心",
       "searchTokens" : [
-        "heart",
-        "on",
-        "fire",
-        "heart on fire"
+        "渴望",
+        "火上之心",
+        "燃烧",
+        "爱"
       ]
     },
     "2764-FE0F-200D-1FA79" : {
-      "name" : "mending heart",
+      "name" : "修复受伤的心灵",
       "searchTokens" : [
-        "mending",
-        "heart",
-        "mending heart"
+        "修复受伤的心灵",
+        "修补",
+        "恢复",
+        "痊愈"
       ]
     },
     "2795" : {
@@ -18873,11 +19557,14 @@
       ]
     },
     "27A1-FE0F" : {
-      "name" : "right arrow",
+      "name" : "向右箭头",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "right arrow"
+        "东",
+        "右",
+        "向右箭头",
+        "方向",
+        "标识",
+        "箭头"
       ]
     },
     "27B0" : {
@@ -18900,47 +19587,56 @@
       ]
     },
     "2934-FE0F" : {
-      "name" : "right arrow curving up",
+      "name" : "右上弯箭头",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "up",
-        "right arrow curving up"
+        "右上弯",
+        "右上弯箭头",
+        "向上弯曲的右箭头",
+        "箭头"
       ]
     },
     "2935-FE0F" : {
-      "name" : "right arrow curving down",
+      "name" : "右下弯箭头",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "down",
-        "right arrow curving down"
+        "右下弯",
+        "右下弯箭头",
+        "向下弯曲的右箭头",
+        "箭头"
       ]
     },
     "2B05-FE0F" : {
-      "name" : "left arrow",
+      "name" : "向左箭头",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "left arrow"
+        "向左箭头",
+        "左",
+        "方向",
+        "标识",
+        "箭头",
+        "西"
       ]
     },
     "2B06-FE0F" : {
-      "name" : "up arrow",
+      "name" : "向上箭头",
       "searchTokens" : [
-        "up",
-        "arrow",
-        "up arrow"
+        "上",
+        "北",
+        "向上箭头",
+        "方位",
+        "方向",
+        "标识",
+        "箭头"
       ]
     },
     "2B07-FE0F" : {
-      "name" : "down arrow",
+      "name" : "向下箭头",
       "searchTokens" : [
-        "down",
-        "arrow",
-        "down arrow"
+        "南",
+        "向下",
+        "向下箭头",
+        "基本",
+        "方位",
+        "正南",
+        "箭头"
       ]
     },
     "2B1B" : {
@@ -18987,38 +19683,49 @@
       ]
     },
     "3030-FE0F" : {
-      "name" : "wavy dash",
+      "name" : "波浪型破折号",
       "searchTokens" : [
-        "wavy",
-        "dash",
-        "wavy dash"
+        "标点符号",
+        "波浪型破折号",
+        "波浪线",
+        "浪花",
+        "象声号"
       ]
     },
     "303D-FE0F" : {
-      "name" : "part alternation mark",
+      "name" : "庵点",
       "searchTokens" : [
-        "part",
-        "alternation",
-        "mark",
-        "part alternation mark"
+        "庵点",
+        "开始歌唱",
+        "歌记号",
+        "符号"
       ]
     },
     "3297-FE0F" : {
-      "name" : "Japanese “congratulations” button",
+      "name" : "日文的“祝贺”按钮",
       "searchTokens" : [
-        "Japanese",
-        "congratulations",
-        "button",
-        "Japanese “congratulations” button"
+        "庆贺",
+        "按键",
+        "日文",
+        "日文的“祝贺”按钮",
+        "日本",
+        "祝",
+        "祝福",
+        "祝贺",
+        "表意文字"
       ]
     },
     "3299-FE0F" : {
-      "name" : "Japanese “secret” button",
+      "name" : "日文的“秘密”按钮",
       "searchTokens" : [
-        "Japanese",
-        "secret",
-        "button",
-        "Japanese “secret” button"
+        "保密",
+        "按键",
+        "日文",
+        "日文的“秘密”按钮",
+        "日本",
+        "秘",
+        "秘密",
+        "表意文字"
       ]
     }
   },

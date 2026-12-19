@@ -32,7 +32,9 @@ python -B scripts/emoji-models/reference.py minilm --snapshot /absolute/path/to/
 
 Export deliberately rewrites model/index/parity resources. The shared descriptor helper derives
 English names and deduplicated search tokens from `Sources/Emojis/Resources`, preserves canonical
-order and asserts the shipped descriptor SHA256 before model work. Reference verification checks
+order and verifies the shipped descriptor SHA256 before model work. The original model used the
+Unicode fallback wording for selector sequences except the hash and asterisk keycaps. The helper
+reproduces those texts and validates today's English CLDR search data independently. Reference verification checks
 all index rows and query vectors against PyTorch within 1e-5; native parity tolerance is 1e-4.
 Core ML package identifiers may differ between conversions. No experiment directory, saved
 evidence, original training data or historical cache is required.

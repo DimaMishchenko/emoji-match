@@ -625,8 +625,9 @@ Use the bundled emoji dataset for:
 - exact, prefix, complete-token, substring, bounded typo and partial-token ranking
 
 Ranking retains field and locale evidence. Preferred-language names precede English and other-language
-names on equal match quality. A whole maintained alias resolves keyword collisions after names
-and shortcodes. Other matches use CLDR keywords ahead of maintained aliases. Group/subgroup and
+names on equal match quality. A whole maintained alias follows preferred-language names,
+English names and shortcodes. It resolves conflicts with names from other languages and keywords.
+Other matches use CLDR keywords ahead of maintained aliases. Group/subgroup and
 legacy extension evidence ranks below complete name/keyword/curated matches, including complete typo
 matches. Multi-token completeness uses the weakest contributing field priority; a partial exact word
 does not suppress complete typo-aware retrieval. Weak exact tokens also do not suppress stronger

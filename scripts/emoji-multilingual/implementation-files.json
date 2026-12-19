@@ -8,7 +8,7 @@
   "apps/EmojiMatch/AppSources/Search/EmojiSearchInput.swift": "6f19659469c729f157fdca3e37da090c4a114901e180e11897c31f4bf4cd5ba1",
   "apps/EmojiMatch/Feature/EmojiMatchTests/EmojiMultilingualModelStoreTests.swift": "1b73c01b948df4b70cbeec586376a641cddb4c5c671349abe6b38b89a08fee64",
   "apps/EmojiMatch/Feature/EmojiMatchTests/EmojiMultilingualSearchProviderTests.swift": "bcb16184b369cbfe1bc06b34a45f84d08b8a16905574f9607168bfbd636470a0",
-  "scripts/emoji-models/contracts.py": "28d5f88f40647e9ab03a479b201b5d8f83641761deb9376a3379514facca1089",
+  "scripts/emoji-models/contracts.py": "f88e26b429bd88a6f2c3ea6992d71a65ae5986cd688b4dca9c0bee76043d961e",
   "scripts/emoji-models/reference.py": "bcab296995e73a8daeb6050d02bd06f6dac89d2ee75a34db89f55c5e8a1deb24",
   "scripts/emoji-multilingual/NativeCheck.swift": "0e6e845427e6c44b41fe0d567c336fe5665d87f9e6862c00ca2debddbd82f0d1",
   "scripts/emoji-multilingual/TokenCheck.swift": "3c83b9d6b1a6d7059735c7f1a69bcf0cec84e5a89a8cc1fd9723496262fe9ec5",

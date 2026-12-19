@@ -4,6 +4,22 @@ import Testing
 @testable import Emojis
 
 @Suite struct EmojisTests {
+  @Test func shippedSelectorSequencesHaveLocalizedNamesAndIntactIdentities() throws {
+    let translations = [
+      ("es-MX", "2764-FE0F", "❤️", "corazón rojo"),
+      ("pt", "2764-FE0F", "❤️", "coração vermelho"),
+      ("nl", "2708-FE0F", "✈️", "vliegtuig"),
+      ("zh-Hant", "2708-FE0F", "✈️", "飛機")
+    ]
+    for (locale, id, value, name) in translations {
+      let emojis = try Emojis.fetch(locale: Locale(identifier: locale))
+      let emoji = try #require(emojis.first { $0.id.rawValue == id })
+      #expect(emoji.value == value)
+      #expect(emoji.localization.name == name)
+      #expect(emoji.localization.searchTokens.contains(name))
+    }
+  }
+
   @Test func bundledCatalogLoadsEveryDeclaredLocaleAndVariant() throws {
     let metadata = try Emojis.metadata()
     let reference = try Emojis.fetch(locale: Locale(identifier: metadata.defaultLocaleIdentifier))

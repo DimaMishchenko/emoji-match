@@ -18,95 +18,105 @@
       ]
     },
     "0030-FE0F-20E3" : {
-      "name" : "keycap: 0",
+      "name" : "mũ phím: 0",
       "searchTokens" : [
-        "keycap",
         "0",
-        "keycap: 0"
+        "không",
+        "mũ phím",
+        "mũ phím: 0"
       ]
     },
     "0031-FE0F-20E3" : {
-      "name" : "keycap: 1",
+      "name" : "mũ phím: 1",
       "searchTokens" : [
-        "keycap",
         "1",
-        "keycap: 1"
+        "một",
+        "mũ phím",
+        "mũ phím: 1"
       ]
     },
     "0032-FE0F-20E3" : {
-      "name" : "keycap: 2",
+      "name" : "mũ phím: 2",
       "searchTokens" : [
-        "keycap",
         "2",
-        "keycap: 2"
+        "hai",
+        "mũ phím",
+        "mũ phím: 2"
       ]
     },
     "0033-FE0F-20E3" : {
-      "name" : "keycap: 3",
+      "name" : "mũ phím: 3",
       "searchTokens" : [
-        "keycap",
         "3",
-        "keycap: 3"
+        "ba",
+        "mũ phím",
+        "mũ phím: 3"
       ]
     },
     "0034-FE0F-20E3" : {
-      "name" : "keycap: 4",
+      "name" : "mũ phím: 4",
       "searchTokens" : [
-        "keycap",
         "4",
-        "keycap: 4"
+        "bốn",
+        "mũ phím",
+        "mũ phím: 4"
       ]
     },
     "0035-FE0F-20E3" : {
-      "name" : "keycap: 5",
+      "name" : "mũ phím: 5",
       "searchTokens" : [
-        "keycap",
         "5",
-        "keycap: 5"
+        "mũ phím",
+        "năm",
+        "mũ phím: 5"
       ]
     },
     "0036-FE0F-20E3" : {
-      "name" : "keycap: 6",
+      "name" : "mũ phím: 6",
       "searchTokens" : [
-        "keycap",
         "6",
-        "keycap: 6"
+        "mũ phím",
+        "sáu",
+        "mũ phím: 6"
       ]
     },
     "0037-FE0F-20E3" : {
-      "name" : "keycap: 7",
+      "name" : "mũ phím: 7",
       "searchTokens" : [
-        "keycap",
         "7",
-        "keycap: 7"
+        "bảy",
+        "mũ phím",
+        "mũ phím: 7"
       ]
     },
     "0038-FE0F-20E3" : {
-      "name" : "keycap: 8",
+      "name" : "mũ phím: 8",
       "searchTokens" : [
-        "keycap",
         "8",
-        "keycap: 8"
+        "mũ phím",
+        "tám",
+        "mũ phím: 8"
       ]
     },
     "0039-FE0F-20E3" : {
-      "name" : "keycap: 9",
+      "name" : "mũ phím: 9",
       "searchTokens" : [
-        "keycap",
         "9",
-        "keycap: 9"
+        "chín",
+        "mũ phím",
+        "mũ phím: 9"
       ]
     },
     "00A9-FE0F" : {
-      "name" : "copyright",
+      "name" : "bản quyền",
       "searchTokens" : [
-        "copyright"
+        "bản quyền"
       ]
     },
     "00AE-FE0F" : {
-      "name" : "registered",
+      "name" : "đã đăng ký",
       "searchTokens" : [
-        "registered"
+        "đã đăng ký"
       ]
     },
     "1F004" : {
@@ -127,41 +137,38 @@
       ]
     },
     "1F170-FE0F" : {
-      "name" : "A button (blood type)",
+      "name" : "nút A (nhóm máu)",
       "searchTokens" : [
-        "A",
-        "button",
-        "blood",
-        "type",
-        "A button (blood type)"
+        "a",
+        "nhóm máu",
+        "nhóm máu A",
+        "nút A (nhóm máu)"
       ]
     },
     "1F171-FE0F" : {
-      "name" : "B button (blood type)",
+      "name" : "nút B (nhóm máu)",
       "searchTokens" : [
-        "B",
-        "button",
-        "blood",
-        "type",
-        "B button (blood type)"
+        "b",
+        "nhóm máu",
+        "nhóm máu B",
+        "nút B (nhóm máu)"
       ]
     },
     "1F17E-FE0F" : {
-      "name" : "O button (blood type)",
+      "name" : "nút O (nhóm máu)",
       "searchTokens" : [
-        "O",
-        "button",
-        "blood",
-        "type",
-        "O button (blood type)"
+        "nhóm máu",
+        "nhóm máu O",
+        "nút O",
+        "nút O (nhóm máu)",
+        "o"
       ]
     },
     "1F17F-FE0F" : {
-      "name" : "P button",
+      "name" : "nút P",
       "searchTokens" : [
-        "P",
-        "button",
-        "P button"
+        "đỗ xe",
+        "nút P"
       ]
     },
     "1F18E" : {
@@ -2072,13 +2079,12 @@
       ]
     },
     "1F202-FE0F" : {
-      "name" : "Japanese “service charge” button",
+      "name" : "nút Tiếng Nhật “phí dịch vụ”",
       "searchTokens" : [
-        "Japanese",
-        "service",
-        "charge",
-        "button",
-        "Japanese “service charge” button"
+        "“phí dịch vụ”",
+        "katakana",
+        "nút Tiếng Nhật “phí dịch vụ”",
+        "Tiếng Nhật"
       ]
     },
     "1F21A" : {
@@ -2146,13 +2152,12 @@
       ]
     },
     "1F237-FE0F" : {
-      "name" : "Japanese “monthly amount” button",
+      "name" : "nút Tiếng Nhật “số tiền hàng tháng”",
       "searchTokens" : [
-        "Japanese",
-        "monthly",
-        "amount",
-        "button",
-        "Japanese “monthly amount” button"
+        "“số tiền hàng tháng”",
+        "chữ tượng hình",
+        "nút Tiếng Nhật “số tiền hàng tháng”",
+        "Tiếng Nhật"
       ]
     },
     "1F238" : {
@@ -2507,86 +2512,88 @@
       ]
     },
     "1F321-FE0F" : {
-      "name" : "thermometer",
+      "name" : "nhiệt kế",
       "searchTokens" : [
-        "thermometer"
+        "nhiệt kế",
+        "thời tiết"
       ]
     },
     "1F324-FE0F" : {
-      "name" : "sun behind small cloud",
+      "name" : "mặt trời sau đám mây nhỏ",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "small",
-        "cloud",
-        "sun behind small cloud"
+        "mặt trời",
+        "mặt trời sau đám mây nhỏ",
+        "mây"
       ]
     },
     "1F325-FE0F" : {
-      "name" : "sun behind large cloud",
+      "name" : "mặt trời sau đám mây lớn",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "large",
-        "cloud",
-        "sun behind large cloud"
+        "mặt trời",
+        "mặt trời sau đám mây lớn",
+        "mây"
       ]
     },
     "1F326-FE0F" : {
-      "name" : "sun behind rain cloud",
+      "name" : "mặt trời sau đám mây mưa",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "rain",
-        "cloud",
-        "sun behind rain cloud"
+        "mặt trời",
+        "mặt trời sau đám mây mưa",
+        "mây",
+        "mưa"
       ]
     },
     "1F327-FE0F" : {
-      "name" : "cloud with rain",
+      "name" : "mây và mưa",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "rain",
-        "cloud with rain"
+        "mây",
+        "mây và mưa",
+        "mưa"
       ]
     },
     "1F328-FE0F" : {
-      "name" : "cloud with snow",
+      "name" : "đám mây với tuyết",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "snow",
-        "cloud with snow"
+        "đám mây với tuyết",
+        "lạnh",
+        "mây",
+        "tuyết"
       ]
     },
     "1F329-FE0F" : {
-      "name" : "cloud with lightning",
+      "name" : "đám mây với tia chớp",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "cloud with lightning"
+        "đám mây với tia chớp",
+        "mây",
+        "sét",
+        "thời tiết"
       ]
     },
     "1F32A-FE0F" : {
-      "name" : "tornado",
+      "name" : "lốc xoáy",
       "searchTokens" : [
-        "tornado"
+        "cơn lốc",
+        "lốc xoáy",
+        "mây",
+        "thời tiết"
       ]
     },
     "1F32B-FE0F" : {
-      "name" : "fog",
+      "name" : "sương mù",
       "searchTokens" : [
-        "fog"
+        "mây",
+        "sương mù",
+        "thời tiết"
       ]
     },
     "1F32C-FE0F" : {
-      "name" : "wind face",
+      "name" : "khuôn mặt gió",
       "searchTokens" : [
-        "wind",
-        "face",
-        "wind face"
+        "đám mây",
+        "gió",
+        "khuôn mặt gió",
+        "mặt",
+        "thổi"
       ]
     },
     "1F32D" : {
@@ -2664,11 +2671,11 @@
       ]
     },
     "1F336-FE0F" : {
-      "name" : "hot pepper",
+      "name" : "quả ớt",
       "searchTokens" : [
-        "hot",
-        "pepper",
-        "hot pepper"
+        "nóng",
+        "ớt",
+        "quả ớt"
       ]
     },
     "1F337" : {
@@ -3350,14 +3357,13 @@
       ]
     },
     "1F37D-FE0F" : {
-      "name" : "fork and knife with plate",
+      "name" : "dĩa và dao với đĩa",
       "searchTokens" : [
-        "fork",
-        "and",
-        "knife",
-        "with",
-        "plate",
-        "fork and knife with plate"
+        "dao",
+        "đĩa",
+        "dĩa và dao với đĩa",
+        "nấu nướng",
+        "nĩa"
       ]
     },
     "1F37E" : {
@@ -3570,59 +3576,65 @@
       ]
     },
     "1F396-FE0F" : {
-      "name" : "military medal",
+      "name" : "huân chương quân đội",
       "searchTokens" : [
-        "military",
-        "medal",
-        "military medal"
+        "huân chương quân đội",
+        "huy chương",
+        "lễ kỷ niệm",
+        "quân sự"
       ]
     },
     "1F397-FE0F" : {
-      "name" : "reminder ribbon",
+      "name" : "ruy băng nhắc nhở",
       "searchTokens" : [
-        "reminder",
-        "ribbon",
-        "reminder ribbon"
+        "lễ kỷ niệm",
+        "lời nhắc",
+        "ruy băng",
+        "ruy băng nhắc nhở"
       ]
     },
     "1F399-FE0F" : {
-      "name" : "studio microphone",
+      "name" : "micrô phòng thu âm",
       "searchTokens" : [
-        "studio",
-        "microphone",
-        "studio microphone"
+        "micrô",
+        "micrô phòng thu âm",
+        "nhạc",
+        "phòng thu"
       ]
     },
     "1F39A-FE0F" : {
-      "name" : "level slider",
+      "name" : "thanh trượt mức",
       "searchTokens" : [
-        "level",
-        "slider",
-        "level slider"
+        "mức",
+        "nhạc",
+        "thanh trượt",
+        "thanh trượt mức"
       ]
     },
     "1F39B-FE0F" : {
-      "name" : "control knobs",
+      "name" : "núm điều khiển",
       "searchTokens" : [
-        "control",
-        "knobs",
-        "control knobs"
+        "điều khiển",
+        "nhạc",
+        "núm",
+        "núm điều khiển"
       ]
     },
     "1F39E-FE0F" : {
-      "name" : "film frames",
+      "name" : "khung hình phim",
       "searchTokens" : [
-        "film",
-        "frames",
-        "film frames"
+        "khung",
+        "khung hình phim",
+        "phim",
+        "rạp chiếu phim"
       ]
     },
     "1F39F-FE0F" : {
-      "name" : "admission tickets",
+      "name" : "vé vào cửa",
       "searchTokens" : [
-        "admission",
-        "tickets",
-        "admission tickets"
+        "vào cửa",
+        "vé",
+        "vé vào cửa"
       ]
     },
     "1F3A0" : {
@@ -3951,49 +3963,67 @@
       ]
     },
     "1F3C3-200D-2640-FE0F" : {
-      "name" : "woman running",
+      "name" : "người phụ nữ đang chạy",
       "searchTokens" : [
-        "woman",
-        "running",
-        "woman running"
+        "chạy",
+        "chạy đua",
+        "chạy đua maratông",
+        "người phụ nữ đang chạy",
+        "nữ"
       ]
     },
     "1F3C3-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman running facing right",
+      "name" : "người phụ nữ đang chạy: hướng sang phải",
       "searchTokens" : [
-        "woman",
-        "running",
-        "facing",
-        "right",
-        "woman running facing right"
+        "chạy",
+        "chạy đua",
+        "chạy đua maratông",
+        "hướng",
+        "người phụ nữ đang chạy",
+        "nữ",
+        "phải",
+        "sang",
+        "người phụ nữ đang chạy: hướng sang phải"
       ]
     },
     "1F3C3-200D-2642-FE0F" : {
-      "name" : "man running",
+      "name" : "người đàn ông đang chạy",
       "searchTokens" : [
-        "man",
-        "running",
-        "man running"
+        "chạy",
+        "chạy đua",
+        "chạy đua maratông",
+        "nam",
+        "người đàn ông đang chạy"
       ]
     },
     "1F3C3-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man running facing right",
+      "name" : "người đàn ông đang chạy: hướng sang phải",
       "searchTokens" : [
-        "man",
-        "running",
-        "facing",
-        "right",
-        "man running facing right"
+        "chạy",
+        "chạy đua",
+        "chạy đua maratông",
+        "hướng",
+        "nam",
+        "người đàn ông đang chạy",
+        "phải",
+        "sang",
+        "người đàn ông đang chạy: hướng sang phải"
       ]
     },
     "1F3C3-200D-27A1-FE0F" : {
-      "name" : "person running facing right",
+      "name" : "người chạy: hướng sang phải",
       "searchTokens" : [
-        "person",
-        "running",
-        "facing",
-        "right",
-        "person running facing right"
+        "chạy bộ",
+        "chạy đua maratông",
+        "chạy nhanh",
+        "đang đến",
+        "hướng",
+        "người chạy",
+        "phải",
+        "sang",
+        "tốc độ",
+        "vội vã",
+        "người chạy: hướng sang phải"
       ]
     },
     "1F3C4" : {
@@ -4009,19 +4039,19 @@
       ]
     },
     "1F3C4-200D-2640-FE0F" : {
-      "name" : "woman surfing",
+      "name" : "người phụ nữ lướt sóng",
       "searchTokens" : [
-        "woman",
-        "surfing",
-        "woman surfing"
+        "lướt sóng",
+        "người phụ nữ lướt sóng",
+        "phụ nữ"
       ]
     },
     "1F3C4-200D-2642-FE0F" : {
-      "name" : "man surfing",
+      "name" : "người đàn ông lướt sóng",
       "searchTokens" : [
-        "man",
-        "surfing",
-        "man surfing"
+        "lướt sóng",
+        "người đàn ông",
+        "người đàn ông lướt sóng"
       ]
     },
     "1F3C5" : {
@@ -4085,84 +4115,96 @@
       ]
     },
     "1F3CA-200D-2640-FE0F" : {
-      "name" : "woman swimming",
+      "name" : "người phụ nữ đang bơi",
       "searchTokens" : [
-        "woman",
-        "swimming",
-        "woman swimming"
+        "bơi",
+        "người phụ nữ đang bơi",
+        "phụ nữ",
+        "thể thao"
       ]
     },
     "1F3CA-200D-2642-FE0F" : {
-      "name" : "man swimming",
+      "name" : "người đàn ông đang bơi",
       "searchTokens" : [
-        "man",
-        "swimming",
-        "man swimming"
+        "bơi",
+        "người đàn ông",
+        "người đàn ông đang bơi"
       ]
     },
     "1F3CB-FE0F" : {
-      "name" : "person lifting weights",
+      "name" : "người cử tạ",
       "searchTokens" : [
-        "person",
-        "lifting",
-        "weights",
-        "person lifting weights"
+        "cử tạ",
+        "nâng tạ",
+        "người cử tạ",
+        "người nâng",
+        "tập luyện",
+        "tập thể dục",
+        "thanh tạ",
+        "thể hình",
+        "trọng lượng",
+        "vận động viên cử tạ"
       ]
     },
     "1F3CB-FE0F-200D-2640-FE0F" : {
-      "name" : "woman lifting weights",
+      "name" : "người phụ nữ cử tạ",
       "searchTokens" : [
-        "woman",
-        "lifting",
-        "weights",
-        "woman lifting weights"
+        "người cử tạ",
+        "người phụ nữ cử tạ",
+        "phụ nữ"
       ]
     },
     "1F3CB-FE0F-200D-2642-FE0F" : {
-      "name" : "man lifting weights",
+      "name" : "người đàn ông cử tạ",
       "searchTokens" : [
-        "man",
-        "lifting",
-        "weights",
-        "man lifting weights"
+        "người cử tạ",
+        "người đàn ông",
+        "người đàn ông cử tạ"
       ]
     },
     "1F3CC-FE0F" : {
-      "name" : "person golfing",
+      "name" : "người chơi gôn",
       "searchTokens" : [
-        "person",
-        "golfing",
-        "person golfing"
+        "bóng golf",
+        "gạt bóng",
+        "golf",
+        "gôn",
+        "người chơi golf",
+        "người chơi gôn",
+        "PGA",
+        "quả bóng",
+        "sân tập gôn"
       ]
     },
     "1F3CC-FE0F-200D-2640-FE0F" : {
-      "name" : "woman golfing",
+      "name" : "người phụ nữ chơi gôn",
       "searchTokens" : [
-        "woman",
-        "golfing",
-        "woman golfing"
+        "gôn",
+        "người phụ nữ chơi gôn",
+        "phụ nữ"
       ]
     },
     "1F3CC-FE0F-200D-2642-FE0F" : {
-      "name" : "man golfing",
+      "name" : "người đàn ông chơi gôn",
       "searchTokens" : [
-        "man",
-        "golfing",
-        "man golfing"
+        "đàn ông",
+        "gôn",
+        "người đàn ông chơi gôn"
       ]
     },
     "1F3CD-FE0F" : {
-      "name" : "motorcycle",
+      "name" : "xe máy",
       "searchTokens" : [
-        "motorcycle"
+        "đua xe",
+        "xe máy"
       ]
     },
     "1F3CE-FE0F" : {
-      "name" : "racing car",
+      "name" : "xe đua",
       "searchTokens" : [
-        "racing",
-        "car",
-        "racing car"
+        "đua xe",
+        "xe",
+        "xe đua"
       ]
     },
     "1F3CF" : {
@@ -4213,91 +4255,89 @@
       ]
     },
     "1F3D4-FE0F" : {
-      "name" : "snow-capped mountain",
+      "name" : "đỉnh núi phủ tuyết",
       "searchTokens" : [
-        "snow",
-        "capped",
-        "mountain",
-        "snow-capped mountain"
+        "đỉnh núi phủ tuyết",
+        "lạnh",
+        "núi",
+        "tuyết"
       ]
     },
     "1F3D5-FE0F" : {
-      "name" : "camping",
+      "name" : "cắm trại",
       "searchTokens" : [
-        "camping"
+        "cắm trại"
       ]
     },
     "1F3D6-FE0F" : {
-      "name" : "beach with umbrella",
+      "name" : "bãi biển với chiếc ô",
       "searchTokens" : [
-        "beach",
-        "with",
-        "umbrella",
-        "beach with umbrella"
+        "bãi biển",
+        "bãi biển với chiếc ô",
+        "ô"
       ]
     },
     "1F3D7-FE0F" : {
-      "name" : "building construction",
+      "name" : "công trường xây dựng",
       "searchTokens" : [
-        "building",
-        "construction",
-        "building construction"
+        "cần cẩu",
+        "công trường xây dựng",
+        "xây dựng"
       ]
     },
     "1F3D8-FE0F" : {
-      "name" : "houses",
+      "name" : "những ngôi nhà",
       "searchTokens" : [
-        "houses"
+        "những ngôi nhà"
       ]
     },
     "1F3D9-FE0F" : {
-      "name" : "cityscape",
+      "name" : "khung cảnh thành phố",
       "searchTokens" : [
-        "cityscape"
+        "khung cảnh thành phố",
+        "thành phố"
       ]
     },
     "1F3DA-FE0F" : {
-      "name" : "derelict house",
+      "name" : "ngôi nhà bỏ hoang",
       "searchTokens" : [
-        "derelict",
-        "house",
-        "derelict house"
+        "bỏ hoang",
+        "ngôi nhà",
+        "ngôi nhà bỏ hoang"
       ]
     },
     "1F3DB-FE0F" : {
-      "name" : "classical building",
+      "name" : "tòa nhà cổ điển",
       "searchTokens" : [
-        "classical",
-        "building",
-        "classical building"
+        "cổ điển",
+        "tòa nhà cổ điển"
       ]
     },
     "1F3DC-FE0F" : {
-      "name" : "desert",
+      "name" : "sa mạc",
       "searchTokens" : [
-        "desert"
+        "sa mạc"
       ]
     },
     "1F3DD-FE0F" : {
-      "name" : "desert island",
+      "name" : "đảo hoang",
       "searchTokens" : [
-        "desert",
-        "island",
-        "desert island"
+        "đảo",
+        "hoang",
+        "đảo hoang"
       ]
     },
     "1F3DE-FE0F" : {
-      "name" : "national park",
+      "name" : "công viên quốc gia",
       "searchTokens" : [
-        "national",
-        "park",
-        "national park"
+        "công viên",
+        "công viên quốc gia"
       ]
     },
     "1F3DF-FE0F" : {
-      "name" : "stadium",
+      "name" : "sân vận động",
       "searchTokens" : [
-        "stadium"
+        "sân vận động"
       ]
     },
     "1F3E0" : {
@@ -4437,27 +4477,30 @@
       ]
     },
     "1F3F3-FE0F" : {
-      "name" : "white flag",
+      "name" : "cờ trắng",
       "searchTokens" : [
-        "white",
-        "flag",
-        "white flag"
+        "cờ trắng",
+        "vẫy"
       ]
     },
     "1F3F3-FE0F-200D-1F308" : {
-      "name" : "rainbow flag",
+      "name" : "cờ cầu vồng",
       "searchTokens" : [
-        "rainbow",
-        "flag",
-        "rainbow flag"
+        "cầu vồng",
+        "chuyển giới",
+        "cờ cầu vồng",
+        "đồng tính",
+        "song tính"
       ]
     },
     "1F3F3-FE0F-200D-26A7-FE0F" : {
-      "name" : "transgender flag",
+      "name" : "cờ màu xanh, hồng và trắng",
       "searchTokens" : [
-        "transgender",
-        "flag",
-        "transgender flag"
+        "cờ",
+        "cờ màu xanh",
+        "cờ màu xanh, hồng và trắng",
+        "hồng và trắng",
+        "người chuyển giới"
       ]
     },
     "1F3F4" : {
@@ -4468,11 +4511,14 @@
       ]
     },
     "1F3F4-200D-2620-FE0F" : {
-      "name" : "pirate flag",
+      "name" : "cờ cướp biển",
       "searchTokens" : [
-        "pirate",
-        "flag",
-        "pirate flag"
+        "cờ cướp biển",
+        "cướp biển",
+        "cướp bóc",
+        "hải tặc",
+        "Jolly Roger",
+        "kho báu"
       ]
     },
     "1F3F4-E0067-E0062-E0065-E006E-E0067-E007F" : {
@@ -4497,15 +4543,16 @@
       ]
     },
     "1F3F5-FE0F" : {
-      "name" : "rosette",
+      "name" : "nơ hoa hồng",
       "searchTokens" : [
-        "rosette"
+        "nơ hoa hồng",
+        "thực vật"
       ]
     },
     "1F3F7-FE0F" : {
-      "name" : "label",
+      "name" : "nhãn",
       "searchTokens" : [
-        "label"
+        "nhãn"
       ]
     },
     "1F3F8" : {
@@ -5185,11 +5232,14 @@
       ]
     },
     "1F43B-200D-2744-FE0F" : {
-      "name" : "polar bear",
+      "name" : "Gấu trắng Bắc Cực",
       "searchTokens" : [
-        "polar",
-        "bear",
-        "polar bear"
+        "bắc cực",
+        "động vật",
+        "gấu",
+        "gấu bắc cực",
+        "trắng",
+        "Gấu trắng Bắc Cực"
       ]
     },
     "1F43C" : {
@@ -5223,9 +5273,10 @@
       ]
     },
     "1F43F-FE0F" : {
-      "name" : "chipmunk",
+      "name" : "sóc chuột",
       "searchTokens" : [
-        "chipmunk"
+        "con sóc",
+        "sóc chuột"
       ]
     },
     "1F440" : {
@@ -5237,19 +5288,20 @@
       ]
     },
     "1F441-FE0F" : {
-      "name" : "eye",
+      "name" : "mắt",
       "searchTokens" : [
-        "eye"
+        "cơ thể",
+        "mắt",
+        "một mắt"
       ]
     },
     "1F441-FE0F-200D-1F5E8-FE0F" : {
-      "name" : "eye in speech bubble",
+      "name" : "mắt trong bong bóng lời nói",
       "searchTokens" : [
-        "eye",
-        "in",
-        "speech",
-        "bubble",
-        "eye in speech bubble"
+        "bong bóng lời nói",
+        "mắt",
+        "mắt trong bong bóng lời nói",
+        "nhân chứng"
       ]
     },
     "1F442" : {
@@ -5940,15 +5992,18 @@
       ]
     },
     "1F468-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "man with white cane facing right",
+      "name" : "người đàn ông với gậy dò đường: hướng sang phải",
       "searchTokens" : [
-        "man",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "man with white cane facing right"
+        "hỗ trợ tiếp cận",
+        "hướng",
+        "khiếm thị",
+        "mù",
+        "người đàn ông",
+        "người đàn ông với cây gậy",
+        "người đàn ông với gậy dò đường",
+        "phải",
+        "sang",
+        "người đàn ông với gậy dò đường: hướng sang phải"
       ]
     },
     "1F468-200D-1F9B0" : {
@@ -5997,15 +6052,16 @@
       ]
     },
     "1F468-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "man in motorized wheelchair facing right",
+      "name" : "người đàn ông trên xe lăn điện: hướng sang phải",
       "searchTokens" : [
-        "man",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in motorized wheelchair facing right"
+        "hỗ trợ tiếp cận",
+        "hướng",
+        "người đàn ông",
+        "người đàn ông trên xe lăn điện",
+        "phải",
+        "sang",
+        "xe lăn",
+        "người đàn ông trên xe lăn điện: hướng sang phải"
       ]
     },
     "1F468-200D-1F9BD" : {
@@ -6018,58 +6074,66 @@
       ]
     },
     "1F468-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "man in manual wheelchair facing right",
+      "name" : "người đàn ông trên xe lăn tay: hướng sang phải",
       "searchTokens" : [
-        "man",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in manual wheelchair facing right"
+        "hỗ trợ tiếp cận",
+        "hướng",
+        "người đàn ông",
+        "người đàn ông trên xe lăn tay",
+        "phải",
+        "sang",
+        "xe lăn",
+        "người đàn ông trên xe lăn tay: hướng sang phải"
       ]
     },
     "1F468-200D-2695-FE0F" : {
-      "name" : "man health worker",
+      "name" : "nhân viên y tế nam",
       "searchTokens" : [
-        "man",
-        "health",
-        "worker",
-        "man health worker"
+        "bác sĩ",
+        "chăm sóc sức khỏe",
+        "nam",
+        "nhân viên y tế nam",
+        "trị liệu",
+        "y tá"
       ]
     },
     "1F468-200D-2696-FE0F" : {
-      "name" : "man judge",
+      "name" : "thẩm phán nam",
       "searchTokens" : [
-        "man",
-        "judge",
-        "man judge"
+        "cầm cân nảy mực",
+        "công lý",
+        "nam",
+        "thẩm phán nam"
       ]
     },
     "1F468-200D-2708-FE0F" : {
-      "name" : "man pilot",
+      "name" : "phi công nam",
       "searchTokens" : [
-        "man",
-        "pilot",
-        "man pilot"
+        "máy bay",
+        "nam",
+        "phi công",
+        "phi công nam"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: man, man",
+      "name" : "cặp đôi với trái tim: đàn ông, đàn ông",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "man",
-        "couple with heart: man, man"
+        "cặp đôi",
+        "cặp đôi với trái tim",
+        "đàn ông",
+        "yêu",
+        "cặp đôi với trái tim: đàn ông, đàn ông"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: man, man",
+      "name" : "nụ hôn: đàn ông, đàn ông",
       "searchTokens" : [
-        "kiss",
-        "man",
-        "kiss: man, man"
+        "cặp đôi",
+        "đàn ông",
+        "hẹn hò",
+        "nụ hôn",
+        "yêu",
+        "nụ hôn: đàn ông, đàn ông"
       ]
     },
     "1F469" : {
@@ -6346,15 +6410,18 @@
       ]
     },
     "1F469-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "woman with white cane facing right",
+      "name" : "người phụ nữ với gậy dò đường: hướng sang phải",
       "searchTokens" : [
-        "woman",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "woman with white cane facing right"
+        "hỗ trợ tiếp cận",
+        "hướng",
+        "khiếm thị",
+        "mù",
+        "người phụ nữ",
+        "người phụ nữ với cây gậy",
+        "người phụ nữ với gậy dò đường",
+        "phải",
+        "sang",
+        "người phụ nữ với gậy dò đường: hướng sang phải"
       ]
     },
     "1F469-200D-1F9B0" : {
@@ -6403,15 +6470,16 @@
       ]
     },
     "1F469-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "woman in motorized wheelchair facing right",
+      "name" : "người phụ nữ trên xe lăn điện: hướng sang phải",
       "searchTokens" : [
-        "woman",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in motorized wheelchair facing right"
+        "hỗ trợ tiếp cận",
+        "hướng",
+        "người phụ nữ",
+        "người phụ nữ trên xe lăn điện",
+        "phải",
+        "sang",
+        "xe lăn",
+        "người phụ nữ trên xe lăn điện: hướng sang phải"
       ]
     },
     "1F469-200D-1F9BD" : {
@@ -6424,78 +6492,89 @@
       ]
     },
     "1F469-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "woman in manual wheelchair facing right",
+      "name" : "người phụ nữ trên xe lăn tay: hướng sang phải",
       "searchTokens" : [
-        "woman",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in manual wheelchair facing right"
+        "hỗ trợ tiếp cận",
+        "hướng",
+        "người phụ nữ",
+        "người phụ nữ trên xe lăn tay",
+        "phải",
+        "sang",
+        "xe lăn",
+        "người phụ nữ trên xe lăn tay: hướng sang phải"
       ]
     },
     "1F469-200D-2695-FE0F" : {
-      "name" : "woman health worker",
+      "name" : "nhân viên y tế nữ",
       "searchTokens" : [
-        "woman",
-        "health",
-        "worker",
-        "woman health worker"
+        "bác sĩ",
+        "chăm sóc sức khỏe",
+        "nhân viên y tế nữ",
+        "nữ",
+        "trị liệu",
+        "y tá"
       ]
     },
     "1F469-200D-2696-FE0F" : {
-      "name" : "woman judge",
+      "name" : "thẩm phán nữ",
       "searchTokens" : [
-        "woman",
-        "judge",
-        "woman judge"
+        "cầm cân nảy mực",
+        "nữ",
+        "thẩm phán",
+        "thẩm phán nữ"
       ]
     },
     "1F469-200D-2708-FE0F" : {
-      "name" : "woman pilot",
+      "name" : "phi công nữ",
       "searchTokens" : [
-        "woman",
-        "pilot",
-        "woman pilot"
+        "máy bay",
+        "nữ",
+        "phi công",
+        "phi công nữ"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: woman, man",
+      "name" : "cặp đôi với trái tim: phụ nữ, đàn ông",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "man",
-        "couple with heart: woman, man"
+        "cặp đôi",
+        "cặp đôi với trái tim",
+        "đàn ông",
+        "phụ nữ",
+        "yêu",
+        "cặp đôi với trái tim: phụ nữ, đàn ông"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F469" : {
-      "name" : "couple with heart: woman, woman",
+      "name" : "cặp đôi với trái tim: phụ nữ, phụ nữ",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "couple with heart: woman, woman"
+        "cặp đôi",
+        "cặp đôi với trái tim",
+        "phụ nữ",
+        "yêu",
+        "cặp đôi với trái tim: phụ nữ, phụ nữ"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: woman, man",
+      "name" : "nụ hôn: phụ nữ, đàn ông",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "man",
-        "kiss: woman, man"
+        "cặp đôi",
+        "đàn ông",
+        "hẹn hò",
+        "nụ hôn",
+        "phụ nữ",
+        "yêu",
+        "nụ hôn: phụ nữ, đàn ông"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F469" : {
-      "name" : "kiss: woman, woman",
+      "name" : "nụ hôn: phụ nữ, phụ nữ",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "kiss: woman, woman"
+        "cặp đôi",
+        "hẹn hò",
+        "nụ hôn",
+        "phụ nữ",
+        "yêu",
+        "nụ hôn: phụ nữ, phụ nữ"
       ]
     },
     "1F46A" : {
@@ -6555,21 +6634,29 @@
       ]
     },
     "1F46E-200D-2640-FE0F" : {
-      "name" : "woman police officer",
+      "name" : "cảnh sát nữ",
       "searchTokens" : [
-        "woman",
-        "police",
-        "officer",
-        "woman police officer"
+        "bắt giữ",
+        "bị tóm",
+        "cảnh sát",
+        "cảnh sát nằm vùng",
+        "cảnh sát nữ",
+        "công an",
+        "luật pháp",
+        "nữ",
+        "nữ cảnh sát",
+        "ra tòa",
+        "sĩ quan"
       ]
     },
     "1F46E-200D-2642-FE0F" : {
-      "name" : "man police officer",
+      "name" : "cảnh sát nam",
       "searchTokens" : [
-        "man",
-        "police",
-        "officer",
-        "man police officer"
+        "cảnh sát",
+        "cảnh sát nam",
+        "nam",
+        "người đàn ông",
+        "sĩ quan"
       ]
     },
     "1F46F" : {
@@ -6588,23 +6675,23 @@
       ]
     },
     "1F46F-200D-2640-FE0F" : {
-      "name" : "women with bunny ears",
+      "name" : "những người phụ nữ đeo tai thỏ",
       "searchTokens" : [
-        "women",
-        "with",
-        "bunny",
-        "ears",
-        "women with bunny ears"
+        "những người phụ nữ đeo tai thỏ",
+        "phụ nữ",
+        "tai thỏ",
+        "tiệc tùng",
+        "vũ công"
       ]
     },
     "1F46F-200D-2642-FE0F" : {
-      "name" : "men with bunny ears",
+      "name" : "những người đàn ông đeo tai thỏ",
       "searchTokens" : [
-        "men",
-        "with",
-        "bunny",
-        "ears",
-        "men with bunny ears"
+        "đàn ông",
+        "những người đàn ông đeo tai thỏ",
+        "tai thỏ",
+        "tiệc tùng",
+        "vũ công"
       ]
     },
     "1F470" : {
@@ -6620,21 +6707,19 @@
       ]
     },
     "1F470-200D-2640-FE0F" : {
-      "name" : "woman with veil",
+      "name" : "người phụ nữ đội khăn voan",
       "searchTokens" : [
-        "woman",
-        "with",
-        "veil",
-        "woman with veil"
+        "khăn voan",
+        "người phụ nữ",
+        "người phụ nữ đội khăn voan"
       ]
     },
     "1F470-200D-2642-FE0F" : {
-      "name" : "man with veil",
+      "name" : "người đàn ông đội khăn voan",
       "searchTokens" : [
-        "man",
-        "with",
-        "veil",
-        "man with veil"
+        "khăn voan",
+        "người đàn ông",
+        "người đàn ông đội khăn voan"
       ]
     },
     "1F471" : {
@@ -6646,21 +6731,21 @@
       ]
     },
     "1F471-200D-2640-FE0F" : {
-      "name" : "woman: blond hair",
+      "name" : "người phụ nữ tóc vàng hoe",
       "searchTokens" : [
-        "woman",
-        "blond",
-        "hair",
-        "woman: blond hair"
+        "người phụ nữ tóc vàng hoe",
+        "nữ",
+        "phụ nữ",
+        "tóc vàng hoe"
       ]
     },
     "1F471-200D-2642-FE0F" : {
-      "name" : "man: blond hair",
+      "name" : "người đàn ông tóc vàng hoe",
       "searchTokens" : [
-        "man",
-        "blond",
-        "hair",
-        "man: blond hair"
+        "đàn ông",
+        "đàn ông: tóc vàng hoe",
+        "người đàn ông tóc vàng hoe",
+        "tóc vàng hoe"
       ]
     },
     "1F472" : {
@@ -6681,21 +6766,20 @@
       ]
     },
     "1F473-200D-2640-FE0F" : {
-      "name" : "woman wearing turban",
+      "name" : "người phụ nữ đội khăn xếp",
       "searchTokens" : [
-        "woman",
-        "wearing",
-        "turban",
-        "woman wearing turban"
+        "khăn xếp",
+        "người phụ nữ đội khăn xếp",
+        "nữ",
+        "phụ nữ"
       ]
     },
     "1F473-200D-2642-FE0F" : {
-      "name" : "man wearing turban",
+      "name" : "người đàn ông đội khăn xếp",
       "searchTokens" : [
-        "man",
-        "wearing",
-        "turban",
-        "man wearing turban"
+        "khăn xếp",
+        "nam",
+        "người đàn ông đội khăn xếp"
       ]
     },
     "1F474" : {
@@ -6738,21 +6822,22 @@
       ]
     },
     "1F477-200D-2640-FE0F" : {
-      "name" : "woman construction worker",
+      "name" : "công nhân xây dựng nữ",
       "searchTokens" : [
-        "woman",
-        "construction",
-        "worker",
-        "woman construction worker"
+        "công nhân",
+        "công nhân xây dựng nữ",
+        "nữ",
+        "nữ công nhân xây dựng",
+        "xây dựng"
       ]
     },
     "1F477-200D-2642-FE0F" : {
-      "name" : "man construction worker",
+      "name" : "công nhân xây dựng nam",
       "searchTokens" : [
-        "man",
-        "construction",
-        "worker",
-        "man construction worker"
+        "công nhân",
+        "công nhân xây dựng nam",
+        "nam",
+        "xây dựng"
       ]
     },
     "1F478" : {
@@ -6872,21 +6957,21 @@
       ]
     },
     "1F481-200D-2640-FE0F" : {
-      "name" : "woman tipping hand",
+      "name" : "người phụ nữ ra hiệu trợ giúp",
       "searchTokens" : [
-        "woman",
-        "tipping",
-        "hand",
-        "woman tipping hand"
+        "người phụ nữ ra hiệu trợ giúp",
+        "nữ",
+        "tay ra hiệu",
+        "tươi tắn"
       ]
     },
     "1F481-200D-2642-FE0F" : {
-      "name" : "man tipping hand",
+      "name" : "người đàn ông ra hiệu trợ giúp",
       "searchTokens" : [
-        "man",
-        "tipping",
-        "hand",
-        "man tipping hand"
+        "nam",
+        "người đàn ông ra hiệu trợ giúp",
+        "tay ra hiệu",
+        "tươi tắn"
       ]
     },
     "1F482" : {
@@ -6899,19 +6984,21 @@
       ]
     },
     "1F482-200D-2640-FE0F" : {
-      "name" : "woman guard",
+      "name" : "bảo vệ nữ",
       "searchTokens" : [
-        "woman",
-        "guard",
-        "woman guard"
+        "bảo vệ",
+        "bảo vệ nữ",
+        "cung điện Buckingham",
+        "London",
+        "nữ"
       ]
     },
     "1F482-200D-2642-FE0F" : {
-      "name" : "man guard",
+      "name" : "bảo vệ nam",
       "searchTokens" : [
-        "man",
-        "guard",
-        "man guard"
+        "bảo vệ",
+        "bảo vệ nam",
+        "nam"
       ]
     },
     "1F483" : {
@@ -6956,21 +7043,23 @@
       ]
     },
     "1F486-200D-2640-FE0F" : {
-      "name" : "woman getting massage",
+      "name" : "người phụ nữ được xoa bóp mặt",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "massage",
-        "woman getting massage"
+        "mặt",
+        "người phụ nữ được xoa bóp mặt",
+        "nữ",
+        "phụ nữ",
+        "xoa bóp"
       ]
     },
     "1F486-200D-2642-FE0F" : {
-      "name" : "man getting massage",
+      "name" : "người đàn ông được xoa bóp mặt",
       "searchTokens" : [
-        "man",
-        "getting",
-        "massage",
-        "man getting massage"
+        "mặt",
+        "nam",
+        "người đàn ông",
+        "người đàn ông được xoa bóp mặt",
+        "xoa bóp"
       ]
     },
     "1F487" : {
@@ -6989,21 +7078,19 @@
       ]
     },
     "1F487-200D-2640-FE0F" : {
-      "name" : "woman getting haircut",
+      "name" : "người phụ nữ được cắt tóc",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "haircut",
-        "woman getting haircut"
+        "cắt tóc",
+        "người phụ nữ được cắt tóc",
+        "nữ"
       ]
     },
     "1F487-200D-2642-FE0F" : {
-      "name" : "man getting haircut",
+      "name" : "người đàn ông được cắt tóc",
       "searchTokens" : [
-        "man",
-        "getting",
-        "haircut",
-        "man getting haircut"
+        "cắt tóc",
+        "nam",
+        "người đàn ông được cắt tóc"
       ]
     },
     "1F488" : {
@@ -8064,11 +8151,13 @@
       ]
     },
     "1F4FD-FE0F" : {
-      "name" : "film projector",
+      "name" : "máy chiếu phim",
       "searchTokens" : [
-        "film",
-        "projector",
-        "film projector"
+        "máy chiếu",
+        "máy chiếu phim",
+        "phim",
+        "rạp chiếu phim",
+        "video"
       ]
     },
     "1F4FF" : {
@@ -8643,13 +8732,18 @@
     "1F549-FE0F" : {
       "name" : "om",
       "searchTokens" : [
-        "om"
+        "hindu",
+        "om",
+        "tôn giáo"
       ]
     },
     "1F54A-FE0F" : {
-      "name" : "dove",
+      "name" : "bồ câu",
       "searchTokens" : [
-        "dove"
+        "bay",
+        "bồ câu",
+        "chim",
+        "hòa bình"
       ]
     },
     "1F54B" : {
@@ -8967,81 +9061,93 @@
       ]
     },
     "1F56F-FE0F" : {
-      "name" : "candle",
+      "name" : "nến",
       "searchTokens" : [
-        "candle"
+        "ánh sáng",
+        "nến"
       ]
     },
     "1F570-FE0F" : {
-      "name" : "mantelpiece clock",
+      "name" : "đồng hồ để bàn",
       "searchTokens" : [
-        "mantelpiece",
-        "clock",
-        "mantelpiece clock"
+        "đồng hồ",
+        "đồng hồ để bàn",
+        "thời gian"
       ]
     },
     "1F573-FE0F" : {
-      "name" : "hole",
+      "name" : "lỗ",
       "searchTokens" : [
-        "hole"
+        "lỗ"
       ]
     },
     "1F574-FE0F" : {
-      "name" : "person in suit levitating",
+      "name" : "người đàn ông mặc vest đang bay lên",
       "searchTokens" : [
-        "person",
-        "in",
-        "suit",
-        "levitating",
-        "person in suit levitating"
+        "bộ đồ",
+        "đàn ông",
+        "kinh doanh",
+        "người đàn ông mặc vest đang bay lên"
       ]
     },
     "1F575-FE0F" : {
-      "name" : "detective",
+      "name" : "thám tử",
       "searchTokens" : [
-        "detective"
+        "gián điệp",
+        "thám tử",
+        "trinh thám"
       ]
     },
     "1F575-FE0F-200D-2640-FE0F" : {
-      "name" : "woman detective",
+      "name" : "thám tử nữ",
       "searchTokens" : [
-        "woman",
-        "detective",
-        "woman detective"
+        "gián điệp",
+        "nữ",
+        "thám tử",
+        "thám tử nữ",
+        "trinh thám"
       ]
     },
     "1F575-FE0F-200D-2642-FE0F" : {
-      "name" : "man detective",
+      "name" : "thám tử nam",
       "searchTokens" : [
-        "man",
-        "detective",
-        "man detective"
+        "gián điệp",
+        "nam",
+        "thám tử",
+        "thám tử nam",
+        "trinh thám"
       ]
     },
     "1F576-FE0F" : {
-      "name" : "sunglasses",
+      "name" : "kính râm",
       "searchTokens" : [
-        "sunglasses"
+        "bóng tối",
+        "đeo kính",
+        "kính mắt",
+        "kính râm",
+        "mắt"
       ]
     },
     "1F577-FE0F" : {
-      "name" : "spider",
+      "name" : "nhện",
       "searchTokens" : [
-        "spider"
+        "côn trùng",
+        "nhện"
       ]
     },
     "1F578-FE0F" : {
-      "name" : "spider web",
+      "name" : "mạng nhện",
       "searchTokens" : [
-        "spider",
-        "web",
-        "spider web"
+        "mạng nhện",
+        "nhện"
       ]
     },
     "1F579-FE0F" : {
-      "name" : "joystick",
+      "name" : "cần điều khiển",
       "searchTokens" : [
-        "joystick"
+        "cần điều khiển",
+        "trò chơi",
+        "trò chơi điện tử"
       ]
     },
     "1F57A" : {
@@ -9053,47 +9159,49 @@
       ]
     },
     "1F587-FE0F" : {
-      "name" : "linked paperclips",
+      "name" : "kẹp giấy được nối",
       "searchTokens" : [
-        "linked",
-        "paperclips",
-        "linked paperclips"
+        "kẹp giấy",
+        "kẹp giấy được nối",
+        "nối"
       ]
     },
     "1F58A-FE0F" : {
-      "name" : "pen",
+      "name" : "bút",
       "searchTokens" : [
-        "pen"
+        "bút",
+        "bút bi"
       ]
     },
     "1F58B-FE0F" : {
-      "name" : "fountain pen",
+      "name" : "bút máy",
       "searchTokens" : [
-        "fountain",
-        "pen",
-        "fountain pen"
+        "bút",
+        "máy",
+        "bút máy"
       ]
     },
     "1F58C-FE0F" : {
-      "name" : "paintbrush",
+      "name" : "cọ vẽ tranh",
       "searchTokens" : [
-        "paintbrush"
+        "cọ vẽ tranh",
+        "tranh vẽ"
       ]
     },
     "1F58D-FE0F" : {
-      "name" : "crayon",
+      "name" : "bút sáp màu",
       "searchTokens" : [
-        "crayon"
+        "bút sáp màu"
       ]
     },
     "1F590-FE0F" : {
-      "name" : "hand with fingers splayed",
+      "name" : "tay xòe ngón giơ lên",
       "searchTokens" : [
-        "hand",
-        "with",
-        "fingers",
-        "splayed",
-        "hand with fingers splayed"
+        "dừng",
+        "ngón tay",
+        "tay",
+        "tay xòe ngón giơ lên",
+        "xòe"
       ]
     },
     "1F595" : {
@@ -9125,159 +9233,174 @@
       ]
     },
     "1F5A5-FE0F" : {
-      "name" : "desktop computer",
+      "name" : "máy tính để bàn",
       "searchTokens" : [
-        "desktop",
-        "computer",
-        "desktop computer"
+        "màn hình",
+        "máy tính",
+        "máy tính để bàn"
       ]
     },
     "1F5A8-FE0F" : {
-      "name" : "printer",
+      "name" : "máy in",
       "searchTokens" : [
-        "printer"
+        "máy in",
+        "máy tính"
       ]
     },
     "1F5B1-FE0F" : {
-      "name" : "computer mouse",
+      "name" : "chuột máy tính",
       "searchTokens" : [
-        "computer",
-        "mouse",
-        "computer mouse"
+        "chuột máy tính",
+        "máy tính"
       ]
     },
     "1F5B2-FE0F" : {
-      "name" : "trackball",
+      "name" : "bi xoay",
       "searchTokens" : [
-        "trackball"
+        "bi xoay",
+        "máy tính"
       ]
     },
     "1F5BC-FE0F" : {
-      "name" : "framed picture",
+      "name" : "tranh trong khung",
       "searchTokens" : [
-        "framed",
-        "picture",
-        "framed picture"
+        "bảo tàng",
+        "khung",
+        "nghệ thuật",
+        "tranh",
+        "tranh trong khung"
       ]
     },
     "1F5C2-FE0F" : {
-      "name" : "card index dividers",
+      "name" : "dụng cụ chia chỉ mục thẻ",
       "searchTokens" : [
-        "card",
-        "index",
-        "dividers",
-        "card index dividers"
+        "chỉ mục",
+        "dụng cụ chia",
+        "dụng cụ chia chỉ mục thẻ",
+        "thẻ"
       ]
     },
     "1F5C3-FE0F" : {
-      "name" : "card file box",
+      "name" : "hộp đựng hồ sơ",
       "searchTokens" : [
-        "card",
-        "file",
-        "box",
-        "card file box"
+        "hộp",
+        "hộp đựng hồ sơ",
+        "tệp",
+        "thẻ"
       ]
     },
     "1F5C4-FE0F" : {
-      "name" : "file cabinet",
+      "name" : "tủ hồ sơ",
       "searchTokens" : [
-        "file",
-        "cabinet",
-        "file cabinet"
+        "tệp",
+        "tủ",
+        "tủ hồ sơ"
       ]
     },
     "1F5D1-FE0F" : {
-      "name" : "wastebasket",
+      "name" : "sọt rác",
       "searchTokens" : [
-        "wastebasket"
+        "sọt rác"
       ]
     },
     "1F5D2-FE0F" : {
-      "name" : "spiral notepad",
+      "name" : "sổ ghi chú gáy xoắn",
       "searchTokens" : [
-        "spiral",
-        "notepad",
-        "spiral notepad"
+        "gáy xoắn",
+        "ghi chú",
+        "sổ",
+        "sổ ghi chú gáy xoắn"
       ]
     },
     "1F5D3-FE0F" : {
-      "name" : "spiral calendar",
+      "name" : "lịch gáy xoắn",
       "searchTokens" : [
-        "spiral",
-        "calendar",
-        "spiral calendar"
+        "gáy xoắn",
+        "lịch",
+        "lịch gáy xoắn"
       ]
     },
     "1F5DC-FE0F" : {
-      "name" : "clamp",
+      "name" : "cái kẹp",
       "searchTokens" : [
-        "clamp"
+        "cái kẹp",
+        "cặp",
+        "dụng cụ",
+        "nén"
       ]
     },
     "1F5DD-FE0F" : {
-      "name" : "old key",
+      "name" : "chìa khóa cũ",
       "searchTokens" : [
-        "old",
-        "key",
-        "old key"
+        "chìa khóa",
+        "chìa khóa cũ",
+        "cũ",
+        "đầu mối",
+        "khóa"
       ]
     },
     "1F5DE-FE0F" : {
-      "name" : "rolled-up newspaper",
+      "name" : "tờ báo được cuộn tròn",
       "searchTokens" : [
-        "rolled",
-        "up",
-        "newspaper",
-        "rolled-up newspaper"
+        "báo",
+        "báo giấy",
+        "cuộn",
+        "tạp chí",
+        "tờ báo được cuộn tròn"
       ]
     },
     "1F5E1-FE0F" : {
-      "name" : "dagger",
+      "name" : "dao găm",
       "searchTokens" : [
-        "dagger"
+        "dao",
+        "dao găm",
+        "nguy hiểm",
+        "vũ khí"
       ]
     },
     "1F5E3-FE0F" : {
-      "name" : "speaking head",
+      "name" : "đầu người đang nói",
       "searchTokens" : [
-        "speaking",
-        "head",
-        "speaking head"
+        "cái đầu",
+        "đang nói",
+        "đầu người đang nói",
+        "hình bóng",
+        "khuôn mặt",
+        "nói"
       ]
     },
     "1F5E8-FE0F" : {
-      "name" : "left speech bubble",
+      "name" : "bong bóng lời nói trái",
       "searchTokens" : [
-        "left",
-        "speech",
-        "bubble",
-        "left speech bubble"
+        "bài diễn văn",
+        "bong bóng lời nói trái",
+        "thoại"
       ]
     },
     "1F5EF-FE0F" : {
-      "name" : "right anger bubble",
+      "name" : "bong bóng góc phải",
       "searchTokens" : [
-        "right",
-        "anger",
-        "bubble",
-        "right anger bubble"
+        "bong bóng",
+        "bong bóng góc phải",
+        "điên",
+        "khí cầu",
+        "tức giận"
       ]
     },
     "1F5F3-FE0F" : {
-      "name" : "ballot box with ballot",
+      "name" : "hòm phiếu với lá phiếu",
       "searchTokens" : [
-        "ballot",
-        "box",
-        "with",
-        "ballot box with ballot"
+        "hòm phiếu với lá phiếu",
+        "lá phiếu",
+        "thùng phiếu"
       ]
     },
     "1F5FA-FE0F" : {
-      "name" : "world map",
+      "name" : "bản đồ thế giới",
       "searchTokens" : [
-        "world",
-        "map",
-        "world map"
+        "bản đồ",
+        "bản đồ thế giới",
+        "thế giới"
       ]
     },
     "1F5FB" : {
@@ -9903,12 +10026,12 @@
       ]
     },
     "1F636-200D-1F32B-FE0F" : {
-      "name" : "face in clouds",
+      "name" : "mặt trong đám mây",
       "searchTokens" : [
-        "face",
-        "in",
-        "clouds",
-        "face in clouds"
+        "đãng trí",
+        "đầu trong đám mây",
+        "mặt trong đám mây",
+        "mặt trong sương mù"
       ]
     },
     "1F637" : {
@@ -10037,21 +10160,19 @@
       ]
     },
     "1F642-200D-2194-FE0F" : {
-      "name" : "head shaking horizontally",
+      "name" : "lắc đầu",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "horizontally",
-        "head shaking horizontally"
+        "không",
+        "lắc",
+        "lắc đầu"
       ]
     },
     "1F642-200D-2195-FE0F" : {
-      "name" : "head shaking vertically",
+      "name" : "gật đầu",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "vertically",
-        "head shaking vertically"
+        "có",
+        "gật",
+        "gật đầu"
       ]
     },
     "1F643" : {
@@ -10087,21 +10208,25 @@
       ]
     },
     "1F645-200D-2640-FE0F" : {
-      "name" : "woman gesturing NO",
+      "name" : "người phụ nữ ra hiệu phản đối",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "NO",
-        "woman gesturing NO"
+        "bị cấm",
+        "cấm",
+        "cử chỉ",
+        "người phụ nữ",
+        "người phụ nữ ra hiệu phản đối",
+        "tay"
       ]
     },
     "1F645-200D-2642-FE0F" : {
-      "name" : "man gesturing NO",
+      "name" : "người đàn ông ra hiệu phản đối",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "NO",
-        "man gesturing NO"
+        "bị cấm",
+        "cấm",
+        "cử chỉ",
+        "người đàn ông",
+        "người đàn ông ra hiệu phản đối",
+        "tay"
       ]
     },
     "1F646" : {
@@ -10116,21 +10241,24 @@
       ]
     },
     "1F646-200D-2640-FE0F" : {
-      "name" : "woman gesturing OK",
+      "name" : "người phụ nữ ra hiệu đồng ý",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "OK",
-        "woman gesturing OK"
+        "cử chỉ",
+        "người đàn ông ra hiệu đồng ý",
+        "người phụ nữ ra hiệu đồng ý",
+        "nữ",
+        "ok",
+        "tay"
       ]
     },
     "1F646-200D-2642-FE0F" : {
-      "name" : "man gesturing OK",
+      "name" : "người đàn ông ra hiệu đồng ý",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "OK",
-        "man gesturing OK"
+        "cử chỉ",
+        "nam",
+        "người đàn ông ra hiệu đồng ý",
+        "ok",
+        "tay"
       ]
     },
     "1F647" : {
@@ -10148,19 +10276,25 @@
       ]
     },
     "1F647-200D-2640-FE0F" : {
-      "name" : "woman bowing",
+      "name" : "người phụ nữ cúi đầu",
       "searchTokens" : [
-        "woman",
-        "bowing",
-        "woman bowing"
+        "cử chỉ",
+        "cúi đầu",
+        "người phụ nữ",
+        "người phụ nữ cúi đầu",
+        "ủng hộ",
+        "xin lỗi"
       ]
     },
     "1F647-200D-2642-FE0F" : {
-      "name" : "man bowing",
+      "name" : "người đàn ông cúi đầu",
       "searchTokens" : [
-        "man",
-        "bowing",
-        "man bowing"
+        "cử chỉ",
+        "cúi đầu",
+        "người đàn ông",
+        "người đàn ông cúi đầu",
+        "ủng hộ",
+        "xin lỗi"
       ]
     },
     "1F648" : {
@@ -10213,21 +10347,22 @@
       ]
     },
     "1F64B-200D-2640-FE0F" : {
-      "name" : "woman raising hand",
+      "name" : "người phụ nữ giơ cao tay",
       "searchTokens" : [
-        "woman",
-        "raising",
-        "hand",
-        "woman raising hand"
+        "cử chỉ",
+        "giơ tay",
+        "người phụ nữ giơ cao tay",
+        "nữ"
       ]
     },
     "1F64B-200D-2642-FE0F" : {
-      "name" : "man raising hand",
+      "name" : "người đàn ông giơ cao tay",
       "searchTokens" : [
-        "man",
-        "raising",
-        "hand",
-        "man raising hand"
+        "cử chỉ",
+        "giơ tay",
+        "nam",
+        "người đàn ông",
+        "người đàn ông giơ cao tay"
       ]
     },
     "1F64C" : {
@@ -10255,19 +10390,21 @@
       ]
     },
     "1F64D-200D-2640-FE0F" : {
-      "name" : "woman frowning",
+      "name" : "người phụ nữ cau mày",
       "searchTokens" : [
-        "woman",
-        "frowning",
-        "woman frowning"
+        "cau mày",
+        "cử chỉ",
+        "người phụ nữ cau mày",
+        "phụ nữ"
       ]
     },
     "1F64D-200D-2642-FE0F" : {
-      "name" : "man frowning",
+      "name" : "người đàn ông cau mày",
       "searchTokens" : [
-        "man",
-        "frowning",
-        "man frowning"
+        "cau mày",
+        "cử chỉ",
+        "nam",
+        "người đàn ông cau mày"
       ]
     },
     "1F64E" : {
@@ -10283,19 +10420,21 @@
       ]
     },
     "1F64E-200D-2640-FE0F" : {
-      "name" : "woman pouting",
+      "name" : "người phụ nữ bĩu môi",
       "searchTokens" : [
-        "woman",
-        "pouting",
-        "woman pouting"
+        "bĩu môi",
+        "cử chỉ",
+        "người phụ nữ bĩu môi",
+        "nữ"
       ]
     },
     "1F64E-200D-2642-FE0F" : {
-      "name" : "man pouting",
+      "name" : "người đàn ông bĩu môi",
       "searchTokens" : [
-        "man",
-        "pouting",
-        "man pouting"
+        "bĩu môi",
+        "cử chỉ",
+        "nam",
+        "người đàn ông bĩu môi"
       ]
     },
     "1F64F" : {
@@ -10627,21 +10766,21 @@
       ]
     },
     "1F6A3-200D-2640-FE0F" : {
-      "name" : "woman rowing boat",
+      "name" : "người phụ nữ chèo thuyền",
       "searchTokens" : [
-        "woman",
-        "rowing",
-        "boat",
-        "woman rowing boat"
+        "người phụ nữ chèo thuyền",
+        "phụ nữ",
+        "thuyền",
+        "thuyền có mái chèo"
       ]
     },
     "1F6A3-200D-2642-FE0F" : {
-      "name" : "man rowing boat",
+      "name" : "người đàn ông chèo thuyền",
       "searchTokens" : [
-        "man",
-        "rowing",
-        "boat",
-        "man rowing boat"
+        "người đàn ông",
+        "người đàn ông chèo thuyền",
+        "thuyền",
+        "thuyền có mái chèo"
       ]
     },
     "1F6A4" : {
@@ -10796,19 +10935,23 @@
       ]
     },
     "1F6B4-200D-2640-FE0F" : {
-      "name" : "woman biking",
+      "name" : "người phụ nữ đi xe đạp",
       "searchTokens" : [
-        "woman",
-        "biking",
-        "woman biking"
+        "đạp xe",
+        "người đạp xe",
+        "người phụ nữ đi xe đạp",
+        "phụ nữ",
+        "xe đạp"
       ]
     },
     "1F6B4-200D-2642-FE0F" : {
-      "name" : "man biking",
+      "name" : "người đàn ông đi xe đạp",
       "searchTokens" : [
-        "man",
-        "biking",
-        "man biking"
+        "đạp xe",
+        "người đàn ông",
+        "người đàn ông đi xe đạp",
+        "người đạp xe",
+        "xe đạp"
       ]
     },
     "1F6B5" : {
@@ -10825,21 +10968,25 @@
       ]
     },
     "1F6B5-200D-2640-FE0F" : {
-      "name" : "woman mountain biking",
+      "name" : "người phụ nữ đi xe đạp leo núi",
       "searchTokens" : [
-        "woman",
-        "mountain",
-        "biking",
-        "woman mountain biking"
+        "đạp xe",
+        "người đi xe đạp",
+        "người phụ nữ đi xe đạp leo núi",
+        "núi",
+        "phụ nữ",
+        "xe đạp"
       ]
     },
     "1F6B5-200D-2642-FE0F" : {
-      "name" : "man mountain biking",
+      "name" : "người đàn ông đi xe đạp leo núi",
       "searchTokens" : [
-        "man",
-        "mountain",
-        "biking",
-        "man mountain biking"
+        "đàn ông",
+        "người đàn ông đi xe đạp leo núi",
+        "người đi xe đạp",
+        "người đi xe đạp leo núi",
+        "núi",
+        "xe đạp"
       ]
     },
     "1F6B6" : {
@@ -10856,49 +11003,64 @@
       ]
     },
     "1F6B6-200D-2640-FE0F" : {
-      "name" : "woman walking",
+      "name" : "người phụ nữ đi bộ",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "woman walking"
+        "đi bộ",
+        "đi bộ đường dài",
+        "người phụ nữ đi bộ",
+        "nữ"
       ]
     },
     "1F6B6-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman walking facing right",
+      "name" : "người phụ nữ đi bộ: hướng sang phải",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "facing",
-        "right",
-        "woman walking facing right"
+        "đi bộ",
+        "đi bộ đường dài",
+        "hướng",
+        "người phụ nữ đi bộ",
+        "nữ",
+        "phải",
+        "sang",
+        "người phụ nữ đi bộ: hướng sang phải"
       ]
     },
     "1F6B6-200D-2642-FE0F" : {
-      "name" : "man walking",
+      "name" : "người đàn ông đi bộ",
       "searchTokens" : [
-        "man",
-        "walking",
-        "man walking"
+        "đi bộ",
+        "đi bộ đường dài",
+        "người đàn ông",
+        "người đàn ông đi bộ"
       ]
     },
     "1F6B6-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man walking facing right",
+      "name" : "người đàn ông đi bộ: hướng sang phải",
       "searchTokens" : [
-        "man",
-        "walking",
-        "facing",
-        "right",
-        "man walking facing right"
+        "đi bộ",
+        "đi bộ đường dài",
+        "hướng",
+        "người đàn ông",
+        "người đàn ông đi bộ",
+        "phải",
+        "sang",
+        "người đàn ông đi bộ: hướng sang phải"
       ]
     },
     "1F6B6-200D-27A1-FE0F" : {
-      "name" : "person walking facing right",
+      "name" : "người đi bộ: hướng sang phải",
       "searchTokens" : [
-        "person",
-        "walking",
-        "facing",
-        "right",
-        "person walking facing right"
+        "dáng đi",
+        "đang đi bộ",
+        "đi bộ",
+        "đi bộ leo núi",
+        "đi lang thang",
+        "đi thong dong",
+        "hướng",
+        "người đi bộ",
+        "phải",
+        "sang",
+        "tản bộ",
+        "người đi bộ: hướng sang phải"
       ]
     },
     "1F6B7" : {
@@ -11028,12 +11190,12 @@
       ]
     },
     "1F6CB-FE0F" : {
-      "name" : "couch and lamp",
+      "name" : "ghế dài và đèn",
       "searchTokens" : [
-        "couch",
-        "and",
-        "lamp",
-        "couch and lamp"
+        "đèn",
+        "đi văng",
+        "ghế dài và đèn",
+        "khách sạn"
       ]
     },
     "1F6CC" : {
@@ -11049,25 +11211,28 @@
       ]
     },
     "1F6CD-FE0F" : {
-      "name" : "shopping bags",
+      "name" : "túi mua sắm",
       "searchTokens" : [
-        "shopping",
-        "bags",
-        "shopping bags"
+        "khách sạn",
+        "mua sắm",
+        "túi",
+        "túi mua sắm"
       ]
     },
     "1F6CE-FE0F" : {
-      "name" : "bellhop bell",
+      "name" : "chuông gọi phục vụ",
       "searchTokens" : [
-        "bellhop",
-        "bell",
-        "bellhop bell"
+        "chuông",
+        "chuông gọi phục vụ",
+        "khách sạn"
       ]
     },
     "1F6CF-FE0F" : {
-      "name" : "bed",
+      "name" : "giường",
       "searchTokens" : [
-        "bed"
+        "giường",
+        "khách sạn",
+        "ngủ"
       ]
     },
     "1F6D0" : {
@@ -11195,56 +11360,58 @@
       ]
     },
     "1F6E0-FE0F" : {
-      "name" : "hammer and wrench",
+      "name" : "búa và cờ lê",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "wrench",
-        "hammer and wrench"
+        "búa",
+        "búa và cờ lê",
+        "chìa vặn",
+        "cờ lê",
+        "dụng cụ"
       ]
     },
     "1F6E1-FE0F" : {
-      "name" : "shield",
+      "name" : "cái khiên",
       "searchTokens" : [
-        "shield"
+        "cái khiên",
+        "vũ khí"
       ]
     },
     "1F6E2-FE0F" : {
-      "name" : "oil drum",
+      "name" : "thùng dầu",
       "searchTokens" : [
-        "oil",
-        "drum",
-        "oil drum"
+        "dầu",
+        "thùng",
+        "thùng dầu"
       ]
     },
     "1F6E3-FE0F" : {
-      "name" : "motorway",
+      "name" : "đường cao tốc",
       "searchTokens" : [
-        "motorway"
+        "đường",
+        "đường cao tốc"
       ]
     },
     "1F6E4-FE0F" : {
-      "name" : "railway track",
+      "name" : "đường ray",
       "searchTokens" : [
-        "railway",
-        "track",
-        "railway track"
+        "đường ray",
+        "tàu hỏa"
       ]
     },
     "1F6E5-FE0F" : {
-      "name" : "motor boat",
+      "name" : "thuyền máy",
       "searchTokens" : [
-        "motor",
-        "boat",
-        "motor boat"
+        "thuyền",
+        "thuyền máy"
       ]
     },
     "1F6E9-FE0F" : {
-      "name" : "small airplane",
+      "name" : "máy bay nhỏ",
       "searchTokens" : [
-        "small",
-        "airplane",
-        "small airplane"
+        "máy bay",
+        "nhỏ",
+        "tàu bay",
+        "máy bay nhỏ"
       ]
     },
     "1F6EB" : {
@@ -11269,17 +11436,18 @@
       ]
     },
     "1F6F0-FE0F" : {
-      "name" : "satellite",
+      "name" : "vệ tinh",
       "searchTokens" : [
-        "satellite"
+        "vệ tinh",
+        "vũ trụ"
       ]
     },
     "1F6F3-FE0F" : {
-      "name" : "passenger ship",
+      "name" : "tàu chở khách",
       "searchTokens" : [
-        "passenger",
-        "ship",
-        "passenger ship"
+        "hành khách",
+        "tàu chở khách",
+        "tàu thủy"
       ]
     },
     "1F6F4" : {
@@ -11735,19 +11903,33 @@
       ]
     },
     "1F926-200D-2640-FE0F" : {
-      "name" : "woman facepalming",
+      "name" : "người phụ nữ lấy tay che mặt",
       "searchTokens" : [
-        "woman",
-        "facepalming",
-        "woman facepalming"
+        "hoài nghi",
+        "không tin nổi",
+        "lắc đầu",
+        "lại nữa rồi",
+        "người lấy tay che mặt",
+        "người phụ nữ lấy tay che mặt",
+        "nữ",
+        "tay che mặt",
+        "thở dài thườn thượt",
+        "tức giận"
       ]
     },
     "1F926-200D-2642-FE0F" : {
-      "name" : "man facepalming",
+      "name" : "người đàn ông lấy tay che mặt",
       "searchTokens" : [
-        "man",
-        "facepalming",
-        "man facepalming"
+        "hoài nghi",
+        "không tin nổi",
+        "lắc đầu",
+        "lại nữa rồi",
+        "nam",
+        "người đàn ông lấy tay che mặt",
+        "người lấy tay che mặt",
+        "tay che mặt",
+        "thở dài thườn thượt",
+        "tức giận"
       ]
     },
     "1F927" : {
@@ -11885,21 +12067,19 @@
       ]
     },
     "1F935-200D-2640-FE0F" : {
-      "name" : "woman in tuxedo",
+      "name" : "người phụ nữ mặc bộ vest",
       "searchTokens" : [
-        "woman",
-        "in",
-        "tuxedo",
-        "woman in tuxedo"
+        "bộ vest",
+        "người phụ nữ",
+        "người phụ nữ mặc bộ vest"
       ]
     },
     "1F935-200D-2642-FE0F" : {
-      "name" : "man in tuxedo",
+      "name" : "người đàn ông mặc bộ vest",
       "searchTokens" : [
-        "man",
-        "in",
-        "tuxedo",
-        "man in tuxedo"
+        "bộ vest",
+        "người đàn ông",
+        "người đàn ông mặc bộ vest"
       ]
     },
     "1F936" : {
@@ -11926,19 +12106,35 @@
       ]
     },
     "1F937-200D-2640-FE0F" : {
-      "name" : "woman shrugging",
+      "name" : "người phụ nữ nhún vai",
       "searchTokens" : [
-        "woman",
-        "shrugging",
-        "woman shrugging"
+        "chắc vậy",
+        "có thể",
+        "không biết",
+        "nghi ngờ",
+        "người phụ nữ nhún vai",
+        "nhún vai",
+        "nữ",
+        "phụ nữ",
+        "sao cũng được",
+        "sự thờ ơ",
+        "vô minh"
       ]
     },
     "1F937-200D-2642-FE0F" : {
-      "name" : "man shrugging",
+      "name" : "người đàn ông nhún vai",
       "searchTokens" : [
-        "man",
-        "shrugging",
-        "man shrugging"
+        "chắc vậy",
+        "có thể",
+        "không biết",
+        "nam",
+        "nghi ngờ",
+        "người đàn ông",
+        "người đàn ông nhún vai",
+        "nhún vai",
+        "sao cũng được",
+        "sự thờ ơ",
+        "vô minh"
       ]
     },
     "1F938" : {
@@ -11954,19 +12150,29 @@
       ]
     },
     "1F938-200D-2640-FE0F" : {
-      "name" : "woman cartwheeling",
+      "name" : "người phụ nữ nhào lộn",
       "searchTokens" : [
-        "woman",
-        "cartwheeling",
-        "woman cartwheeling"
+        "hào hứng",
+        "lăng nghiêng",
+        "người phụ nữ nhào lộn",
+        "nhào lộn",
+        "phụ nữ",
+        "thể dục",
+        "thể dục dụng cụ",
+        "vui vẻ"
       ]
     },
     "1F938-200D-2642-FE0F" : {
-      "name" : "man cartwheeling",
+      "name" : "người đàn ông nhào lộn",
       "searchTokens" : [
-        "man",
-        "cartwheeling",
-        "man cartwheeling"
+        "hào hứng",
+        "lăng nghiêng",
+        "người đàn ông",
+        "người đàn ông nhào lộn",
+        "nhào lộn",
+        "thể dục",
+        "thể dục dụng cụ",
+        "vui vẻ"
       ]
     },
     "1F939" : {
@@ -11983,19 +12189,23 @@
       ]
     },
     "1F939-200D-2640-FE0F" : {
-      "name" : "woman juggling",
+      "name" : "người phụ nữ tung hứng",
       "searchTokens" : [
-        "woman",
-        "juggling",
-        "woman juggling"
+        "đa nhiệm",
+        "người phụ nữ tung hứng",
+        "phụ nữ",
+        "tung hứng"
       ]
     },
     "1F939-200D-2642-FE0F" : {
-      "name" : "man juggling",
+      "name" : "người đàn ông tung hứng",
       "searchTokens" : [
-        "man",
-        "juggling",
-        "man juggling"
+        "đa năng",
+        "đa nhiệm",
+        "đàn ông",
+        "giữ thăng bằng",
+        "người đàn ông tung hứng",
+        "tung hứng"
       ]
     },
     "1F93A" : {
@@ -12019,19 +12229,27 @@
       ]
     },
     "1F93C-200D-2640-FE0F" : {
-      "name" : "women wrestling",
+      "name" : "những người phụ nữ chơi vật",
       "searchTokens" : [
-        "women",
-        "wrestling",
-        "women wrestling"
+        "đấu vật",
+        "đô vật",
+        "những người phụ nữ chơi vật",
+        "nữ đô vật",
+        "phụ nữ",
+        "trên võ đài",
+        "vật"
       ]
     },
     "1F93C-200D-2642-FE0F" : {
-      "name" : "men wrestling",
+      "name" : "những người đàn ông chơi vật",
       "searchTokens" : [
-        "men",
-        "wrestling",
-        "men wrestling"
+        "đàn ông",
+        "đấu vật",
+        "đô vật",
+        "nam đô vật",
+        "những người đàn ông chơi vật",
+        "trên võ đài",
+        "vật"
       ]
     },
     "1F93D" : {
@@ -12046,23 +12264,23 @@
       ]
     },
     "1F93D-200D-2640-FE0F" : {
-      "name" : "woman playing water polo",
+      "name" : "người phụ nữ chơi bóng nước",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "water",
-        "polo",
-        "woman playing water polo"
+        "bơi",
+        "người phụ nữ chơi bóng nước",
+        "phụ nữ",
+        "thể thao dưới nước",
+        "thủy cầu"
       ]
     },
     "1F93D-200D-2642-FE0F" : {
-      "name" : "man playing water polo",
+      "name" : "người đàn ông chơi bóng nước",
       "searchTokens" : [
-        "man",
-        "playing",
-        "water",
-        "polo",
-        "man playing water polo"
+        "bơi",
+        "đàn ông",
+        "người đàn ông chơi bóng nước",
+        "thể thao dưới nước",
+        "thủy cầu"
       ]
     },
     "1F93E" : {
@@ -12081,21 +12299,25 @@
       ]
     },
     "1F93E-200D-2640-FE0F" : {
-      "name" : "woman playing handball",
+      "name" : "người phụ nữ chơi bóng ném",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "handball",
-        "woman playing handball"
+        "bắt bóng",
+        "bóng ném",
+        "lốp bóng",
+        "ném bóng",
+        "người phụ nữ chơi bóng ném",
+        "phát bóng",
+        "phụ nữ",
+        "thể thao",
+        "vận động viên"
       ]
     },
     "1F93E-200D-2642-FE0F" : {
-      "name" : "man playing handball",
+      "name" : "người đàn ông chơi bóng ném",
       "searchTokens" : [
-        "man",
-        "playing",
-        "handball",
-        "man playing handball"
+        "bóng ném",
+        "đàn ông",
+        "người đàn ông chơi bóng ném"
       ]
     },
     "1F93F" : {
@@ -13223,19 +13445,24 @@
       ]
     },
     "1F9B8-200D-2640-FE0F" : {
-      "name" : "woman superhero",
+      "name" : "nữ siêu anh hùng",
       "searchTokens" : [
-        "woman",
-        "superhero",
-        "woman superhero"
+        "anh hùng",
+        "nữ anh hùng",
+        "nữ siêu anh hùng",
+        "phụ nữ",
+        "siêu năng lực",
+        "tốt"
       ]
     },
     "1F9B8-200D-2642-FE0F" : {
-      "name" : "man superhero",
+      "name" : "nam siêu anh hùng",
       "searchTokens" : [
-        "man",
-        "superhero",
-        "man superhero"
+        "anh hùng",
+        "nam giới",
+        "nam siêu anh hùng",
+        "siêu năng lực",
+        "tốt"
       ]
     },
     "1F9B9" : {
@@ -13252,19 +13479,25 @@
       ]
     },
     "1F9B9-200D-2640-FE0F" : {
-      "name" : "woman supervillain",
+      "name" : "nữ siêu phản diện",
       "searchTokens" : [
-        "woman",
-        "supervillain",
-        "woman supervillain"
+        "ác",
+        "nhân vật phản diện",
+        "nữ siêu phản diện",
+        "phụ nữ",
+        "siêu năng lực",
+        "tội phạm"
       ]
     },
     "1F9B9-200D-2642-FE0F" : {
-      "name" : "man supervillain",
+      "name" : "nam siêu phản diện",
       "searchTokens" : [
-        "man",
-        "supervillain",
-        "man supervillain"
+        "ác",
+        "nam giới",
+        "nam siêu phản diện",
+        "nhân vật phản diện",
+        "siêu năng lực",
+        "tội phạm"
       ]
     },
     "1F9BA" : {
@@ -13440,19 +13673,19 @@
       ]
     },
     "1F9CD-200D-2640-FE0F" : {
-      "name" : "woman standing",
+      "name" : "người phụ nữ đứng",
       "searchTokens" : [
-        "woman",
-        "standing",
-        "woman standing"
+        "đứng",
+        "người phụ nữ",
+        "người phụ nữ đứng"
       ]
     },
     "1F9CD-200D-2642-FE0F" : {
-      "name" : "man standing",
+      "name" : "người đàn ông đứng",
       "searchTokens" : [
-        "man",
-        "standing",
-        "man standing"
+        "đứng",
+        "người đàn ông",
+        "người đàn ông đứng"
       ]
     },
     "1F9CE" : {
@@ -13465,49 +13698,56 @@
       ]
     },
     "1F9CE-200D-2640-FE0F" : {
-      "name" : "woman kneeling",
+      "name" : "người phụ nữ quỳ",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "woman kneeling"
+        "người phụ nữ",
+        "người phụ nữ quỳ",
+        "quỳ"
       ]
     },
     "1F9CE-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman kneeling facing right",
+      "name" : "người phụ nữ quỳ: hướng sang phải",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "facing",
-        "right",
-        "woman kneeling facing right"
+        "hướng",
+        "người phụ nữ",
+        "người phụ nữ quỳ",
+        "phải",
+        "quỳ",
+        "sang",
+        "người phụ nữ quỳ: hướng sang phải"
       ]
     },
     "1F9CE-200D-2642-FE0F" : {
-      "name" : "man kneeling",
+      "name" : "người đàn ông quỳ",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "man kneeling"
+        "người đàn ông",
+        "người đàn ông quỳ",
+        "quỳ"
       ]
     },
     "1F9CE-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man kneeling facing right",
+      "name" : "người đàn ông quỳ: hướng sang phải",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "facing",
-        "right",
-        "man kneeling facing right"
+        "hướng",
+        "người đàn ông",
+        "người đàn ông quỳ",
+        "phải",
+        "quỳ",
+        "sang",
+        "người đàn ông quỳ: hướng sang phải"
       ]
     },
     "1F9CE-200D-27A1-FE0F" : {
-      "name" : "person kneeling facing right",
+      "name" : "người quỳ: hướng sang phải",
       "searchTokens" : [
-        "person",
-        "kneeling",
-        "facing",
-        "right",
-        "person kneeling facing right"
+        "đang quỳ",
+        "hướng",
+        "người quỳ",
+        "phải",
+        "quỳ",
+        "quỳ gối",
+        "sang",
+        "người quỳ: hướng sang phải"
       ]
     },
     "1F9CF" : {
@@ -13522,19 +13762,21 @@
       ]
     },
     "1F9CF-200D-2640-FE0F" : {
-      "name" : "deaf woman",
+      "name" : "người phụ nữ khiếm thính",
       "searchTokens" : [
-        "deaf",
-        "woman",
-        "deaf woman"
+        "điếc",
+        "khiếm thính",
+        "người phụ nữ",
+        "người phụ nữ khiếm thính"
       ]
     },
     "1F9CF-200D-2642-FE0F" : {
-      "name" : "deaf man",
+      "name" : "người đàn ông khiếm thính",
       "searchTokens" : [
-        "deaf",
-        "man",
-        "deaf man"
+        "điếc",
+        "khiếm thính",
+        "người đàn ông",
+        "người đàn ông khiếm thính"
       ]
     },
     "1F9D0" : {
@@ -13714,15 +13956,15 @@
       ]
     },
     "1F9D1-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "person with white cane facing right",
+      "name" : "người với gậy dò đường: hướng sang phải",
       "searchTokens" : [
-        "person",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "person with white cane facing right"
+        "hướng",
+        "khả năng tiếp cận",
+        "mù",
+        "người với gậy dò đường",
+        "phải",
+        "sang",
+        "người với gậy dò đường: hướng sang phải"
       ]
     },
     "1F9D1-200D-1F9B0" : {
@@ -13778,15 +14020,15 @@
       ]
     },
     "1F9D1-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "person in motorized wheelchair facing right",
+      "name" : "người trên xe lăn điện: hướng sang phải",
       "searchTokens" : [
-        "person",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in motorized wheelchair facing right"
+        "hướng",
+        "khả năng tiếp cận",
+        "người trên xe lăn điện",
+        "phải",
+        "sang",
+        "xe lăn",
+        "người trên xe lăn điện: hướng sang phải"
       ]
     },
     "1F9D1-200D-1F9BD" : {
@@ -13798,15 +14040,15 @@
       ]
     },
     "1F9D1-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "person in manual wheelchair facing right",
+      "name" : "người trên xe lăn tay: hướng sang phải",
       "searchTokens" : [
-        "person",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in manual wheelchair facing right"
+        "hướng",
+        "khả năng tiếp cận",
+        "người trên xe lăn tay",
+        "phải",
+        "sang",
+        "xe lăn",
+        "người trên xe lăn tay: hướng sang phải"
       ]
     },
     "1F9D1-200D-1F9D1-200D-1F9D2" : {
@@ -13852,23 +14094,27 @@
       ]
     },
     "1F9D1-200D-2695-FE0F" : {
-      "name" : "health worker",
+      "name" : "nhân viên y tế",
       "searchTokens" : [
-        "health",
-        "worker",
-        "health worker"
+        "bác sĩ",
+        "chăm sóc sức khỏe",
+        "nhà trị liệu",
+        "nhân viên y tế",
+        "y tá"
       ]
     },
     "1F9D1-200D-2696-FE0F" : {
-      "name" : "judge",
+      "name" : "thẩm phán",
       "searchTokens" : [
-        "judge"
+        "cầm cân nảy mực",
+        "thẩm phán"
       ]
     },
     "1F9D1-200D-2708-FE0F" : {
-      "name" : "pilot",
+      "name" : "phi công",
       "searchTokens" : [
-        "pilot"
+        "máy bay",
+        "phi công"
       ]
     },
     "1F9D2" : {
@@ -13899,19 +14145,19 @@
       ]
     },
     "1F9D4-200D-2640-FE0F" : {
-      "name" : "woman: beard",
+      "name" : "người phụ nữ có râu",
       "searchTokens" : [
-        "woman",
-        "beard",
-        "woman: beard"
+        "người phụ nữ",
+        "người phụ nữ có râu",
+        "râu"
       ]
     },
     "1F9D4-200D-2642-FE0F" : {
-      "name" : "man: beard",
+      "name" : "người đàn ông có râu",
       "searchTokens" : [
-        "man",
-        "beard",
-        "man: beard"
+        "người đàn ông",
+        "người đàn ông có râu",
+        "râu"
       ]
     },
     "1F9D5" : {
@@ -13938,23 +14184,19 @@
       ]
     },
     "1F9D6-200D-2640-FE0F" : {
-      "name" : "woman in steamy room",
+      "name" : "người phụ nữ ở trong phòng xông hơi",
       "searchTokens" : [
-        "woman",
-        "in",
-        "steamy",
-        "room",
-        "woman in steamy room"
+        "người phụ nữ ở trong phòng xông hơi",
+        "nhà tắm hơi",
+        "phòng xông hơi"
       ]
     },
     "1F9D6-200D-2642-FE0F" : {
-      "name" : "man in steamy room",
+      "name" : "người đàn ông ở trong phòng xông hơi",
       "searchTokens" : [
-        "man",
-        "in",
-        "steamy",
-        "room",
-        "man in steamy room"
+        "người đàn ông ở trong phòng xông hơi",
+        "nhà tắm hơi",
+        "phòng xông hơi"
       ]
     },
     "1F9D7" : {
@@ -13970,19 +14212,17 @@
       ]
     },
     "1F9D7-200D-2640-FE0F" : {
-      "name" : "woman climbing",
+      "name" : "người phụ nữ đang leo núi",
       "searchTokens" : [
-        "woman",
-        "climbing",
-        "woman climbing"
+        "người leo trèo",
+        "người phụ nữ đang leo núi"
       ]
     },
     "1F9D7-200D-2642-FE0F" : {
-      "name" : "man climbing",
+      "name" : "người đàn ông đang leo núi",
       "searchTokens" : [
-        "man",
-        "climbing",
-        "man climbing"
+        "người đàn ông đang leo núi",
+        "người leo trèo"
       ]
     },
     "1F9D8" : {
@@ -14000,23 +14240,19 @@
       ]
     },
     "1F9D8-200D-2640-FE0F" : {
-      "name" : "woman in lotus position",
+      "name" : "người phụ nữ ngồi kiết già",
       "searchTokens" : [
-        "woman",
-        "in",
-        "lotus",
-        "position",
-        "woman in lotus position"
+        "người phụ nữ ngồi kiết già",
+        "thiền",
+        "yoga"
       ]
     },
     "1F9D8-200D-2642-FE0F" : {
-      "name" : "man in lotus position",
+      "name" : "người đàn ông ngồi kiết già",
       "searchTokens" : [
-        "man",
-        "in",
-        "lotus",
-        "position",
-        "man in lotus position"
+        "người đàn ông ngồi kiết già",
+        "thiền",
+        "yoga"
       ]
     },
     "1F9D9" : {
@@ -14035,19 +14271,19 @@
       ]
     },
     "1F9D9-200D-2640-FE0F" : {
-      "name" : "woman mage",
+      "name" : "pháp sư nữ",
       "searchTokens" : [
-        "woman",
-        "mage",
-        "woman mage"
+        "bà cốt",
+        "pháp sư nữ",
+        "phù thủy"
       ]
     },
     "1F9D9-200D-2642-FE0F" : {
-      "name" : "man mage",
+      "name" : "pháp sư nam",
       "searchTokens" : [
-        "man",
-        "mage",
-        "man mage"
+        "pháp sư",
+        "pháp sư nam",
+        "phù thủy"
       ]
     },
     "1F9DA" : {
@@ -14064,19 +14300,18 @@
       ]
     },
     "1F9DA-200D-2640-FE0F" : {
-      "name" : "woman fairy",
+      "name" : "bà tiên",
       "searchTokens" : [
-        "woman",
-        "fairy",
-        "woman fairy"
+        "bà tiên",
+        "Titania"
       ]
     },
     "1F9DA-200D-2642-FE0F" : {
-      "name" : "man fairy",
+      "name" : "ông tiên",
       "searchTokens" : [
-        "man",
-        "fairy",
-        "man fairy"
+        "Oberon",
+        "ông tiên",
+        "Puck"
       ]
     },
     "1F9DB" : {
@@ -14095,19 +14330,18 @@
       ]
     },
     "1F9DB-200D-2640-FE0F" : {
-      "name" : "woman vampire",
+      "name" : "ma cà rồng nữ",
       "searchTokens" : [
-        "woman",
-        "vampire",
-        "woman vampire"
+        "ma cà rồng nữ",
+        "xác sống"
       ]
     },
     "1F9DB-200D-2642-FE0F" : {
-      "name" : "man vampire",
+      "name" : "ma cà rồng nam",
       "searchTokens" : [
-        "man",
-        "vampire",
-        "man vampire"
+        "Dracula",
+        "ma cà rồng nam",
+        "xác sống"
       ]
     },
     "1F9DC" : {
@@ -14124,15 +14358,17 @@
       ]
     },
     "1F9DC-200D-2640-FE0F" : {
-      "name" : "mermaid",
+      "name" : "nàng tiên cá",
       "searchTokens" : [
-        "mermaid"
+        "công chúa cá",
+        "nàng tiên cá"
       ]
     },
     "1F9DC-200D-2642-FE0F" : {
-      "name" : "merman",
+      "name" : "chàng tiên cá",
       "searchTokens" : [
-        "merman"
+        "chàng tiên cá",
+        "thần nửa người nửa cá"
       ]
     },
     "1F9DD" : {
@@ -14148,19 +14384,17 @@
       ]
     },
     "1F9DD-200D-2640-FE0F" : {
-      "name" : "woman elf",
+      "name" : "nữ quỷ",
       "searchTokens" : [
-        "woman",
-        "elf",
-        "woman elf"
+        "nữ quỷ",
+        "phép thuật"
       ]
     },
     "1F9DD-200D-2642-FE0F" : {
-      "name" : "man elf",
+      "name" : "nam quỷ",
       "searchTokens" : [
-        "man",
-        "elf",
-        "man elf"
+        "nam quỷ",
+        "phép thuật"
       ]
     },
     "1F9DE" : {
@@ -14177,19 +14411,17 @@
       ]
     },
     "1F9DE-200D-2640-FE0F" : {
-      "name" : "woman genie",
+      "name" : "nữ thần",
       "searchTokens" : [
-        "woman",
-        "genie",
-        "woman genie"
+        "ma thần",
+        "nữ thần"
       ]
     },
     "1F9DE-200D-2642-FE0F" : {
-      "name" : "man genie",
+      "name" : "nam thần",
       "searchTokens" : [
-        "man",
-        "genie",
-        "man genie"
+        "ma thần",
+        "nam thần"
       ]
     },
     "1F9DF" : {
@@ -14204,19 +14436,19 @@
       ]
     },
     "1F9DF-200D-2640-FE0F" : {
-      "name" : "woman zombie",
+      "name" : "xác chết nữ sống lại",
       "searchTokens" : [
-        "woman",
-        "zombie",
-        "woman zombie"
+        "xác chết nữ sống lại",
+        "xác chết sống lại",
+        "xác sống"
       ]
     },
     "1F9DF-200D-2642-FE0F" : {
-      "name" : "man zombie",
+      "name" : "xác chết nam sống lại",
       "searchTokens" : [
-        "man",
-        "zombie",
-        "man zombie"
+        "xác chết nam sống lại",
+        "xác chết sống lại",
+        "xác sống"
       ]
     },
     "1F9E0" : {
@@ -15942,109 +16174,109 @@
       ]
     },
     "203C-FE0F" : {
-      "name" : "double exclamation mark",
+      "name" : "hai dấu chấm than",
       "searchTokens" : [
-        "double",
-        "exclamation",
-        "mark",
-        "double exclamation mark"
+        "chấm câu",
+        "chấm than",
+        "dấu",
+        "hai dấu chấm than"
       ]
     },
     "2049-FE0F" : {
-      "name" : "exclamation question mark",
+      "name" : "dấu chấm than và dấu chấm hỏi",
       "searchTokens" : [
-        "exclamation",
-        "question",
-        "mark",
-        "exclamation question mark"
+        "chấm câu",
+        "chấm hỏi",
+        "chấm than",
+        "dấu",
+        "dấu chấm than và dấu chấm hỏi"
       ]
     },
     "2122-FE0F" : {
-      "name" : "trade mark",
+      "name" : "nhãn hiệu",
       "searchTokens" : [
-        "trade",
-        "mark",
-        "trade mark"
+        "dấu",
+        "nhãn hiệu",
+        "tm"
       ]
     },
     "2139-FE0F" : {
-      "name" : "information",
+      "name" : "thông tin",
       "searchTokens" : [
-        "information"
+        "i",
+        "thông tin"
       ]
     },
     "2194-FE0F" : {
-      "name" : "left-right arrow",
+      "name" : "mũi tên trái phải",
       "searchTokens" : [
-        "left",
-        "right",
-        "arrow",
-        "left-right arrow"
+        "mũi tên",
+        "mũi tên hai chiều",
+        "mũi tên hai hướng",
+        "mũi tên trái phải"
       ]
     },
     "2195-FE0F" : {
-      "name" : "up-down arrow",
+      "name" : "mũi tên lên xuống",
       "searchTokens" : [
-        "up",
-        "down",
-        "arrow",
-        "up-down arrow"
+        "mũi tên",
+        "mũi tên hai chiều",
+        "mũi tên hai hướng",
+        "mũi tên lên xuống"
       ]
     },
     "2196-FE0F" : {
-      "name" : "up-left arrow",
+      "name" : "mũi tên lên bên trái",
       "searchTokens" : [
-        "up",
-        "left",
-        "arrow",
-        "up-left arrow"
+        "hướng",
+        "mũi tên",
+        "mũi tên lên bên trái",
+        "nhiều hướng",
+        "tây bắc"
       ]
     },
     "2197-FE0F" : {
-      "name" : "up-right arrow",
+      "name" : "mũi tên lên bên phải",
       "searchTokens" : [
-        "up",
-        "right",
-        "arrow",
-        "up-right arrow"
+        "đông bắc",
+        "hướng",
+        "mũi tên",
+        "mũi tên lên bên phải",
+        "nhiều hướng"
       ]
     },
     "2198-FE0F" : {
-      "name" : "down-right arrow",
+      "name" : "mũi tên xuống bên phải",
       "searchTokens" : [
-        "down",
-        "right",
-        "arrow",
-        "down-right arrow"
+        "đông nam",
+        "hướng",
+        "mũi tên",
+        "mũi tên xuống bên phải",
+        "nhiều hướng"
       ]
     },
     "2199-FE0F" : {
-      "name" : "down-left arrow",
+      "name" : "mũi tên xuống bên trái",
       "searchTokens" : [
-        "down",
-        "left",
-        "arrow",
-        "down-left arrow"
+        "hướng",
+        "mũi tên",
+        "mũi tên xuống bên trái",
+        "nhiều hướng",
+        "tây nam"
       ]
     },
     "21A9-FE0F" : {
-      "name" : "right arrow curving left",
+      "name" : "mũi tên phải cong sang trái",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "left",
-        "right arrow curving left"
+        "mũi tên",
+        "mũi tên phải cong sang trái"
       ]
     },
     "21AA-FE0F" : {
-      "name" : "left arrow curving right",
+      "name" : "mũi tên trái cong sang phải",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "curving",
-        "right",
-        "left arrow curving right"
+        "mũi tên",
+        "mũi tên trái cong sang phải"
       ]
     },
     "231A" : {
@@ -16066,17 +16298,17 @@
       ]
     },
     "2328-FE0F" : {
-      "name" : "keyboard",
+      "name" : "bàn phím",
       "searchTokens" : [
-        "keyboard"
+        "bàn phím",
+        "máy tính"
       ]
     },
     "23CF-FE0F" : {
-      "name" : "eject button",
+      "name" : "nút tháo",
       "searchTokens" : [
-        "eject",
-        "button",
-        "eject button"
+        "nút tháo",
+        "tháo"
       ]
     },
     "23E9" : {
@@ -16121,31 +16353,35 @@
       ]
     },
     "23ED-FE0F" : {
-      "name" : "next track button",
+      "name" : "nút bài tiếp theo",
       "searchTokens" : [
-        "next",
-        "track",
-        "button",
-        "next track button"
+        "bài tiếp theo",
+        "cảnh tiếp theo",
+        "mũi tên",
+        "nút bài tiếp theo",
+        "tam giác"
       ]
     },
     "23EE-FE0F" : {
-      "name" : "last track button",
+      "name" : "nút bài trước",
       "searchTokens" : [
-        "last",
-        "track",
-        "button",
-        "last track button"
+        "bài trước",
+        "cảnh trước",
+        "mũi tên",
+        "nút bài cuối cùng",
+        "nút bài trước",
+        "tam giác"
       ]
     },
     "23EF-FE0F" : {
-      "name" : "play or pause button",
+      "name" : "nút phát hoặc tạm dừng",
       "searchTokens" : [
-        "play",
-        "or",
-        "pause",
-        "button",
-        "play or pause button"
+        "bên phải",
+        "mũi tên",
+        "nút phát hoặc tạm dừng",
+        "phát",
+        "tạm dừng",
+        "tam giác"
       ]
     },
     "23F0" : {
@@ -16159,17 +16395,18 @@
       ]
     },
     "23F1-FE0F" : {
-      "name" : "stopwatch",
+      "name" : "đồng hồ bấm giờ",
       "searchTokens" : [
-        "stopwatch"
+        "đồng hồ",
+        "đồng hồ bấm giờ",
+        "thời gian"
       ]
     },
     "23F2-FE0F" : {
-      "name" : "timer clock",
+      "name" : "đồng hồ hẹn giờ",
       "searchTokens" : [
-        "timer",
-        "clock",
-        "timer clock"
+        "đồng hồ",
+        "đồng hồ hẹn giờ"
       ]
     },
     "23F3" : {
@@ -16182,87 +16419,93 @@
       ]
     },
     "23F8-FE0F" : {
-      "name" : "pause button",
+      "name" : "nút tạm dừng",
       "searchTokens" : [
-        "pause",
-        "button",
-        "pause button"
+        "dọc",
+        "kép",
+        "nút tạm dừng",
+        "tạm dừng",
+        "thanh"
       ]
     },
     "23F9-FE0F" : {
-      "name" : "stop button",
+      "name" : "nút dừng",
       "searchTokens" : [
-        "stop",
-        "button",
-        "stop button"
+        "dừng",
+        "hình vuông",
+        "nút dừng"
       ]
     },
     "23FA-FE0F" : {
-      "name" : "record button",
+      "name" : "nút ghi",
       "searchTokens" : [
-        "record",
-        "button",
-        "record button"
+        "ghi lại",
+        "hình tròn",
+        "nút ghi"
       ]
     },
     "24C2-FE0F" : {
-      "name" : "circled M",
+      "name" : "chữ M trong vòng tròn",
       "searchTokens" : [
-        "circled",
-        "M",
-        "circled M"
+        "chữ M trong vòng tròn",
+        "m",
+        "vòng tròn"
       ]
     },
     "25AA-FE0F" : {
-      "name" : "black small square",
+      "name" : "hình vuông nhỏ màu đen",
       "searchTokens" : [
-        "black",
-        "small",
-        "square",
-        "black small square"
+        "hình học",
+        "hình màu đen",
+        "hình vuông",
+        "hình vuông màu đen",
+        "hình vuông nhỏ màu đen"
       ]
     },
     "25AB-FE0F" : {
-      "name" : "white small square",
+      "name" : "hình vuông nhỏ màu trắng",
       "searchTokens" : [
-        "white",
-        "small",
-        "square",
-        "white small square"
+        "hình học",
+        "hình màu trắng",
+        "hình vuông",
+        "hình vuông màu trắng",
+        "hình vuông nhỏ màu trắng"
       ]
     },
     "25B6-FE0F" : {
-      "name" : "play button",
+      "name" : "nút phát",
       "searchTokens" : [
-        "play",
-        "button",
-        "play button"
+        "bên phải",
+        "mũi tên",
+        "nút phát",
+        "phát",
+        "tam giác"
       ]
     },
     "25C0-FE0F" : {
-      "name" : "reverse button",
+      "name" : "nút tua lại",
       "searchTokens" : [
-        "reverse",
-        "button",
-        "reverse button"
+        "mũi tên",
+        "nút tua lại",
+        "tam giác",
+        "trái",
+        "tua lại"
       ]
     },
     "25FB-FE0F" : {
-      "name" : "white medium square",
+      "name" : "hình vuông trung bình màu trắng",
       "searchTokens" : [
-        "white",
-        "medium",
-        "square",
-        "white medium square"
+        "hình học",
+        "hình vuông",
+        "hình vuông trung bình màu trắng"
       ]
     },
     "25FC-FE0F" : {
-      "name" : "black medium square",
+      "name" : "hình vuông trung bình màu đen",
       "searchTokens" : [
-        "black",
-        "medium",
-        "square",
-        "black medium square"
+        "hình học",
+        "hình vuông",
+        "hình vuông trung bình màu đen"
       ]
     },
     "25FD" : {
@@ -16282,48 +16525,65 @@
       ]
     },
     "2600-FE0F" : {
-      "name" : "sun",
+      "name" : "mặt trời",
       "searchTokens" : [
-        "sun"
+        "mặt trời",
+        "nắng",
+        "nóng",
+        "sáng",
+        "thời tiết",
+        "tia"
       ]
     },
     "2601-FE0F" : {
-      "name" : "cloud",
+      "name" : "đám mây",
       "searchTokens" : [
-        "cloud"
+        "âm u",
+        "đám mây",
+        "mây",
+        "thời tiết"
       ]
     },
     "2602-FE0F" : {
-      "name" : "umbrella",
+      "name" : "cái ô",
       "searchTokens" : [
-        "umbrella"
+        "cái ô",
+        "che mưa",
+        "mưa",
+        "quần áo"
       ]
     },
     "2603-FE0F" : {
-      "name" : "snowman",
+      "name" : "người tuyết",
       "searchTokens" : [
-        "snowman"
+        "lạnh",
+        "người tuyết",
+        "tuyết"
       ]
     },
     "2604-FE0F" : {
-      "name" : "comet",
+      "name" : "sao chổi",
       "searchTokens" : [
-        "comet"
+        "sao chổi",
+        "vũ trụ"
       ]
     },
     "260E-FE0F" : {
-      "name" : "telephone",
+      "name" : "điện thoại bàn",
       "searchTokens" : [
-        "telephone"
+        "điện thoại",
+        "điện thoại bàn"
       ]
     },
     "2611-FE0F" : {
-      "name" : "check box with check",
+      "name" : "hộp kiểm có dấu chọn",
       "searchTokens" : [
-        "check",
-        "box",
-        "with",
-        "check box with check"
+        "✓",
+        "chọn",
+        "dấu tích",
+        "hoàn thành",
+        "hộp",
+        "hộp kiểm có dấu chọn"
       ]
     },
     "2614" : {
@@ -16352,113 +16612,128 @@
       ]
     },
     "2618-FE0F" : {
-      "name" : "shamrock",
+      "name" : "cỏ ba lá",
       "searchTokens" : [
-        "shamrock"
+        "Ai-len",
+        "cỏ ba lá",
+        "thực vật"
       ]
     },
     "261D-FE0F" : {
-      "name" : "index pointing up",
+      "name" : "ngón trỏ chỉ lên trên",
       "searchTokens" : [
-        "index",
-        "pointing",
-        "up",
-        "index pointing up"
+        "chỉ",
+        "lên",
+        "ngón tay",
+        "ngón trỏ",
+        "ngón trỏ chỉ lên trên",
+        "tay"
       ]
     },
     "2620-FE0F" : {
-      "name" : "skull and crossbones",
+      "name" : "đầu lâu xương chéo",
       "searchTokens" : [
-        "skull",
-        "and",
-        "crossbones",
-        "skull and crossbones"
+        "cái chết",
+        "đầu lâu",
+        "đầu lâu xương chéo",
+        "mặt",
+        "quái vật",
+        "sọ",
+        "xương chéo"
       ]
     },
     "2622-FE0F" : {
-      "name" : "radioactive",
+      "name" : "phóng xạ",
       "searchTokens" : [
-        "radioactive"
+        "ký hiệu",
+        "phóng xạ"
       ]
     },
     "2623-FE0F" : {
-      "name" : "biohazard",
+      "name" : "nguy hiểm sinh học",
       "searchTokens" : [
-        "biohazard"
+        "ký hiệu",
+        "nguy hiểm sinh học"
       ]
     },
     "2626-FE0F" : {
-      "name" : "orthodox cross",
+      "name" : "thập giá chính thống giáo",
       "searchTokens" : [
-        "orthodox",
-        "cross",
-        "orthodox cross"
+        "cơ đốc",
+        "thập giá",
+        "thập giá chính thống giáo",
+        "tôn giáo"
       ]
     },
     "262A-FE0F" : {
-      "name" : "star and crescent",
+      "name" : "sao và trăng lưỡi liềm",
       "searchTokens" : [
-        "star",
-        "and",
-        "crescent",
-        "star and crescent"
+        "hồi giáo",
+        "người theo đạo hồi",
+        "sao và trăng lưỡi liềm",
+        "tôn giáo"
       ]
     },
     "262E-FE0F" : {
-      "name" : "peace symbol",
+      "name" : "biểu tượng hòa bình",
       "searchTokens" : [
-        "peace",
-        "symbol",
-        "peace symbol"
+        "biểu tượng hòa bình",
+        "hòa bình"
       ]
     },
     "262F-FE0F" : {
-      "name" : "yin yang",
+      "name" : "âm dương",
       "searchTokens" : [
-        "yin",
-        "yang",
-        "yin yang"
+        "âm",
+        "đạo",
+        "dương",
+        "người theo đạo",
+        "tôn giáo",
+        "âm dương"
       ]
     },
     "2638-FE0F" : {
-      "name" : "wheel of dharma",
+      "name" : "pháp luân",
       "searchTokens" : [
-        "wheel",
-        "of",
-        "dharma",
-        "wheel of dharma"
+        "bánh xe",
+        "đạo phật",
+        "pháp",
+        "pháp luân",
+        "phật giáo",
+        "tôn giáo"
       ]
     },
     "2639-FE0F" : {
-      "name" : "frowning face",
+      "name" : "mặt cau mày",
       "searchTokens" : [
-        "frowning",
-        "face",
-        "frowning face"
+        "cau mày",
+        "mặt",
+        "mặt buồn",
+        "mặt cau mày"
       ]
     },
     "263A-FE0F" : {
-      "name" : "smiling face",
+      "name" : "mặt cười",
       "searchTokens" : [
-        "smiling",
-        "face",
-        "smiling face"
+        "cười",
+        "mặt",
+        "thoải mái",
+        "thư giãn",
+        "mặt cười"
       ]
     },
     "2640-FE0F" : {
-      "name" : "female sign",
+      "name" : "ký hiệu nữ",
       "searchTokens" : [
-        "female",
-        "sign",
-        "female sign"
+        "ký hiệu nữ",
+        "phụ nữ"
       ]
     },
     "2642-FE0F" : {
-      "name" : "male sign",
+      "name" : "ký hiệu nam",
       "searchTokens" : [
-        "male",
-        "sign",
-        "male sign"
+        "đàn ông",
+        "ký hiệu nam"
       ]
     },
     "2648" : {
@@ -16589,65 +16864,74 @@
       ]
     },
     "265F-FE0F" : {
-      "name" : "chess pawn",
+      "name" : "quân tốt",
       "searchTokens" : [
-        "chess",
-        "pawn",
-        "chess pawn"
+        "bịp",
+        "cờ",
+        "quân tốt",
+        "thí tốt",
+        "tốt"
       ]
     },
     "2660-FE0F" : {
-      "name" : "spade suit",
+      "name" : "bộ bích",
       "searchTokens" : [
-        "spade",
-        "suit",
-        "spade suit"
+        "bài",
+        "bộ bài bích",
+        "bộ bích",
+        "trò chơi"
       ]
     },
     "2663-FE0F" : {
-      "name" : "club suit",
+      "name" : "bộ nhép",
       "searchTokens" : [
-        "club",
-        "suit",
-        "club suit"
+        "bài",
+        "bộ bài nhép",
+        "bộ nhép",
+        "trò chơi"
       ]
     },
     "2665-FE0F" : {
-      "name" : "heart suit",
+      "name" : "bộ cơ",
       "searchTokens" : [
-        "heart",
-        "suit",
-        "heart suit"
+        "bài",
+        "bộ bài cơ",
+        "bộ cơ",
+        "trò chơi"
       ]
     },
     "2666-FE0F" : {
-      "name" : "diamond suit",
+      "name" : "bộ rô",
       "searchTokens" : [
-        "diamond",
-        "suit",
-        "diamond suit"
+        "bài",
+        "bộ bài rô",
+        "bộ rô",
+        "trò chơi"
       ]
     },
     "2668-FE0F" : {
-      "name" : "hot springs",
+      "name" : "suối nước nóng",
       "searchTokens" : [
-        "hot",
-        "springs",
-        "hot springs"
+        "hơi nước",
+        "nóng",
+        "suối",
+        "suối nước nóng"
       ]
     },
     "267B-FE0F" : {
-      "name" : "recycling symbol",
+      "name" : "biểu tượng tái chế",
       "searchTokens" : [
-        "recycling",
-        "symbol",
-        "recycling symbol"
+        "biểu tượng tái chế",
+        "tái chế"
       ]
     },
     "267E-FE0F" : {
-      "name" : "infinity",
+      "name" : "vô cực",
       "searchTokens" : [
-        "infinity"
+        "mãi mãi",
+        "toàn cầu",
+        "vô cực",
+        "vô tận"
       ]
     },
     "267F" : {
@@ -16660,12 +16944,12 @@
       ]
     },
     "2692-FE0F" : {
-      "name" : "hammer and pick",
+      "name" : "búa và búa chim",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "pick",
-        "hammer and pick"
+        "búa",
+        "búa chim",
+        "búa và búa chim",
+        "dụng cụ"
       ]
     },
     "2693" : {
@@ -16677,62 +16961,70 @@
       ]
     },
     "2694-FE0F" : {
-      "name" : "crossed swords",
+      "name" : "kiếm bắt chéo",
       "searchTokens" : [
-        "crossed",
-        "swords",
-        "crossed swords"
+        "bắt chéo",
+        "kiếm",
+        "kiếm bắt chéo",
+        "vũ khí"
       ]
     },
     "2695-FE0F" : {
-      "name" : "medical symbol",
+      "name" : "biểu tượng y tế",
       "searchTokens" : [
-        "medical",
-        "symbol",
-        "medical symbol"
+        "biểu tượng y tế",
+        "cán bộ",
+        "rắn thần",
+        "y học"
       ]
     },
     "2696-FE0F" : {
-      "name" : "balance scale",
+      "name" : "cân thăng bằng",
       "searchTokens" : [
-        "balance",
-        "scale",
-        "balance scale"
+        "cân",
+        "cân thăng bằng",
+        "công lý",
+        "cung hoàng đạo",
+        "thăng bằng",
+        "Thiên Bình"
       ]
     },
     "2697-FE0F" : {
-      "name" : "alembic",
+      "name" : "bình chưng cất",
       "searchTokens" : [
-        "alembic"
+        "bình chưng cất",
+        "dụng cụ",
+        "hóa học"
       ]
     },
     "2699-FE0F" : {
-      "name" : "gear",
+      "name" : "bánh răng",
       "searchTokens" : [
-        "gear"
+        "bánh răng",
+        "dụng cụ"
       ]
     },
     "269B-FE0F" : {
-      "name" : "atom symbol",
+      "name" : "biểu tượng nguyên tử",
       "searchTokens" : [
-        "atom",
-        "symbol",
-        "atom symbol"
+        "biểu tượng nguyên tử",
+        "người vô thần",
+        "nguyên tử"
       ]
     },
     "269C-FE0F" : {
-      "name" : "fleur-de-lis",
+      "name" : "hoa diên vĩ",
       "searchTokens" : [
-        "fleur",
-        "de",
-        "lis",
-        "fleur-de-lis"
+        "hiệp sĩ",
+        "hoa bách hợp",
+        "hoa diên vĩ"
       ]
     },
     "26A0-FE0F" : {
-      "name" : "warning",
+      "name" : "cảnh báo",
       "searchTokens" : [
-        "warning"
+        "cảnh báo",
+        "thận trọng"
       ]
     },
     "26A1" : {
@@ -16747,11 +17039,10 @@
       ]
     },
     "26A7-FE0F" : {
-      "name" : "transgender symbol",
+      "name" : "biểu tượng chuyển giới",
       "searchTokens" : [
-        "transgender",
-        "symbol",
-        "transgender symbol"
+        "biểu tượng chuyển giới",
+        "người chuyển giới"
       ]
     },
     "26AA" : {
@@ -16771,17 +17062,19 @@
       ]
     },
     "26B0-FE0F" : {
-      "name" : "coffin",
+      "name" : "quan tài",
       "searchTokens" : [
-        "coffin"
+        "cái chết",
+        "quan tài"
       ]
     },
     "26B1-FE0F" : {
-      "name" : "funeral urn",
+      "name" : "bình đựng tro cốt",
       "searchTokens" : [
-        "funeral",
-        "urn",
-        "funeral urn"
+        "bình đựng di cốt",
+        "bình đựng tro cốt",
+        "cái chết",
+        "tang lễ"
       ]
     },
     "26BD" : {
@@ -16820,14 +17113,13 @@
       ]
     },
     "26C8-FE0F" : {
-      "name" : "cloud with lightning and rain",
+      "name" : "đám mây kèm chớp và mưa",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "and",
-        "rain",
-        "cloud with lightning and rain"
+        "đám mây kèm chớp và mưa",
+        "đám mây với tia chớp và mưa",
+        "mây",
+        "mưa",
+        "sấm"
       ]
     },
     "26CE" : {
@@ -16842,33 +17134,42 @@
       ]
     },
     "26CF-FE0F" : {
-      "name" : "pick",
+      "name" : "búa chim",
       "searchTokens" : [
-        "pick"
+        "búa",
+        "búa chim",
+        "dụng cụ",
+        "khai mỏ"
       ]
     },
     "26D1-FE0F" : {
-      "name" : "rescue worker’s helmet",
+      "name" : "mũ bảo hiểm của lính cứu hộ",
       "searchTokens" : [
-        "rescue",
-        "worker",
-        "s",
-        "helmet",
-        "rescue worker’s helmet"
+        "cái mũ",
+        "chữ thập",
+        "cứu",
+        "khuôn mặt",
+        "mũ bảo hiểm của lính cứu hộ",
+        "nón bảo hộ"
       ]
     },
     "26D3-FE0F" : {
-      "name" : "chains",
+      "name" : "dây xích",
       "searchTokens" : [
-        "chains"
+        "dây xích",
+        "xích"
       ]
     },
     "26D3-FE0F-200D-1F4A5" : {
-      "name" : "broken chain",
+      "name" : "xích bị đứt",
       "searchTokens" : [
-        "broken",
-        "chain",
-        "broken chain"
+        "bẻ gãy",
+        "còng tay",
+        "đứt",
+        "làm đứt",
+        "tự do",
+        "xích",
+        "xích bị đứt"
       ]
     },
     "26D4" : {
@@ -16882,11 +17183,12 @@
       ]
     },
     "26E9-FE0F" : {
-      "name" : "shinto shrine",
+      "name" : "đền thờ Nhật Bản",
       "searchTokens" : [
-        "shinto",
-        "shrine",
-        "shinto shrine"
+        "đền thờ",
+        "đền thờ Nhật Bản",
+        "thần đạo",
+        "tôn giáo"
       ]
     },
     "26EA" : {
@@ -16900,18 +17202,19 @@
       ]
     },
     "26F0-FE0F" : {
-      "name" : "mountain",
+      "name" : "núi",
       "searchTokens" : [
-        "mountain"
+        "núi"
       ]
     },
     "26F1-FE0F" : {
-      "name" : "umbrella on ground",
+      "name" : "cái ô trên mặt đất",
       "searchTokens" : [
-        "umbrella",
-        "on",
-        "ground",
-        "umbrella on ground"
+        "cái ô trên mặt đất",
+        "chiếc ô",
+        "mặt trời",
+        "mưa",
+        "nắng"
       ]
     },
     "26F2" : {
@@ -16930,9 +17233,11 @@
       ]
     },
     "26F4-FE0F" : {
-      "name" : "ferry",
+      "name" : "phà",
       "searchTokens" : [
-        "ferry"
+        "hành khách",
+        "phà",
+        "thuyền"
       ]
     },
     "26F5" : {
@@ -16946,44 +17251,47 @@
       ]
     },
     "26F7-FE0F" : {
-      "name" : "skier",
+      "name" : "người trượt tuyết",
       "searchTokens" : [
-        "skier"
+        "người trượt tuyết",
+        "trượt tuyết",
+        "tuyết"
       ]
     },
     "26F8-FE0F" : {
-      "name" : "ice skate",
+      "name" : "giày trượt băng",
       "searchTokens" : [
-        "ice",
-        "skate",
-        "ice skate"
+        "băng",
+        "giày trượt băng"
       ]
     },
     "26F9-FE0F" : {
-      "name" : "person bouncing ball",
+      "name" : "người chơi bóng",
       "searchTokens" : [
-        "person",
-        "bouncing",
-        "ball",
-        "person bouncing ball"
+        "bóng rổ",
+        "cầu thủ bóng rổ",
+        "ném sọt rổ",
+        "người chơi bóng",
+        "nhồi bóng",
+        "quả bóng",
+        "vận động viên",
+        "vô địch"
       ]
     },
     "26F9-FE0F-200D-2640-FE0F" : {
-      "name" : "woman bouncing ball",
+      "name" : "người phụ nữ chơi bóng",
       "searchTokens" : [
-        "woman",
-        "bouncing",
-        "ball",
-        "woman bouncing ball"
+        "bóng",
+        "người phụ nữ chơi bóng",
+        "phụ nữ"
       ]
     },
     "26F9-FE0F-200D-2642-FE0F" : {
-      "name" : "man bouncing ball",
+      "name" : "người đàn ông chơi bóng",
       "searchTokens" : [
-        "man",
-        "bouncing",
-        "ball",
-        "man bouncing ball"
+        "bóng",
+        "đàn ông",
+        "người đàn ông chơi bóng"
       ]
     },
     "26FA" : {
@@ -17006,9 +17314,11 @@
       ]
     },
     "2702-FE0F" : {
-      "name" : "scissors",
+      "name" : "kéo",
       "searchTokens" : [
-        "scissors"
+        "cắt",
+        "dụng cụ",
+        "kéo"
       ]
     },
     "2705" : {
@@ -17023,15 +17333,21 @@
       ]
     },
     "2708-FE0F" : {
-      "name" : "airplane",
+      "name" : "máy bay",
       "searchTokens" : [
-        "airplane"
+        "bay",
+        "di chuyển",
+        "máy bay",
+        "phi cơ",
+        "tàu bay"
       ]
     },
     "2709-FE0F" : {
-      "name" : "envelope",
+      "name" : "phong bì",
       "searchTokens" : [
-        "envelope"
+        "email",
+        "phong bì",
+        "thư"
       ]
     },
     "270A" : {
@@ -17054,64 +17370,79 @@
       ]
     },
     "270C-FE0F" : {
-      "name" : "victory hand",
+      "name" : "tay chiến thắng",
       "searchTokens" : [
-        "victory",
-        "hand",
-        "victory hand"
+        "chiến thắng",
+        "chữ v",
+        "tay",
+        "tay chiến thắng",
+        "v"
       ]
     },
     "270D-FE0F" : {
-      "name" : "writing hand",
+      "name" : "bàn tay đang viết",
       "searchTokens" : [
-        "writing",
-        "hand",
-        "writing hand"
+        "bàn tay đang viết",
+        "tay",
+        "viết"
       ]
     },
     "270F-FE0F" : {
-      "name" : "pencil",
+      "name" : "bút chì",
       "searchTokens" : [
-        "pencil"
+        "bút chì",
+        "văn phòng phẩm"
       ]
     },
     "2712-FE0F" : {
-      "name" : "black nib",
+      "name" : "ngòi bút đen",
       "searchTokens" : [
-        "black",
-        "nib",
-        "black nib"
+        "bút",
+        "bút mực",
+        "ngòi",
+        "ngòi bút đen"
       ]
     },
     "2714-FE0F" : {
-      "name" : "check mark",
+      "name" : "dấu chọn",
       "searchTokens" : [
-        "check",
-        "mark",
-        "check mark"
+        "✓",
+        "chọn",
+        "dấu",
+        "dấu kiểm",
+        "dấu tích",
+        "dấu chọn"
       ]
     },
     "2716-FE0F" : {
-      "name" : "multiply",
+      "name" : "dấu nhân",
       "searchTokens" : [
-        "multiply"
+        "×",
+        "dấu",
+        "hủy",
+        "nhân",
+        "x",
+        "dấu nhân"
       ]
     },
     "271D-FE0F" : {
-      "name" : "latin cross",
+      "name" : "thánh giá la-tinh",
       "searchTokens" : [
-        "latin",
-        "cross",
-        "latin cross"
+        "chữ thập",
+        "cơ đốc",
+        "thánh giá la-tinh",
+        "tôn giáo"
       ]
     },
     "2721-FE0F" : {
-      "name" : "star of David",
+      "name" : "ngôi sao sáu cánh",
       "searchTokens" : [
-        "star",
-        "of",
-        "David",
-        "star of David"
+        "david",
+        "do thái",
+        "ngôi sao",
+        "ngôi sao sáu cánh",
+        "người do thái",
+        "tôn giáo"
       ]
     },
     "2728" : {
@@ -17124,33 +17455,32 @@
       ]
     },
     "2733-FE0F" : {
-      "name" : "eight-spoked asterisk",
+      "name" : "dấu hoa thị tám cánh",
       "searchTokens" : [
-        "eight",
-        "spoked",
-        "asterisk",
-        "eight-spoked asterisk"
+        "dấu hoa thị",
+        "dấu hoa thị tám cánh"
       ]
     },
     "2734-FE0F" : {
-      "name" : "eight-pointed star",
+      "name" : "ngôi sao tám cánh",
       "searchTokens" : [
-        "eight",
-        "pointed",
-        "star",
-        "eight-pointed star"
+        "ngôi sao",
+        "ngôi sao tám cánh"
       ]
     },
     "2744-FE0F" : {
-      "name" : "snowflake",
+      "name" : "bông tuyết",
       "searchTokens" : [
-        "snowflake"
+        "bông tuyết",
+        "lạnh",
+        "thời tiết",
+        "tuyết"
       ]
     },
     "2747-FE0F" : {
-      "name" : "sparkle",
+      "name" : "lấp lánh",
       "searchTokens" : [
-        "sparkle"
+        "lấp lánh"
       ]
     },
     "274C" : {
@@ -17215,36 +17545,44 @@
       ]
     },
     "2763-FE0F" : {
-      "name" : "heart exclamation",
+      "name" : "dấu chấm than hình trái tim đậm",
       "searchTokens" : [
-        "heart",
-        "exclamation",
-        "heart exclamation"
+        "cảm thán",
+        "chấm câu",
+        "dấu",
+        "dấu chấm than hình trái tim đậm"
       ]
     },
     "2764-FE0F" : {
-      "name" : "red heart",
+      "name" : "trái tim màu đỏ",
       "searchTokens" : [
-        "red",
-        "heart",
-        "red heart"
+        "cảm xúc",
+        "tình yêu",
+        "trái tim",
+        "trái tim màu đỏ"
       ]
     },
     "2764-FE0F-200D-1F525" : {
-      "name" : "heart on fire",
+      "name" : "trái tim bốc lửa",
       "searchTokens" : [
-        "heart",
-        "on",
-        "fire",
-        "heart on fire"
+        "bốc lửa",
+        "cháy",
+        "thèm khát",
+        "tình yêu",
+        "trái tim",
+        "trái tim bốc lửa",
+        "trái tim linh thiêng"
       ]
     },
     "2764-FE0F-200D-1FA79" : {
-      "name" : "mending heart",
+      "name" : "trái tim đang lành",
       "searchTokens" : [
-        "mending",
-        "heart",
-        "mending heart"
+        "cải thiện",
+        "đang lành",
+        "hồi phục",
+        "khỏe mạnh hơn",
+        "phục hồi",
+        "trái tim đang lành"
       ]
     },
     "2795" : {
@@ -17277,11 +17615,13 @@
       ]
     },
     "27A1-FE0F" : {
-      "name" : "right arrow",
+      "name" : "mũi tên phải",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "right arrow"
+        "chính",
+        "đông",
+        "hướng",
+        "mũi tên",
+        "mũi tên phải"
       ]
     },
     "27B0" : {
@@ -17302,47 +17642,50 @@
       ]
     },
     "2934-FE0F" : {
-      "name" : "right arrow curving up",
+      "name" : "mũi tên phải cong lên",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "up",
-        "right arrow curving up"
+        "mũi tên",
+        "mũi tên phải cong lên"
       ]
     },
     "2935-FE0F" : {
-      "name" : "right arrow curving down",
+      "name" : "mũi tên phải cong xuống",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "down",
-        "right arrow curving down"
+        "mũi tên",
+        "mũi tên phải cong xuống",
+        "xuống"
       ]
     },
     "2B05-FE0F" : {
-      "name" : "left arrow",
+      "name" : "mũi tên trái",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "left arrow"
+        "chiều hướng",
+        "chính",
+        "hướng tây",
+        "mũi tên",
+        "mũi tên trái",
+        "tây"
       ]
     },
     "2B06-FE0F" : {
-      "name" : "up arrow",
+      "name" : "mũi tên lên",
       "searchTokens" : [
-        "up",
-        "arrow",
-        "up arrow"
+        "bắc",
+        "chính",
+        "hướng",
+        "mũi tên",
+        "mũi tên lên"
       ]
     },
     "2B07-FE0F" : {
-      "name" : "down arrow",
+      "name" : "mũi tên xuống",
       "searchTokens" : [
-        "down",
-        "arrow",
-        "down arrow"
+        "chính",
+        "hướng",
+        "mũi tên",
+        "mũi tên xuống",
+        "nam",
+        "xuống"
       ]
     },
     "2B1B" : {
@@ -17378,38 +17721,40 @@
       ]
     },
     "3030-FE0F" : {
-      "name" : "wavy dash",
+      "name" : "dấu gạch ngang lượn sóng",
       "searchTokens" : [
-        "wavy",
-        "dash",
-        "wavy dash"
+        "dấu",
+        "dấu gạch ngang",
+        "dấu gạch ngang lượn sóng",
+        "lượn sóng"
       ]
     },
     "303D-FE0F" : {
-      "name" : "part alternation mark",
+      "name" : "ký hiệu thay đổi luân phiên",
       "searchTokens" : [
-        "part",
-        "alternation",
-        "mark",
-        "part alternation mark"
+        "ký hiệu",
+        "ký hiệu thay đổi luân phiên",
+        "thay đổi luân phiên"
       ]
     },
     "3297-FE0F" : {
-      "name" : "Japanese “congratulations” button",
+      "name" : "nút Tiếng Nhật “chúc mừng”",
       "searchTokens" : [
-        "Japanese",
-        "congratulations",
-        "button",
-        "Japanese “congratulations” button"
+        "“chúc mừng”",
+        "\"chúc mừng\" bằng tiếng Nhật",
+        "chữ tượng hình",
+        "nút Tiếng Nhật “chúc mừng”",
+        "Tiếng Nhật"
       ]
     },
     "3299-FE0F" : {
-      "name" : "Japanese “secret” button",
+      "name" : "nút Tiếng Nhật “bí mật”",
       "searchTokens" : [
-        "Japanese",
-        "secret",
-        "button",
-        "Japanese “secret” button"
+        "“bí mật”",
+        "chữ tượng hình",
+        "nút \"bí mật\" tiếng Nhật",
+        "nút Tiếng Nhật “bí mật”",
+        "Tiếng Nhật"
       ]
     }
   },

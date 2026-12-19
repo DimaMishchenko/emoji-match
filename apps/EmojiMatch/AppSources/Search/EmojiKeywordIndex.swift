@@ -235,9 +235,9 @@ nonisolated struct EmojiKeywordIndex: Sendable {
       if coverage[left].exactCount != coverage[right].exactCount {
         return coverage[left].exactCount > coverage[right].exactCount
       }
-      // A deliberately maintained whole alias disambiguates keyword collisions,
-      // but never displaces a literal, a localized name or a shortcode.
-      if let preferred, a.tier == 0, !a.isDirect, !b.isDirect {
+      // Whole product synonyms resolve keyword and cross-language ambiguity after
+      // literals, preferred-language/English names and derived shortcodes.
+      if let preferred, a.tier == 0, a.priority >= 2, b.priority >= 2 {
         let l = preferred.contains(left), r = preferred.contains(right)
         if l != r { return l }
       }

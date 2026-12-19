@@ -404,6 +404,28 @@ import Testing
     #expect(files.first?.url.absoluteString.contains("cldr-annotations-derived-full") == true)
   }
 
+  @Test func annotationsMatchWithoutSelectorsWhileExactFormsWin() throws {
+    let generator = EmojiGenerator()
+    let entries = try generator.mergeLocalizations(
+      direct: [
+        "1F575-200D-2642": .init(name: "detective", searchTokens: ["inspecteur"]),
+        "2764": .init(name: "cœur", searchTokens: ["amour"]),
+        "2764-FE0F": .init(name: "cœur rouge", searchTokens: ["rouge"])
+      ],
+      derived: ["2708": .init(name: "avion", searchTokens: ["vol"])],
+      locale: "fr", emojiIDs: ["1F575-FE0F-200D-2642-FE0F", "2764-FE0F", "2708-FE0F"])
+    #expect(entries["1F575-FE0F-200D-2642-FE0F"]?.name == "detective")
+    #expect(entries["2764-FE0F"]?.name == "cœur rouge")
+    #expect(entries["2708-FE0F"]?.searchTokens == ["vol", "avion"])
+    #expect(entries["2708"] == nil)
+  }
+
+  @Test func mexicanSpanishUsesRegionalThenLanguageFallback() {
+    #expect(EmojiGenerator.parentLocales(for: "es-MX") == ["es-419", "es"])
+    #expect(EmojiGenerator.parentLocales(for: "es-419") == ["es"])
+    #expect(EmojiGenerator.parentLocales(for: "zh-Hant").isEmpty)
+  }
+
   @Test func keycapEmojiUsesBaseCharacterLocalizationFallback() throws {
     let generator = EmojiGenerator()
     let direct = [
@@ -437,7 +459,7 @@ import Testing
       locale: "de",
       direct: [:],
       derived: [:],
-      english: GeneratedLocalizationEntry(name: "grinning face", searchTokens: ["face", "grin"])
+      fallback: GeneratedLocalizationEntry(name: "grinning face", searchTokens: ["face", "grin"])
     )
 
     #expect(effective.name == "grinning face")
@@ -454,7 +476,7 @@ import Testing
       .effectiveLocalization(
         for: emoji, locale: "es-MX", direct: [:],
         derived: [emoji.id: GeneratedLocalizationEntry(name: "", searchTokens: ["familia"])],
-        english: english)
+        fallback: english)
     #expect(result.name == english.name)
     #expect(result.searchTokens.contains("family"))
   }
@@ -476,7 +498,7 @@ import Testing
       locale: "en",
       direct: [:],
       derived: [:],
-      english: nil
+      fallback: nil
     )
 
     #expect(effective.name == "grinning face")

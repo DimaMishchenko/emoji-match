@@ -21,95 +21,111 @@
       ]
     },
     "0030-FE0F-20E3" : {
-      "name" : "keycap: 0",
+      "name" : "囲み数字: 0",
       "searchTokens" : [
-        "keycap",
         "0",
-        "keycap: 0"
+        "囲み数字",
+        "囲み数字: 0"
       ]
     },
     "0031-FE0F-20E3" : {
-      "name" : "keycap: 1",
+      "name" : "囲み数字: 1",
       "searchTokens" : [
-        "keycap",
         "1",
-        "keycap: 1"
+        "一",
+        "囲み数字",
+        "囲み数字: 1"
       ]
     },
     "0032-FE0F-20E3" : {
-      "name" : "keycap: 2",
+      "name" : "囲み数字: 2",
       "searchTokens" : [
-        "keycap",
         "2",
-        "keycap: 2"
+        "二",
+        "囲み数字",
+        "囲み数字: 2"
       ]
     },
     "0033-FE0F-20E3" : {
-      "name" : "keycap: 3",
+      "name" : "囲み数字: 3",
       "searchTokens" : [
-        "keycap",
         "3",
-        "keycap: 3"
+        "三",
+        "囲み数字",
+        "囲み数字: 3"
       ]
     },
     "0034-FE0F-20E3" : {
-      "name" : "keycap: 4",
+      "name" : "囲み数字: 4",
       "searchTokens" : [
-        "keycap",
         "4",
-        "keycap: 4"
+        "四",
+        "囲み数字",
+        "囲み数字: 4"
       ]
     },
     "0035-FE0F-20E3" : {
-      "name" : "keycap: 5",
+      "name" : "囲み数字: 5",
       "searchTokens" : [
-        "keycap",
         "5",
-        "keycap: 5"
+        "五",
+        "囲み数字",
+        "囲み数字: 5"
       ]
     },
     "0036-FE0F-20E3" : {
-      "name" : "keycap: 6",
+      "name" : "囲み数字: 6",
       "searchTokens" : [
-        "keycap",
         "6",
-        "keycap: 6"
+        "六",
+        "囲み数字",
+        "囲み数字: 6"
       ]
     },
     "0037-FE0F-20E3" : {
-      "name" : "keycap: 7",
+      "name" : "囲み数字: 7",
       "searchTokens" : [
-        "keycap",
         "7",
-        "keycap: 7"
+        "七",
+        "囲み数字",
+        "囲み数字: 7"
       ]
     },
     "0038-FE0F-20E3" : {
-      "name" : "keycap: 8",
+      "name" : "囲み数字: 8",
       "searchTokens" : [
-        "keycap",
         "8",
-        "keycap: 8"
+        "八",
+        "囲み数字",
+        "囲み数字: 8"
       ]
     },
     "0039-FE0F-20E3" : {
-      "name" : "keycap: 9",
+      "name" : "囲み数字: 9",
       "searchTokens" : [
-        "keycap",
         "9",
-        "keycap: 9"
+        "九",
+        "囲み数字",
+        "囲み数字: 9"
       ]
     },
     "00A9-FE0F" : {
-      "name" : "copyright",
+      "name" : "著作権マーク",
       "searchTokens" : [
-        "copyright"
+        "Cマーク",
+        "コピーライト",
+        "著作権",
+        "著作権マーク",
+        "記号"
       ]
     },
     "00AE-FE0F" : {
-      "name" : "registered",
+      "name" : "登録商標マーク",
       "searchTokens" : [
-        "registered"
+        "Rマーク",
+        "登録商標",
+        "登録商標マーク",
+        "記号"
       ]
     },
     "1F004" : {
@@ -133,41 +149,36 @@
       ]
     },
     "1F170-FE0F" : {
-      "name" : "A button (blood type)",
+      "name" : "血液型A型",
       "searchTokens" : [
-        "A",
-        "button",
-        "blood",
-        "type",
-        "A button (blood type)"
+        "A型",
+        "血液型",
+        "血液型A型"
       ]
     },
     "1F171-FE0F" : {
-      "name" : "B button (blood type)",
+      "name" : "血液型B型",
       "searchTokens" : [
-        "B",
-        "button",
-        "blood",
-        "type",
-        "B button (blood type)"
+        "B型",
+        "血液型",
+        "血液型B型"
       ]
     },
     "1F17E-FE0F" : {
-      "name" : "O button (blood type)",
+      "name" : "血液型O型",
       "searchTokens" : [
-        "O",
-        "button",
-        "blood",
-        "type",
-        "O button (blood type)"
+        "O型",
+        "血液型",
+        "血液型O型"
       ]
     },
     "1F17F-FE0F" : {
-      "name" : "P button",
+      "name" : "Pマーク",
       "searchTokens" : [
         "P",
-        "button",
-        "P button"
+        "Pマーク",
+        "パーキング",
+        "駐車場"
       ]
     },
     "1F18E" : {
@@ -2089,13 +2100,11 @@
       ]
     },
     "1F202-FE0F" : {
-      "name" : "Japanese “service charge” button",
+      "name" : "サのマーク",
       "searchTokens" : [
-        "Japanese",
-        "service",
-        "charge",
-        "button",
-        "Japanese “service charge” button"
+        "サ",
+        "サービス料",
+        "サのマーク"
       ]
     },
     "1F21A" : {
@@ -2162,13 +2171,12 @@
       ]
     },
     "1F237-FE0F" : {
-      "name" : "Japanese “monthly amount” button",
+      "name" : "月マーク",
       "searchTokens" : [
-        "Japanese",
-        "monthly",
-        "amount",
-        "button",
-        "Japanese “monthly amount” button"
+        "月",
+        "月マーク",
+        "月極",
+        "月額"
       ]
     },
     "1F238" : {
@@ -2545,86 +2553,99 @@
       ]
     },
     "1F321-FE0F" : {
-      "name" : "thermometer",
+      "name" : "温度計",
       "searchTokens" : [
-        "thermometer"
+        "天気",
+        "寒暖計",
+        "気温",
+        "温度",
+        "温度計"
       ]
     },
     "1F324-FE0F" : {
-      "name" : "sun behind small cloud",
+      "name" : "晴れ時々曇り",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "small",
-        "cloud",
-        "sun behind small cloud"
+        "天気",
+        "太陽",
+        "晴れ",
+        "晴れ時々曇り",
+        "雲"
       ]
     },
     "1F325-FE0F" : {
-      "name" : "sun behind large cloud",
+      "name" : "曇り一時晴れ",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "large",
-        "cloud",
-        "sun behind large cloud"
+        "天気",
+        "太陽",
+        "曇り",
+        "曇り一時晴れ",
+        "雲"
       ]
     },
     "1F326-FE0F" : {
-      "name" : "sun behind rain cloud",
+      "name" : "雨時々晴れ",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "rain",
-        "cloud",
-        "sun behind rain cloud"
+        "天気",
+        "天気雨",
+        "太陽",
+        "曇り",
+        "雨時々晴れ",
+        "雲"
       ]
     },
     "1F327-FE0F" : {
-      "name" : "cloud with rain",
+      "name" : "雨雲",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "rain",
-        "cloud with rain"
+        "天気",
+        "雨",
+        "雨雲",
+        "雲"
       ]
     },
     "1F328-FE0F" : {
-      "name" : "cloud with snow",
+      "name" : "雪雲",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "snow",
-        "cloud with snow"
+        "天気",
+        "雪",
+        "雪雲",
+        "雲"
       ]
     },
     "1F329-FE0F" : {
-      "name" : "cloud with lightning",
+      "name" : "雷雲",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "cloud with lightning"
+        "天気",
+        "稲妻",
+        "雲",
+        "雷",
+        "雷雲"
       ]
     },
     "1F32A-FE0F" : {
-      "name" : "tornado",
+      "name" : "竜巻",
       "searchTokens" : [
-        "tornado"
+        "トルネード",
+        "天気",
+        "突風",
+        "竜巻"
       ]
     },
     "1F32B-FE0F" : {
-      "name" : "fog",
+      "name" : "霧",
       "searchTokens" : [
-        "fog"
+        "天気",
+        "曇り",
+        "雲",
+        "霧"
       ]
     },
     "1F32C-FE0F" : {
-      "name" : "wind face",
+      "name" : "顔のある風",
       "searchTokens" : [
-        "wind",
-        "face",
-        "wind face"
+        "雲",
+        "顔",
+        "顔のある風",
+        "風"
       ]
     },
     "1F32D" : {
@@ -2704,11 +2725,12 @@
       ]
     },
     "1F336-FE0F" : {
-      "name" : "hot pepper",
+      "name" : "とうがらし",
       "searchTokens" : [
-        "hot",
-        "pepper",
-        "hot pepper"
+        "とうがらし",
+        "辛い",
+        "野菜",
+        "香辛料"
       ]
     },
     "1F337" : {
@@ -3420,14 +3442,15 @@
       ]
     },
     "1F37D-FE0F" : {
-      "name" : "fork and knife with plate",
+      "name" : "ナイフとフォークと皿",
       "searchTokens" : [
-        "fork",
-        "and",
-        "knife",
-        "with",
-        "plate",
-        "fork and knife with plate"
+        "お皿",
+        "ディナー",
+        "ナイフ",
+        "ナイフとフォークと皿",
+        "フォーク",
+        "皿",
+        "食器"
       ]
     },
     "1F37E" : {
@@ -3648,59 +3671,69 @@
       ]
     },
     "1F396-FE0F" : {
-      "name" : "military medal",
+      "name" : "勲章",
       "searchTokens" : [
-        "military",
-        "medal",
-        "military medal"
+        "お祝い",
+        "メダル",
+        "勲章",
+        "表彰"
       ]
     },
     "1F397-FE0F" : {
-      "name" : "reminder ribbon",
+      "name" : "リマインダーリボン",
       "searchTokens" : [
-        "reminder",
-        "ribbon",
-        "reminder ribbon"
+        "お祝い",
+        "リボン",
+        "リマインダー",
+        "リマインダーリボン"
       ]
     },
     "1F399-FE0F" : {
-      "name" : "studio microphone",
+      "name" : "スタジオマイク",
       "searchTokens" : [
-        "studio",
-        "microphone",
-        "studio microphone"
+        "スタジオマイク",
+        "マイク",
+        "音楽"
       ]
     },
     "1F39A-FE0F" : {
-      "name" : "level slider",
+      "name" : "レベルスライダー",
       "searchTokens" : [
-        "level",
-        "slider",
-        "level slider"
+        "スライダー",
+        "レベル",
+        "レベルスライダー",
+        "音楽"
       ]
     },
     "1F39B-FE0F" : {
-      "name" : "control knobs",
+      "name" : "コントロールつまみ",
       "searchTokens" : [
-        "control",
-        "knobs",
-        "control knobs"
+        "コントロール",
+        "コントロールつまみ",
+        "つまみ",
+        "ノブ",
+        "調整",
+        "音楽"
       ]
     },
     "1F39E-FE0F" : {
-      "name" : "film frames",
+      "name" : "映画フィルム",
       "searchTokens" : [
-        "film",
-        "frames",
-        "film frames"
+        "シネマ",
+        "フィルム",
+        "フレーム",
+        "ムービー",
+        "映画",
+        "映画フィルム"
       ]
     },
     "1F39F-FE0F" : {
-      "name" : "admission tickets",
+      "name" : "入場券",
       "searchTokens" : [
-        "admission",
-        "tickets",
-        "admission tickets"
+        "チケット",
+        "入場パス",
+        "入場券",
+        "半券"
       ]
     },
     "1F3A0" : {
@@ -4056,49 +4089,72 @@
       ]
     },
     "1F3C3-200D-2640-FE0F" : {
-      "name" : "woman running",
+      "name" : "走る女",
       "searchTokens" : [
-        "woman",
-        "running",
-        "woman running"
+        "ジョギング",
+        "マラソン",
+        "ランナー",
+        "ランニング",
+        "女性",
+        "急ぐ",
+        "走る",
+        "走る女",
+        "駆け足"
       ]
     },
     "1F3C3-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman running facing right",
+      "name" : "走る女: 右向き",
       "searchTokens" : [
-        "woman",
-        "running",
-        "facing",
-        "right",
-        "woman running facing right"
+        "ジョギング",
+        "マラソン",
+        "ランナー",
+        "ランニング",
+        "右向き",
+        "女性",
+        "急ぐ",
+        "走る",
+        "走る女",
+        "駆け足",
+        "走る女: 右向き"
       ]
     },
     "1F3C3-200D-2642-FE0F" : {
-      "name" : "man running",
+      "name" : "走る男",
       "searchTokens" : [
-        "man",
-        "running",
-        "man running"
+        "ジョギング",
+        "マラソン",
+        "ランナー",
+        "ランニング",
+        "男性",
+        "走る男"
       ]
     },
     "1F3C3-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man running facing right",
+      "name" : "走る男: 右向き",
       "searchTokens" : [
-        "man",
-        "running",
-        "facing",
-        "right",
-        "man running facing right"
+        "ジョギング",
+        "マラソン",
+        "ランナー",
+        "ランニング",
+        "右向き",
+        "男性",
+        "走る男",
+        "走る男: 右向き"
       ]
     },
     "1F3C3-200D-27A1-FE0F" : {
-      "name" : "person running facing right",
+      "name" : "走る人: 右向き",
       "searchTokens" : [
-        "person",
-        "running",
-        "facing",
-        "right",
-        "person running facing right"
+        "ジョギング",
+        "マラソン",
+        "ランナー",
+        "ランニング",
+        "右向き",
+        "急ぐ",
+        "走る",
+        "走る人",
+        "駆け足",
+        "走る人: 右向き"
       ]
     },
     "1F3C4" : {
@@ -4114,19 +4170,25 @@
       ]
     },
     "1F3C4-200D-2640-FE0F" : {
-      "name" : "woman surfing",
+      "name" : "サーフィンする女",
       "searchTokens" : [
-        "woman",
-        "surfing",
-        "woman surfing"
+        "サーファー",
+        "サーフィンする女",
+        "スポーツ",
+        "女",
+        "女性",
+        "波乗り"
       ]
     },
     "1F3C4-200D-2642-FE0F" : {
-      "name" : "man surfing",
+      "name" : "サーフィンする男",
       "searchTokens" : [
-        "man",
-        "surfing",
-        "man surfing"
+        "サーファー",
+        "サーフィンする男",
+        "スポーツ",
+        "波乗り",
+        "男",
+        "男性"
       ]
     },
     "1F3C5" : {
@@ -4197,84 +4259,121 @@
       ]
     },
     "1F3CA-200D-2640-FE0F" : {
-      "name" : "woman swimming",
+      "name" : "泳ぐ女",
       "searchTokens" : [
-        "woman",
-        "swimming",
-        "woman swimming"
+        "スイマー",
+        "スイミング",
+        "スイム",
+        "スポーツ",
+        "女",
+        "女性",
+        "水泳",
+        "泳ぐ女"
       ]
     },
     "1F3CA-200D-2642-FE0F" : {
-      "name" : "man swimming",
+      "name" : "泳ぐ男",
       "searchTokens" : [
-        "man",
-        "swimming",
-        "man swimming"
+        "スイマー",
+        "スイミング",
+        "スイム",
+        "スポーツ",
+        "水泳",
+        "泳ぐ男",
+        "男性"
       ]
     },
     "1F3CB-FE0F" : {
-      "name" : "person lifting weights",
+      "name" : "重量挙げをする人",
       "searchTokens" : [
-        "person",
-        "lifting",
-        "weights",
-        "person lifting weights"
+        "ウェイトリフティング",
+        "スポーツ",
+        "デッドリフト",
+        "バーベル",
+        "パワーリフティング",
+        "ボディビルダー",
+        "筋トレ",
+        "運動",
+        "重量挙げ",
+        "重量挙げをする人"
       ]
     },
     "1F3CB-FE0F-200D-2640-FE0F" : {
-      "name" : "woman lifting weights",
+      "name" : "重量挙げをする女",
       "searchTokens" : [
-        "woman",
-        "lifting",
-        "weights",
-        "woman lifting weights"
+        "ウェイトリフティング",
+        "スポーツ",
+        "女",
+        "女性",
+        "重量挙げをする女"
       ]
     },
     "1F3CB-FE0F-200D-2642-FE0F" : {
-      "name" : "man lifting weights",
+      "name" : "重量挙げをする男",
       "searchTokens" : [
-        "man",
-        "lifting",
-        "weights",
-        "man lifting weights"
+        "ウェイトリフティング",
+        "スポーツ",
+        "男",
+        "男性",
+        "重量挙げをする男"
       ]
     },
     "1F3CC-FE0F" : {
-      "name" : "person golfing",
+      "name" : "ゴルフをする人",
       "searchTokens" : [
-        "person",
-        "golfing",
-        "person golfing"
+        "ゴルフ",
+        "ゴルファー",
+        "ゴルフをする人",
+        "スポーツ",
+        "打ちっぱなし",
+        "球技"
       ]
     },
     "1F3CC-FE0F-200D-2640-FE0F" : {
-      "name" : "woman golfing",
+      "name" : "ゴルフをする女",
       "searchTokens" : [
-        "woman",
-        "golfing",
-        "woman golfing"
+        "ゴルフ",
+        "ゴルファー",
+        "ゴルフをする女",
+        "スポーツ",
+        "女",
+        "女性",
+        "球技"
       ]
     },
     "1F3CC-FE0F-200D-2642-FE0F" : {
-      "name" : "man golfing",
+      "name" : "ゴルフをする男",
       "searchTokens" : [
-        "man",
-        "golfing",
-        "man golfing"
+        "ゴルフ",
+        "ゴルファー",
+        "ゴルフをする男",
+        "スポーツ",
+        "男",
+        "男性"
       ]
     },
     "1F3CD-FE0F" : {
-      "name" : "motorcycle",
+      "name" : "オートバイ",
       "searchTokens" : [
-        "motorcycle"
+        "オートバイ",
+        "オートレース",
+        "スポーツ",
+        "バイク",
+        "モータースポーツ",
+        "乗り物"
       ]
     },
     "1F3CE-FE0F" : {
-      "name" : "racing car",
+      "name" : "レーシングカー",
       "searchTokens" : [
-        "racing",
-        "car",
-        "racing car"
+        "F1",
+        "カーレース",
+        "スポーツ",
+        "モータースポーツ",
+        "レーシングカー",
+        "レース",
+        "乗り物",
+        "車"
       ]
     },
     "1F3CF" : {
@@ -4326,91 +4425,109 @@
       ]
     },
     "1F3D4-FE0F" : {
-      "name" : "snow-capped mountain",
+      "name" : "雪山",
       "searchTokens" : [
-        "snow",
-        "capped",
-        "mountain",
-        "snow-capped mountain"
+        "冠雪",
+        "山",
+        "雪",
+        "雪山"
       ]
     },
     "1F3D5-FE0F" : {
-      "name" : "camping",
+      "name" : "キャンプ",
       "searchTokens" : [
-        "camping"
+        "キャンプ",
+        "テント",
+        "山"
       ]
     },
     "1F3D6-FE0F" : {
-      "name" : "beach with umbrella",
+      "name" : "ビーチパラソル",
       "searchTokens" : [
-        "beach",
-        "with",
-        "umbrella",
-        "beach with umbrella"
+        "パラソル",
+        "ビーチ",
+        "ビーチパラソル",
+        "砂浜"
       ]
     },
     "1F3D7-FE0F" : {
-      "name" : "building construction",
+      "name" : "建設中",
       "searchTokens" : [
-        "building",
-        "construction",
-        "building construction"
+        "クレーン",
+        "工事",
+        "建築",
+        "建設",
+        "建設中"
       ]
     },
     "1F3D8-FE0F" : {
-      "name" : "houses",
+      "name" : "住宅街",
       "searchTokens" : [
-        "houses"
+        "住宅街",
+        "家",
+        "街",
+        "複数の家"
       ]
     },
     "1F3D9-FE0F" : {
-      "name" : "cityscape",
+      "name" : "高層ビル",
       "searchTokens" : [
-        "cityscape"
+        "ビル群",
+        "都会",
+        "都市",
+        "高層ビル"
       ]
     },
     "1F3DA-FE0F" : {
-      "name" : "derelict house",
+      "name" : "廃屋",
       "searchTokens" : [
-        "derelict",
-        "house",
-        "derelict house"
+        "家",
+        "廃屋",
+        "建物",
+        "空き家"
       ]
     },
     "1F3DB-FE0F" : {
-      "name" : "classical building",
+      "name" : "歴史的な建物",
       "searchTokens" : [
-        "classical",
-        "building",
-        "classical building"
+        "古代",
+        "史跡",
+        "歴史",
+        "歴史的な建物",
+        "歴史的建造物"
       ]
     },
     "1F3DC-FE0F" : {
-      "name" : "desert",
+      "name" : "砂漠",
       "searchTokens" : [
-        "desert"
+        "サボテン",
+        "サボテンのある砂漠",
+        "砂漠"
       ]
     },
     "1F3DD-FE0F" : {
-      "name" : "desert island",
+      "name" : "無人島",
       "searchTokens" : [
-        "desert",
-        "island",
-        "desert island"
+        "ヤシ",
+        "ヤシの木のある島",
+        "島",
+        "無人島"
       ]
     },
     "1F3DE-FE0F" : {
-      "name" : "national park",
+      "name" : "国立公園",
       "searchTokens" : [
-        "national",
-        "park",
-        "national park"
+        "公園",
+        "国立公園",
+        "自然"
       ]
     },
     "1F3DF-FE0F" : {
-      "name" : "stadium",
+      "name" : "競技場",
       "searchTokens" : [
-        "stadium"
+        "スタジアム",
+        "競技場",
+        "野球場"
       ]
     },
     "1F3E0" : {
@@ -4566,27 +4683,42 @@
       ]
     },
     "1F3F3-FE0F" : {
-      "name" : "white flag",
+      "name" : "白旗",
       "searchTokens" : [
-        "white",
-        "flag",
-        "white flag"
+        "フラグ",
+        "フラッグ",
+        "旗",
+        "白",
+        "白旗"
       ]
     },
     "1F3F3-FE0F-200D-1F308" : {
-      "name" : "rainbow flag",
+      "name" : "レインボーフラッグ",
       "searchTokens" : [
-        "rainbow",
-        "flag",
-        "rainbow flag"
+        "GLBT",
+        "LGBT",
+        "LGBTQ",
+        "LGBTQIA",
+        "ゲイ",
+        "トランスジェンダー",
+        "バイセクシュアル",
+        "プライド",
+        "フラグ",
+        "レズビアン",
+        "虹色の旗",
+        "レインボーフラッグ"
       ]
     },
     "1F3F3-FE0F-200D-26A7-FE0F" : {
-      "name" : "transgender flag",
+      "name" : "トランスジェンダーフラッグ",
       "searchTokens" : [
-        "transgender",
-        "flag",
-        "transgender flag"
+        "LGBT",
+        "TG",
+        "トランスジェンダー",
+        "トランスジェンダーフラッグ",
+        "フラグ",
+        "フラッグ",
+        "旗"
       ]
     },
     "1F3F4" : {
@@ -4600,11 +4732,13 @@
       ]
     },
     "1F3F4-200D-2620-FE0F" : {
-      "name" : "pirate flag",
+      "name" : "海賊旗",
       "searchTokens" : [
-        "pirate",
-        "flag",
-        "pirate flag"
+        "ジョリー・ロジャー",
+        "宝物",
+        "海賊",
+        "海賊旗",
+        "略奪"
       ]
     },
     "1F3F4-E0067-E0062-E0065-E006E-E0067-E007F" : {
@@ -4629,15 +4763,19 @@
       ]
     },
     "1F3F5-FE0F" : {
-      "name" : "rosette",
+      "name" : "花飾り",
       "searchTokens" : [
-        "rosette"
+        "植物",
+        "花",
+        "花飾り"
       ]
     },
     "1F3F7-FE0F" : {
-      "name" : "label",
+      "name" : "荷札",
       "searchTokens" : [
-        "label"
+        "タグ",
+        "ラベル",
+        "荷札"
       ]
     },
     "1F3F8" : {
@@ -5347,11 +5485,14 @@
       ]
     },
     "1F43B-200D-2744-FE0F" : {
-      "name" : "polar bear",
+      "name" : "シロクマ",
       "searchTokens" : [
-        "polar",
-        "bear",
-        "polar bear"
+        "クマ",
+        "シロクマ",
+        "ホッキョクグマ",
+        "動物",
+        "北極",
+        "白"
       ]
     },
     "1F43C" : {
@@ -5385,9 +5526,12 @@
       ]
     },
     "1F43F-FE0F" : {
-      "name" : "chipmunk",
+      "name" : "リス",
       "searchTokens" : [
-        "chipmunk"
+        "シマリス",
+        "りす",
+        "リス",
+        "動物"
       ]
     },
     "1F440" : {
@@ -5400,19 +5544,21 @@
       ]
     },
     "1F441-FE0F" : {
-      "name" : "eye",
+      "name" : "片目",
       "searchTokens" : [
-        "eye"
+        "からだ",
+        "一つ目",
+        "片目",
+        "目"
       ]
     },
     "1F441-FE0F-200D-1F5E8-FE0F" : {
-      "name" : "eye in speech bubble",
+      "name" : "吹き出しの目",
       "searchTokens" : [
-        "eye",
-        "in",
-        "speech",
-        "bubble",
-        "eye in speech bubble"
+        "吹き出し",
+        "吹き出しの目",
+        "目",
+        "目撃"
       ]
     },
     "1F442" : {
@@ -6132,15 +6278,17 @@
       ]
     },
     "1F468-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "man with white cane facing right",
+      "name" : "杖をついた男性: 右向き",
       "searchTokens" : [
-        "man",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "man with white cane facing right"
+        "アクセシビリティ",
+        "右向き",
+        "杖をついた男性",
+        "男性",
+        "白杖をついた男性",
+        "目",
+        "視覚",
+        "障がい",
+        "杖をついた男性: 右向き"
       ]
     },
     "1F468-200D-1F9B0" : {
@@ -6198,15 +6346,15 @@
       ]
     },
     "1F468-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "man in motorized wheelchair facing right",
+      "name" : "電動車椅子の男性: 右向き",
       "searchTokens" : [
-        "man",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in motorized wheelchair facing right"
+        "アクセシビリティ",
+        "右向き",
+        "男性",
+        "車いす",
+        "障がい",
+        "電動車椅子の男性",
+        "電動車椅子の男性: 右向き"
       ]
     },
     "1F468-200D-1F9BD" : {
@@ -6220,58 +6368,73 @@
       ]
     },
     "1F468-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "man in manual wheelchair facing right",
+      "name" : "手動式車椅子の男性: 右向き",
       "searchTokens" : [
-        "man",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in manual wheelchair facing right"
+        "アクセシビリティ",
+        "右向き",
+        "手動式車椅子の男性",
+        "男性",
+        "車いす",
+        "障がい",
+        "手動式車椅子の男性: 右向き"
       ]
     },
     "1F468-200D-2695-FE0F" : {
-      "name" : "man health worker",
+      "name" : "男性の医者",
       "searchTokens" : [
-        "man",
-        "health",
-        "worker",
-        "man health worker"
+        "セラピスト",
+        "ドクター",
+        "医師",
+        "医者",
+        "男",
+        "男性",
+        "男性の医者"
       ]
     },
     "1F468-200D-2696-FE0F" : {
-      "name" : "man judge",
+      "name" : "男性の裁判官",
       "searchTokens" : [
-        "man",
-        "judge",
-        "man judge"
+        "男",
+        "男性",
+        "男性の裁判官",
+        "裁判",
+        "裁判官"
       ]
     },
     "1F468-200D-2708-FE0F" : {
-      "name" : "man pilot",
+      "name" : "男性パイロット",
       "searchTokens" : [
-        "man",
-        "pilot",
-        "man pilot"
+        "パイロット",
+        "操縦士",
+        "男",
+        "男性",
+        "男性パイロット"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: man, man",
+      "name" : "カップルとハート: 男性 男性",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "man",
-        "couple with heart: man, man"
+        "カップル",
+        "カップルとハート",
+        "ハート",
+        "恋人",
+        "熱々",
+        "男性",
+        "記念日",
+        "カップルとハート: 男性 男性"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: man, man",
+      "name" : "2人でキス: 男性 男性",
       "searchTokens" : [
-        "kiss",
-        "man",
-        "kiss: man, man"
+        "2人でキス",
+        "カップル",
+        "キス",
+        "ちゅっ",
+        "ハート",
+        "男性",
+        "記念日",
+        "2人でキス: 男性 男性"
       ]
     },
     "1F469" : {
@@ -6569,15 +6732,17 @@
       ]
     },
     "1F469-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "woman with white cane facing right",
+      "name" : "杖をついた女性: 右向き",
       "searchTokens" : [
-        "woman",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "woman with white cane facing right"
+        "アクセシビリティ",
+        "右向き",
+        "女性",
+        "杖をついた女性",
+        "白杖をついた女性",
+        "目",
+        "視覚",
+        "障がい",
+        "杖をついた女性: 右向き"
       ]
     },
     "1F469-200D-1F9B0" : {
@@ -6635,15 +6800,15 @@
       ]
     },
     "1F469-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "woman in motorized wheelchair facing right",
+      "name" : "電動車椅子の女性: 右向き",
       "searchTokens" : [
-        "woman",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in motorized wheelchair facing right"
+        "アクセシビリティ",
+        "右向き",
+        "女性",
+        "車いす",
+        "障がい",
+        "電動車椅子の女性",
+        "電動車椅子の女性: 右向き"
       ]
     },
     "1F469-200D-1F9BD" : {
@@ -6657,78 +6822,101 @@
       ]
     },
     "1F469-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "woman in manual wheelchair facing right",
+      "name" : "手動式車椅子の女性: 右向き",
       "searchTokens" : [
-        "woman",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in manual wheelchair facing right"
+        "アクセシビリティ",
+        "右向き",
+        "女性",
+        "手動式車椅子の女性",
+        "車いす",
+        "障がい",
+        "手動式車椅子の女性: 右向き"
       ]
     },
     "1F469-200D-2695-FE0F" : {
-      "name" : "woman health worker",
+      "name" : "女性の医者",
       "searchTokens" : [
-        "woman",
-        "health",
-        "worker",
-        "woman health worker"
+        "セラピスト",
+        "ドクター",
+        "医師",
+        "医者",
+        "女",
+        "女医",
+        "女性",
+        "女性の医者"
       ]
     },
     "1F469-200D-2696-FE0F" : {
-      "name" : "woman judge",
+      "name" : "女性の裁判官",
       "searchTokens" : [
-        "woman",
-        "judge",
-        "woman judge"
+        "女",
+        "女性",
+        "女性の裁判官",
+        "裁判",
+        "裁判官"
       ]
     },
     "1F469-200D-2708-FE0F" : {
-      "name" : "woman pilot",
+      "name" : "女性パイロット",
       "searchTokens" : [
-        "woman",
-        "pilot",
-        "woman pilot"
+        "女",
+        "女性",
+        "女性パイロット",
+        "操縦士"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: woman, man",
+      "name" : "カップルとハート: 女性 男性",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "man",
-        "couple with heart: woman, man"
+        "カップル",
+        "カップルとハート",
+        "ハート",
+        "女性",
+        "恋人",
+        "熱々",
+        "男性",
+        "記念日",
+        "カップルとハート: 女性 男性"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F469" : {
-      "name" : "couple with heart: woman, woman",
+      "name" : "カップルとハート: 女性 女性",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "couple with heart: woman, woman"
+        "カップル",
+        "カップルとハート",
+        "ハート",
+        "女性",
+        "恋人",
+        "熱々",
+        "記念日",
+        "カップルとハート: 女性 女性"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: woman, man",
+      "name" : "2人でキス: 女性 男性",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "man",
-        "kiss: woman, man"
+        "2人でキス",
+        "カップル",
+        "キス",
+        "ちゅっ",
+        "ハート",
+        "女性",
+        "男性",
+        "記念日",
+        "2人でキス: 女性 男性"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F469" : {
-      "name" : "kiss: woman, woman",
+      "name" : "2人でキス: 女性 女性",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "kiss: woman, woman"
+        "2人でキス",
+        "カップル",
+        "キス",
+        "ちゅっ",
+        "ハート",
+        "女性",
+        "記念日",
+        "2人でキス: 女性 女性"
       ]
     },
     "1F46A" : {
@@ -6792,21 +6980,25 @@
       ]
     },
     "1F46E-200D-2640-FE0F" : {
-      "name" : "woman police officer",
+      "name" : "女性警察官",
       "searchTokens" : [
-        "woman",
-        "police",
-        "officer",
-        "woman police officer"
+        "お巡りさん",
+        "女性",
+        "女性警察官",
+        "警官",
+        "警察",
+        "警察官"
       ]
     },
     "1F46E-200D-2642-FE0F" : {
-      "name" : "man police officer",
+      "name" : "男性警察官",
       "searchTokens" : [
-        "man",
-        "police",
-        "officer",
-        "man police officer"
+        "お巡りさん",
+        "男性",
+        "男性警察官",
+        "警官",
+        "警察",
+        "警察官"
       ]
     },
     "1F46F" : {
@@ -6825,23 +7017,26 @@
       ]
     },
     "1F46F-200D-2640-FE0F" : {
-      "name" : "women with bunny ears",
+      "name" : "バニーガール",
       "searchTokens" : [
-        "women",
-        "with",
-        "bunny",
-        "ears",
-        "women with bunny ears"
+        "うさ耳",
+        "ダンサー",
+        "パーティー",
+        "バニーガール",
+        "女",
+        "女性"
       ]
     },
     "1F46F-200D-2642-FE0F" : {
-      "name" : "men with bunny ears",
+      "name" : "バニーボーイ",
       "searchTokens" : [
-        "men",
-        "with",
-        "bunny",
-        "ears",
-        "men with bunny ears"
+        "うさ耳",
+        "ダンサー",
+        "パーティー",
+        "バニーボーイ",
+        "男",
+        "男性",
+        "親友"
       ]
     },
     "1F470" : {
@@ -6856,21 +7051,21 @@
       ]
     },
     "1F470-200D-2640-FE0F" : {
-      "name" : "woman with veil",
+      "name" : "ベールの女性",
       "searchTokens" : [
-        "woman",
-        "with",
-        "veil",
-        "woman with veil"
+        "ベール",
+        "ベールの女性",
+        "女",
+        "女性"
       ]
     },
     "1F470-200D-2642-FE0F" : {
-      "name" : "man with veil",
+      "name" : "ベールの男性",
       "searchTokens" : [
-        "man",
-        "with",
-        "veil",
-        "man with veil"
+        "ベール",
+        "ベールの男性",
+        "男",
+        "男性"
       ]
     },
     "1F471" : {
@@ -6885,21 +7080,23 @@
       ]
     },
     "1F471-200D-2640-FE0F" : {
-      "name" : "woman: blond hair",
+      "name" : "金髪の女性",
       "searchTokens" : [
-        "woman",
-        "blond",
-        "hair",
-        "woman: blond hair"
+        "ブロンド",
+        "女",
+        "女性",
+        "金髪",
+        "金髪の女性"
       ]
     },
     "1F471-200D-2642-FE0F" : {
-      "name" : "man: blond hair",
+      "name" : "金髪の男性",
       "searchTokens" : [
-        "man",
-        "blond",
-        "hair",
-        "man: blond hair"
+        "ブロンド",
+        "男",
+        "男性",
+        "金髪",
+        "金髪の男性"
       ]
     },
     "1F472" : {
@@ -6920,21 +7117,21 @@
       ]
     },
     "1F473-200D-2640-FE0F" : {
-      "name" : "woman wearing turban",
+      "name" : "ターバンの女性",
       "searchTokens" : [
-        "woman",
-        "wearing",
-        "turban",
-        "woman wearing turban"
+        "ターバン",
+        "ターバンの女性",
+        "女",
+        "女性"
       ]
     },
     "1F473-200D-2642-FE0F" : {
-      "name" : "man wearing turban",
+      "name" : "ターバンの男性",
       "searchTokens" : [
-        "man",
-        "wearing",
-        "turban",
-        "man wearing turban"
+        "ターバン",
+        "ターバンの男性",
+        "男",
+        "男性"
       ]
     },
     "1F474" : {
@@ -6985,21 +7182,29 @@
       ]
     },
     "1F477-200D-2640-FE0F" : {
-      "name" : "woman construction worker",
+      "name" : "女性の建設作業員",
       "searchTokens" : [
-        "woman",
-        "construction",
-        "worker",
-        "woman construction worker"
+        "ハンマー",
+        "ヘルメット",
+        "作業員",
+        "女",
+        "女性",
+        "女性の建設作業員",
+        "工事",
+        "建設"
       ]
     },
     "1F477-200D-2642-FE0F" : {
-      "name" : "man construction worker",
+      "name" : "男性の建設作業員",
       "searchTokens" : [
-        "man",
-        "construction",
-        "worker",
-        "man construction worker"
+        "ハンマー",
+        "ヘルメット",
+        "作業員",
+        "工事",
+        "建設",
+        "男",
+        "男性",
+        "男性の建設作業員"
       ]
     },
     "1F478" : {
@@ -7119,21 +7324,23 @@
       ]
     },
     "1F481-200D-2640-FE0F" : {
-      "name" : "woman tipping hand",
+      "name" : "案内する女",
       "searchTokens" : [
-        "woman",
-        "tipping",
-        "hand",
-        "woman tipping hand"
+        "ジェスチャー",
+        "女",
+        "女性",
+        "案内",
+        "案内する女"
       ]
     },
     "1F481-200D-2642-FE0F" : {
-      "name" : "man tipping hand",
+      "name" : "案内する男",
       "searchTokens" : [
-        "man",
-        "tipping",
-        "hand",
-        "man tipping hand"
+        "ジェスチャー",
+        "案内",
+        "案内する男",
+        "男",
+        "男性"
       ]
     },
     "1F482" : {
@@ -7146,19 +7353,25 @@
       ]
     },
     "1F482-200D-2640-FE0F" : {
-      "name" : "woman guard",
+      "name" : "女性の衛兵",
       "searchTokens" : [
-        "woman",
-        "guard",
-        "woman guard"
+        "女性",
+        "女性の衛兵",
+        "守衛",
+        "衛兵",
+        "警備",
+        "門番"
       ]
     },
     "1F482-200D-2642-FE0F" : {
-      "name" : "man guard",
+      "name" : "男性の衛兵",
       "searchTokens" : [
-        "man",
-        "guard",
-        "man guard"
+        "守衛",
+        "男性",
+        "男性の衛兵",
+        "衛兵",
+        "警備",
+        "門番"
       ]
     },
     "1F483" : {
@@ -7212,21 +7425,27 @@
       ]
     },
     "1F486-200D-2640-FE0F" : {
-      "name" : "woman getting massage",
+      "name" : "フェイスマッサージ中の女",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "massage",
-        "woman getting massage"
+        "エステ",
+        "フェイスマッサージ",
+        "フェイスマッサージ中の女",
+        "マッサージ",
+        "女",
+        "女性"
       ]
     },
     "1F486-200D-2642-FE0F" : {
-      "name" : "man getting massage",
+      "name" : "フェイスマッサージ中の男",
       "searchTokens" : [
-        "man",
-        "getting",
-        "massage",
-        "man getting massage"
+        "エステ",
+        "フェイスマッサージ",
+        "フェイスマッサージ中の男",
+        "マッサージ",
+        "リラックス",
+        "男",
+        "男性",
+        "顔"
       ]
     },
     "1F487" : {
@@ -7244,21 +7463,29 @@
       ]
     },
     "1F487-200D-2640-FE0F" : {
-      "name" : "woman getting haircut",
+      "name" : "散髪される女",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "haircut",
-        "woman getting haircut"
+        "ヘアカット",
+        "女性",
+        "床屋",
+        "散髪される女",
+        "美容室",
+        "美容院"
       ]
     },
     "1F487-200D-2642-FE0F" : {
-      "name" : "man getting haircut",
+      "name" : "散髪される男",
       "searchTokens" : [
-        "man",
-        "getting",
-        "haircut",
-        "man getting haircut"
+        "カット",
+        "ヘアカット",
+        "床屋",
+        "散髪される男",
+        "理容室",
+        "理容院",
+        "男",
+        "男性",
+        "美容室",
+        "美容院"
       ]
     },
     "1F488" : {
@@ -8478,11 +8705,14 @@
       ]
     },
     "1F4FD-FE0F" : {
-      "name" : "film projector",
+      "name" : "映写機",
       "searchTokens" : [
-        "film",
-        "projector",
-        "film projector"
+        "ビデオ",
+        "フィルム",
+        "プロジェクター",
+        "ムービー",
+        "映写機",
+        "映画"
       ]
     },
     "1F4FF" : {
@@ -9112,15 +9342,22 @@
       ]
     },
     "1F549-FE0F" : {
-      "name" : "om",
+      "name" : "オーム",
       "searchTokens" : [
-        "om"
+        "オーム",
+        "ヒンズー教",
+        "ヒンドゥー教",
+        "宗教"
       ]
     },
     "1F54A-FE0F" : {
-      "name" : "dove",
+      "name" : "ハト",
       "searchTokens" : [
-        "dove"
+        "ハト",
+        "動物",
+        "平和",
+        "鳥",
+        "鳩"
       ]
     },
     "1F54B" : {
@@ -9371,81 +9608,105 @@
       ]
     },
     "1F56F-FE0F" : {
-      "name" : "candle",
+      "name" : "ろうそく",
       "searchTokens" : [
-        "candle"
+        "キャンドル",
+        "ろうそく",
+        "ロウソク",
+        "明かり"
       ]
     },
     "1F570-FE0F" : {
-      "name" : "mantelpiece clock",
+      "name" : "置時計",
       "searchTokens" : [
-        "mantelpiece",
-        "clock",
-        "mantelpiece clock"
+        "マンテルクロック",
+        "時計",
+        "時間",
+        "置き時計",
+        "置時計"
       ]
     },
     "1F573-FE0F" : {
-      "name" : "hole",
+      "name" : "穴",
       "searchTokens" : [
-        "hole"
+        "穴"
       ]
     },
     "1F574-FE0F" : {
-      "name" : "person in suit levitating",
+      "name" : "浮いてるビジネスマン",
       "searchTokens" : [
-        "person",
-        "in",
-        "suit",
-        "levitating",
-        "person in suit levitating"
+        "スーツ",
+        "ビジネスマン",
+        "浮いてるビジネスマン",
+        "男",
+        "男性",
+        "空中浮遊"
       ]
     },
     "1F575-FE0F" : {
-      "name" : "detective",
+      "name" : "探偵",
       "searchTokens" : [
-        "detective"
+        "スパイ",
+        "探偵",
+        "私立探偵",
+        "虫めがね"
       ]
     },
     "1F575-FE0F-200D-2640-FE0F" : {
-      "name" : "woman detective",
+      "name" : "女性の探偵",
       "searchTokens" : [
-        "woman",
-        "detective",
-        "woman detective"
+        "女",
+        "女性",
+        "女性の探偵",
+        "探偵",
+        "私立探偵",
+        "虫めがね"
       ]
     },
     "1F575-FE0F-200D-2642-FE0F" : {
-      "name" : "man detective",
+      "name" : "男性の探偵",
       "searchTokens" : [
-        "man",
-        "detective",
-        "man detective"
+        "探偵",
+        "男",
+        "男性",
+        "男性の探偵",
+        "虫めがね"
       ]
     },
     "1F576-FE0F" : {
-      "name" : "sunglasses",
+      "name" : "サングラス",
       "searchTokens" : [
-        "sunglasses"
+        "サングラス",
+        "メガネ",
+        "眼鏡"
       ]
     },
     "1F577-FE0F" : {
-      "name" : "spider",
+      "name" : "クモ",
       "searchTokens" : [
-        "spider"
+        "クモ",
+        "スパイダー",
+        "虫"
       ]
     },
     "1F578-FE0F" : {
-      "name" : "spider web",
+      "name" : "クモの巣",
       "searchTokens" : [
-        "spider",
-        "web",
-        "spider web"
+        "ウェブ",
+        "クモ",
+        "クモの巣",
+        "スパイダー"
       ]
     },
     "1F579-FE0F" : {
-      "name" : "joystick",
+      "name" : "ジョイスティック",
       "searchTokens" : [
-        "joystick"
+        "ゲーム",
+        "コントローラ",
+        "ジョイスティック",
+        "スティック",
+        "テレビゲーム",
+        "ビデオゲーム"
       ]
     },
     "1F57A" : {
@@ -9462,47 +9723,59 @@
       ]
     },
     "1F587-FE0F" : {
-      "name" : "linked paperclips",
+      "name" : "つながったクリップ",
       "searchTokens" : [
-        "linked",
-        "paperclips",
-        "linked paperclips"
+        "クリップ",
+        "つながったクリップ",
+        "ペーパークリップ",
+        "文具",
+        "文房具",
+        "紙クリップ"
       ]
     },
     "1F58A-FE0F" : {
-      "name" : "pen",
+      "name" : "ペン",
       "searchTokens" : [
-        "pen"
+        "ペン",
+        "ボールペン",
+        "文具",
+        "文房具"
       ]
     },
     "1F58B-FE0F" : {
-      "name" : "fountain pen",
+      "name" : "万年筆",
       "searchTokens" : [
-        "fountain",
-        "pen",
-        "fountain pen"
+        "ペン",
+        "万年筆",
+        "文具",
+        "文房具"
       ]
     },
     "1F58C-FE0F" : {
-      "name" : "paintbrush",
+      "name" : "絵筆",
       "searchTokens" : [
-        "paintbrush"
+        "文具",
+        "文房具",
+        "絵の具",
+        "絵筆"
       ]
     },
     "1F58D-FE0F" : {
-      "name" : "crayon",
+      "name" : "クレヨン",
       "searchTokens" : [
-        "crayon"
+        "クレヨン",
+        "文具",
+        "文房具"
       ]
     },
     "1F590-FE0F" : {
-      "name" : "hand with fingers splayed",
+      "name" : "開いた手",
       "searchTokens" : [
-        "hand",
-        "with",
-        "fingers",
-        "splayed",
-        "hand with fingers splayed"
+        "ストップ",
+        "パー",
+        "手",
+        "挙手",
+        "開いた手"
       ]
     },
     "1F595" : {
@@ -9535,159 +9808,195 @@
       ]
     },
     "1F5A5-FE0F" : {
-      "name" : "desktop computer",
+      "name" : "デスクトップパソコン",
       "searchTokens" : [
-        "desktop",
-        "computer",
-        "desktop computer"
+        "PC",
+        "コンピューター",
+        "デスクトップ",
+        "デスクトップパソコン",
+        "パソコン",
+        "モニター"
       ]
     },
     "1F5A8-FE0F" : {
-      "name" : "printer",
+      "name" : "プリンタ",
       "searchTokens" : [
-        "printer"
+        "コピー機",
+        "コンピューター",
+        "プリンタ",
+        "プリンター",
+        "印刷機",
+        "複合機"
       ]
     },
     "1F5B1-FE0F" : {
-      "name" : "computer mouse",
+      "name" : "マウス",
       "searchTokens" : [
-        "computer",
-        "mouse",
-        "computer mouse"
+        "PC",
+        "コンピューター",
+        "パソコン",
+        "マウス"
       ]
     },
     "1F5B2-FE0F" : {
-      "name" : "trackball",
+      "name" : "トラックボール",
       "searchTokens" : [
-        "trackball"
+        "PC",
+        "コンピューター",
+        "トラックボール",
+        "パソコン"
       ]
     },
     "1F5BC-FE0F" : {
-      "name" : "framed picture",
+      "name" : "絵画",
       "searchTokens" : [
-        "framed",
-        "picture",
-        "framed picture"
+        "アート",
+        "絵",
+        "絵画",
+        "美術館",
+        "芸術",
+        "額"
       ]
     },
     "1F5C2-FE0F" : {
-      "name" : "card index dividers",
+      "name" : "カードフォルダー",
       "searchTokens" : [
-        "card",
-        "index",
-        "dividers",
-        "card index dividers"
+        "インデックス",
+        "カードフォルダー",
+        "フォルダー",
+        "文具",
+        "文房具"
       ]
     },
     "1F5C3-FE0F" : {
-      "name" : "card file box",
+      "name" : "カードファイルボックス",
       "searchTokens" : [
-        "card",
-        "file",
-        "box",
-        "card file box"
+        "カード",
+        "カードファイルボックス",
+        "ファイル",
+        "ボックス",
+        "文具",
+        "文房具",
+        "箱"
       ]
     },
     "1F5C4-FE0F" : {
-      "name" : "file cabinet",
+      "name" : "ファイルキャビネット",
       "searchTokens" : [
-        "file",
-        "cabinet",
-        "file cabinet"
+        "キャビネット",
+        "ファイル",
+        "ファイルキャビネット",
+        "引き出し"
       ]
     },
     "1F5D1-FE0F" : {
-      "name" : "wastebasket",
+      "name" : "ごみ箱",
       "searchTokens" : [
-        "wastebasket"
+        "くずかご",
+        "ごみかご",
+        "ごみ箱",
+        "ゴミ箱"
       ]
     },
     "1F5D2-FE0F" : {
-      "name" : "spiral notepad",
+      "name" : "メモ帳",
       "searchTokens" : [
-        "spiral",
-        "notepad",
-        "spiral notepad"
+        "ノート",
+        "メモ帳",
+        "リングメモ",
+        "文具",
+        "文房具"
       ]
     },
     "1F5D3-FE0F" : {
-      "name" : "spiral calendar",
+      "name" : "月めくりカレンダー",
       "searchTokens" : [
-        "spiral",
-        "calendar",
-        "spiral calendar"
+        "カレンダー",
+        "スケジュール",
+        "予定",
+        "日付",
+        "月めくりカレンダー"
       ]
     },
     "1F5DC-FE0F" : {
-      "name" : "clamp",
+      "name" : "万力",
       "searchTokens" : [
-        "clamp"
+        "クランプ",
+        "バイス",
+        "万力",
+        "工具"
       ]
     },
     "1F5DD-FE0F" : {
-      "name" : "old key",
+      "name" : "古い鍵",
       "searchTokens" : [
-        "old",
-        "key",
-        "old key"
+        "キー",
+        "パスワード",
+        "古い鍵",
+        "手がかり",
+        "鍵"
       ]
     },
     "1F5DE-FE0F" : {
-      "name" : "rolled-up newspaper",
+      "name" : "丸めた新聞",
       "searchTokens" : [
-        "rolled",
-        "up",
-        "newspaper",
-        "rolled-up newspaper"
+        "ニュース",
+        "丸めた新聞",
+        "新聞",
+        "新聞紙"
       ]
     },
     "1F5E1-FE0F" : {
-      "name" : "dagger",
+      "name" : "短刀",
       "searchTokens" : [
-        "dagger"
+        "ダガー",
+        "ナイフ",
+        "武器",
+        "短刀",
+        "短剣"
       ]
     },
     "1F5E3-FE0F" : {
-      "name" : "speaking head",
+      "name" : "話す人のシルエット",
       "searchTokens" : [
-        "speaking",
-        "head",
-        "speaking head"
+        "シルエット",
+        "話す",
+        "話す人のシルエット",
+        "顔"
       ]
     },
     "1F5E8-FE0F" : {
-      "name" : "left speech bubble",
+      "name" : "吹き出し左",
       "searchTokens" : [
-        "left",
-        "speech",
-        "bubble",
-        "left speech bubble"
+        "セリフ",
+        "会話",
+        "吹き出し",
+        "吹き出し左"
       ]
     },
     "1F5EF-FE0F" : {
-      "name" : "right anger bubble",
+      "name" : "怒りの吹き出し",
       "searchTokens" : [
-        "right",
-        "anger",
-        "bubble",
-        "right anger bubble"
+        "吹き出し",
+        "怒り",
+        "怒りの吹き出し"
       ]
     },
     "1F5F3-FE0F" : {
-      "name" : "ballot box with ballot",
+      "name" : "投票箱",
       "searchTokens" : [
-        "ballot",
-        "box",
-        "with",
-        "ballot box with ballot"
+        "投票",
+        "投票箱",
+        "選挙"
       ]
     },
     "1F5FA-FE0F" : {
-      "name" : "world map",
+      "name" : "世界地図",
       "searchTokens" : [
-        "world",
-        "map",
-        "world map"
+        "マップ",
+        "世界",
+        "世界地図",
+        "地図"
       ]
     },
     "1F5FB" : {
@@ -10379,12 +10688,14 @@
       ]
     },
     "1F636-200D-1F32B-FE0F" : {
-      "name" : "face in clouds",
+      "name" : "雲の中の顔",
       "searchTokens" : [
-        "face",
-        "in",
-        "clouds",
-        "face in clouds"
+        "うわの空",
+        "ぼんやり",
+        "夢中",
+        "放心状態",
+        "雲の中の顔",
+        "顔"
       ]
     },
     "1F637" : {
@@ -10529,21 +10840,23 @@
       ]
     },
     "1F642-200D-2194-FE0F" : {
-      "name" : "head shaking horizontally",
+      "name" : "首を横に振る",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "horizontally",
-        "head shaking horizontally"
+        "いいえ",
+        "不賛成",
+        "顔",
+        "首を振る",
+        "首を横に振る"
       ]
     },
     "1F642-200D-2195-FE0F" : {
-      "name" : "head shaking vertically",
+      "name" : "首を縦に振る",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "vertically",
-        "head shaking vertically"
+        "はい",
+        "頷く",
+        "顔",
+        "首を振る",
+        "首を縦に振る"
       ]
     },
     "1F643" : {
@@ -10582,21 +10895,26 @@
       ]
     },
     "1F645-200D-2640-FE0F" : {
-      "name" : "woman gesturing NO",
+      "name" : "ダメのポーズをする女",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "NO",
-        "woman gesturing NO"
+        "NG",
+        "ジェスチャー",
+        "ダメのポーズをする女",
+        "バツ",
+        "女",
+        "女性"
       ]
     },
     "1F645-200D-2642-FE0F" : {
-      "name" : "man gesturing NO",
+      "name" : "ダメのポーズをする男",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "NO",
-        "man gesturing NO"
+        "NG",
+        "ジェスチャー",
+        "ダメのポーズをする男",
+        "バツ",
+        "男",
+        "男性",
+        "禁止"
       ]
     },
     "1F646" : {
@@ -10614,21 +10932,27 @@
       ]
     },
     "1F646-200D-2640-FE0F" : {
-      "name" : "woman gesturing OK",
+      "name" : "OKのポーズをする女",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "OK",
-        "woman gesturing OK"
+        "OKのポーズをする女",
+        "オーケー",
+        "オッケー",
+        "ジェスチャー",
+        "丸",
+        "女性"
       ]
     },
     "1F646-200D-2642-FE0F" : {
-      "name" : "man gesturing OK",
+      "name" : "OKのポーズをする男",
       "searchTokens" : [
-        "man",
-        "gesturing",
         "OK",
-        "man gesturing OK"
+        "OKのポーズをする男",
+        "オーケー",
+        "オッケー",
+        "ジェスチャー",
+        "丸",
+        "男",
+        "男性"
       ]
     },
     "1F647" : {
@@ -10645,19 +10969,25 @@
       ]
     },
     "1F647-200D-2640-FE0F" : {
-      "name" : "woman bowing",
+      "name" : "おじぎする女",
       "searchTokens" : [
-        "woman",
-        "bowing",
-        "woman bowing"
+        "おじぎ",
+        "おじぎする女",
+        "ごめんなさい",
+        "土下座",
+        "女",
+        "女性"
       ]
     },
     "1F647-200D-2642-FE0F" : {
-      "name" : "man bowing",
+      "name" : "おじぎする男",
       "searchTokens" : [
-        "man",
-        "bowing",
-        "man bowing"
+        "おじぎ",
+        "おじぎする男",
+        "ごめんなさい",
+        "土下座",
+        "男",
+        "男性"
       ]
     },
     "1F648" : {
@@ -10705,21 +11035,23 @@
       ]
     },
     "1F64B-200D-2640-FE0F" : {
-      "name" : "woman raising hand",
+      "name" : "手を挙げる女",
       "searchTokens" : [
-        "woman",
-        "raising",
-        "hand",
-        "woman raising hand"
+        "女",
+        "女性",
+        "手を挙げる",
+        "手を挙げる女",
+        "挙手"
       ]
     },
     "1F64B-200D-2642-FE0F" : {
-      "name" : "man raising hand",
+      "name" : "手を挙げる男",
       "searchTokens" : [
-        "man",
-        "raising",
-        "hand",
-        "man raising hand"
+        "手を挙げる",
+        "手を挙げる男",
+        "挙手",
+        "男",
+        "男性"
       ]
     },
     "1F64C" : {
@@ -10744,19 +11076,24 @@
       ]
     },
     "1F64D-200D-2640-FE0F" : {
-      "name" : "woman frowning",
+      "name" : "しかめ面の女",
       "searchTokens" : [
-        "woman",
-        "frowning",
-        "woman frowning"
+        "しかめっ面",
+        "しかめ面の女",
+        "しかめ顔",
+        "女",
+        "女性"
       ]
     },
     "1F64D-200D-2642-FE0F" : {
-      "name" : "man frowning",
+      "name" : "しかめ面の男",
       "searchTokens" : [
-        "man",
-        "frowning",
-        "man frowning"
+        "しかめっ面",
+        "しかめ面の男",
+        "しかめ顔",
+        "むっとしている男",
+        "男",
+        "男性"
       ]
     },
     "1F64E" : {
@@ -10771,19 +11108,24 @@
       ]
     },
     "1F64E-200D-2640-FE0F" : {
-      "name" : "woman pouting",
+      "name" : "不機嫌な女",
       "searchTokens" : [
-        "woman",
-        "pouting",
-        "woman pouting"
+        "ぷんぷん",
+        "不機嫌",
+        "不機嫌な女",
+        "女",
+        "女性"
       ]
     },
     "1F64E-200D-2642-FE0F" : {
-      "name" : "man pouting",
+      "name" : "不機嫌な男",
       "searchTokens" : [
-        "man",
-        "pouting",
-        "man pouting"
+        "ぷんぷん",
+        "不機嫌",
+        "不機嫌な男",
+        "口を尖らせた男",
+        "男",
+        "男性"
       ]
     },
     "1F64F" : {
@@ -11146,21 +11488,28 @@
       ]
     },
     "1F6A3-200D-2640-FE0F" : {
-      "name" : "woman rowing boat",
+      "name" : "ボートをこぐ女",
       "searchTokens" : [
-        "woman",
-        "rowing",
-        "boat",
-        "woman rowing boat"
+        "カヌー",
+        "カヤック",
+        "スポーツ",
+        "ボート",
+        "ボートをこぐ女",
+        "女",
+        "女性",
+        "手漕ぎボート",
+        "船"
       ]
     },
     "1F6A3-200D-2642-FE0F" : {
-      "name" : "man rowing boat",
+      "name" : "ボートをこぐ男",
       "searchTokens" : [
-        "man",
-        "rowing",
-        "boat",
-        "man rowing boat"
+        "カヌー",
+        "カヤック",
+        "スポーツ",
+        "ボートをこぐ男",
+        "男性",
+        "船"
       ]
     },
     "1F6A4" : {
@@ -11334,19 +11683,29 @@
       ]
     },
     "1F6B4-200D-2640-FE0F" : {
-      "name" : "woman biking",
+      "name" : "自転車に乗る女",
       "searchTokens" : [
-        "woman",
-        "biking",
-        "woman biking"
+        "サイクリスト",
+        "サイクリング",
+        "スポーツ",
+        "ロードレース",
+        "女",
+        "女性",
+        "競輪",
+        "自転車",
+        "自転車に乗る女",
+        "自転車乗り"
       ]
     },
     "1F6B4-200D-2642-FE0F" : {
-      "name" : "man biking",
+      "name" : "自転車に乗る男",
       "searchTokens" : [
-        "man",
-        "biking",
-        "man biking"
+        "サイクリング",
+        "スポーツ",
+        "ロードレース",
+        "男性",
+        "競輪",
+        "自転車に乗る男"
       ]
     },
     "1F6B5" : {
@@ -11364,21 +11723,27 @@
       ]
     },
     "1F6B5-200D-2640-FE0F" : {
-      "name" : "woman mountain biking",
+      "name" : "マウンテンバイクに乗る女",
       "searchTokens" : [
-        "woman",
-        "mountain",
-        "biking",
-        "woman mountain biking"
+        "サイクリスト",
+        "サイクリング",
+        "スポーツ",
+        "マウンテンバイクに乗る女",
+        "女",
+        "女性",
+        "自転車",
+        "自転車乗り"
       ]
     },
     "1F6B5-200D-2642-FE0F" : {
-      "name" : "man mountain biking",
+      "name" : "マウンテンバイクに乗る男",
       "searchTokens" : [
-        "man",
-        "mountain",
-        "biking",
-        "man mountain biking"
+        "サイクリング",
+        "スポーツ",
+        "マウンテンバイクに乗る男",
+        "男",
+        "男性",
+        "自転車"
       ]
     },
     "1F6B6" : {
@@ -11397,49 +11762,69 @@
       ]
     },
     "1F6B6-200D-2640-FE0F" : {
-      "name" : "woman walking",
+      "name" : "歩く女",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "woman walking"
+        "ウォーキング",
+        "ハイキング",
+        "女性",
+        "散歩",
+        "歩く",
+        "歩く女",
+        "歩行",
+        "歩行者"
       ]
     },
     "1F6B6-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman walking facing right",
+      "name" : "歩く女: 右向き",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "facing",
-        "right",
-        "woman walking facing right"
+        "ウォーキング",
+        "ハイキング",
+        "右向き",
+        "女性",
+        "散歩",
+        "歩く",
+        "歩く女",
+        "歩行",
+        "歩行者",
+        "歩く女: 右向き"
       ]
     },
     "1F6B6-200D-2642-FE0F" : {
-      "name" : "man walking",
+      "name" : "歩く男",
       "searchTokens" : [
-        "man",
-        "walking",
-        "man walking"
+        "ウォーキング",
+        "歩く男",
+        "歩行",
+        "歩行者",
+        "男性"
       ]
     },
     "1F6B6-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man walking facing right",
+      "name" : "歩く男: 右向き",
       "searchTokens" : [
-        "man",
-        "walking",
-        "facing",
-        "right",
-        "man walking facing right"
+        "ウォーキング",
+        "右向き",
+        "歩く男",
+        "歩行",
+        "歩行者",
+        "男性",
+        "歩く男: 右向き"
       ]
     },
     "1F6B6-200D-27A1-FE0F" : {
-      "name" : "person walking facing right",
+      "name" : "歩く人: 右向き",
       "searchTokens" : [
-        "person",
-        "walking",
-        "facing",
-        "right",
-        "person walking facing right"
+        "ウォーキング",
+        "ハイキング",
+        "ぶらつく",
+        "人",
+        "右向き",
+        "大股",
+        "散歩",
+        "歩く",
+        "歩行",
+        "歩行者",
+        "歩く人: 右向き"
       ]
     },
     "1F6B7" : {
@@ -11583,12 +11968,13 @@
       ]
     },
     "1F6CB-FE0F" : {
-      "name" : "couch and lamp",
+      "name" : "ソファとランプ",
       "searchTokens" : [
-        "couch",
-        "and",
-        "lamp",
-        "couch and lamp"
+        "ソファ",
+        "ソファとランプ",
+        "ホテル",
+        "ランプ",
+        "長椅子"
       ]
     },
     "1F6CC" : {
@@ -11604,25 +11990,29 @@
       ]
     },
     "1F6CD-FE0F" : {
-      "name" : "shopping bags",
+      "name" : "紙袋",
       "searchTokens" : [
-        "shopping",
-        "bags",
-        "shopping bags"
+        "ショッピングバッグ",
+        "バッグ",
+        "紙手提げ",
+        "紙袋"
       ]
     },
     "1F6CE-FE0F" : {
-      "name" : "bellhop bell",
+      "name" : "ベルボーイベル",
       "searchTokens" : [
-        "bellhop",
-        "bell",
-        "bellhop bell"
+        "ベル",
+        "ベルボーイベル",
+        "ホテル"
       ]
     },
     "1F6CF-FE0F" : {
-      "name" : "bed",
+      "name" : "ベッド",
       "searchTokens" : [
-        "bed"
+        "ベッド",
+        "ホテル",
+        "寝る",
+        "睡眠"
       ]
     },
     "1F6D0" : {
@@ -11760,56 +12150,66 @@
       ]
     },
     "1F6E0-FE0F" : {
-      "name" : "hammer and wrench",
+      "name" : "ハンマーとレンチ",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "wrench",
-        "hammer and wrench"
+        "かなづち",
+        "スパナ",
+        "とんかち",
+        "ハンマーとレンチ",
+        "レンチ",
+        "工具"
       ]
     },
     "1F6E1-FE0F" : {
-      "name" : "shield",
+      "name" : "盾",
       "searchTokens" : [
-        "shield"
+        "シールド",
+        "盾",
+        "防具"
       ]
     },
     "1F6E2-FE0F" : {
-      "name" : "oil drum",
+      "name" : "ドラム缶",
       "searchTokens" : [
-        "oil",
-        "drum",
-        "oil drum"
+        "オイル",
+        "ドラム缶",
+        "石油"
       ]
     },
     "1F6E3-FE0F" : {
-      "name" : "motorway",
+      "name" : "高速道路",
       "searchTokens" : [
-        "motorway"
+        "ハイウェイ",
+        "道路",
+        "高速",
+        "高速道路"
       ]
     },
     "1F6E4-FE0F" : {
-      "name" : "railway track",
+      "name" : "線路",
       "searchTokens" : [
-        "railway",
-        "track",
-        "railway track"
+        "線路",
+        "軌道",
+        "鉄道"
       ]
     },
     "1F6E5-FE0F" : {
-      "name" : "motor boat",
+      "name" : "モーターボート",
       "searchTokens" : [
-        "motor",
-        "boat",
-        "motor boat"
+        "ボート",
+        "モーターボート",
+        "乗り物",
+        "船"
       ]
     },
     "1F6E9-FE0F" : {
-      "name" : "small airplane",
+      "name" : "小型飛行機",
       "searchTokens" : [
-        "small",
-        "airplane",
-        "small airplane"
+        "乗り物",
+        "小型機",
+        "小型飛行機",
+        "航空機",
+        "飛行機"
       ]
     },
     "1F6EB" : {
@@ -11833,17 +12233,19 @@
       ]
     },
     "1F6F0-FE0F" : {
-      "name" : "satellite",
+      "name" : "人工衛星",
       "searchTokens" : [
-        "satellite"
+        "人工衛星",
+        "宇宙"
       ]
     },
     "1F6F3-FE0F" : {
-      "name" : "passenger ship",
+      "name" : "客船",
       "searchTokens" : [
-        "passenger",
-        "ship",
-        "passenger ship"
+        "乗り物",
+        "客船",
+        "旅客船",
+        "船"
       ]
     },
     "1F6F4" : {
@@ -12326,19 +12728,33 @@
       ]
     },
     "1F926-200D-2640-FE0F" : {
-      "name" : "woman facepalming",
+      "name" : "ひたいに手をあてる女",
       "searchTokens" : [
-        "woman",
-        "facepalming",
-        "woman facepalming"
+        "あちゃー",
+        "うそでしょ",
+        "ジェスチャー",
+        "ショック",
+        "ひたいに手",
+        "ひたいに手をあてる女",
+        "またか",
+        "信じられない",
+        "女",
+        "女性"
       ]
     },
     "1F926-200D-2642-FE0F" : {
-      "name" : "man facepalming",
+      "name" : "ひたいに手をあてる男",
       "searchTokens" : [
-        "man",
-        "facepalming",
-        "man facepalming"
+        "あちゃー",
+        "うそでしょ",
+        "ジェスチャー",
+        "ショック",
+        "ひたいに手",
+        "ひたいに手をあてる男",
+        "またか",
+        "信じられない",
+        "男",
+        "男性"
       ]
     },
     "1F927" : {
@@ -12501,21 +12917,23 @@
       ]
     },
     "1F935-200D-2640-FE0F" : {
-      "name" : "woman in tuxedo",
+      "name" : "タキシードの女性",
       "searchTokens" : [
-        "woman",
-        "in",
-        "tuxedo",
-        "woman in tuxedo"
+        "タキシード",
+        "タキシードの女",
+        "タキシードの女性",
+        "女",
+        "女性"
       ]
     },
     "1F935-200D-2642-FE0F" : {
-      "name" : "man in tuxedo",
+      "name" : "タキシードの男性",
       "searchTokens" : [
-        "man",
-        "in",
-        "tuxedo",
-        "man in tuxedo"
+        "タキシード",
+        "タキシードの男",
+        "タキシードの男性",
+        "男",
+        "男性"
       ]
     },
     "1F936" : {
@@ -12543,19 +12961,33 @@
       ]
     },
     "1F937-200D-2640-FE0F" : {
-      "name" : "woman shrugging",
+      "name" : "お手上げする女",
       "searchTokens" : [
-        "woman",
-        "shrugging",
-        "woman shrugging"
+        "お手上げ",
+        "お手上げする女",
+        "さあね",
+        "ジェスチャー",
+        "わかりません",
+        "多分ね",
+        "女",
+        "女性",
+        "知らない",
+        "肩をすくめる"
       ]
     },
     "1F937-200D-2642-FE0F" : {
-      "name" : "man shrugging",
+      "name" : "お手上げする男",
       "searchTokens" : [
-        "man",
-        "shrugging",
-        "man shrugging"
+        "お手上げ",
+        "お手上げする男",
+        "さあね",
+        "ジェスチャー",
+        "わかりません",
+        "多分ね",
+        "男",
+        "男性",
+        "知らない",
+        "肩をすくめる"
       ]
     },
     "1F938" : {
@@ -12573,19 +13005,31 @@
       ]
     },
     "1F938-200D-2640-FE0F" : {
-      "name" : "woman cartwheeling",
+      "name" : "側転する女",
       "searchTokens" : [
-        "woman",
-        "cartwheeling",
-        "woman cartwheeling"
+        "スポーツ",
+        "トンボ返り",
+        "体操",
+        "側転",
+        "側転する女",
+        "女性",
+        "幸せ",
+        "活発",
+        "興奮"
       ]
     },
     "1F938-200D-2642-FE0F" : {
-      "name" : "man cartwheeling",
+      "name" : "側転する男",
       "searchTokens" : [
-        "man",
-        "cartwheeling",
-        "man cartwheeling"
+        "スポーツ",
+        "トンボ返り",
+        "体操",
+        "側転",
+        "側転する男",
+        "幸せ",
+        "活発",
+        "男性",
+        "興奮"
       ]
     },
     "1F939" : {
@@ -12602,19 +13046,27 @@
       ]
     },
     "1F939-200D-2640-FE0F" : {
-      "name" : "woman juggling",
+      "name" : "ジャグリングをする女",
       "searchTokens" : [
-        "woman",
-        "juggling",
-        "woman juggling"
+        "ジャグラー",
+        "ジャグリング",
+        "ジャグリングをする女",
+        "大道芸",
+        "女",
+        "女性"
       ]
     },
     "1F939-200D-2642-FE0F" : {
-      "name" : "man juggling",
+      "name" : "ジャグリングをする男",
       "searchTokens" : [
-        "man",
-        "juggling",
-        "man juggling"
+        "ジャグラー",
+        "ジャグリング",
+        "ジャグリングをする男",
+        "バランス演技",
+        "マルチタスク",
+        "大道芸",
+        "操る",
+        "男性"
       ]
     },
     "1F93A" : {
@@ -12640,19 +13092,33 @@
       ]
     },
     "1F93C-200D-2640-FE0F" : {
-      "name" : "women wrestling",
+      "name" : "レスリングする女",
       "searchTokens" : [
-        "women",
-        "wrestling",
-        "women wrestling"
+        "スポーツ",
+        "デュエル",
+        "リング内",
+        "レスリング",
+        "レスリングする女",
+        "レスリングをする",
+        "レスリング大会",
+        "取っ組み合い",
+        "女性",
+        "格闘"
       ]
     },
     "1F93C-200D-2642-FE0F" : {
-      "name" : "men wrestling",
+      "name" : "レスリングする男",
       "searchTokens" : [
-        "men",
-        "wrestling",
-        "men wrestling"
+        "スポーツ",
+        "デュエル",
+        "リング内",
+        "レスリング",
+        "レスリングする男",
+        "レスリングをする",
+        "レスリング大会",
+        "取っ組み合い",
+        "格闘",
+        "男性"
       ]
     },
     "1F93D" : {
@@ -12667,23 +13133,27 @@
       ]
     },
     "1F93D-200D-2640-FE0F" : {
-      "name" : "woman playing water polo",
+      "name" : "水球をする女",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "water",
-        "polo",
-        "woman playing water polo"
+        "スポーツ",
+        "女性",
+        "水上競技",
+        "水泳",
+        "水球",
+        "水球をする女",
+        "球技"
       ]
     },
     "1F93D-200D-2642-FE0F" : {
-      "name" : "man playing water polo",
+      "name" : "水球をする男",
       "searchTokens" : [
-        "man",
-        "playing",
-        "water",
-        "polo",
-        "man playing water polo"
+        "スポーツ",
+        "水上競技",
+        "水泳",
+        "水球",
+        "水球をする男",
+        "球技",
+        "男性"
       ]
     },
     "1F93E" : {
@@ -12702,21 +13172,29 @@
       ]
     },
     "1F93E-200D-2640-FE0F" : {
-      "name" : "woman playing handball",
+      "name" : "ハンドボールをする女",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "handball",
-        "woman playing handball"
+        "キャッチ",
+        "スポーツ",
+        "スローする",
+        "ハンドボール",
+        "ハンドボールをする女",
+        "ボール",
+        "女性",
+        "投げる",
+        "放る",
+        "球技"
       ]
     },
     "1F93E-200D-2642-FE0F" : {
-      "name" : "man playing handball",
+      "name" : "ハンドボールをする男",
       "searchTokens" : [
-        "man",
-        "playing",
-        "handball",
-        "man playing handball"
+        "スポーツ",
+        "ハンドボール",
+        "ハンドボールをする男",
+        "球技",
+        "男",
+        "男性"
       ]
     },
     "1F93F" : {
@@ -13914,19 +14392,24 @@
       ]
     },
     "1F9B8-200D-2640-FE0F" : {
-      "name" : "woman superhero",
+      "name" : "女性のスーパーヒーロー",
       "searchTokens" : [
-        "woman",
-        "superhero",
-        "woman superhero"
+        "ヒーロー",
+        "ヒロイン",
+        "善",
+        "女性",
+        "女性のスーパーヒーロー",
+        "超人"
       ]
     },
     "1F9B8-200D-2642-FE0F" : {
-      "name" : "man superhero",
+      "name" : "男性のスーパーヒーロー",
       "searchTokens" : [
-        "man",
-        "superhero",
-        "man superhero"
+        "ヒーロー",
+        "善",
+        "男性",
+        "男性のスーパーヒーロー",
+        "超人"
       ]
     },
     "1F9B9" : {
@@ -13945,19 +14428,25 @@
       ]
     },
     "1F9B9-200D-2640-FE0F" : {
-      "name" : "woman supervillain",
+      "name" : "女性の悪役",
       "searchTokens" : [
-        "woman",
-        "supervillain",
-        "woman supervillain"
+        "ヴィラン",
+        "女性",
+        "女性の悪役",
+        "悪",
+        "犯人",
+        "超人"
       ]
     },
     "1F9B9-200D-2642-FE0F" : {
-      "name" : "man supervillain",
+      "name" : "男性の悪役",
       "searchTokens" : [
-        "man",
-        "supervillain",
-        "man supervillain"
+        "ヴィラン",
+        "悪",
+        "犯人",
+        "男性",
+        "男性の悪役",
+        "超人"
       ]
     },
     "1F9BA" : {
@@ -14153,19 +14642,19 @@
       ]
     },
     "1F9CD-200D-2640-FE0F" : {
-      "name" : "woman standing",
+      "name" : "立つ女",
       "searchTokens" : [
-        "woman",
-        "standing",
-        "woman standing"
+        "女性",
+        "立つ女",
+        "起立"
       ]
     },
     "1F9CD-200D-2642-FE0F" : {
-      "name" : "man standing",
+      "name" : "立つ男",
       "searchTokens" : [
-        "man",
-        "standing",
-        "man standing"
+        "男性",
+        "立つ男",
+        "起立"
       ]
     },
     "1F9CE" : {
@@ -14178,49 +14667,54 @@
       ]
     },
     "1F9CE-200D-2640-FE0F" : {
-      "name" : "woman kneeling",
+      "name" : "正座する女性",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "woman kneeling"
+        "ひざまずく",
+        "女性",
+        "座る",
+        "正座する女性"
       ]
     },
     "1F9CE-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman kneeling facing right",
+      "name" : "正座する女性: 右向き",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "facing",
-        "right",
-        "woman kneeling facing right"
+        "ひざまずく",
+        "右向き",
+        "女性",
+        "座る",
+        "正座する女性",
+        "正座する女性: 右向き"
       ]
     },
     "1F9CE-200D-2642-FE0F" : {
-      "name" : "man kneeling",
+      "name" : "正座する男性",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "man kneeling"
+        "ひざまずく",
+        "座る",
+        "正座する男性",
+        "男性"
       ]
     },
     "1F9CE-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man kneeling facing right",
+      "name" : "正座する男性: 右向き",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "facing",
-        "right",
-        "man kneeling facing right"
+        "ひざまずく",
+        "右向き",
+        "座る",
+        "正座する男性",
+        "男性",
+        "正座する男性: 右向き"
       ]
     },
     "1F9CE-200D-27A1-FE0F" : {
-      "name" : "person kneeling facing right",
+      "name" : "正座する人: 右向き",
       "searchTokens" : [
-        "person",
-        "kneeling",
-        "facing",
-        "right",
-        "person kneeling facing right"
+        "ひざまずく",
+        "人",
+        "右向き",
+        "座る",
+        "正座する人",
+        "正座する人: 右向き"
       ]
     },
     "1F9CF" : {
@@ -14235,19 +14729,23 @@
       ]
     },
     "1F9CF-200D-2640-FE0F" : {
-      "name" : "deaf woman",
+      "name" : "耳の不自由な女性",
       "searchTokens" : [
-        "deaf",
-        "woman",
-        "deaf woman"
+        "アクセシビリティ",
+        "女性",
+        "耳の不自由な女性",
+        "聴覚",
+        "障がい"
       ]
     },
     "1F9CF-200D-2642-FE0F" : {
-      "name" : "deaf man",
+      "name" : "耳の不自由な男性",
       "searchTokens" : [
-        "deaf",
-        "man",
-        "deaf man"
+        "アクセシビリティ",
+        "男性",
+        "耳の不自由な男性",
+        "聴覚",
+        "障がい"
       ]
     },
     "1F9D0" : {
@@ -14432,15 +14930,15 @@
       ]
     },
     "1F9D1-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "person with white cane facing right",
+      "name" : "杖をついた人: 右向き",
       "searchTokens" : [
-        "person",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "person with white cane facing right"
+        "アクセシビリティ",
+        "右向き",
+        "杖をついた人",
+        "目",
+        "視覚",
+        "障がい",
+        "杖をついた人: 右向き"
       ]
     },
     "1F9D1-200D-1F9B0" : {
@@ -14497,15 +14995,14 @@
       ]
     },
     "1F9D1-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "person in motorized wheelchair facing right",
+      "name" : "電動車椅子の人: 右向き",
       "searchTokens" : [
-        "person",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in motorized wheelchair facing right"
+        "アクセシビリティ",
+        "右向き",
+        "車いす",
+        "障がい",
+        "電動車椅子の人",
+        "電動車椅子の人: 右向き"
       ]
     },
     "1F9D1-200D-1F9BD" : {
@@ -14518,15 +15015,14 @@
       ]
     },
     "1F9D1-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "person in manual wheelchair facing right",
+      "name" : "手動式車椅子の人: 右向き",
       "searchTokens" : [
-        "person",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in manual wheelchair facing right"
+        "アクセシビリティ",
+        "右向き",
+        "手動式車椅子の人",
+        "車いす",
+        "障がい",
+        "手動式車椅子の人: 右向き"
       ]
     },
     "1F9D1-200D-1F9D1-200D-1F9D2" : {
@@ -14578,23 +15074,26 @@
       ]
     },
     "1F9D1-200D-2695-FE0F" : {
-      "name" : "health worker",
+      "name" : "医者",
       "searchTokens" : [
-        "health",
-        "worker",
-        "health worker"
+        "セラピスト",
+        "医師",
+        "医者"
       ]
     },
     "1F9D1-200D-2696-FE0F" : {
-      "name" : "judge",
+      "name" : "裁判官",
       "searchTokens" : [
-        "judge"
+        "裁判",
+        "裁判官"
       ]
     },
     "1F9D1-200D-2708-FE0F" : {
-      "name" : "pilot",
+      "name" : "パイロット",
       "searchTokens" : [
-        "pilot"
+        "パイロット",
+        "操縦士",
+        "機長"
       ]
     },
     "1F9D2" : {
@@ -14629,19 +15128,23 @@
       ]
     },
     "1F9D4-200D-2640-FE0F" : {
-      "name" : "woman: beard",
+      "name" : "あごひげの女性",
       "searchTokens" : [
-        "woman",
-        "beard",
-        "woman: beard"
+        "あごひげ",
+        "あごひげの女性",
+        "ひげ",
+        "女",
+        "顔"
       ]
     },
     "1F9D4-200D-2642-FE0F" : {
-      "name" : "man: beard",
+      "name" : "あごひげの男性",
       "searchTokens" : [
-        "man",
-        "beard",
-        "man: beard"
+        "あごひげ",
+        "あごひげの男性",
+        "ひげ",
+        "男",
+        "顔"
       ]
     },
     "1F9D5" : {
@@ -14668,23 +15171,21 @@
       ]
     },
     "1F9D6-200D-2640-FE0F" : {
-      "name" : "woman in steamy room",
+      "name" : "サウナに入る女",
       "searchTokens" : [
-        "woman",
-        "in",
-        "steamy",
-        "room",
-        "woman in steamy room"
+        "サウナ",
+        "サウナに入る女",
+        "女",
+        "女性"
       ]
     },
     "1F9D6-200D-2642-FE0F" : {
-      "name" : "man in steamy room",
+      "name" : "サウナに入る男",
       "searchTokens" : [
-        "man",
-        "in",
-        "steamy",
-        "room",
-        "man in steamy room"
+        "サウナ",
+        "サウナに入る男",
+        "男",
+        "男性"
       ]
     },
     "1F9D7" : {
@@ -14699,19 +15200,23 @@
       ]
     },
     "1F9D7-200D-2640-FE0F" : {
-      "name" : "woman climbing",
+      "name" : "山を登る女",
       "searchTokens" : [
-        "woman",
-        "climbing",
-        "woman climbing"
+        "女",
+        "女性",
+        "山を登る女",
+        "山登り",
+        "登山"
       ]
     },
     "1F9D7-200D-2642-FE0F" : {
-      "name" : "man climbing",
+      "name" : "山を登る男",
       "searchTokens" : [
-        "man",
-        "climbing",
-        "man climbing"
+        "山を登る男",
+        "山登り",
+        "男",
+        "男性",
+        "登山"
       ]
     },
     "1F9D8" : {
@@ -14730,23 +15235,23 @@
       ]
     },
     "1F9D8-200D-2640-FE0F" : {
-      "name" : "woman in lotus position",
+      "name" : "ヨガのポーズをする女",
       "searchTokens" : [
-        "woman",
-        "in",
-        "lotus",
-        "position",
-        "woman in lotus position"
+        "ヨガ",
+        "ヨガのポーズをする女",
+        "女",
+        "女性",
+        "瞑想"
       ]
     },
     "1F9D8-200D-2642-FE0F" : {
-      "name" : "man in lotus position",
+      "name" : "ヨガのポーズをする男",
       "searchTokens" : [
-        "man",
-        "in",
-        "lotus",
-        "position",
-        "man in lotus position"
+        "ヨガ",
+        "ヨガのポーズをする男",
+        "男",
+        "男性",
+        "瞑想"
       ]
     },
     "1F9D9" : {
@@ -14763,19 +15268,22 @@
       ]
     },
     "1F9D9-200D-2640-FE0F" : {
-      "name" : "woman mage",
+      "name" : "女の魔法使い",
       "searchTokens" : [
-        "woman",
-        "mage",
-        "woman mage"
+        "女",
+        "女の魔法使い",
+        "女性",
+        "魔女",
+        "魔法使い"
       ]
     },
     "1F9D9-200D-2642-FE0F" : {
-      "name" : "man mage",
+      "name" : "男の魔法使い",
       "searchTokens" : [
-        "man",
-        "mage",
-        "man mage"
+        "男",
+        "男の魔法使い",
+        "男性",
+        "魔法使い"
       ]
     },
     "1F9DA" : {
@@ -14793,19 +15301,21 @@
       ]
     },
     "1F9DA-200D-2640-FE0F" : {
-      "name" : "woman fairy",
+      "name" : "女の妖精",
       "searchTokens" : [
-        "woman",
-        "fairy",
-        "woman fairy"
+        "女",
+        "女の妖精",
+        "女性",
+        "妖精"
       ]
     },
     "1F9DA-200D-2642-FE0F" : {
-      "name" : "man fairy",
+      "name" : "男の妖精",
       "searchTokens" : [
-        "man",
-        "fairy",
-        "man fairy"
+        "妖精",
+        "男",
+        "男の妖精",
+        "男性"
       ]
     },
     "1F9DB" : {
@@ -14823,19 +15333,25 @@
       ]
     },
     "1F9DB-200D-2640-FE0F" : {
-      "name" : "woman vampire",
+      "name" : "女の吸血鬼",
       "searchTokens" : [
-        "woman",
-        "vampire",
-        "woman vampire"
+        "ドラキュラ",
+        "バンパイア",
+        "吸血鬼",
+        "女",
+        "女の吸血鬼",
+        "女性"
       ]
     },
     "1F9DB-200D-2642-FE0F" : {
-      "name" : "man vampire",
+      "name" : "男の吸血鬼",
       "searchTokens" : [
-        "man",
-        "vampire",
-        "man vampire"
+        "ドラキュラ",
+        "バンパイア",
+        "吸血鬼",
+        "男",
+        "男の吸血鬼",
+        "男性"
       ]
     },
     "1F9DC" : {
@@ -14852,15 +15368,21 @@
       ]
     },
     "1F9DC-200D-2640-FE0F" : {
-      "name" : "mermaid",
+      "name" : "マーメイド",
       "searchTokens" : [
-        "mermaid"
+        "マーメイド",
+        "人魚",
+        "女",
+        "女性"
       ]
     },
     "1F9DC-200D-2642-FE0F" : {
-      "name" : "merman",
+      "name" : "マーマン",
       "searchTokens" : [
-        "merman"
+        "マーマン",
+        "人魚",
+        "男",
+        "男性"
       ]
     },
     "1F9DD" : {
@@ -14877,19 +15399,21 @@
       ]
     },
     "1F9DD-200D-2640-FE0F" : {
-      "name" : "woman elf",
+      "name" : "女のエルフ",
       "searchTokens" : [
-        "woman",
-        "elf",
-        "woman elf"
+        "エルフ",
+        "女",
+        "女のエルフ",
+        "女性"
       ]
     },
     "1F9DD-200D-2642-FE0F" : {
-      "name" : "man elf",
+      "name" : "男のエルフ",
       "searchTokens" : [
-        "man",
-        "elf",
-        "man elf"
+        "エルフ",
+        "男",
+        "男のエルフ",
+        "男性"
       ]
     },
     "1F9DE" : {
@@ -14905,19 +15429,23 @@
       ]
     },
     "1F9DE-200D-2640-FE0F" : {
-      "name" : "woman genie",
+      "name" : "女の精霊",
       "searchTokens" : [
-        "woman",
-        "genie",
-        "woman genie"
+        "女",
+        "女の精霊",
+        "女性",
+        "精霊",
+        "魔神"
       ]
     },
     "1F9DE-200D-2642-FE0F" : {
-      "name" : "man genie",
+      "name" : "男の精霊",
       "searchTokens" : [
-        "man",
-        "genie",
-        "man genie"
+        "男",
+        "男の精霊",
+        "男性",
+        "精霊",
+        "魔神"
       ]
     },
     "1F9DF" : {
@@ -14933,19 +15461,23 @@
       ]
     },
     "1F9DF-200D-2640-FE0F" : {
-      "name" : "woman zombie",
+      "name" : "女のゾンビ",
       "searchTokens" : [
-        "woman",
-        "zombie",
-        "woman zombie"
+        "ゾンビ",
+        "ホラー",
+        "女",
+        "女のゾンビ",
+        "女性"
       ]
     },
     "1F9DF-200D-2642-FE0F" : {
-      "name" : "man zombie",
+      "name" : "男のゾンビ",
       "searchTokens" : [
-        "man",
-        "zombie",
-        "man zombie"
+        "ゾンビ",
+        "ホラー",
+        "男",
+        "男のゾンビ",
+        "男性"
       ]
     },
     "1F9E0" : {
@@ -16741,109 +17273,119 @@
       ]
     },
     "203C-FE0F" : {
-      "name" : "double exclamation mark",
+      "name" : "二重感嘆符",
       "searchTokens" : [
-        "double",
-        "exclamation",
-        "mark",
-        "double exclamation mark"
+        "!",
+        "エクスクラメーションマーク",
+        "びっくりマーク",
+        "二重感嘆符",
+        "感嘆符",
+        "約物",
+        "記号"
       ]
     },
     "2049-FE0F" : {
-      "name" : "exclamation question mark",
+      "name" : "感嘆符疑問符",
       "searchTokens" : [
-        "exclamation",
-        "question",
-        "mark",
-        "exclamation question mark"
+        "!",
+        "!?",
+        "?",
+        "はてなマーク",
+        "びっくりマーク",
+        "感嘆符疑問符",
+        "記号"
       ]
     },
     "2122-FE0F" : {
-      "name" : "trade mark",
+      "name" : "商標マーク",
       "searchTokens" : [
-        "trade",
-        "mark",
-        "trade mark"
+        "TMマーク",
+        "トレードマーク",
+        "商標",
+        "商標マーク",
+        "記号"
       ]
     },
     "2139-FE0F" : {
-      "name" : "information",
+      "name" : "iマーク",
       "searchTokens" : [
-        "information"
+        "i",
+        "iマーク",
+        "インフォメーション",
+        "情報",
+        "案内所"
       ]
     },
     "2194-FE0F" : {
-      "name" : "left-right arrow",
+      "name" : "左右矢印",
       "searchTokens" : [
-        "left",
-        "right",
-        "arrow",
-        "left-right arrow"
+        "左右",
+        "左右矢印",
+        "矢印"
       ]
     },
     "2195-FE0F" : {
-      "name" : "up-down arrow",
+      "name" : "上下矢印",
       "searchTokens" : [
-        "up",
-        "down",
-        "arrow",
-        "up-down arrow"
+        "上下",
+        "上下矢印",
+        "矢印"
       ]
     },
     "2196-FE0F" : {
-      "name" : "up-left arrow",
+      "name" : "左上矢印",
       "searchTokens" : [
-        "up",
-        "left",
-        "arrow",
-        "up-left arrow"
+        "北西",
+        "左上",
+        "左上矢印",
+        "矢印"
       ]
     },
     "2197-FE0F" : {
-      "name" : "up-right arrow",
+      "name" : "右上矢印",
       "searchTokens" : [
-        "up",
-        "right",
-        "arrow",
-        "up-right arrow"
+        "北東",
+        "右上",
+        "右上矢印",
+        "矢印"
       ]
     },
     "2198-FE0F" : {
-      "name" : "down-right arrow",
+      "name" : "右下矢印",
       "searchTokens" : [
-        "down",
-        "right",
-        "arrow",
-        "down-right arrow"
+        "南東",
+        "右下",
+        "右下矢印",
+        "矢印"
       ]
     },
     "2199-FE0F" : {
-      "name" : "down-left arrow",
+      "name" : "左下矢印",
       "searchTokens" : [
-        "down",
-        "left",
-        "arrow",
-        "down-left arrow"
+        "南西",
+        "左下",
+        "左下矢印",
+        "矢印"
       ]
     },
     "21A9-FE0F" : {
-      "name" : "right arrow curving left",
+      "name" : "右カーブ矢印",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "left",
-        "right arrow curving left"
+        "カーブ",
+        "右カーブ矢印",
+        "左",
+        "曲線",
+        "矢印"
       ]
     },
     "21AA-FE0F" : {
-      "name" : "left arrow curving right",
+      "name" : "左カーブ矢印",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "curving",
-        "right",
-        "left arrow curving right"
+        "カーブ",
+        "右",
+        "左カーブ矢印",
+        "曲線",
+        "矢印"
       ]
     },
     "231A" : {
@@ -16865,17 +17407,21 @@
       ]
     },
     "2328-FE0F" : {
-      "name" : "keyboard",
+      "name" : "キーボード",
       "searchTokens" : [
-        "keyboard"
+        "PC",
+        "キーボード",
+        "コンピューター",
+        "パソコン"
       ]
     },
     "23CF-FE0F" : {
-      "name" : "eject button",
+      "name" : "取り出しボタン",
       "searchTokens" : [
-        "eject",
-        "button",
-        "eject button"
+        "イジェクト",
+        "ボタン",
+        "取り出し",
+        "取り出しボタン"
       ]
     },
     "23E9" : {
@@ -16920,31 +17466,33 @@
       ]
     },
     "23ED-FE0F" : {
-      "name" : "next track button",
+      "name" : "次の曲ボタン",
       "searchTokens" : [
-        "next",
-        "track",
-        "button",
-        "next track button"
+        "ボタン",
+        "次のシーン",
+        "次のトラック",
+        "次の曲ボタン",
+        "矢印"
       ]
     },
     "23EE-FE0F" : {
-      "name" : "last track button",
+      "name" : "前の曲ボタン",
       "searchTokens" : [
-        "last",
-        "track",
-        "button",
-        "last track button"
+        "ボタン",
+        "前のシーン",
+        "前のトラック",
+        "前の曲ボタン",
+        "矢印"
       ]
     },
     "23EF-FE0F" : {
-      "name" : "play or pause button",
+      "name" : "再生／一時停止ボタン",
       "searchTokens" : [
-        "play",
-        "or",
-        "pause",
-        "button",
-        "play or pause button"
+        "ボタン",
+        "一時停止",
+        "再生",
+        "再生／一時停止ボタン",
+        "矢印"
       ]
     },
     "23F0" : {
@@ -16958,17 +17506,18 @@
       ]
     },
     "23F1-FE0F" : {
-      "name" : "stopwatch",
+      "name" : "ストップウォッチ",
       "searchTokens" : [
-        "stopwatch"
+        "ストップウォッチ",
+        "タイム",
+        "時計"
       ]
     },
     "23F2-FE0F" : {
-      "name" : "timer clock",
+      "name" : "タイマー",
       "searchTokens" : [
-        "timer",
-        "clock",
-        "timer clock"
+        "タイマー",
+        "時計"
       ]
     },
     "23F3" : {
@@ -16983,87 +17532,96 @@
       ]
     },
     "23F8-FE0F" : {
-      "name" : "pause button",
+      "name" : "一時停止ボタン",
       "searchTokens" : [
-        "pause",
-        "button",
-        "pause button"
+        "ポーズ",
+        "ボタン",
+        "一時停止",
+        "一時停止ボタン"
       ]
     },
     "23F9-FE0F" : {
-      "name" : "stop button",
+      "name" : "停止ボタン",
       "searchTokens" : [
-        "stop",
-        "button",
-        "stop button"
+        "ストップ",
+        "ボタン",
+        "停止",
+        "停止ボタン",
+        "四角"
       ]
     },
     "23FA-FE0F" : {
-      "name" : "record button",
+      "name" : "録音録画ボタン",
       "searchTokens" : [
-        "record",
-        "button",
-        "record button"
+        "ボタン",
+        "丸",
+        "録画",
+        "録音",
+        "録音録画ボタン"
       ]
     },
     "24C2-FE0F" : {
-      "name" : "circled M",
+      "name" : "丸いMマーク",
       "searchTokens" : [
-        "circled",
         "M",
-        "circled M"
+        "丸",
+        "丸いMマーク"
       ]
     },
     "25AA-FE0F" : {
-      "name" : "black small square",
+      "name" : "黒四角小",
       "searchTokens" : [
-        "black",
-        "small",
-        "square",
-        "black small square"
+        "四角",
+        "正方形",
+        "黒",
+        "黒四角小"
       ]
     },
     "25AB-FE0F" : {
-      "name" : "white small square",
+      "name" : "白四角小",
       "searchTokens" : [
-        "white",
-        "small",
-        "square",
-        "white small square"
+        "四角",
+        "正方形",
+        "白",
+        "白四角小"
       ]
     },
     "25B6-FE0F" : {
-      "name" : "play button",
+      "name" : "再生ボタン",
       "searchTokens" : [
-        "play",
-        "button",
-        "play button"
+        "プレイ",
+        "ボタン",
+        "再生",
+        "再生ボタン",
+        "矢印"
       ]
     },
     "25C0-FE0F" : {
-      "name" : "reverse button",
+      "name" : "逆再生ボタン",
       "searchTokens" : [
-        "reverse",
-        "button",
-        "reverse button"
+        "ボタン",
+        "巻き戻し",
+        "矢印",
+        "逆再生",
+        "逆再生ボタン"
       ]
     },
     "25FB-FE0F" : {
-      "name" : "white medium square",
+      "name" : "白四角大",
       "searchTokens" : [
-        "white",
-        "medium",
-        "square",
-        "white medium square"
+        "四角",
+        "正方形",
+        "白",
+        "白四角大"
       ]
     },
     "25FC-FE0F" : {
-      "name" : "black medium square",
+      "name" : "黒四角大",
       "searchTokens" : [
-        "black",
-        "medium",
-        "square",
-        "black medium square"
+        "四角",
+        "正方形",
+        "黒",
+        "黒四角大"
       ]
     },
     "25FD" : {
@@ -17085,48 +17643,65 @@
       ]
     },
     "2600-FE0F" : {
-      "name" : "sun",
+      "name" : "太陽",
       "searchTokens" : [
-        "sun"
+        "天気",
+        "太陽",
+        "日光",
+        "晴れ"
       ]
     },
     "2601-FE0F" : {
-      "name" : "cloud",
+      "name" : "雲",
       "searchTokens" : [
-        "cloud"
+        "天気",
+        "曇り",
+        "雲"
       ]
     },
     "2602-FE0F" : {
-      "name" : "umbrella",
+      "name" : "傘",
       "searchTokens" : [
-        "umbrella"
+        "傘",
+        "天気",
+        "持ち物",
+        "雨"
       ]
     },
     "2603-FE0F" : {
-      "name" : "snowman",
+      "name" : "雪だるまと雪",
       "searchTokens" : [
-        "snowman"
+        "雪",
+        "雪だるま",
+        "雪だるまと雪"
       ]
     },
     "2604-FE0F" : {
-      "name" : "comet",
+      "name" : "彗星",
       "searchTokens" : [
-        "comet"
+        "すい星",
+        "宇宙",
+        "彗星"
       ]
     },
     "260E-FE0F" : {
-      "name" : "telephone",
+      "name" : "固定電話",
       "searchTokens" : [
-        "telephone"
+        "ボタン式電話",
+        "固定電話",
+        "親機",
+        "電話",
+        "黒電話"
       ]
     },
     "2611-FE0F" : {
-      "name" : "check box with check",
+      "name" : "チェックボックス",
       "searchTokens" : [
-        "check",
-        "box",
-        "with",
-        "check box with check"
+        "チェック",
+        "チェックボックス",
+        "チェックマーク",
+        "済",
+        "記号"
       ]
     },
     "2614" : {
@@ -17153,113 +17728,135 @@
       ]
     },
     "2618-FE0F" : {
-      "name" : "shamrock",
+      "name" : "クローバー",
       "searchTokens" : [
-        "shamrock"
+        "クローバー",
+        "植物",
+        "草",
+        "葉"
       ]
     },
     "261D-FE0F" : {
-      "name" : "index pointing up",
+      "name" : "上指差し",
       "searchTokens" : [
-        "index",
-        "pointing",
-        "up",
-        "index pointing up"
+        "上",
+        "上指差し",
+        "手",
+        "指差し"
       ]
     },
     "2620-FE0F" : {
-      "name" : "skull and crossbones",
+      "name" : "ドクロと骨",
       "searchTokens" : [
-        "skull",
-        "and",
-        "crossbones",
-        "skull and crossbones"
+        "スカル",
+        "ドクロ",
+        "ドクロと骨",
+        "死",
+        "顔",
+        "骨",
+        "骸骨"
       ]
     },
     "2622-FE0F" : {
-      "name" : "radioactive",
+      "name" : "放射能",
       "searchTokens" : [
-        "radioactive"
+        "危険",
+        "放射性",
+        "放射線",
+        "放射能"
       ]
     },
     "2623-FE0F" : {
-      "name" : "biohazard",
+      "name" : "バイオハザード",
       "searchTokens" : [
-        "biohazard"
+        "バイオハザード",
+        "危険",
+        "有害物質"
       ]
     },
     "2626-FE0F" : {
-      "name" : "orthodox cross",
+      "name" : "八端十字架",
       "searchTokens" : [
-        "orthodox",
-        "cross",
-        "orthodox cross"
+        "キリスト教",
+        "八端十字架",
+        "十字架",
+        "宗教"
       ]
     },
     "262A-FE0F" : {
-      "name" : "star and crescent",
+      "name" : "星と三日月",
       "searchTokens" : [
-        "star",
-        "and",
-        "crescent",
-        "star and crescent"
+        "イスラム教",
+        "ムスリム",
+        "三日月",
+        "宗教",
+        "星",
+        "星と三日月"
       ]
     },
     "262E-FE0F" : {
-      "name" : "peace symbol",
+      "name" : "ピースマーク",
       "searchTokens" : [
-        "peace",
-        "symbol",
-        "peace symbol"
+        "ピースマーク",
+        "平和",
+        "平和のシンボル"
       ]
     },
     "262F-FE0F" : {
-      "name" : "yin yang",
+      "name" : "陰陽",
       "searchTokens" : [
-        "yin",
-        "yang",
-        "yin yang"
+        "インヤン",
+        "宗教",
+        "道教",
+        "陰陽"
       ]
     },
     "2638-FE0F" : {
-      "name" : "wheel of dharma",
+      "name" : "法輪",
       "searchTokens" : [
-        "wheel",
-        "of",
-        "dharma",
-        "wheel of dharma"
+        "仏教",
+        "宗教",
+        "法輪",
+        "転法輪"
       ]
     },
     "2639-FE0F" : {
-      "name" : "frowning face",
+      "name" : "困った顔",
       "searchTokens" : [
-        "frowning",
-        "face",
-        "frowning face"
+        "しかめ面",
+        "困った",
+        "困った顔",
+        "悲しい",
+        "顔"
       ]
     },
     "263A-FE0F" : {
-      "name" : "smiling face",
+      "name" : "スマイリー",
       "searchTokens" : [
-        "smiling",
-        "face",
-        "smiling face"
+        "スマイリー",
+        "スマイル",
+        "ハッピー",
+        "ほっ",
+        "笑顔",
+        "顔"
       ]
     },
     "2640-FE0F" : {
-      "name" : "female sign",
+      "name" : "女性のマーク",
       "searchTokens" : [
-        "female",
-        "sign",
-        "female sign"
+        "シンボル",
+        "女",
+        "女性",
+        "女性のマーク"
       ]
     },
     "2642-FE0F" : {
-      "name" : "male sign",
+      "name" : "男性のマーク",
       "searchTokens" : [
-        "male",
-        "sign",
-        "male sign"
+        "シンボル",
+        "男",
+        "男性",
+        "男性のマーク"
       ]
     },
     "2648" : {
@@ -17359,65 +17956,72 @@
       ]
     },
     "265F-FE0F" : {
-      "name" : "chess pawn",
+      "name" : "チェスの駒",
       "searchTokens" : [
-        "chess",
-        "pawn",
-        "chess pawn"
+        "チェス",
+        "チェスの駒",
+        "捨て駒",
+        "駒"
       ]
     },
     "2660-FE0F" : {
-      "name" : "spade suit",
+      "name" : "スペード",
       "searchTokens" : [
-        "spade",
-        "suit",
-        "spade suit"
+        "カード",
+        "スペード",
+        "トランプ"
       ]
     },
     "2663-FE0F" : {
-      "name" : "club suit",
+      "name" : "クラブ",
       "searchTokens" : [
-        "club",
-        "suit",
-        "club suit"
+        "カード",
+        "クラブ",
+        "クローバー",
+        "トランプ"
       ]
     },
     "2665-FE0F" : {
-      "name" : "heart suit",
+      "name" : "ハート",
       "searchTokens" : [
-        "heart",
-        "suit",
-        "heart suit"
+        "カード",
+        "トランプ",
+        "ハート"
       ]
     },
     "2666-FE0F" : {
-      "name" : "diamond suit",
+      "name" : "ダイヤ",
       "searchTokens" : [
-        "diamond",
-        "suit",
-        "diamond suit"
+        "カード",
+        "ダイア",
+        "ダイヤ",
+        "トランプ"
       ]
     },
     "2668-FE0F" : {
-      "name" : "hot springs",
+      "name" : "温泉マーク",
       "searchTokens" : [
-        "hot",
-        "springs",
-        "hot springs"
+        "温泉",
+        "温泉マーク",
+        "湯気"
       ]
     },
     "267B-FE0F" : {
-      "name" : "recycling symbol",
+      "name" : "リサイクルマーク",
       "searchTokens" : [
-        "recycling",
-        "symbol",
-        "recycling symbol"
+        "リサイクル",
+        "リサイクルマーク",
+        "再利用",
+        "再生"
       ]
     },
     "267E-FE0F" : {
-      "name" : "infinity",
+      "name" : "無限大",
       "searchTokens" : [
-        "infinity"
+        "万物",
+        "永遠",
+        "無限",
+        "無限大"
       ]
     },
     "267F" : {
@@ -17429,12 +18033,14 @@
       ]
     },
     "2692-FE0F" : {
-      "name" : "hammer and pick",
+      "name" : "ハンマーとつるはし",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "pick",
-        "hammer and pick"
+        "かなづち",
+        "つるはし",
+        "とんかち",
+        "ハンマー",
+        "ハンマーとつるはし",
+        "工具"
       ]
     },
     "2693" : {
@@ -17447,62 +18053,79 @@
       ]
     },
     "2694-FE0F" : {
-      "name" : "crossed swords",
+      "name" : "クロスした剣",
       "searchTokens" : [
-        "crossed",
-        "swords",
-        "crossed swords"
+        "クロスした剣",
+        "つるぎ",
+        "刀",
+        "剣",
+        "武器"
       ]
     },
     "2695-FE0F" : {
-      "name" : "medical symbol",
+      "name" : "医療のシンボル",
       "searchTokens" : [
-        "medical",
-        "symbol",
-        "medical symbol"
+        "アスクレピオスの杖",
+        "医療",
+        "医療のシンボル",
+        "医者",
+        "治療"
       ]
     },
     "2696-FE0F" : {
-      "name" : "balance scale",
+      "name" : "天秤",
       "searchTokens" : [
-        "balance",
-        "scale",
-        "balance scale"
+        "はかり",
+        "バランス",
+        "化学",
+        "天秤",
+        "天秤座",
+        "実験",
+        "星座"
       ]
     },
     "2697-FE0F" : {
-      "name" : "alembic",
+      "name" : "蒸留器",
       "searchTokens" : [
-        "alembic"
+        "化学",
+        "実験",
+        "蒸留器"
       ]
     },
     "2699-FE0F" : {
-      "name" : "gear",
+      "name" : "歯車",
       "searchTokens" : [
-        "gear"
+        "ギア",
+        "工具",
+        "歯車"
       ]
     },
     "269B-FE0F" : {
-      "name" : "atom symbol",
+      "name" : "原子のシンボル",
       "searchTokens" : [
-        "atom",
-        "symbol",
-        "atom symbol"
+        "元素",
+        "分子",
+        "原子",
+        "原子のシンボル",
+        "無神論"
       ]
     },
     "269C-FE0F" : {
-      "name" : "fleur-de-lis",
+      "name" : "フルール・ド・リス",
       "searchTokens" : [
-        "fleur",
-        "de",
-        "lis",
-        "fleur-de-lis"
+        "エンブレム",
+        "フランス王家",
+        "フルール・ド・リス",
+        "ユリ",
+        "紋章"
       ]
     },
     "26A0-FE0F" : {
-      "name" : "warning",
+      "name" : "警告",
       "searchTokens" : [
-        "warning"
+        "標識",
+        "注意",
+        "警告"
       ]
     },
     "26A1" : {
@@ -17516,11 +18139,13 @@
       ]
     },
     "26A7-FE0F" : {
-      "name" : "transgender symbol",
+      "name" : "トランスジェンダーのマーク",
       "searchTokens" : [
-        "transgender",
-        "symbol",
-        "transgender symbol"
+        "LGBT",
+        "TG",
+        "シンボル",
+        "トランスジェンダーのマーク",
+        "性別"
       ]
     },
     "26AA" : {
@@ -17543,17 +18168,24 @@
       ]
     },
     "26B0-FE0F" : {
-      "name" : "coffin",
+      "name" : "棺桶",
       "searchTokens" : [
-        "coffin"
+        "吸血鬼",
+        "埋葬",
+        "棺",
+        "棺桶",
+        "死",
+        "死者"
       ]
     },
     "26B1-FE0F" : {
-      "name" : "funeral urn",
+      "name" : "骨壺",
       "searchTokens" : [
-        "funeral",
-        "urn",
-        "funeral urn"
+        "埋葬",
+        "死",
+        "葬儀",
+        "遺灰",
+        "骨壺"
       ]
     },
     "26BD" : {
@@ -17591,14 +18223,15 @@
       ]
     },
     "26C8-FE0F" : {
-      "name" : "cloud with lightning and rain",
+      "name" : "雷雨",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "and",
-        "rain",
-        "cloud with lightning and rain"
+        "天気",
+        "稲妻",
+        "雨",
+        "雲",
+        "雷",
+        "雷雨",
+        "雷雲"
       ]
     },
     "26CE" : {
@@ -17610,33 +18243,39 @@
       ]
     },
     "26CF-FE0F" : {
-      "name" : "pick",
+      "name" : "つるはし",
       "searchTokens" : [
-        "pick"
+        "つるはし",
+        "工具",
+        "採掘"
       ]
     },
     "26D1-FE0F" : {
-      "name" : "rescue worker’s helmet",
+      "name" : "白十字ヘルメット",
       "searchTokens" : [
-        "rescue",
-        "worker",
-        "s",
-        "helmet",
-        "rescue worker’s helmet"
+        "ヘルメット",
+        "帽子",
+        "救助隊",
+        "救急",
+        "白十字",
+        "白十字ヘルメット"
       ]
     },
     "26D3-FE0F" : {
-      "name" : "chains",
+      "name" : "鎖",
       "searchTokens" : [
-        "chains"
+        "くさり",
+        "チェーン",
+        "鎖"
       ]
     },
     "26D3-FE0F-200D-1F4A5" : {
-      "name" : "broken chain",
+      "name" : "壊れた鎖",
       "searchTokens" : [
-        "broken",
-        "chain",
-        "broken chain"
+        "くさり",
+        "チェーン",
+        "壊れた",
+        "壊れた鎖"
       ]
     },
     "26D4" : {
@@ -17651,11 +18290,13 @@
       ]
     },
     "26E9-FE0F" : {
-      "name" : "shinto shrine",
+      "name" : "鳥居",
       "searchTokens" : [
-        "shinto",
-        "shrine",
-        "shinto shrine"
+        "宗教",
+        "建物",
+        "神社",
+        "神道",
+        "鳥居"
       ]
     },
     "26EA" : {
@@ -17671,18 +18312,21 @@
       ]
     },
     "26F0-FE0F" : {
-      "name" : "mountain",
+      "name" : "山",
       "searchTokens" : [
-        "mountain"
+        "山",
+        "山岳"
       ]
     },
     "26F1-FE0F" : {
-      "name" : "umbrella on ground",
+      "name" : "パラソル",
       "searchTokens" : [
-        "umbrella",
-        "on",
-        "ground",
-        "umbrella on ground"
+        "パラソル",
+        "ビーチ",
+        "傘",
+        "日傘",
+        "砂浜",
+        "雨"
       ]
     },
     "26F2" : {
@@ -17703,9 +18347,12 @@
       ]
     },
     "26F4-FE0F" : {
-      "name" : "ferry",
+      "name" : "フェリー",
       "searchTokens" : [
-        "ferry"
+        "フェリー",
+        "乗り物",
+        "客船",
+        "船"
       ]
     },
     "26F5" : {
@@ -17719,44 +18366,56 @@
       ]
     },
     "26F7-FE0F" : {
-      "name" : "skier",
+      "name" : "スキーヤー",
       "searchTokens" : [
-        "skier"
+        "スキー",
+        "スキーヤー",
+        "ストック",
+        "スポーツ"
       ]
     },
     "26F8-FE0F" : {
-      "name" : "ice skate",
+      "name" : "アイススケート",
       "searchTokens" : [
-        "ice",
-        "skate",
-        "ice skate"
+        "アイススケート",
+        "スケート",
+        "スポーツ",
+        "フィギュアスケート"
       ]
     },
     "26F9-FE0F" : {
-      "name" : "person bouncing ball",
+      "name" : "バスケットボールをする人",
       "searchTokens" : [
-        "person",
-        "bouncing",
-        "ball",
-        "person bouncing ball"
+        "スポーツ",
+        "ドリブル",
+        "バスケ",
+        "バスケットボール",
+        "バスケットボールをする人",
+        "バスケットボール選手",
+        "球技"
       ]
     },
     "26F9-FE0F-200D-2640-FE0F" : {
-      "name" : "woman bouncing ball",
+      "name" : "バスケットボールをする女",
       "searchTokens" : [
-        "woman",
-        "bouncing",
-        "ball",
-        "woman bouncing ball"
+        "スポーツ",
+        "ドリブル",
+        "バスケ",
+        "バスケットボール",
+        "バスケットボールをする女",
+        "女性",
+        "球技"
       ]
     },
     "26F9-FE0F-200D-2642-FE0F" : {
-      "name" : "man bouncing ball",
+      "name" : "バスケットボールをする男",
       "searchTokens" : [
-        "man",
-        "bouncing",
-        "ball",
-        "man bouncing ball"
+        "スポーツ",
+        "バスケ",
+        "バスケットボール",
+        "バスケットボールをする男",
+        "球技",
+        "男性"
       ]
     },
     "26FA" : {
@@ -17776,9 +18435,14 @@
       ]
     },
     "2702-FE0F" : {
-      "name" : "scissors",
+      "name" : "はさみ",
       "searchTokens" : [
-        "scissors"
+        "カット",
+        "はさみ",
+        "ハサミ",
+        "切る",
+        "文具",
+        "文房具"
       ]
     },
     "2705" : {
@@ -17792,15 +18456,24 @@
       ]
     },
     "2708-FE0F" : {
-      "name" : "airplane",
+      "name" : "飛行機",
       "searchTokens" : [
-        "airplane"
+        "ジェット機",
+        "乗り物",
+        "旅行",
+        "航空機",
+        "飛行機"
       ]
     },
     "2709-FE0F" : {
-      "name" : "envelope",
+      "name" : "封筒",
       "searchTokens" : [
-        "envelope"
+        "Eメール",
+        "メール",
+        "封筒",
+        "手紙",
+        "郵便",
+        "電子メール"
       ]
     },
     "270A" : {
@@ -17824,64 +18497,80 @@
       ]
     },
     "270C-FE0F" : {
-      "name" : "victory hand",
+      "name" : "Vサイン",
       "searchTokens" : [
-        "victory",
-        "hand",
-        "victory hand"
+        "Vサイン",
+        "チョキ",
+        "ピース",
+        "手",
+        "指"
       ]
     },
     "270D-FE0F" : {
-      "name" : "writing hand",
+      "name" : "書いている手",
       "searchTokens" : [
-        "writing",
-        "hand",
-        "writing hand"
+        "手",
+        "手で書く",
+        "手書き",
+        "書いている手"
       ]
     },
     "270F-FE0F" : {
-      "name" : "pencil",
+      "name" : "鉛筆",
       "searchTokens" : [
-        "pencil"
+        "文具",
+        "文房具",
+        "鉛筆"
       ]
     },
     "2712-FE0F" : {
-      "name" : "black nib",
+      "name" : "ペン先",
       "searchTokens" : [
-        "black",
-        "nib",
-        "black nib"
+        "ペン先",
+        "万年筆",
+        "文具",
+        "文房具"
       ]
     },
     "2714-FE0F" : {
-      "name" : "check mark",
+      "name" : "太字のチェック",
       "searchTokens" : [
-        "check",
-        "mark",
-        "check mark"
+        "チェック",
+        "チェックマーク",
+        "太字のチェック",
+        "済",
+        "記号"
       ]
     },
     "2716-FE0F" : {
-      "name" : "multiply",
+      "name" : "掛け算",
       "searchTokens" : [
-        "multiply"
+        "キャンセル",
+        "バツ",
+        "ペケ",
+        "乗算",
+        "掛け算",
+        "記号"
       ]
     },
     "271D-FE0F" : {
-      "name" : "latin cross",
+      "name" : "十字架",
       "searchTokens" : [
-        "latin",
-        "cross",
-        "latin cross"
+        "キリスト教",
+        "クロス",
+        "ラテン十字",
+        "十字架",
+        "宗教"
       ]
     },
     "2721-FE0F" : {
-      "name" : "star of David",
+      "name" : "ダビデの星",
       "searchTokens" : [
-        "star",
-        "of",
-        "David",
-        "star of David"
+        "ダビデの星",
+        "ユダヤ教",
+        "六芒星",
+        "宗教",
+        "星"
       ]
     },
     "2728" : {
@@ -17895,33 +18584,40 @@
       ]
     },
     "2733-FE0F" : {
-      "name" : "eight-spoked asterisk",
+      "name" : "八角アスタリスク",
       "searchTokens" : [
-        "eight",
-        "spoked",
-        "asterisk",
-        "eight-spoked asterisk"
+        "アスタリスク",
+        "八角アスタリスク",
+        "約物",
+        "記号"
       ]
     },
     "2734-FE0F" : {
-      "name" : "eight-pointed star",
+      "name" : "八角星",
       "searchTokens" : [
-        "eight",
-        "pointed",
-        "star",
-        "eight-pointed star"
+        "八角星",
+        "星",
+        "約物",
+        "記号"
       ]
     },
     "2744-FE0F" : {
-      "name" : "snowflake",
+      "name" : "雪の結晶",
       "searchTokens" : [
-        "snowflake"
+        "天気",
+        "結晶",
+        "雪",
+        "雪の結晶"
       ]
     },
     "2747-FE0F" : {
-      "name" : "sparkle",
+      "name" : "スパークル",
       "searchTokens" : [
-        "sparkle"
+        "アスタリスク",
+        "キラキラ",
+        "スパークル",
+        "約物",
+        "記号"
       ]
     },
     "274C" : {
@@ -17996,36 +18692,43 @@
       ]
     },
     "2763-FE0F" : {
-      "name" : "heart exclamation",
+      "name" : "ハートのびっくり",
       "searchTokens" : [
-        "heart",
-        "exclamation",
-        "heart exclamation"
+        "エクスクラメーションマーク",
+        "ハート",
+        "ハートのびっくり",
+        "びっくりマーク"
       ]
     },
     "2764-FE0F" : {
-      "name" : "red heart",
+      "name" : "赤いハート",
       "searchTokens" : [
-        "red",
-        "heart",
-        "red heart"
+        "ハート",
+        "愛",
+        "赤",
+        "赤いハート"
       ]
     },
     "2764-FE0F-200D-1F525" : {
-      "name" : "heart on fire",
+      "name" : "燃えるハート",
       "searchTokens" : [
-        "heart",
-        "on",
-        "fire",
-        "heart on fire"
+        "ハート",
+        "愛",
+        "火の付いた",
+        "炎",
+        "燃えるハート",
+        "聖なる心臓"
       ]
     },
     "2764-FE0F-200D-1FA79" : {
-      "name" : "mending heart",
+      "name" : "包帯を巻いたハート",
       "searchTokens" : [
-        "mending",
-        "heart",
-        "mending heart"
+        "ケガ",
+        "ハート",
+        "傷ついた",
+        "傷心",
+        "包帯",
+        "包帯を巻いたハート"
       ]
     },
     "2795" : {
@@ -18062,11 +18765,12 @@
       ]
     },
     "27A1-FE0F" : {
-      "name" : "right arrow",
+      "name" : "右矢印",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "right arrow"
+        "右",
+        "右矢印",
+        "東",
+        "矢印"
       ]
     },
     "27B0" : {
@@ -18089,47 +18793,50 @@
       ]
     },
     "2934-FE0F" : {
-      "name" : "right arrow curving up",
+      "name" : "上カーブ矢印",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "up",
-        "right arrow curving up"
+        "カーブ",
+        "上",
+        "上カーブ矢印",
+        "曲線",
+        "矢印"
       ]
     },
     "2935-FE0F" : {
-      "name" : "right arrow curving down",
+      "name" : "下カーブ矢印",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "down",
-        "right arrow curving down"
+        "カーブ",
+        "下",
+        "下カーブ矢印",
+        "曲線",
+        "矢印"
       ]
     },
     "2B05-FE0F" : {
-      "name" : "left arrow",
+      "name" : "左矢印",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "left arrow"
+        "左",
+        "左矢印",
+        "矢印",
+        "西"
       ]
     },
     "2B06-FE0F" : {
-      "name" : "up arrow",
+      "name" : "上矢印",
       "searchTokens" : [
-        "up",
-        "arrow",
-        "up arrow"
+        "上",
+        "上矢印",
+        "北",
+        "矢印"
       ]
     },
     "2B07-FE0F" : {
-      "name" : "down arrow",
+      "name" : "下矢印",
       "searchTokens" : [
-        "down",
-        "arrow",
-        "down arrow"
+        "下",
+        "下矢印",
+        "南",
+        "矢印"
       ]
     },
     "2B1B" : {
@@ -18169,38 +18876,41 @@
       ]
     },
     "3030-FE0F" : {
-      "name" : "wavy dash",
+      "name" : "波線",
       "searchTokens" : [
-        "wavy",
-        "dash",
-        "wavy dash"
+        "波",
+        "波線",
+        "約物",
+        "記号"
       ]
     },
     "303D-FE0F" : {
-      "name" : "part alternation mark",
+      "name" : "いおりてん",
       "searchTokens" : [
-        "part",
-        "alternation",
-        "mark",
-        "part alternation mark"
+        "いおりてん",
+        "庵点",
+        "歌記号",
+        "約物",
+        "記号"
       ]
     },
     "3297-FE0F" : {
-      "name" : "Japanese “congratulations” button",
+      "name" : "祝マーク",
       "searchTokens" : [
-        "Japanese",
-        "congratulations",
-        "button",
-        "Japanese “congratulations” button"
+        "おめでとう",
+        "お祝い",
+        "祝",
+        "祝マーク"
       ]
     },
     "3299-FE0F" : {
-      "name" : "Japanese “secret” button",
+      "name" : "マル秘",
       "searchTokens" : [
-        "Japanese",
-        "secret",
-        "button",
-        "Japanese “secret” button"
+        "マル秘",
+        "極秘",
+        "社外秘",
+        "秘",
+        "秘密"
       ]
     }
   },

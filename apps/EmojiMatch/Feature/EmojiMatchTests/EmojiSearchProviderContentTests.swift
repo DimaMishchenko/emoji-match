@@ -253,6 +253,8 @@ import Testing
       let last = snapshot("cofee", ["1FA81", "1F375"])
       navigation.update(for: last, newQuery: false, navigating: true)
       #expect(navigation.selectedItemID == chosen)
+      let heart = snapshot("heart", ["2665-FE0F", "1F375"])
+      #expect(heart.navigationLayout.items.first?.selection.value == "❤️")
       let other = snapshot("tea")
       navigation.update(for: other, newQuery: true, navigating: false)
       #expect(navigation.selectedItemID == other.navigationLayout.items.first?.id)

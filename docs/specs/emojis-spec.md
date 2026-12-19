@@ -130,13 +130,14 @@ If the system locale is unsupported:
 
 The generator produces effective localizations, not raw CLDR rows.
 
-Current fallback idea:
-
-1. direct CLDR annotation
-2. derived CLDR annotation
-3. alias handling where needed
-4. `en` fallback
-5. deterministic synthesized fallback from Unicode source naming
+For each logical ID the generator tries direct CLDR annotations, then derived annotations.
+Within each source it prefers the exact sequence, then the sequence without U+FE0F markers
+(including within joined sequences), then a keycap's base-character alias. These lookups
+preserve the fully qualified ID, displayed scalars and tone relationships. Mexican Spanish
+uses complete regional overrides followed by Latin American Spanish and Spanish. The parent
+source URLs and digests appear once in metadata even if their locales are also selected.
+Only requested locales ship. Missing translations fall back to English, which uses the
+deterministic Unicode name and its words when annotation data is absent.
 
 Important consequence:
 

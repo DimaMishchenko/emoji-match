@@ -17,95 +17,112 @@
       ]
     },
     "0030-FE0F-20E3" : {
-      "name" : "keycap: 0",
+      "name" : "tecla: 0",
       "searchTokens" : [
-        "keycap",
         "0",
-        "keycap: 0"
+        "tecla",
+        "zero",
+        "tecla: 0"
       ]
     },
     "0031-FE0F-20E3" : {
-      "name" : "keycap: 1",
+      "name" : "tecla: 1",
       "searchTokens" : [
-        "keycap",
         "1",
-        "keycap: 1"
+        "tecla",
+        "um",
+        "tecla: 1"
       ]
     },
     "0032-FE0F-20E3" : {
-      "name" : "keycap: 2",
+      "name" : "tecla: 2",
       "searchTokens" : [
-        "keycap",
         "2",
-        "keycap: 2"
+        "dois",
+        "tecla",
+        "tecla: 2"
       ]
     },
     "0033-FE0F-20E3" : {
-      "name" : "keycap: 3",
+      "name" : "tecla: 3",
       "searchTokens" : [
-        "keycap",
         "3",
-        "keycap: 3"
+        "tecla",
+        "três",
+        "tecla: 3"
       ]
     },
     "0034-FE0F-20E3" : {
-      "name" : "keycap: 4",
+      "name" : "tecla: 4",
       "searchTokens" : [
-        "keycap",
         "4",
-        "keycap: 4"
+        "quatro",
+        "tecla",
+        "tecla: 4"
       ]
     },
     "0035-FE0F-20E3" : {
-      "name" : "keycap: 5",
+      "name" : "tecla: 5",
       "searchTokens" : [
-        "keycap",
         "5",
-        "keycap: 5"
+        "cinco",
+        "tecla",
+        "tecla: 5"
       ]
     },
     "0036-FE0F-20E3" : {
-      "name" : "keycap: 6",
+      "name" : "tecla: 6",
       "searchTokens" : [
-        "keycap",
         "6",
-        "keycap: 6"
+        "seis",
+        "tecla",
+        "tecla: 6"
       ]
     },
     "0037-FE0F-20E3" : {
-      "name" : "keycap: 7",
+      "name" : "tecla: 7",
       "searchTokens" : [
-        "keycap",
         "7",
-        "keycap: 7"
+        "sete",
+        "tecla",
+        "tecla: 7"
       ]
     },
     "0038-FE0F-20E3" : {
-      "name" : "keycap: 8",
+      "name" : "tecla: 8",
       "searchTokens" : [
-        "keycap",
         "8",
-        "keycap: 8"
+        "oito",
+        "tecla",
+        "tecla: 8"
       ]
     },
     "0039-FE0F-20E3" : {
-      "name" : "keycap: 9",
+      "name" : "tecla: 9",
       "searchTokens" : [
-        "keycap",
         "9",
-        "keycap: 9"
+        "nove",
+        "tecla",
+        "tecla: 9"
       ]
     },
     "00A9-FE0F" : {
-      "name" : "copyright",
+      "name" : "símbolo de copyright",
       "searchTokens" : [
-        "copyright"
+        "copyright",
+        "Copyright",
+        "direitos autorais",
+        "símbolo de copyright"
       ]
     },
     "00AE-FE0F" : {
-      "name" : "registered",
+      "name" : "símbolo de registrado",
       "searchTokens" : [
-        "registered"
+        "marca registrada",
+        "Marca registrada",
+        "marca registrada “R”",
+        "Marca registrada “R”",
+        "símbolo de registrado"
       ]
     },
     "1F004" : {
@@ -131,41 +148,45 @@
       ]
     },
     "1F170-FE0F" : {
-      "name" : "A button (blood type)",
+      "name" : "botão A (tipo sanguíneo)",
       "searchTokens" : [
         "A",
-        "button",
-        "blood",
-        "type",
-        "A button (blood type)"
+        "botão A (tipo sanguíneo)",
+        "sangue",
+        "tipo A",
+        "tipo sanguíneo",
+        "tipo sanguíneo A"
       ]
     },
     "1F171-FE0F" : {
-      "name" : "B button (blood type)",
+      "name" : "botão B (tipo sanguíneo)",
       "searchTokens" : [
         "B",
-        "button",
-        "blood",
-        "type",
-        "B button (blood type)"
+        "botão B (tipo sanguíneo)",
+        "sangue",
+        "tipo B",
+        "tipo sanguíneo",
+        "tipo sanguíneo B"
       ]
     },
     "1F17E-FE0F" : {
-      "name" : "O button (blood type)",
+      "name" : "botão O (tipo sanguíneo)",
       "searchTokens" : [
+        "botão O (tipo sanguíneo)",
         "O",
-        "button",
-        "blood",
-        "type",
-        "O button (blood type)"
+        "sangue",
+        "tipo O",
+        "tipo sanguíneo",
+        "tipo sanguíneo O"
       ]
     },
     "1F17F-FE0F" : {
-      "name" : "P button",
+      "name" : "botão P",
       "searchTokens" : [
-        "P",
-        "button",
-        "P button"
+        "botão P",
+        "estacionamento",
+        "estacionar",
+        "garagem de carros"
       ]
     },
     "1F18E" : {
@@ -2104,13 +2125,14 @@
       ]
     },
     "1F202-FE0F" : {
-      "name" : "Japanese “service charge” button",
+      "name" : "botão japonês de “taxa de serviço”",
       "searchTokens" : [
-        "Japanese",
-        "service",
-        "charge",
-        "button",
-        "Japanese “service charge” button"
+        "botão",
+        "cobrança",
+        "japonês",
+        "katakana",
+        "serviço",
+        "botão japonês de “taxa de serviço”"
       ]
     },
     "1F21A" : {
@@ -2189,13 +2211,15 @@
       ]
     },
     "1F237-FE0F" : {
-      "name" : "Japanese “monthly amount” button",
+      "name" : "botão japonês de “quantidade mensal”",
       "searchTokens" : [
-        "Japanese",
-        "monthly",
-        "amount",
-        "button",
-        "Japanese “monthly amount” button"
+        "botão",
+        "ideograma",
+        "japonês",
+        "mensal",
+        "quantidade",
+        "valor",
+        "botão japonês de “quantidade mensal”"
       ]
     },
     "1F238" : {
@@ -2589,86 +2613,103 @@
       ]
     },
     "1F321-FE0F" : {
-      "name" : "thermometer",
+      "name" : "termômetro",
       "searchTokens" : [
-        "thermometer"
+        "clima",
+        "temperatura",
+        "tempo",
+        "termômetro"
       ]
     },
     "1F324-FE0F" : {
-      "name" : "sun behind small cloud",
+      "name" : "sol com nuvens",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "small",
-        "cloud",
-        "sun behind small cloud"
+        "clima",
+        "ensolarado",
+        "nublado",
+        "nuvem",
+        "sol",
+        "sol com nuvens"
       ]
     },
     "1F325-FE0F" : {
-      "name" : "sun behind large cloud",
+      "name" : "nublado",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "large",
-        "cloud",
-        "sun behind large cloud"
+        "clima",
+        "nublado",
+        "nuvem",
+        "sol"
       ]
     },
     "1F326-FE0F" : {
-      "name" : "sun behind rain cloud",
+      "name" : "sol com chuva",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "rain",
-        "cloud",
-        "sun behind rain cloud"
+        "chuva",
+        "clima",
+        "nuvem",
+        "sol",
+        "sol com chuva"
       ]
     },
     "1F327-FE0F" : {
-      "name" : "cloud with rain",
+      "name" : "nuvem com chuva",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "rain",
-        "cloud with rain"
+        "chovendo",
+        "chuva",
+        "clima",
+        "nuvem",
+        "nuvem com chuva"
       ]
     },
     "1F328-FE0F" : {
-      "name" : "cloud with snow",
+      "name" : "nuvem com neve",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "snow",
-        "cloud with snow"
+        "clima",
+        "frio",
+        "neve",
+        "nuvem",
+        "nuvem com neve"
       ]
     },
     "1F329-FE0F" : {
-      "name" : "cloud with lightning",
+      "name" : "nuvem com relâmpago",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "cloud with lightning"
+        "clima",
+        "nuvem",
+        "nuvem com trovão",
+        "relâmpago",
+        "nuvem com relâmpago"
       ]
     },
     "1F32A-FE0F" : {
       "name" : "tornado",
       "searchTokens" : [
+        "clima",
+        "furacão",
+        "nuvem",
         "tornado"
       ]
     },
     "1F32B-FE0F" : {
-      "name" : "fog",
+      "name" : "nevoeiro",
       "searchTokens" : [
-        "fog"
+        "clima",
+        "furacão",
+        "neblina",
+        "nevoeiro",
+        "nuvem"
       ]
     },
     "1F32C-FE0F" : {
-      "name" : "wind face",
+      "name" : "rosto de vento",
       "searchTokens" : [
-        "wind",
-        "face",
-        "wind face"
+        "clima",
+        "nuvem",
+        "rosto",
+        "soprar",
+        "sopro",
+        "vento",
+        "rosto de vento"
       ]
     },
     "1F32D" : {
@@ -2761,11 +2802,12 @@
       ]
     },
     "1F336-FE0F" : {
-      "name" : "hot pepper",
+      "name" : "pimenta",
       "searchTokens" : [
-        "hot",
-        "pepper",
-        "hot pepper"
+        "apimentada",
+        "apimentado",
+        "pimenta",
+        "tempero"
       ]
     },
     "1F337" : {
@@ -3536,14 +3578,18 @@
       ]
     },
     "1F37D-FE0F" : {
-      "name" : "fork and knife with plate",
+      "name" : "prato com talheres",
       "searchTokens" : [
-        "fork",
-        "and",
-        "knife",
-        "with",
-        "plate",
-        "fork and knife with plate"
+        "almoço",
+        "faca",
+        "fome",
+        "garfo",
+        "jantar",
+        "prato",
+        "prato com talheres ao lado",
+        "restaurante",
+        "talheres",
+        "prato com talheres"
       ]
     },
     "1F37E" : {
@@ -3791,59 +3837,68 @@
       ]
     },
     "1F396-FE0F" : {
-      "name" : "military medal",
+      "name" : "medalha militar",
       "searchTokens" : [
-        "military",
-        "medal",
-        "military medal"
+        "condecoração",
+        "medalha",
+        "militar",
+        "prêmio",
+        "medalha militar"
       ]
     },
     "1F397-FE0F" : {
-      "name" : "reminder ribbon",
+      "name" : "fita de lembrete",
       "searchTokens" : [
-        "reminder",
-        "ribbon",
-        "reminder ribbon"
+        "celebração",
+        "comemoração",
+        "fita de lembrete",
+        "laço",
+        "lembrete"
       ]
     },
     "1F399-FE0F" : {
-      "name" : "studio microphone",
+      "name" : "microfone de estúdio",
       "searchTokens" : [
-        "studio",
-        "microphone",
-        "studio microphone"
+        "estúdio",
+        "microfone",
+        "microfone de estúdio",
+        "música"
       ]
     },
     "1F39A-FE0F" : {
-      "name" : "level slider",
+      "name" : "controle de volume",
       "searchTokens" : [
-        "level",
-        "slider",
-        "level slider"
+        "controle",
+        "controle de volume",
+        "música",
+        "volume"
       ]
     },
     "1F39B-FE0F" : {
-      "name" : "control knobs",
+      "name" : "botões giratórios",
       "searchTokens" : [
-        "control",
-        "knobs",
-        "control knobs"
+        "botões",
+        "botões giratórios",
+        "controle",
+        "música"
       ]
     },
     "1F39E-FE0F" : {
-      "name" : "film frames",
+      "name" : "rolo de filmes",
       "searchTokens" : [
-        "film",
-        "frames",
-        "film frames"
+        "cinema",
+        "filme",
+        "rolo de filmes"
       ]
     },
     "1F39F-FE0F" : {
-      "name" : "admission tickets",
+      "name" : "ingresso de cinema",
       "searchTokens" : [
-        "admission",
-        "tickets",
-        "admission tickets"
+        "cinema",
+        "entrada",
+        "ingresso",
+        "ticket",
+        "ingresso de cinema"
       ]
     },
     "1F3A0" : {
@@ -4225,49 +4280,89 @@
       ]
     },
     "1F3C3-200D-2640-FE0F" : {
-      "name" : "woman running",
+      "name" : "mulher correndo",
       "searchTokens" : [
-        "woman",
-        "running",
-        "woman running"
+        "corredora",
+        "correndo",
+        "corrida",
+        "esporte",
+        "garota",
+        "guria",
+        "maratona",
+        "menina",
+        "mulher",
+        "pressa",
+        "rápida",
+        "rápido",
+        "mulher correndo"
       ]
     },
     "1F3C3-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman running facing right",
+      "name" : "mulher correndo: de frente para a direita",
       "searchTokens" : [
-        "woman",
-        "running",
-        "facing",
-        "right",
-        "woman running facing right"
+        "a",
+        "corredora",
+        "correndo",
+        "corrida",
+        "de",
+        "direita",
+        "esporte",
+        "frente",
+        "garota",
+        "guria",
+        "maratona",
+        "menina",
+        "mulher",
+        "para",
+        "pressa",
+        "rápida",
+        "rápido",
+        "mulher correndo: de frente para a direita"
       ]
     },
     "1F3C3-200D-2642-FE0F" : {
-      "name" : "man running",
+      "name" : "homem correndo",
       "searchTokens" : [
-        "man",
-        "running",
-        "man running"
+        "corrida",
+        "esporte",
+        "homem",
+        "homem correndo",
+        "maratona"
       ]
     },
     "1F3C3-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man running facing right",
+      "name" : "homem correndo: de frente para a direita",
       "searchTokens" : [
-        "man",
-        "running",
-        "facing",
-        "right",
-        "man running facing right"
+        "a",
+        "corrida",
+        "de",
+        "direita",
+        "esporte",
+        "frente",
+        "homem",
+        "homem correndo",
+        "maratona",
+        "para",
+        "homem correndo: de frente para a direita"
       ]
     },
     "1F3C3-200D-27A1-FE0F" : {
-      "name" : "person running facing right",
+      "name" : "pessoa correndo: de frente para a direita",
       "searchTokens" : [
-        "person",
-        "running",
-        "facing",
-        "right",
-        "person running facing right"
+        "a",
+        "correndo",
+        "correr",
+        "corrida",
+        "de",
+        "direita",
+        "esporte",
+        "frente",
+        "maratona",
+        "maratonista",
+        "para",
+        "pessoa",
+        "pressa",
+        "pessoa correndo: de frente para a direita"
       ]
     },
     "1F3C4" : {
@@ -4284,19 +4379,28 @@
       ]
     },
     "1F3C4-200D-2640-FE0F" : {
-      "name" : "woman surfing",
+      "name" : "mulher surfista",
       "searchTokens" : [
-        "woman",
-        "surfing",
-        "woman surfing"
+        "esporte",
+        "garota",
+        "guria",
+        "mar",
+        "menina",
+        "mulher",
+        "onda",
+        "praia",
+        "surfando",
+        "surfe",
+        "surfista",
+        "mulher surfista"
       ]
     },
     "1F3C4-200D-2642-FE0F" : {
-      "name" : "man surfing",
+      "name" : "homem surfista",
       "searchTokens" : [
-        "man",
-        "surfing",
-        "man surfing"
+        "homem",
+        "homem surfista",
+        "surfando"
       ]
     },
     "1F3C5" : {
@@ -4361,84 +4465,115 @@
       ]
     },
     "1F3CA-200D-2640-FE0F" : {
-      "name" : "woman swimming",
+      "name" : "mulher nadando",
       "searchTokens" : [
-        "woman",
-        "swimming",
-        "woman swimming"
+        "esporte",
+        "homem",
+        "nadadora",
+        "nado",
+        "natação",
+        "olimpíada",
+        "triatlo",
+        "mulher nadando"
       ]
     },
     "1F3CA-200D-2642-FE0F" : {
-      "name" : "man swimming",
+      "name" : "homem nadando",
       "searchTokens" : [
-        "man",
-        "swimming",
-        "man swimming"
+        "homem",
+        "homem nadando",
+        "nadar",
+        "natação"
       ]
     },
     "1F3CB-FE0F" : {
-      "name" : "person lifting weights",
+      "name" : "pessoa levantando peso",
       "searchTokens" : [
-        "person",
-        "lifting",
-        "weights",
-        "person lifting weights"
+        "bodybuilder",
+        "esporte",
+        "fisiculturista",
+        "força",
+        "levantar",
+        "peso",
+        "pessoa levantando peso"
       ]
     },
     "1F3CB-FE0F-200D-2640-FE0F" : {
-      "name" : "woman lifting weights",
+      "name" : "mulher levantando peso",
       "searchTokens" : [
-        "woman",
-        "lifting",
-        "weights",
-        "woman lifting weights"
+        "esporte",
+        "força",
+        "garota",
+        "guria",
+        "levantadora de peso",
+        "levantar",
+        "malhar",
+        "menina",
+        "mulher",
+        "peso",
+        "mulher levantando peso"
       ]
     },
     "1F3CB-FE0F-200D-2642-FE0F" : {
-      "name" : "man lifting weights",
+      "name" : "homem levantando peso",
       "searchTokens" : [
-        "man",
-        "lifting",
-        "weights",
-        "man lifting weights"
+        "esporte",
+        "força",
+        "homem",
+        "homem levantando peso",
+        "peso"
       ]
     },
     "1F3CC-FE0F" : {
-      "name" : "person golfing",
+      "name" : "golfista",
       "searchTokens" : [
-        "person",
-        "golfing",
-        "person golfing"
+        "bola",
+        "esporte",
+        "golf",
+        "golfe",
+        "golfista",
+        "jogando"
       ]
     },
     "1F3CC-FE0F-200D-2640-FE0F" : {
-      "name" : "woman golfing",
+      "name" : "mulher golfista",
       "searchTokens" : [
-        "woman",
-        "golfing",
-        "woman golfing"
+        "bola",
+        "esporte",
+        "garota",
+        "golf",
+        "golfe",
+        "golfista",
+        "menina",
+        "mulher",
+        "mulher golfista"
       ]
     },
     "1F3CC-FE0F-200D-2642-FE0F" : {
-      "name" : "man golfing",
+      "name" : "homem golfista",
       "searchTokens" : [
-        "man",
-        "golfing",
-        "man golfing"
+        "golfe",
+        "homem",
+        "homem golfista",
+        "homem jogando golfe"
       ]
     },
     "1F3CD-FE0F" : {
-      "name" : "motorcycle",
+      "name" : "motocicleta",
       "searchTokens" : [
-        "motorcycle"
+        "corrida",
+        "moto",
+        "motocicleta",
+        "veículo"
       ]
     },
     "1F3CE-FE0F" : {
-      "name" : "racing car",
+      "name" : "carro de corrida",
       "searchTokens" : [
-        "racing",
-        "car",
-        "racing car"
+        "automobilismo",
+        "carro",
+        "carro de corrida",
+        "corrida"
       ]
     },
     "1F3CF" : {
@@ -4494,91 +4629,99 @@
       ]
     },
     "1F3D4-FE0F" : {
-      "name" : "snow-capped mountain",
+      "name" : "montanha com neve",
       "searchTokens" : [
-        "snow",
-        "capped",
-        "mountain",
-        "snow-capped mountain"
+        "alpes",
+        "frio",
+        "montanha",
+        "montanha com neve",
+        "neve"
       ]
     },
     "1F3D5-FE0F" : {
-      "name" : "camping",
+      "name" : "acampamento",
       "searchTokens" : [
-        "camping"
+        "acampamento",
+        "barraca"
       ]
     },
     "1F3D6-FE0F" : {
-      "name" : "beach with umbrella",
+      "name" : "praia e guarda-sol",
       "searchTokens" : [
-        "beach",
-        "with",
-        "umbrella",
-        "beach with umbrella"
+        "guarda-sol",
+        "praia",
+        "praia e guarda-sol"
       ]
     },
     "1F3D7-FE0F" : {
-      "name" : "building construction",
+      "name" : "construção",
       "searchTokens" : [
-        "building",
-        "construction",
-        "building construction"
+        "construção",
+        "guindaste",
+        "obra"
       ]
     },
     "1F3D8-FE0F" : {
-      "name" : "houses",
+      "name" : "casas",
       "searchTokens" : [
-        "houses"
+        "casas"
       ]
     },
     "1F3D9-FE0F" : {
-      "name" : "cityscape",
+      "name" : "cidade",
       "searchTokens" : [
-        "cityscape"
+        "cidade",
+        "prédios",
+        "urbano"
       ]
     },
     "1F3DA-FE0F" : {
-      "name" : "derelict house",
+      "name" : "casa abandonada",
       "searchTokens" : [
-        "derelict",
-        "house",
-        "derelict house"
+        "casa",
+        "casa abandonada"
       ]
     },
     "1F3DB-FE0F" : {
-      "name" : "classical building",
+      "name" : "prédio grego",
       "searchTokens" : [
-        "classical",
-        "building",
-        "classical building"
+        "arquitetura",
+        "clássico",
+        "grego",
+        "prédio grego"
       ]
     },
     "1F3DC-FE0F" : {
-      "name" : "desert",
+      "name" : "deserto",
       "searchTokens" : [
-        "desert"
+        "clima seco",
+        "deserto"
       ]
     },
     "1F3DD-FE0F" : {
-      "name" : "desert island",
+      "name" : "ilha deserta",
       "searchTokens" : [
-        "desert",
-        "island",
-        "desert island"
+        "ilha",
+        "ilha deserta",
+        "palmeira",
+        "praia"
       ]
     },
     "1F3DE-FE0F" : {
-      "name" : "national park",
+      "name" : "parque nacional",
       "searchTokens" : [
-        "national",
-        "park",
-        "national park"
+        "parque",
+        "parque com rio",
+        "parque nacional",
+        "reserva florestal",
+        "rio"
       ]
     },
     "1F3DF-FE0F" : {
-      "name" : "stadium",
+      "name" : "estádio",
       "searchTokens" : [
-        "stadium"
+        "arena",
+        "estádio"
       ]
     },
     "1F3E0" : {
@@ -4744,27 +4887,42 @@
       ]
     },
     "1F3F3-FE0F" : {
-      "name" : "white flag",
+      "name" : "bandeira branca",
       "searchTokens" : [
-        "white",
-        "flag",
-        "white flag"
+        "bandeira",
+        "branca",
+        "paz",
+        "tremulando",
+        "bandeira branca"
       ]
     },
     "1F3F3-FE0F-200D-1F308" : {
-      "name" : "rainbow flag",
+      "name" : "bandeira do arco-íris",
       "searchTokens" : [
-        "rainbow",
-        "flag",
-        "rainbow flag"
+        "arco-íris",
+        "bandeira",
+        "bissexual",
+        "gay",
+        "lésbica",
+        "lgbt",
+        "lgbtq",
+        "lgbtqia",
+        "orgulho",
+        "transexual",
+        "transgênero",
+        "travesti",
+        "bandeira do arco-íris"
       ]
     },
     "1F3F3-FE0F-200D-26A7-FE0F" : {
-      "name" : "transgender flag",
+      "name" : "bandeira transgênero",
       "searchTokens" : [
-        "transgender",
-        "flag",
-        "transgender flag"
+        "azul claro",
+        "bandeira",
+        "branco",
+        "rosa",
+        "transgênero",
+        "bandeira transgênero"
       ]
     },
     "1F3F4" : {
@@ -4777,11 +4935,15 @@
       ]
     },
     "1F3F4-200D-2620-FE0F" : {
-      "name" : "pirate flag",
+      "name" : "bandeira de pirata",
       "searchTokens" : [
-        "pirate",
-        "flag",
-        "pirate flag"
+        "bandeira",
+        "caveira",
+        "osso",
+        "pirata",
+        "saque",
+        "tesouro",
+        "bandeira de pirata"
       ]
     },
     "1F3F4-E0067-E0062-E0065-E006E-E0067-E007F" : {
@@ -4806,15 +4968,21 @@
       ]
     },
     "1F3F5-FE0F" : {
-      "name" : "rosette",
+      "name" : "roseta",
       "searchTokens" : [
-        "rosette"
+        "flor",
+        "flor amarela",
+        "planta",
+        "primavera",
+        "roseta"
       ]
     },
     "1F3F7-FE0F" : {
-      "name" : "label",
+      "name" : "etiqueta",
       "searchTokens" : [
-        "label"
+        "etiqueta",
+        "identificar",
+        "rótulo"
       ]
     },
     "1F3F8" : {
@@ -5498,11 +5666,12 @@
       ]
     },
     "1F43B-200D-2744-FE0F" : {
-      "name" : "polar bear",
+      "name" : "urso polar",
       "searchTokens" : [
-        "polar",
-        "bear",
-        "polar bear"
+        "ártico",
+        "branco",
+        "urso",
+        "urso polar"
       ]
     },
     "1F43C" : {
@@ -5536,9 +5705,10 @@
       ]
     },
     "1F43F-FE0F" : {
-      "name" : "chipmunk",
+      "name" : "esquilo",
       "searchTokens" : [
-        "chipmunk"
+        "animal",
+        "esquilo"
       ]
     },
     "1F440" : {
@@ -5552,19 +5722,20 @@
       ]
     },
     "1F441-FE0F" : {
-      "name" : "eye",
+      "name" : "olho",
       "searchTokens" : [
-        "eye"
+        "olho",
+        "parte do corpo",
+        "rosto"
       ]
     },
     "1F441-FE0F-200D-1F5E8-FE0F" : {
-      "name" : "eye in speech bubble",
+      "name" : "olho no balão de diálogo",
       "searchTokens" : [
-        "eye",
-        "in",
-        "speech",
-        "bubble",
-        "eye in speech bubble"
+        "balão de diálogo",
+        "olho",
+        "olho no balão de diálogo",
+        "testemunha"
       ]
     },
     "1F442" : {
@@ -6395,15 +6566,18 @@
       ]
     },
     "1F468-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "man with white cane facing right",
+      "name" : "homem com bengala para cego: de frente para a direita",
       "searchTokens" : [
-        "man",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "man with white cane facing right"
+        "a",
+        "accessibilidade",
+        "cego",
+        "de",
+        "direita",
+        "frente",
+        "homem",
+        "homem com bengala para cego",
+        "para",
+        "homem com bengala para cego: de frente para a direita"
       ]
     },
     "1F468-200D-1F9B0" : {
@@ -6468,15 +6642,18 @@
       ]
     },
     "1F468-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "man in motorized wheelchair facing right",
+      "name" : "homem em cadeira de rodas motorizada: de frente para a direita",
       "searchTokens" : [
-        "man",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in motorized wheelchair facing right"
+        "a",
+        "acessibilidade",
+        "cadeira de rodas",
+        "de",
+        "direita",
+        "frente",
+        "homem",
+        "homem em cadeira de rodas motorizada",
+        "para",
+        "homem em cadeira de rodas motorizada: de frente para a direita"
       ]
     },
     "1F468-200D-1F9BD" : {
@@ -6489,58 +6666,76 @@
       ]
     },
     "1F468-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "man in manual wheelchair facing right",
+      "name" : "homem em cadeira de rodas manual: de frente para a direita",
       "searchTokens" : [
-        "man",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in manual wheelchair facing right"
+        "a",
+        "acessibilidade",
+        "cadeira de rodas",
+        "de",
+        "direita",
+        "frente",
+        "homem",
+        "homem em cadeira de rodas manual",
+        "para",
+        "homem em cadeira de rodas manual: de frente para a direita"
       ]
     },
     "1F468-200D-2695-FE0F" : {
-      "name" : "man health worker",
+      "name" : "homem profissional da saúde",
       "searchTokens" : [
-        "man",
-        "health",
-        "worker",
-        "man health worker"
+        "doutor",
+        "enfermeiro",
+        "homem",
+        "homem profissional da saúde",
+        "médico",
+        "saúde",
+        "terapeuta"
       ]
     },
     "1F468-200D-2696-FE0F" : {
-      "name" : "man judge",
+      "name" : "juiz",
       "searchTokens" : [
-        "man",
-        "judge",
-        "man judge"
+        "balança",
+        "homem",
+        "juiz",
+        "juíz",
+        "justiça"
       ]
     },
     "1F468-200D-2708-FE0F" : {
-      "name" : "man pilot",
+      "name" : "piloto de avião homem",
       "searchTokens" : [
-        "man",
-        "pilot",
-        "man pilot"
+        "avião",
+        "homem",
+        "piloto",
+        "piloto de avião homem"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: man, man",
+      "name" : "casal apaixonado: homem e homem",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "man",
-        "couple with heart: man, man"
+        "casal",
+        "casal apaixonado",
+        "casal com um coração",
+        "coração",
+        "homem",
+        "pessoas",
+        "romance",
+        "casal apaixonado: homem e homem"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: man, man",
+      "name" : "beijo: homem e homem",
       "searchTokens" : [
-        "kiss",
-        "man",
-        "kiss: man, man"
+        "amor",
+        "beijar",
+        "beijo",
+        "casal",
+        "coração",
+        "homem",
+        "pessoas",
+        "romance",
+        "beijo: homem e homem"
       ]
     },
     "1F469" : {
@@ -6863,15 +7058,19 @@
       ]
     },
     "1F469-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "woman with white cane facing right",
+      "name" : "mulher com bengala para cego: de frente para a direita",
       "searchTokens" : [
-        "woman",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "woman with white cane facing right"
+        "a",
+        "accessibilidade",
+        "cega",
+        "de",
+        "deficiência visual",
+        "direita",
+        "frente",
+        "mulher",
+        "mulher com bengala para cego",
+        "para",
+        "mulher com bengala para cego: de frente para a direita"
       ]
     },
     "1F469-200D-1F9B0" : {
@@ -6940,15 +7139,18 @@
       ]
     },
     "1F469-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "woman in motorized wheelchair facing right",
+      "name" : "mulher em cadeira de rodas motorizada: de frente para a direita",
       "searchTokens" : [
-        "woman",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in motorized wheelchair facing right"
+        "a",
+        "acessibilidade",
+        "cadeira de rodas",
+        "de",
+        "direita",
+        "frente",
+        "mulher",
+        "mulher em cadeira de rodas motorizada",
+        "para",
+        "mulher em cadeira de rodas motorizada: de frente para a direita"
       ]
     },
     "1F469-200D-1F9BD" : {
@@ -6961,78 +7163,110 @@
       ]
     },
     "1F469-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "woman in manual wheelchair facing right",
+      "name" : "mulher em cadeira de rodas manual: de frente para a direita",
       "searchTokens" : [
-        "woman",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in manual wheelchair facing right"
+        "a",
+        "acessibilidade",
+        "cadeira de rodas",
+        "de",
+        "direita",
+        "frente",
+        "mulher",
+        "mulher em cadeira de rodas manual",
+        "para",
+        "mulher em cadeira de rodas manual: de frente para a direita"
       ]
     },
     "1F469-200D-2695-FE0F" : {
-      "name" : "woman health worker",
+      "name" : "mulher profissional da saúde",
       "searchTokens" : [
-        "woman",
-        "health",
-        "worker",
-        "woman health worker"
+        "doutora",
+        "enfermeira",
+        "garota",
+        "guria",
+        "médica",
+        "menina",
+        "mulher",
+        "mulher profissional da saúde",
+        "saúde",
+        "terapeuta"
       ]
     },
     "1F469-200D-2696-FE0F" : {
-      "name" : "woman judge",
+      "name" : "juíza",
       "searchTokens" : [
-        "woman",
-        "judge",
-        "woman judge"
+        "balança",
+        "juíza",
+        "justiça",
+        "mulher"
       ]
     },
     "1F469-200D-2708-FE0F" : {
-      "name" : "woman pilot",
+      "name" : "piloto de avião mulher",
       "searchTokens" : [
-        "woman",
-        "pilot",
-        "woman pilot"
+        "avião",
+        "garota",
+        "guria",
+        "mulher",
+        "piloto",
+        "piloto de avião mulher",
+        "voando"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: woman, man",
+      "name" : "casal apaixonado: mulher e homem",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "man",
-        "couple with heart: woman, man"
+        "casal",
+        "casal apaixonado",
+        "casal com um coração",
+        "coração",
+        "homem",
+        "mulher",
+        "pessoas",
+        "romance",
+        "casal apaixonado: mulher e homem"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F469" : {
-      "name" : "couple with heart: woman, woman",
+      "name" : "casal apaixonado: mulher e mulher",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "couple with heart: woman, woman"
+        "casal",
+        "casal apaixonado",
+        "casal com um coração",
+        "coração",
+        "mulher",
+        "pessoas",
+        "romance",
+        "casal apaixonado: mulher e mulher"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: woman, man",
+      "name" : "beijo: mulher e homem",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "man",
-        "kiss: woman, man"
+        "amor",
+        "beijar",
+        "beijo",
+        "casal",
+        "coração",
+        "homem",
+        "mulher",
+        "pessoas",
+        "romance",
+        "beijo: mulher e homem"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F469" : {
-      "name" : "kiss: woman, woman",
+      "name" : "beijo: mulher e mulher",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "kiss: woman, woman"
+        "amor",
+        "beijar",
+        "beijo",
+        "casal",
+        "coração",
+        "mulher",
+        "pessoas",
+        "romance",
+        "beijo: mulher e mulher"
       ]
     },
     "1F46A" : {
@@ -7099,21 +7333,26 @@
       ]
     },
     "1F46E-200D-2640-FE0F" : {
-      "name" : "woman police officer",
+      "name" : "policial mulher",
       "searchTokens" : [
-        "woman",
-        "police",
-        "officer",
-        "woman police officer"
+        "autoridade",
+        "mulher",
+        "multar",
+        "polícia",
+        "policial",
+        "prender",
+        "tira",
+        "policial mulher"
       ]
     },
     "1F46E-200D-2642-FE0F" : {
-      "name" : "man police officer",
+      "name" : "policial homem",
       "searchTokens" : [
-        "man",
-        "police",
-        "officer",
-        "man police officer"
+        "homem",
+        "polícia",
+        "policial",
+        "tira",
+        "policial homem"
       ]
     },
     "1F46F" : {
@@ -7131,23 +7370,25 @@
       ]
     },
     "1F46F-200D-2640-FE0F" : {
-      "name" : "women with bunny ears",
+      "name" : "mulheres com orelhas de coelho",
       "searchTokens" : [
-        "women",
-        "with",
-        "bunny",
-        "ears",
-        "women with bunny ears"
+        "dançarinas",
+        "festa",
+        "mulheres",
+        "mulheres com orelhas de coelho",
+        "orelha de coelho"
       ]
     },
     "1F46F-200D-2642-FE0F" : {
-      "name" : "men with bunny ears",
+      "name" : "homens com orelhas de coelho",
       "searchTokens" : [
-        "men",
-        "with",
-        "bunny",
-        "ears",
-        "men with bunny ears"
+        "coelho",
+        "dançarino",
+        "festa",
+        "homem",
+        "meninos",
+        "orelhas",
+        "homens com orelhas de coelho"
       ]
     },
     "1F470" : {
@@ -7163,21 +7404,19 @@
       ]
     },
     "1F470-200D-2640-FE0F" : {
-      "name" : "woman with veil",
+      "name" : "noiva com véu",
       "searchTokens" : [
-        "woman",
-        "with",
-        "veil",
-        "woman with veil"
+        "noiva",
+        "noiva com véu",
+        "véu"
       ]
     },
     "1F470-200D-2642-FE0F" : {
-      "name" : "man with veil",
+      "name" : "noivo com véu",
       "searchTokens" : [
-        "man",
-        "with",
-        "veil",
-        "man with veil"
+        "noivo",
+        "noivo com véu",
+        "véu"
       ]
     },
     "1F471" : {
@@ -7194,21 +7433,25 @@
       ]
     },
     "1F471-200D-2640-FE0F" : {
-      "name" : "woman: blond hair",
+      "name" : "mulher: cabelo loiro",
       "searchTokens" : [
-        "woman",
-        "blond",
-        "hair",
-        "woman: blond hair"
+        "garota",
+        "guria",
+        "loira",
+        "loura",
+        "menina",
+        "mulher",
+        "mulher: cabelo loiro"
       ]
     },
     "1F471-200D-2642-FE0F" : {
-      "name" : "man: blond hair",
+      "name" : "homem: cabelo loiro",
       "searchTokens" : [
-        "man",
-        "blond",
-        "hair",
-        "man: blond hair"
+        "cabelo",
+        "homem",
+        "homem: cabelo loiro",
+        "loiro",
+        "louro"
       ]
     },
     "1F472" : {
@@ -7231,21 +7474,19 @@
       ]
     },
     "1F473-200D-2640-FE0F" : {
-      "name" : "woman wearing turban",
+      "name" : "mulher com turbante",
       "searchTokens" : [
-        "woman",
-        "wearing",
-        "turban",
-        "woman wearing turban"
+        "mulher",
+        "mulher com turbante",
+        "turbante"
       ]
     },
     "1F473-200D-2642-FE0F" : {
-      "name" : "man wearing turban",
+      "name" : "homem com turbante",
       "searchTokens" : [
-        "man",
-        "wearing",
-        "turban",
-        "man wearing turban"
+        "homem",
+        "homem com turbante",
+        "turbante"
       ]
     },
     "1F474" : {
@@ -7298,21 +7539,25 @@
       ]
     },
     "1F477-200D-2640-FE0F" : {
-      "name" : "woman construction worker",
+      "name" : "pedreira",
       "searchTokens" : [
-        "woman",
-        "construction",
-        "worker",
-        "woman construction worker"
+        "capacete",
+        "construção",
+        "contrução",
+        "mulher",
+        "operária",
+        "operário",
+        "pedreira",
+        "pedreiro"
       ]
     },
     "1F477-200D-2642-FE0F" : {
-      "name" : "man construction worker",
+      "name" : "pedreiro",
       "searchTokens" : [
-        "man",
-        "construction",
-        "worker",
-        "man construction worker"
+        "construção",
+        "homem",
+        "operário",
+        "pedreiro"
       ]
     },
     "1F478" : {
@@ -7452,21 +7697,25 @@
       ]
     },
     "1F481-200D-2640-FE0F" : {
-      "name" : "woman tipping hand",
+      "name" : "mulher com a palma virada para cima",
       "searchTokens" : [
-        "woman",
-        "tipping",
-        "hand",
-        "woman tipping hand"
+        "mulher",
+        "mulher com a palma virada para cima"
       ]
     },
     "1F481-200D-2642-FE0F" : {
-      "name" : "man tipping hand",
+      "name" : "homem com a palma virada para cima",
       "searchTokens" : [
-        "man",
-        "tipping",
-        "hand",
-        "man tipping hand"
+        "ajuda",
+        "fofoca",
+        "garoto",
+        "gorjeta",
+        "guri",
+        "homem",
+        "homem com a palma virada para cima",
+        "menino",
+        "sarcasmo",
+        "sarcástico"
       ]
     },
     "1F482" : {
@@ -7480,19 +7729,25 @@
       ]
     },
     "1F482-200D-2640-FE0F" : {
-      "name" : "woman guard",
+      "name" : "guarda mulher",
       "searchTokens" : [
-        "woman",
-        "guard",
-        "woman guard"
+        "buckingham",
+        "guarda",
+        "Londres",
+        "mulher",
+        "palacio",
+        "realeza",
+        "segurança",
+        "guarda mulher"
       ]
     },
     "1F482-200D-2642-FE0F" : {
-      "name" : "man guard",
+      "name" : "guarda homem",
       "searchTokens" : [
-        "man",
-        "guard",
-        "man guard"
+        "guarda",
+        "homem",
+        "segurança",
+        "guarda homem"
       ]
     },
     "1F483" : {
@@ -7546,21 +7801,29 @@
       ]
     },
     "1F486-200D-2640-FE0F" : {
-      "name" : "woman getting massage",
+      "name" : "mulher recebendo massagem facial",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "massage",
-        "woman getting massage"
+        "massagem",
+        "mulher",
+        "mulher recebendo massagem facial",
+        "relaxamento"
       ]
     },
     "1F486-200D-2642-FE0F" : {
-      "name" : "man getting massage",
+      "name" : "homem recebendo massagem facial",
       "searchTokens" : [
-        "man",
-        "getting",
-        "massage",
-        "man getting massage"
+        "acalmar",
+        "dor de cabeça",
+        "homem",
+        "homem recebendo massagem facial",
+        "massagem",
+        "menino",
+        "relaxamento",
+        "relaxar",
+        "rosto",
+        "salão",
+        "tensão",
+        "tenso"
       ]
     },
     "1F487" : {
@@ -7576,21 +7839,25 @@
       ]
     },
     "1F487-200D-2640-FE0F" : {
-      "name" : "woman getting haircut",
+      "name" : "mulher cortando o cabelo",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "haircut",
-        "woman getting haircut"
+        "corte de cabelo",
+        "mulher",
+        "mulher cortando o cabelo",
+        "salão de beleza"
       ]
     },
     "1F487-200D-2642-FE0F" : {
-      "name" : "man getting haircut",
+      "name" : "homem cortando o cabelo",
       "searchTokens" : [
-        "man",
-        "getting",
-        "haircut",
-        "man getting haircut"
+        "barbeiro",
+        "beleza",
+        "cabelo",
+        "corte",
+        "homem",
+        "menino",
+        "salão",
+        "homem cortando o cabelo"
       ]
     },
     "1F488" : {
@@ -8859,11 +9126,13 @@
       ]
     },
     "1F4FD-FE0F" : {
-      "name" : "film projector",
+      "name" : "projetor de filmes",
       "searchTokens" : [
-        "film",
-        "projector",
-        "film projector"
+        "cinema",
+        "filme",
+        "projetor",
+        "projetor de filmes",
+        "vídeo"
       ]
     },
     "1F4FF" : {
@@ -9574,13 +9843,20 @@
     "1F549-FE0F" : {
       "name" : "om",
       "searchTokens" : [
-        "om"
+        "hindu",
+        "om",
+        "religião"
       ]
     },
     "1F54A-FE0F" : {
-      "name" : "dove",
+      "name" : "pomba branca",
       "searchTokens" : [
-        "dove"
+        "animal",
+        "ave branca",
+        "pássaro",
+        "paz",
+        "pomba",
+        "pomba branca"
       ]
     },
     "1F54B" : {
@@ -9861,81 +10137,106 @@
       ]
     },
     "1F56F-FE0F" : {
-      "name" : "candle",
+      "name" : "vela",
       "searchTokens" : [
-        "candle"
+        "acesa",
+        "luz",
+        "vela"
       ]
     },
     "1F570-FE0F" : {
-      "name" : "mantelpiece clock",
+      "name" : "relógio de mesa",
       "searchTokens" : [
-        "mantelpiece",
-        "clock",
-        "mantelpiece clock"
+        "relógio",
+        "relógio antigo",
+        "relógio de mesa"
       ]
     },
     "1F573-FE0F" : {
-      "name" : "hole",
+      "name" : "buraco",
       "searchTokens" : [
-        "hole"
+        "buraco",
+        "buraco no chão"
       ]
     },
     "1F574-FE0F" : {
-      "name" : "person in suit levitating",
+      "name" : "homem de terno levitando",
       "searchTokens" : [
-        "person",
-        "in",
-        "suit",
-        "levitating",
-        "person in suit levitating"
+        "homem",
+        "homem de terno",
+        "homem de terno levitando",
+        "terno"
       ]
     },
     "1F575-FE0F" : {
-      "name" : "detective",
+      "name" : "detetive",
       "searchTokens" : [
-        "detective"
+        "detetive",
+        "espião",
+        "investigador",
+        "rosto",
+        "rosto com lupa"
       ]
     },
     "1F575-FE0F-200D-2640-FE0F" : {
-      "name" : "woman detective",
+      "name" : "detetive mulher",
       "searchTokens" : [
-        "woman",
-        "detective",
-        "woman detective"
+        "detetive",
+        "espiã",
+        "espionar",
+        "investigadora",
+        "investigar",
+        "mulher",
+        "detetive mulher"
       ]
     },
     "1F575-FE0F-200D-2642-FE0F" : {
-      "name" : "man detective",
+      "name" : "detetive homem",
       "searchTokens" : [
-        "man",
-        "detective",
-        "man detective"
+        "detetive homem",
+        "espião",
+        "homem",
+        "investigador"
       ]
     },
     "1F576-FE0F" : {
-      "name" : "sunglasses",
+      "name" : "óculos escuros",
       "searchTokens" : [
-        "sunglasses"
+        "óculos",
+        "óculos de sol",
+        "óculos escuros"
       ]
     },
     "1F577-FE0F" : {
-      "name" : "spider",
+      "name" : "aranha",
       "searchTokens" : [
-        "spider"
+        "animal",
+        "aranha",
+        "dias das bruxas",
+        "halloween",
+        "inseto"
       ]
     },
     "1F578-FE0F" : {
-      "name" : "spider web",
+      "name" : "teia de aranha",
       "searchTokens" : [
-        "spider",
-        "web",
-        "spider web"
+        "aranha",
+        "halloween",
+        "inseto",
+        "teia",
+        "teia de aranha"
       ]
     },
     "1F579-FE0F" : {
       "name" : "joystick",
       "searchTokens" : [
-        "joystick"
+        "atari",
+        "controle",
+        "game",
+        "jogo",
+        "joystick",
+        "video",
+        "videogame"
       ]
     },
     "1F57A" : {
@@ -9947,47 +10248,61 @@
       ]
     },
     "1F587-FE0F" : {
-      "name" : "linked paperclips",
+      "name" : "clipes de papel conectados",
       "searchTokens" : [
-        "linked",
-        "paperclips",
-        "linked paperclips"
+        "clipe",
+        "clipes",
+        "clipes de papel",
+        "clipes de papel conectados"
       ]
     },
     "1F58A-FE0F" : {
-      "name" : "pen",
+      "name" : "caneta",
       "searchTokens" : [
-        "pen"
+        "caneta",
+        "esferográfica",
+        "tinteiro"
       ]
     },
     "1F58B-FE0F" : {
-      "name" : "fountain pen",
+      "name" : "caneta tinteiro",
       "searchTokens" : [
-        "fountain",
-        "pen",
-        "fountain pen"
+        "caneta",
+        "destro",
+        "tinteiro",
+        "caneta tinteiro"
       ]
     },
     "1F58C-FE0F" : {
-      "name" : "paintbrush",
+      "name" : "pincel",
       "searchTokens" : [
-        "paintbrush"
+        "pincel",
+        "pintando",
+        "pintar"
       ]
     },
     "1F58D-FE0F" : {
-      "name" : "crayon",
+      "name" : "giz de cera",
       "searchTokens" : [
-        "crayon"
+        "cera",
+        "desenho",
+        "giz",
+        "vermelho",
+        "giz de cera"
       ]
     },
     "1F590-FE0F" : {
-      "name" : "hand with fingers splayed",
+      "name" : "mão aberta com os dedos separados",
       "searchTokens" : [
-        "hand",
-        "with",
-        "fingers",
-        "splayed",
-        "hand with fingers splayed"
+        "5",
+        "aberta",
+        "cinco",
+        "dedos",
+        "mão",
+        "palma",
+        "pare",
+        "separados",
+        "mão aberta com os dedos separados"
       ]
     },
     "1F595" : {
@@ -10024,159 +10339,210 @@
       ]
     },
     "1F5A5-FE0F" : {
-      "name" : "desktop computer",
+      "name" : "computador de mesa",
       "searchTokens" : [
+        "computador",
+        "computador de mesa",
         "desktop",
-        "computer",
-        "desktop computer"
+        "mesa",
+        "monitor"
       ]
     },
     "1F5A8-FE0F" : {
-      "name" : "printer",
+      "name" : "impressora",
       "searchTokens" : [
-        "printer"
+        "acessório",
+        "computador",
+        "documento",
+        "impressão",
+        "impressora",
+        "imprimir"
       ]
     },
     "1F5B1-FE0F" : {
-      "name" : "computer mouse",
+      "name" : "mouse",
       "searchTokens" : [
-        "computer",
-        "mouse",
-        "computer mouse"
+        "acessório",
+        "computador",
+        "mouse"
       ]
     },
     "1F5B2-FE0F" : {
       "name" : "trackball",
       "searchTokens" : [
+        "acessório",
+        "bolinha",
+        "computador",
+        "mouse",
         "trackball"
       ]
     },
     "1F5BC-FE0F" : {
-      "name" : "framed picture",
+      "name" : "quadro emoldurado",
       "searchTokens" : [
-        "framed",
-        "picture",
-        "framed picture"
+        "arte",
+        "emoldurado",
+        "moldura",
+        "museu",
+        "pintura",
+        "quadro",
+        "quadro emoldurado"
       ]
     },
     "1F5C2-FE0F" : {
-      "name" : "card index dividers",
+      "name" : "divisores de pastas",
       "searchTokens" : [
-        "card",
-        "index",
-        "dividers",
-        "card index dividers"
+        "arquivo",
+        "divisor",
+        "índice",
+        "organizador",
+        "pasta",
+        "divisores de pastas"
       ]
     },
     "1F5C3-FE0F" : {
-      "name" : "card file box",
+      "name" : "caixa de arquivos",
       "searchTokens" : [
-        "card",
-        "file",
-        "box",
-        "card file box"
+        "arquivo",
+        "caixa",
+        "cartão",
+        "documentos",
+        "ficheiro",
+        "caixa de arquivos"
       ]
     },
     "1F5C4-FE0F" : {
-      "name" : "file cabinet",
+      "name" : "gavetas de escritório",
       "searchTokens" : [
-        "file",
-        "cabinet",
-        "file cabinet"
+        "arquivo",
+        "escritório",
+        "gabinete",
+        "gavetas",
+        "gavetas de escritório"
       ]
     },
     "1F5D1-FE0F" : {
-      "name" : "wastebasket",
+      "name" : "lixeira",
       "searchTokens" : [
-        "wastebasket"
+        "cesto",
+        "lixeira",
+        "lixo"
       ]
     },
     "1F5D2-FE0F" : {
-      "name" : "spiral notepad",
+      "name" : "bloco espiral",
       "searchTokens" : [
-        "spiral",
-        "notepad",
-        "spiral notepad"
+        "bloco",
+        "caderno",
+        "espiral",
+        "bloco espiral"
       ]
     },
     "1F5D3-FE0F" : {
-      "name" : "spiral calendar",
+      "name" : "calendário espiral",
       "searchTokens" : [
-        "spiral",
-        "calendar",
-        "spiral calendar"
+        "bloco",
+        "calendário",
+        "data",
+        "espiral",
+        "calendário espiral"
       ]
     },
     "1F5DC-FE0F" : {
-      "name" : "clamp",
+      "name" : "braçadeira",
       "searchTokens" : [
-        "clamp"
+        "braçadeira",
+        "compressão",
+        "ferramenta",
+        "morsa",
+        "torno"
       ]
     },
     "1F5DD-FE0F" : {
-      "name" : "old key",
+      "name" : "chave antiga",
       "searchTokens" : [
-        "old",
-        "key",
-        "old key"
+        "antiga",
+        "chave",
+        "fechadura",
+        "chave antiga"
       ]
     },
     "1F5DE-FE0F" : {
-      "name" : "rolled-up newspaper",
+      "name" : "jornal enrolado",
       "searchTokens" : [
-        "rolled",
-        "up",
-        "newspaper",
-        "rolled-up newspaper"
+        "enrolado",
+        "jornal",
+        "notícias",
+        "jornal enrolado"
       ]
     },
     "1F5E1-FE0F" : {
-      "name" : "dagger",
+      "name" : "adaga",
       "searchTokens" : [
-        "dagger"
+        "adaga",
+        "arma",
+        "faca"
       ]
     },
     "1F5E3-FE0F" : {
-      "name" : "speaking head",
+      "name" : "silhueta falando",
       "searchTokens" : [
-        "speaking",
-        "head",
-        "speaking head"
+        "berro",
+        "cabeça",
+        "falando",
+        "grito",
+        "silhueta",
+        "voz",
+        "silhueta falando"
       ]
     },
     "1F5E8-FE0F" : {
-      "name" : "left speech bubble",
+      "name" : "balão de diálogo à esquerda",
       "searchTokens" : [
-        "left",
-        "speech",
-        "bubble",
-        "left speech bubble"
+        "azul",
+        "balão",
+        "conversa",
+        "diálogo",
+        "esquerda",
+        "balão de diálogo à esquerda"
       ]
     },
     "1F5EF-FE0F" : {
-      "name" : "right anger bubble",
+      "name" : "balão de raiva à direita",
       "searchTokens" : [
-        "right",
-        "anger",
-        "bubble",
-        "right anger bubble"
+        "balão",
+        "briga",
+        "conversa",
+        "diálogo",
+        "direita",
+        "discurso",
+        "discussão",
+        "enérgico",
+        "furioso",
+        "irado",
+        "raiva",
+        "balão de raiva à direita"
       ]
     },
     "1F5F3-FE0F" : {
-      "name" : "ballot box with ballot",
+      "name" : "urna eleitoral com cédula",
       "searchTokens" : [
-        "ballot",
-        "box",
-        "with",
-        "ballot box with ballot"
+        "cédula",
+        "eleição",
+        "eleitoral",
+        "urna",
+        "votar",
+        "voto",
+        "urna eleitoral com cédula"
       ]
     },
     "1F5FA-FE0F" : {
-      "name" : "world map",
+      "name" : "mapa-múndi",
       "searchTokens" : [
-        "world",
-        "map",
-        "world map"
+        "geografia",
+        "mapa",
+        "mapa-múndi",
+        "mundo"
       ]
     },
     "1F5FB" : {
@@ -10955,12 +11321,12 @@
       ]
     },
     "1F636-200D-1F32B-FE0F" : {
-      "name" : "face in clouds",
+      "name" : "rosto nas nuvens",
       "searchTokens" : [
-        "face",
-        "in",
-        "clouds",
-        "face in clouds"
+        "cabeça nas nuvens",
+        "distraído",
+        "rosto nas nuvens",
+        "rosto no nevoeiro"
       ]
     },
     "1F637" : {
@@ -11114,21 +11480,21 @@
       ]
     },
     "1F642-200D-2194-FE0F" : {
-      "name" : "head shaking horizontally",
+      "name" : "cabeça virando de um lado para o outro",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "horizontally",
-        "head shaking horizontally"
+        "balançar",
+        "cabeça balançando na horizontal",
+        "cabeça virando de um lado para o outro",
+        "não",
+        "negar"
       ]
     },
     "1F642-200D-2195-FE0F" : {
-      "name" : "head shaking vertically",
+      "name" : "cabeça balançando na vertical",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "vertically",
-        "head shaking vertically"
+        "cabeça balançando na vertical",
+        "confirmação",
+        "sim"
       ]
     },
     "1F643" : {
@@ -11165,21 +11531,26 @@
       ]
     },
     "1F645-200D-2640-FE0F" : {
-      "name" : "woman gesturing NO",
+      "name" : "mulher fazendo gesto de “não”",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "NO",
-        "woman gesturing NO"
+        "gesto",
+        "mão",
+        "mulher",
+        "mulher fazendo gesto de “não”",
+        "proibido"
       ]
     },
     "1F645-200D-2642-FE0F" : {
-      "name" : "man gesturing NO",
+      "name" : "homem fazendo gesto de “não”",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "NO",
-        "man gesturing NO"
+        "gesto",
+        "homem",
+        "homem fazendo gesto de “não”",
+        "mão",
+        "menino",
+        "não",
+        "proibido",
+        "proibir"
       ]
     },
     "1F646" : {
@@ -11196,21 +11567,27 @@
       ]
     },
     "1F646-200D-2640-FE0F" : {
-      "name" : "woman gesturing OK",
+      "name" : "mulher fazendo gesto de “OK”",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "OK",
-        "woman gesturing OK"
+        "gesto",
+        "mão",
+        "mulher",
+        "mulher fazendo gesto de “OK”",
+        "OK"
       ]
     },
     "1F646-200D-2642-FE0F" : {
-      "name" : "man gesturing OK",
+      "name" : "homem fazendo gesto de “OK”",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "OK",
-        "man gesturing OK"
+        "cabeça",
+        "exercício",
+        "gesto",
+        "homem",
+        "mão",
+        "menino",
+        "nossa",
+        "ok",
+        "homem fazendo gesto de “OK”"
       ]
     },
     "1F647" : {
@@ -11229,19 +11606,30 @@
       ]
     },
     "1F647-200D-2640-FE0F" : {
-      "name" : "woman bowing",
+      "name" : "mulher fazendo reverência",
       "searchTokens" : [
-        "woman",
-        "bowing",
-        "woman bowing"
+        "desculpas",
+        "desculpe",
+        "gesto",
+        "meditação",
+        "meditar",
+        "mulher",
+        "mulher fazendo reverência",
+        "mulher pedindo desculpas",
+        "respeito",
+        "reverência"
       ]
     },
     "1F647-200D-2642-FE0F" : {
-      "name" : "man bowing",
+      "name" : "homem fazendo reverência",
       "searchTokens" : [
-        "man",
-        "bowing",
-        "man bowing"
+        "desculpas",
+        "gesto",
+        "homem",
+        "homem fazendo reverência",
+        "homem pedindo desculpas",
+        "respeito",
+        "reverência"
       ]
     },
     "1F648" : {
@@ -11302,21 +11690,29 @@
       ]
     },
     "1F64B-200D-2640-FE0F" : {
-      "name" : "woman raising hand",
+      "name" : "mulher levantando a mão",
       "searchTokens" : [
-        "woman",
-        "raising",
-        "hand",
-        "woman raising hand"
+        "gesto",
+        "mão",
+        "mulher",
+        "mulher levantando a mão",
+        "pedir a palavra"
       ]
     },
     "1F64B-200D-2642-FE0F" : {
-      "name" : "man raising hand",
+      "name" : "homem levantando a mão",
       "searchTokens" : [
-        "man",
-        "raising",
-        "hand",
-        "man raising hand"
+        "eu",
+        "eu sei",
+        "gesto",
+        "homem",
+        "homem levantando a mão",
+        "levantando a mão",
+        "mão",
+        "menino",
+        "pedir a palavra",
+        "pergunta",
+        "voluntário"
       ]
     },
     "1F64C" : {
@@ -11345,19 +11741,25 @@
       ]
     },
     "1F64D-200D-2640-FE0F" : {
-      "name" : "woman frowning",
+      "name" : "mulher franzindo a sobrancelha",
       "searchTokens" : [
-        "woman",
-        "frowning",
-        "woman frowning"
+        "carrancuda",
+        "desconfiada",
+        "mulher",
+        "mulher franzindo a sobrancelha"
       ]
     },
     "1F64D-200D-2642-FE0F" : {
-      "name" : "man frowning",
+      "name" : "homem franzindo a sobrancelha",
       "searchTokens" : [
-        "man",
-        "frowning",
-        "man frowning"
+        "carrancudo",
+        "chateado",
+        "desconfiado",
+        "gesto",
+        "homem",
+        "homem franzindo a sobrancelha",
+        "magoado",
+        "menino"
       ]
     },
     "1F64E" : {
@@ -11377,19 +11779,24 @@
       ]
     },
     "1F64E-200D-2640-FE0F" : {
-      "name" : "woman pouting",
+      "name" : "mulher fazendo bico",
       "searchTokens" : [
-        "woman",
-        "pouting",
-        "woman pouting"
+        "bico",
+        "cara feia",
+        "mulher",
+        "mulher fazendo bico"
       ]
     },
     "1F64E-200D-2642-FE0F" : {
-      "name" : "man pouting",
+      "name" : "homem fazendo bico",
       "searchTokens" : [
-        "man",
-        "pouting",
-        "man pouting"
+        "apontando",
+        "bico",
+        "cara feia",
+        "gesto",
+        "homem",
+        "homem fazendo bico",
+        "homen apontando"
       ]
     },
     "1F64F" : {
@@ -11765,21 +12172,31 @@
       ]
     },
     "1F6A3-200D-2640-FE0F" : {
-      "name" : "woman rowing boat",
+      "name" : "mulher remando",
       "searchTokens" : [
-        "woman",
-        "rowing",
-        "boat",
-        "woman rowing boat"
+        "barco",
+        "caiaque",
+        "canoa",
+        "esporte",
+        "garota",
+        "menina",
+        "mulher",
+        "pescaria",
+        "remadora",
+        "remando",
+        "remo",
+        "rio",
+        "mulher remando"
       ]
     },
     "1F6A3-200D-2642-FE0F" : {
-      "name" : "man rowing boat",
+      "name" : "homem remando",
       "searchTokens" : [
-        "man",
-        "rowing",
-        "boat",
-        "man rowing boat"
+        "esporte",
+        "homem",
+        "homem remando",
+        "remador",
+        "remo"
       ]
     },
     "1F6A4" : {
@@ -11971,19 +12388,31 @@
       ]
     },
     "1F6B4-200D-2640-FE0F" : {
-      "name" : "woman biking",
+      "name" : "mulher ciclista",
       "searchTokens" : [
-        "woman",
-        "biking",
-        "woman biking"
+        "bicicleta",
+        "bike",
+        "ciclismo",
+        "ciclista",
+        "esporte",
+        "garota",
+        "guria",
+        "menina",
+        "mulher",
+        "passeio",
+        "pedalando",
+        "pedalar",
+        "mulher ciclista"
       ]
     },
     "1F6B4-200D-2642-FE0F" : {
-      "name" : "man biking",
+      "name" : "homem ciclista",
       "searchTokens" : [
-        "man",
-        "biking",
-        "man biking"
+        "bicicleta",
+        "esporte",
+        "homem",
+        "homem ciclista",
+        "passeio"
       ]
     },
     "1F6B5" : {
@@ -12001,21 +12430,29 @@
       ]
     },
     "1F6B5-200D-2640-FE0F" : {
-      "name" : "woman mountain biking",
+      "name" : "mulher fazendo mountain bike",
       "searchTokens" : [
-        "woman",
+        "bicicleta",
+        "bike",
+        "ciclista",
+        "esporte",
+        "garota",
+        "guria",
+        "menina",
+        "montanha",
         "mountain",
-        "biking",
-        "woman mountain biking"
+        "mulher",
+        "pedalar",
+        "mulher fazendo mountain bike"
       ]
     },
     "1F6B5-200D-2642-FE0F" : {
-      "name" : "man mountain biking",
+      "name" : "homem fazendo mountain bike",
       "searchTokens" : [
-        "man",
-        "mountain",
-        "biking",
-        "man mountain biking"
+        "bicicleta",
+        "ciclista",
+        "homem fazendo mountain bike",
+        "mountain bike"
       ]
     },
     "1F6B6" : {
@@ -12032,49 +12469,80 @@
       ]
     },
     "1F6B6-200D-2640-FE0F" : {
-      "name" : "woman walking",
+      "name" : "mulher andando",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "woman walking"
+        "andando",
+        "andar",
+        "caminhada",
+        "caminhando",
+        "caminhar",
+        "mulher",
+        "passeio",
+        "pedestre",
+        "perambulando",
+        "mulher andando"
       ]
     },
     "1F6B6-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman walking facing right",
+      "name" : "mulher andando: de frente para a direita",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "facing",
-        "right",
-        "woman walking facing right"
+        "a",
+        "andando",
+        "andar",
+        "caminhada",
+        "caminhando",
+        "caminhar",
+        "de",
+        "direita",
+        "frente",
+        "mulher",
+        "para",
+        "passeio",
+        "pedestre",
+        "perambulando",
+        "mulher andando: de frente para a direita"
       ]
     },
     "1F6B6-200D-2642-FE0F" : {
-      "name" : "man walking",
+      "name" : "homem andando",
       "searchTokens" : [
-        "man",
-        "walking",
-        "man walking"
+        "andar",
+        "caminhar",
+        "homem andando",
+        "homem caminhando"
       ]
     },
     "1F6B6-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man walking facing right",
+      "name" : "homem andando: de frente para a direita",
       "searchTokens" : [
-        "man",
-        "walking",
-        "facing",
-        "right",
-        "man walking facing right"
+        "a",
+        "andar",
+        "caminhar",
+        "de",
+        "direita",
+        "frente",
+        "homem andando",
+        "homem caminhando",
+        "para",
+        "homem andando: de frente para a direita"
       ]
     },
     "1F6B6-200D-27A1-FE0F" : {
-      "name" : "person walking facing right",
+      "name" : "pessoa andando: de frente para a direita",
       "searchTokens" : [
-        "person",
-        "walking",
-        "facing",
-        "right",
-        "person walking facing right"
+        "a",
+        "andar",
+        "caminhada",
+        "caminhar",
+        "de",
+        "direita",
+        "frente",
+        "para",
+        "passo",
+        "pedestre",
+        "perambulando",
+        "pessoa",
+        "pessoa andando: de frente para a direita"
       ]
     },
     "1F6B7" : {
@@ -12247,12 +12715,12 @@
       ]
     },
     "1F6CB-FE0F" : {
-      "name" : "couch and lamp",
+      "name" : "sofá e luminária",
       "searchTokens" : [
-        "couch",
-        "and",
-        "lamp",
-        "couch and lamp"
+        "hotel",
+        "lâmpada",
+        "sofá",
+        "sofá e luminária"
       ]
     },
     "1F6CC" : {
@@ -12272,25 +12740,31 @@
       ]
     },
     "1F6CD-FE0F" : {
-      "name" : "shopping bags",
+      "name" : "sacolas de compras",
       "searchTokens" : [
+        "compras",
+        "presente",
+        "sacolas",
         "shopping",
-        "bags",
-        "shopping bags"
+        "sacolas de compras"
       ]
     },
     "1F6CE-FE0F" : {
-      "name" : "bellhop bell",
+      "name" : "sineta",
       "searchTokens" : [
-        "bellhop",
-        "bell",
-        "bellhop bell"
+        "hotel",
+        "portaria",
+        "sineta",
+        "sino"
       ]
     },
     "1F6CF-FE0F" : {
-      "name" : "bed",
+      "name" : "cama",
       "searchTokens" : [
-        "bed"
+        "cama",
+        "dormir",
+        "hotel",
+        "sono"
       ]
     },
     "1F6D0" : {
@@ -12434,56 +12908,69 @@
       ]
     },
     "1F6E0-FE0F" : {
-      "name" : "hammer and wrench",
+      "name" : "martelo e chave-inglesa",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "wrench",
-        "hammer and wrench"
+        "chave",
+        "chave-inglesa",
+        "ferramenta",
+        "inglesa",
+        "martelo",
+        "martelo e chave-inglesa"
       ]
     },
     "1F6E1-FE0F" : {
-      "name" : "shield",
+      "name" : "escudo",
       "searchTokens" : [
-        "shield"
+        "arma",
+        "escudo"
       ]
     },
     "1F6E2-FE0F" : {
-      "name" : "oil drum",
+      "name" : "barril de óleo",
       "searchTokens" : [
-        "oil",
-        "drum",
-        "oil drum"
+        "barril",
+        "lata",
+        "latão",
+        "óleo",
+        "barril de óleo"
       ]
     },
     "1F6E3-FE0F" : {
-      "name" : "motorway",
+      "name" : "estrada",
       "searchTokens" : [
-        "motorway"
+        "caminho",
+        "estrada",
+        "viagem",
+        "viajar"
       ]
     },
     "1F6E4-FE0F" : {
-      "name" : "railway track",
+      "name" : "trilhos",
       "searchTokens" : [
-        "railway",
-        "track",
-        "railway track"
+        "trem",
+        "trilhos"
       ]
     },
     "1F6E5-FE0F" : {
-      "name" : "motor boat",
+      "name" : "barco",
       "searchTokens" : [
+        "barco",
+        "lancha",
         "motor",
-        "boat",
-        "motor boat"
+        "navio",
+        "veículo"
       ]
     },
     "1F6E9-FE0F" : {
-      "name" : "small airplane",
+      "name" : "avião pequeno",
       "searchTokens" : [
-        "small",
-        "airplane",
-        "small airplane"
+        "aéreo",
+        "avião",
+        "jatinho",
+        "jato",
+        "pequeno",
+        "veículo",
+        "avião pequeno"
       ]
     },
     "1F6EB" : {
@@ -12514,17 +13001,22 @@
       ]
     },
     "1F6F0-FE0F" : {
-      "name" : "satellite",
+      "name" : "satélite",
       "searchTokens" : [
-        "satellite"
+        "antena",
+        "espaço",
+        "satélite"
       ]
     },
     "1F6F3-FE0F" : {
-      "name" : "passenger ship",
+      "name" : "cruzeiro",
       "searchTokens" : [
-        "passenger",
-        "ship",
-        "passenger ship"
+        "barco",
+        "cruzeiro",
+        "embarcação",
+        "navio",
+        "passageiros",
+        "veículo"
       ]
     },
     "1F6F4" : {
@@ -13061,19 +13553,33 @@
       ]
     },
     "1F926-200D-2640-FE0F" : {
-      "name" : "woman facepalming",
+      "name" : "mulher decepcionada",
       "searchTokens" : [
-        "woman",
-        "facepalming",
-        "woman facepalming"
+        "como assim",
+        "decepção",
+        "decepcionada",
+        "desapontamento",
+        "inacreditável",
+        "meu deus",
+        "mulher",
+        "não acredito",
+        "não é possível",
+        "mulher decepcionada"
       ]
     },
     "1F926-200D-2642-FE0F" : {
-      "name" : "man facepalming",
+      "name" : "homem decepcionado",
       "searchTokens" : [
-        "man",
-        "facepalming",
-        "man facepalming"
+        "como assim",
+        "decepção",
+        "decepcionado",
+        "desapontamento",
+        "homem",
+        "inacreditável",
+        "meu deus",
+        "não acredito",
+        "não é possível",
+        "homem decepcionado"
       ]
     },
     "1F927" : {
@@ -13265,21 +13771,19 @@
       ]
     },
     "1F935-200D-2640-FE0F" : {
-      "name" : "woman in tuxedo",
+      "name" : "mulher de smoking",
       "searchTokens" : [
-        "woman",
-        "in",
-        "tuxedo",
-        "woman in tuxedo"
+        "mulher",
+        "mulher de smoking",
+        "smoking"
       ]
     },
     "1F935-200D-2642-FE0F" : {
-      "name" : "man in tuxedo",
+      "name" : "homem de smoking",
       "searchTokens" : [
-        "man",
-        "in",
-        "tuxedo",
-        "man in tuxedo"
+        "homem",
+        "homem de smoking",
+        "smoking"
       ]
     },
     "1F936" : {
@@ -13310,19 +13814,34 @@
       ]
     },
     "1F937-200D-2640-FE0F" : {
-      "name" : "woman shrugging",
+      "name" : "mulher dando de ombros",
       "searchTokens" : [
-        "woman",
-        "shrugging",
-        "woman shrugging"
+        "dar de ombros",
+        "dúvida",
+        "garota",
+        "indiferença",
+        "menina",
+        "mulher",
+        "mulher dando de ombros",
+        "não sei",
+        "quem sabe",
+        "sei lá",
+        "tanto faz"
       ]
     },
     "1F937-200D-2642-FE0F" : {
-      "name" : "man shrugging",
+      "name" : "homem dando de ombros",
       "searchTokens" : [
-        "man",
-        "shrugging",
-        "man shrugging"
+        "dar de ombros",
+        "dúvida",
+        "homem",
+        "homem dando de ombros",
+        "indiferença",
+        "menino",
+        "não sei",
+        "quem sabe",
+        "sei lá",
+        "tanto faz"
       ]
     },
     "1F938" : {
@@ -13341,19 +13860,33 @@
       ]
     },
     "1F938-200D-2640-FE0F" : {
-      "name" : "woman cartwheeling",
+      "name" : "mulher fazendo estrela",
       "searchTokens" : [
-        "woman",
-        "cartwheeling",
-        "woman cartwheeling"
+        "animada",
+        "esporte",
+        "estrela",
+        "feliz",
+        "ginasta",
+        "ginástica",
+        "menina",
+        "mulher",
+        "virar",
+        "mulher fazendo estrela"
       ]
     },
     "1F938-200D-2642-FE0F" : {
-      "name" : "man cartwheeling",
+      "name" : "homem fazendo estrela",
       "searchTokens" : [
-        "man",
-        "cartwheeling",
-        "man cartwheeling"
+        "animado",
+        "esporte",
+        "estrela",
+        "estrelinha",
+        "feliz",
+        "ginástica",
+        "homem",
+        "menino",
+        "virar",
+        "homem fazendo estrela"
       ]
     },
     "1F939" : {
@@ -13368,19 +13901,27 @@
       ]
     },
     "1F939-200D-2640-FE0F" : {
-      "name" : "woman juggling",
+      "name" : "mulher malabarista",
       "searchTokens" : [
-        "woman",
-        "juggling",
-        "woman juggling"
+        "equilíbrio",
+        "habilidade",
+        "malabarismo",
+        "malabarista",
+        "mulher",
+        "multitarefa",
+        "mulher malabarista"
       ]
     },
     "1F939-200D-2642-FE0F" : {
-      "name" : "man juggling",
+      "name" : "homem malabarista",
       "searchTokens" : [
-        "man",
-        "juggling",
-        "man juggling"
+        "equilíbrio",
+        "habilidade",
+        "homem",
+        "malabares",
+        "malabarismo",
+        "multitarefa",
+        "homem malabarista"
       ]
     },
     "1F93A" : {
@@ -13408,19 +13949,31 @@
       ]
     },
     "1F93C-200D-2640-FE0F" : {
-      "name" : "women wrestling",
+      "name" : "mulheres lutando",
       "searchTokens" : [
-        "women",
-        "wrestling",
-        "women wrestling"
+        "combate",
+        "esporte",
+        "greco-romana",
+        "livre",
+        "luta",
+        "lutadora",
+        "mulher",
+        "torneio",
+        "mulheres lutando"
       ]
     },
     "1F93C-200D-2642-FE0F" : {
-      "name" : "men wrestling",
+      "name" : "homens lutando",
       "searchTokens" : [
-        "men",
-        "wrestling",
-        "men wrestling"
+        "combate",
+        "esporte",
+        "greco-romana",
+        "homem",
+        "livre",
+        "luta",
+        "lutador",
+        "torneio",
+        "homens lutando"
       ]
     },
     "1F93D" : {
@@ -13436,23 +13989,29 @@
       ]
     },
     "1F93D-200D-2640-FE0F" : {
-      "name" : "woman playing water polo",
+      "name" : "mulher jogando polo aquático",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "water",
+        "aquático",
+        "esporte",
+        "jogadora",
+        "menina",
+        "mulher",
+        "piscina",
         "polo",
-        "woman playing water polo"
+        "mulher jogando polo aquático"
       ]
     },
     "1F93D-200D-2642-FE0F" : {
-      "name" : "man playing water polo",
+      "name" : "homem jogando polo aquático",
       "searchTokens" : [
-        "man",
-        "playing",
-        "water",
+        "aquático",
+        "esporte",
+        "homem",
+        "jogador",
+        "jogando",
+        "piscina",
         "polo",
-        "man playing water polo"
+        "homem jogando polo aquático"
       ]
     },
     "1F93E" : {
@@ -13470,21 +14029,35 @@
       ]
     },
     "1F93E-200D-2640-FE0F" : {
-      "name" : "woman playing handball",
+      "name" : "jogadora de handebol",
       "searchTokens" : [
-        "woman",
-        "playing",
+        "bola",
+        "esporte",
+        "gol",
         "handball",
-        "woman playing handball"
+        "handebol",
+        "jogadora",
+        "jogando",
+        "menina",
+        "mulher",
+        "passe",
+        "quadra",
+        "jogadora de handebol"
       ]
     },
     "1F93E-200D-2642-FE0F" : {
-      "name" : "man playing handball",
+      "name" : "jogador de handebol",
       "searchTokens" : [
-        "man",
-        "playing",
+        "bola",
+        "esporte",
         "handball",
-        "man playing handball"
+        "handebol",
+        "homem",
+        "jogador",
+        "jogando",
+        "menino",
+        "quadra",
+        "jogador de handebol"
       ]
     },
     "1F93F" : {
@@ -14789,19 +15362,24 @@
       ]
     },
     "1F9B8-200D-2640-FE0F" : {
-      "name" : "woman superhero",
+      "name" : "super-heroína",
       "searchTokens" : [
-        "woman",
-        "superhero",
-        "woman superhero"
+        "boa",
+        "herói",
+        "heroína",
+        "mulher",
+        "super-heroína",
+        "superpoder"
       ]
     },
     "1F9B8-200D-2642-FE0F" : {
-      "name" : "man superhero",
+      "name" : "homem super-herói",
       "searchTokens" : [
-        "man",
-        "superhero",
-        "man superhero"
+        "bom",
+        "herói",
+        "homem",
+        "homem super-herói",
+        "superpoder"
       ]
     },
     "1F9B9" : {
@@ -14818,19 +15396,25 @@
       ]
     },
     "1F9B9-200D-2640-FE0F" : {
-      "name" : "woman supervillain",
+      "name" : "supervilã",
       "searchTokens" : [
-        "woman",
-        "supervillain",
-        "woman supervillain"
+        "criminosa",
+        "má",
+        "mulher",
+        "superpoder",
+        "supervilã",
+        "vilã"
       ]
     },
     "1F9B9-200D-2642-FE0F" : {
-      "name" : "man supervillain",
+      "name" : "homem supervilão",
       "searchTokens" : [
-        "man",
-        "supervillain",
-        "man supervillain"
+        "criminoso",
+        "homem",
+        "homem supervilão",
+        "mal",
+        "superpoder",
+        "vilão"
       ]
     },
     "1F9BA" : {
@@ -15024,19 +15608,19 @@
       ]
     },
     "1F9CD-200D-2640-FE0F" : {
-      "name" : "woman standing",
+      "name" : "mulher em pé",
       "searchTokens" : [
-        "woman",
-        "standing",
-        "woman standing"
+        "em pé",
+        "mulher",
+        "mulher em pé"
       ]
     },
     "1F9CD-200D-2642-FE0F" : {
-      "name" : "man standing",
+      "name" : "homem em pé",
       "searchTokens" : [
-        "man",
-        "standing",
-        "man standing"
+        "em pé",
+        "homem",
+        "homem em pé"
       ]
     },
     "1F9CE" : {
@@ -15052,49 +15636,64 @@
       ]
     },
     "1F9CE-200D-2640-FE0F" : {
-      "name" : "woman kneeling",
+      "name" : "mulher ajoelhando",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "woman kneeling"
+        "ajoelhada",
+        "mulher",
+        "mulher ajoelhando"
       ]
     },
     "1F9CE-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman kneeling facing right",
+      "name" : "mulher ajoelhando: de frente para a direita",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "facing",
-        "right",
-        "woman kneeling facing right"
+        "a",
+        "ajoelhada",
+        "de",
+        "direita",
+        "frente",
+        "mulher",
+        "mulher ajoelhando",
+        "para",
+        "mulher ajoelhando: de frente para a direita"
       ]
     },
     "1F9CE-200D-2642-FE0F" : {
-      "name" : "man kneeling",
+      "name" : "homem ajoelhando",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "man kneeling"
+        "ajoelhado",
+        "homem",
+        "homem ajoelhando"
       ]
     },
     "1F9CE-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man kneeling facing right",
+      "name" : "homem ajoelhando: de frente para a direita",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "facing",
-        "right",
-        "man kneeling facing right"
+        "a",
+        "ajoelhado",
+        "de",
+        "direita",
+        "frente",
+        "homem",
+        "homem ajoelhando",
+        "para",
+        "homem ajoelhando: de frente para a direita"
       ]
     },
     "1F9CE-200D-27A1-FE0F" : {
-      "name" : "person kneeling facing right",
+      "name" : "pessoa ajoelhando: de frente para a direita",
       "searchTokens" : [
-        "person",
-        "kneeling",
-        "facing",
-        "right",
-        "person kneeling facing right"
+        "a",
+        "ajoelhado",
+        "ajoelhar",
+        "de",
+        "direita",
+        "frente",
+        "joelhos",
+        "para",
+        "pedir",
+        "pessoa",
+        "por favor",
+        "pessoa ajoelhando: de frente para a direita"
       ]
     },
     "1F9CF" : {
@@ -15110,19 +15709,19 @@
       ]
     },
     "1F9CF-200D-2640-FE0F" : {
-      "name" : "deaf woman",
+      "name" : "mulher surda",
       "searchTokens" : [
-        "deaf",
-        "woman",
-        "deaf woman"
+        "mulher",
+        "surda",
+        "mulher surda"
       ]
     },
     "1F9CF-200D-2642-FE0F" : {
-      "name" : "deaf man",
+      "name" : "homem surdo",
       "searchTokens" : [
-        "deaf",
-        "man",
-        "deaf man"
+        "homem",
+        "surdo",
+        "homem surdo"
       ]
     },
     "1F9D0" : {
@@ -15307,15 +15906,17 @@
       ]
     },
     "1F9D1-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "person with white cane facing right",
+      "name" : "pessoa com bengala para cego: de frente para a direita",
       "searchTokens" : [
-        "person",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "person with white cane facing right"
+        "a",
+        "acessibilidade",
+        "cego",
+        "de",
+        "direita",
+        "frente",
+        "para",
+        "pessoa com bengala para cego",
+        "pessoa com bengala para cego: de frente para a direita"
       ]
     },
     "1F9D1-200D-1F9B0" : {
@@ -15367,15 +15968,17 @@
       ]
     },
     "1F9D1-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "person in motorized wheelchair facing right",
+      "name" : "pessoa em cadeira de rodas motorizada: de frente para a direita",
       "searchTokens" : [
-        "person",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in motorized wheelchair facing right"
+        "a",
+        "acessibilidade",
+        "cadeira de rodas",
+        "de",
+        "direita",
+        "frente",
+        "para",
+        "pessoa em cadeira de rodas motorizada",
+        "pessoa em cadeira de rodas motorizada: de frente para a direita"
       ]
     },
     "1F9D1-200D-1F9BD" : {
@@ -15387,15 +15990,17 @@
       ]
     },
     "1F9D1-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "person in manual wheelchair facing right",
+      "name" : "pessoa em cadeira de rodas manual: de frente para a direita",
       "searchTokens" : [
-        "person",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in manual wheelchair facing right"
+        "a",
+        "acessibilidade",
+        "cadeira de rodas",
+        "de",
+        "direita",
+        "frente",
+        "para",
+        "pessoa em cadeira de rodas manual",
+        "pessoa em cadeira de rodas manual: de frente para a direita"
       ]
     },
     "1F9D1-200D-1F9D1-200D-1F9D2" : {
@@ -15450,23 +16055,28 @@
       ]
     },
     "1F9D1-200D-2695-FE0F" : {
-      "name" : "health worker",
+      "name" : "profissional de saúde",
       "searchTokens" : [
-        "health",
-        "worker",
-        "health worker"
+        "cuidados de saúde",
+        "enfermeira",
+        "médico",
+        "profissional de saúde",
+        "terapeuta"
       ]
     },
     "1F9D1-200D-2696-FE0F" : {
-      "name" : "judge",
+      "name" : "juiz no tribunal",
       "searchTokens" : [
-        "judge"
+        "balança",
+        "juiz",
+        "juiz no tribunal"
       ]
     },
     "1F9D1-200D-2708-FE0F" : {
-      "name" : "pilot",
+      "name" : "piloto",
       "searchTokens" : [
-        "pilot"
+        "avião",
+        "piloto"
       ]
     },
     "1F9D2" : {
@@ -15501,19 +16111,20 @@
       ]
     },
     "1F9D4-200D-2640-FE0F" : {
-      "name" : "woman: beard",
+      "name" : "mulher: barba",
       "searchTokens" : [
-        "woman",
-        "beard",
-        "woman: beard"
+        "barba",
+        "mulher",
+        "mulher: barba"
       ]
     },
     "1F9D4-200D-2642-FE0F" : {
-      "name" : "man: beard",
+      "name" : "homem: barbudo",
       "searchTokens" : [
-        "man",
-        "beard",
-        "man: beard"
+        "barba",
+        "homem",
+        "homem: barba",
+        "homem: barbudo"
       ]
     },
     "1F9D5" : {
@@ -15540,23 +16151,17 @@
       ]
     },
     "1F9D6-200D-2640-FE0F" : {
-      "name" : "woman in steamy room",
+      "name" : "mulher na sauna",
       "searchTokens" : [
-        "woman",
-        "in",
-        "steamy",
-        "room",
-        "woman in steamy room"
+        "mulher na sauna",
+        "sauna"
       ]
     },
     "1F9D6-200D-2642-FE0F" : {
-      "name" : "man in steamy room",
+      "name" : "homem na sauna",
       "searchTokens" : [
-        "man",
-        "in",
-        "steamy",
-        "room",
-        "man in steamy room"
+        "homem na sauna",
+        "sauna"
       ]
     },
     "1F9D7" : {
@@ -15572,19 +16177,17 @@
       ]
     },
     "1F9D7-200D-2640-FE0F" : {
-      "name" : "woman climbing",
+      "name" : "mulher escalando",
       "searchTokens" : [
-        "woman",
-        "climbing",
-        "woman climbing"
+        "escalar",
+        "mulher escalando"
       ]
     },
     "1F9D7-200D-2642-FE0F" : {
-      "name" : "man climbing",
+      "name" : "homem escalando",
       "searchTokens" : [
-        "man",
-        "climbing",
-        "man climbing"
+        "escalar",
+        "homem escalando"
       ]
     },
     "1F9D8" : {
@@ -15605,23 +16208,21 @@
       ]
     },
     "1F9D8-200D-2640-FE0F" : {
-      "name" : "woman in lotus position",
+      "name" : "mulher na posição de lótus",
       "searchTokens" : [
-        "woman",
-        "in",
-        "lotus",
-        "position",
-        "woman in lotus position"
+        "ioga",
+        "meditação",
+        "mulher na posição de lótus",
+        "yoga"
       ]
     },
     "1F9D8-200D-2642-FE0F" : {
-      "name" : "man in lotus position",
+      "name" : "homem na posição de lótus",
       "searchTokens" : [
-        "man",
-        "in",
-        "lotus",
-        "position",
-        "man in lotus position"
+        "homem na posição de lótus",
+        "ioga",
+        "meditação",
+        "yoga"
       ]
     },
     "1F9D9" : {
@@ -15639,19 +16240,19 @@
       ]
     },
     "1F9D9-200D-2640-FE0F" : {
-      "name" : "woman mage",
+      "name" : "maga",
       "searchTokens" : [
-        "woman",
-        "mage",
-        "woman mage"
+        "bruxa",
+        "feiticeira",
+        "maga"
       ]
     },
     "1F9D9-200D-2642-FE0F" : {
-      "name" : "man mage",
+      "name" : "homem mago",
       "searchTokens" : [
-        "man",
-        "mage",
-        "man mage"
+        "feiticeiro",
+        "homem mago",
+        "mago"
       ]
     },
     "1F9DA" : {
@@ -15666,19 +16267,17 @@
       ]
     },
     "1F9DA-200D-2640-FE0F" : {
-      "name" : "woman fairy",
+      "name" : "mulher fada",
       "searchTokens" : [
-        "woman",
-        "fairy",
-        "woman fairy"
+        "fada",
+        "mulher fada"
       ]
     },
     "1F9DA-200D-2642-FE0F" : {
-      "name" : "man fairy",
+      "name" : "homem fada",
       "searchTokens" : [
-        "man",
-        "fairy",
-        "man fairy"
+        "fada",
+        "homem fada"
       ]
     },
     "1F9DB" : {
@@ -15697,19 +16296,18 @@
       ]
     },
     "1F9DB-200D-2640-FE0F" : {
-      "name" : "woman vampire",
+      "name" : "mulher vampira",
       "searchTokens" : [
-        "woman",
-        "vampire",
-        "woman vampire"
+        "mulher vampira",
+        "vampira"
       ]
     },
     "1F9DB-200D-2642-FE0F" : {
-      "name" : "man vampire",
+      "name" : "homem vampiro",
       "searchTokens" : [
-        "man",
-        "vampire",
-        "man vampire"
+        "Drácula",
+        "homem vampiro",
+        "vampiro"
       ]
     },
     "1F9DC" : {
@@ -15731,15 +16329,16 @@
       ]
     },
     "1F9DC-200D-2640-FE0F" : {
-      "name" : "mermaid",
+      "name" : "sereia",
       "searchTokens" : [
-        "mermaid"
+        "sereia"
       ]
     },
     "1F9DC-200D-2642-FE0F" : {
-      "name" : "merman",
+      "name" : "sereio",
       "searchTokens" : [
-        "merman"
+        "sereio",
+        "Tritão"
       ]
     },
     "1F9DD" : {
@@ -15757,19 +16356,18 @@
       ]
     },
     "1F9DD-200D-2640-FE0F" : {
-      "name" : "woman elf",
+      "name" : "elfa",
       "searchTokens" : [
-        "woman",
-        "elf",
-        "woman elf"
+        "duende mulher",
+        "elfa"
       ]
     },
     "1F9DD-200D-2642-FE0F" : {
-      "name" : "man elf",
+      "name" : "elfo homem",
       "searchTokens" : [
-        "man",
-        "elf",
-        "man elf"
+        "duende homem",
+        "elfo",
+        "elfo homem"
       ]
     },
     "1F9DE" : {
@@ -15784,19 +16382,15 @@
       ]
     },
     "1F9DE-200D-2640-FE0F" : {
-      "name" : "woman genie",
+      "name" : "mulher gênio",
       "searchTokens" : [
-        "woman",
-        "genie",
-        "woman genie"
+        "mulher gênio"
       ]
     },
     "1F9DE-200D-2642-FE0F" : {
-      "name" : "man genie",
+      "name" : "homem gênio",
       "searchTokens" : [
-        "man",
-        "genie",
-        "man genie"
+        "homem gênio"
       ]
     },
     "1F9DF" : {
@@ -15813,19 +16407,17 @@
       ]
     },
     "1F9DF-200D-2640-FE0F" : {
-      "name" : "woman zombie",
+      "name" : "mulher zumbi",
       "searchTokens" : [
-        "woman",
-        "zombie",
-        "woman zombie"
+        "cazumbi",
+        "mulher zumbi"
       ]
     },
     "1F9DF-200D-2642-FE0F" : {
-      "name" : "man zombie",
+      "name" : "homem zumbi",
       "searchTokens" : [
-        "man",
-        "zombie",
-        "man zombie"
+        "cazumbi",
+        "homem zumbi"
       ]
     },
     "1F9E0" : {
@@ -17862,109 +18454,150 @@
       ]
     },
     "203C-FE0F" : {
-      "name" : "double exclamation mark",
+      "name" : "dupla exclamação",
       "searchTokens" : [
-        "double",
-        "exclamation",
-        "mark",
-        "double exclamation mark"
+        "!",
+        "!!",
+        "dupla exclamação",
+        "exclamação",
+        "exclamação dupla",
+        "explosão",
+        "ponto de exclamação duplo",
+        "pontuação"
       ]
     },
     "2049-FE0F" : {
-      "name" : "exclamation question mark",
+      "name" : "exclamação com interrogação",
       "searchTokens" : [
-        "exclamation",
-        "question",
-        "mark",
-        "exclamation question mark"
+        "!",
+        "!?",
+        "?",
+        "exclamação",
+        "exclamação com interrogação",
+        "interrogação",
+        "pergunta",
+        "pontuação",
+        "sinal"
       ]
     },
     "2122-FE0F" : {
-      "name" : "trade mark",
+      "name" : "símbolo de marca registrada",
       "searchTokens" : [
-        "trade",
-        "mark",
-        "trade mark"
+        "marca registrada",
+        "marca registrada “TM”",
+        "Marca registrada “TM”",
+        "símbolo",
+        "símbolo de marca registrada"
       ]
     },
     "2139-FE0F" : {
-      "name" : "information",
+      "name" : "informações",
       "searchTokens" : [
-        "information"
+        "i",
+        "informação",
+        "informações",
+        "símbolo",
+        "símbolo de informações"
       ]
     },
     "2194-FE0F" : {
-      "name" : "left-right arrow",
+      "name" : "seta para esquerda e direita",
       "searchTokens" : [
-        "left",
-        "right",
-        "arrow",
-        "left-right arrow"
+        "flecha",
+        "horizontal",
+        "lados",
+        "seta",
+        "seta para esquerda e direita"
       ]
     },
     "2195-FE0F" : {
-      "name" : "up-down arrow",
+      "name" : "seta para cima e para baixo",
       "searchTokens" : [
-        "up",
-        "down",
-        "arrow",
-        "up-down arrow"
+        "flecha",
+        "para baixo",
+        "para cima",
+        "seta",
+        "seta para cima e para baixo",
+        "vertical"
       ]
     },
     "2196-FE0F" : {
-      "name" : "up-left arrow",
+      "name" : "seta para cima e para a esquerda",
       "searchTokens" : [
-        "up",
-        "left",
-        "arrow",
-        "up-left arrow"
+        "diagonal superior esquerda",
+        "direção",
+        "flecha",
+        "intercardinal",
+        "noroeste",
+        "seta",
+        "seta para cima e para a esquerda",
+        "seta para esquerda superior"
       ]
     },
     "2197-FE0F" : {
-      "name" : "up-right arrow",
+      "name" : "seta para cima e para a direita",
       "searchTokens" : [
-        "up",
-        "right",
-        "arrow",
-        "up-right arrow"
+        "diagonal",
+        "direção",
+        "direita",
+        "flecha",
+        "intercardinal",
+        "nordeste",
+        "seta",
+        "superior",
+        "seta para cima e para a direita"
       ]
     },
     "2198-FE0F" : {
-      "name" : "down-right arrow",
+      "name" : "seta para baixo e para a direita",
       "searchTokens" : [
-        "down",
-        "right",
-        "arrow",
-        "down-right arrow"
+        "diagonal",
+        "direção",
+        "direita",
+        "flecha",
+        "inferior",
+        "intercardinal",
+        "seta",
+        "sudeste",
+        "seta para baixo e para a direita"
       ]
     },
     "2199-FE0F" : {
-      "name" : "down-left arrow",
+      "name" : "seta para baixo e para a esquerda",
       "searchTokens" : [
-        "down",
-        "left",
-        "arrow",
-        "down-left arrow"
+        "diagonal",
+        "direção",
+        "esquerda",
+        "flecha",
+        "inferior",
+        "intercardinal",
+        "seta",
+        "sudoeste",
+        "seta para baixo e para a esquerda"
       ]
     },
     "21A9-FE0F" : {
-      "name" : "right arrow curving left",
+      "name" : "seta curva da direita para a esquerda",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "left",
-        "right arrow curving left"
+        "curva",
+        "flecha",
+        "retorno",
+        "seta",
+        "seta curva da direita para a esquerda",
+        "seta curva da direita para esquerda",
+        "voltar à esquerda"
       ]
     },
     "21AA-FE0F" : {
-      "name" : "left arrow curving right",
+      "name" : "seta curva da esquerda para a direita",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "curving",
-        "right",
-        "left arrow curving right"
+        "curva",
+        "flecha",
+        "retorno",
+        "seta",
+        "seta curva da esquerda para a direita",
+        "seta curva da esquerda para direita",
+        "voltar à direita"
       ]
     },
     "231A" : {
@@ -17985,17 +18618,19 @@
       ]
     },
     "2328-FE0F" : {
-      "name" : "keyboard",
+      "name" : "teclado",
       "searchTokens" : [
-        "keyboard"
+        "acessório",
+        "computador",
+        "digitação",
+        "teclado"
       ]
     },
     "23CF-FE0F" : {
-      "name" : "eject button",
+      "name" : "botão ejetar",
       "searchTokens" : [
-        "eject",
-        "button",
-        "eject button"
+        "botão ejetar",
+        "ejetar"
       ]
     },
     "23E9" : {
@@ -18049,31 +18684,48 @@
       ]
     },
     "23ED-FE0F" : {
-      "name" : "next track button",
+      "name" : "botão de próxima faixa",
       "searchTokens" : [
-        "next",
-        "track",
-        "button",
-        "next track button"
+        "avançar",
+        "botão de próxima faixa",
+        "flechas duplas",
+        "passar para frente",
+        "próxima cena",
+        "próxima faixa",
+        "seta",
+        "seta dupla para a direita"
       ]
     },
     "23EE-FE0F" : {
-      "name" : "last track button",
+      "name" : "botão de faixa anterior",
       "searchTokens" : [
-        "last",
-        "track",
-        "button",
-        "last track button"
+        "anterior",
+        "botão de faixa anterior",
+        "cena anterior",
+        "faixa anterior",
+        "flechas para esquerda",
+        "seta",
+        "seta dupla para a esquerda",
+        "setas para a esquerda",
+        "triângulo",
+        "última faixa",
+        "voltar"
       ]
     },
     "23EF-FE0F" : {
-      "name" : "play or pause button",
+      "name" : "botão de reproduzir ou pausar",
       "searchTokens" : [
-        "play",
-        "or",
+        "botão",
+        "botão de reproduzir ou pausar",
+        "direita",
+        "pausar",
         "pause",
-        "button",
-        "play or pause button"
+        "play",
+        "reproduzir",
+        "reproduzir ou pausar",
+        "seta",
+        "seta para a direita",
+        "triângulo"
       ]
     },
     "23F0" : {
@@ -18089,17 +18741,20 @@
       ]
     },
     "23F1-FE0F" : {
-      "name" : "stopwatch",
+      "name" : "cronômetro",
       "searchTokens" : [
-        "stopwatch"
+        "cronômetro",
+        "relógio",
+        "tempo"
       ]
     },
     "23F2-FE0F" : {
-      "name" : "timer clock",
+      "name" : "relógio temporizador",
       "searchTokens" : [
-        "timer",
-        "clock",
-        "timer clock"
+        "cronômetro",
+        "relógio",
+        "relógio temporizador",
+        "timer"
       ]
     },
     "23F3" : {
@@ -18117,87 +18772,101 @@
       ]
     },
     "23F8-FE0F" : {
-      "name" : "pause button",
+      "name" : "botão pausar",
       "searchTokens" : [
+        "barra",
+        "botão pausar",
+        "dupla",
+        "pausado",
+        "pausar",
         "pause",
-        "button",
-        "pause button"
+        "vertical"
       ]
     },
     "23F9-FE0F" : {
-      "name" : "stop button",
+      "name" : "botão parar",
       "searchTokens" : [
-        "stop",
-        "button",
-        "stop button"
+        "botão parar",
+        "parar",
+        "quadrado",
+        "stop"
       ]
     },
     "23FA-FE0F" : {
-      "name" : "record button",
+      "name" : "botão gravar",
       "searchTokens" : [
-        "record",
-        "button",
-        "record button"
+        "botão",
+        "círculo",
+        "gravar",
+        "botão gravar"
       ]
     },
     "24C2-FE0F" : {
-      "name" : "circled M",
+      "name" : "círculo com a letra M",
       "searchTokens" : [
-        "circled",
-        "M",
-        "circled M"
+        "círculo",
+        "círculo com a letra M",
+        "letra M",
+        "m"
       ]
     },
     "25AA-FE0F" : {
-      "name" : "black small square",
+      "name" : "quadrado preto pequeno",
       "searchTokens" : [
-        "black",
-        "small",
-        "square",
-        "black small square"
+        "geométrico",
+        "pequeno",
+        "preto",
+        "quadrado",
+        "quadrado preto pequeno"
       ]
     },
     "25AB-FE0F" : {
-      "name" : "white small square",
+      "name" : "quadrado branco pequeno",
       "searchTokens" : [
-        "white",
-        "small",
-        "square",
-        "white small square"
+        "branco",
+        "geométrico",
+        "pequeno",
+        "quadrado",
+        "quadrado branco pequeno"
       ]
     },
     "25B6-FE0F" : {
-      "name" : "play button",
+      "name" : "botão reproduzir",
       "searchTokens" : [
+        "botão reproduzir",
+        "direita",
         "play",
-        "button",
-        "play button"
+        "reproduzir",
+        "seta",
+        "seta para a direita",
+        "triângulo"
       ]
     },
     "25C0-FE0F" : {
-      "name" : "reverse button",
+      "name" : "botão de voltar",
       "searchTokens" : [
-        "reverse",
-        "button",
-        "reverse button"
+        "botão de voltar",
+        "esquerda",
+        "seta",
+        "seta para a esquerda",
+        "triângulo",
+        "voltar"
       ]
     },
     "25FB-FE0F" : {
-      "name" : "white medium square",
+      "name" : "quadrado branco médio",
       "searchTokens" : [
-        "white",
-        "medium",
-        "square",
-        "white medium square"
+        "geométrico",
+        "quadrado",
+        "quadrado branco médio"
       ]
     },
     "25FC-FE0F" : {
-      "name" : "black medium square",
+      "name" : "quadrado preto médio",
       "searchTokens" : [
-        "black",
-        "medium",
-        "square",
-        "black medium square"
+        "geométrico",
+        "quadrado",
+        "quadrado preto médio"
       ]
     },
     "25FD" : {
@@ -18219,48 +18888,73 @@
       ]
     },
     "2600-FE0F" : {
-      "name" : "sun",
+      "name" : "sol",
       "searchTokens" : [
-        "sun"
+        "clima",
+        "dia claro",
+        "raios",
+        "sol",
+        "solar",
+        "tempo"
       ]
     },
     "2601-FE0F" : {
-      "name" : "cloud",
+      "name" : "nuvem",
       "searchTokens" : [
-        "cloud"
+        "clima",
+        "nuvem"
       ]
     },
     "2602-FE0F" : {
-      "name" : "umbrella",
+      "name" : "guarda-chuva",
       "searchTokens" : [
-        "umbrella"
+        "acessório",
+        "chuva",
+        "clima",
+        "guarda-chuva",
+        "sombrinha aberta"
       ]
     },
     "2603-FE0F" : {
-      "name" : "snowman",
+      "name" : "boneco de neve",
       "searchTokens" : [
-        "snowman"
+        "boneco",
+        "clima",
+        "frio",
+        "inverno",
+        "neve",
+        "boneco de neve"
       ]
     },
     "2604-FE0F" : {
-      "name" : "comet",
+      "name" : "cometa",
       "searchTokens" : [
-        "comet"
+        "cometa",
+        "espaço",
+        "estrela cadente",
+        "meteoro",
+        "satélite"
       ]
     },
     "260E-FE0F" : {
-      "name" : "telephone",
+      "name" : "telefone no gancho",
       "searchTokens" : [
-        "telephone"
+        "gancho",
+        "telefone",
+        "telefone no gancho"
       ]
     },
     "2611-FE0F" : {
-      "name" : "check box with check",
+      "name" : "caixa de seleção marcada com tique",
       "searchTokens" : [
+        "✓",
+        "caixa",
+        "caixa de seleção marcada com tique",
         "check",
-        "box",
-        "with",
-        "check box with check"
+        "feito",
+        "marca de verificação",
+        "marca de verificação cinza",
+        "verificação"
       ]
     },
     "2614" : {
@@ -18287,113 +18981,151 @@
       ]
     },
     "2618-FE0F" : {
-      "name" : "shamrock",
+      "name" : "trevo",
       "searchTokens" : [
-        "shamrock"
+        "Irlanda",
+        "irlandês",
+        "planta",
+        "trevo",
+        "trevo de três folhas"
       ]
     },
     "261D-FE0F" : {
-      "name" : "index pointing up",
+      "name" : "indicador apontando para cima",
       "searchTokens" : [
-        "index",
-        "pointing",
-        "up",
-        "index pointing up"
+        "dedo",
+        "dedo apontando para cima",
+        "eu",
+        "indicador",
+        "indicador apontando para cima",
+        "mão"
       ]
     },
     "2620-FE0F" : {
-      "name" : "skull and crossbones",
+      "name" : "caveira e ossos cruzados",
       "searchTokens" : [
-        "skull",
-        "and",
-        "crossbones",
-        "skull and crossbones"
+        "caveira",
+        "morte",
+        "ossos",
+        "ossos cruzados",
+        "pirata",
+        "caveira e ossos cruzados"
       ]
     },
     "2622-FE0F" : {
-      "name" : "radioactive",
+      "name" : "radioativo",
       "searchTokens" : [
-        "radioactive"
+        "perigo",
+        "radiação",
+        "radiativo",
+        "radioativo",
+        "símbolo",
+        "sinal"
       ]
     },
     "2623-FE0F" : {
-      "name" : "biohazard",
+      "name" : "risco biológico",
       "searchTokens" : [
-        "biohazard"
+        "biológico",
+        "ciência",
+        "perigo",
+        "resíduos",
+        "resíduos biológicos",
+        "risco",
+        "risco biológico"
       ]
     },
     "2626-FE0F" : {
-      "name" : "orthodox cross",
+      "name" : "cruz ortodoxa",
       "searchTokens" : [
-        "orthodox",
-        "cross",
-        "orthodox cross"
+        "cristão",
+        "cruz",
+        "cruz ortodoxa",
+        "religião"
       ]
     },
     "262A-FE0F" : {
-      "name" : "star and crescent",
+      "name" : "estrela e lua crescente",
       "searchTokens" : [
-        "star",
-        "and",
-        "crescent",
-        "star and crescent"
+        "estrela e lua crescente",
+        "islã",
+        "muçulmano",
+        "religião",
+        "símbolo islã"
       ]
     },
     "262E-FE0F" : {
-      "name" : "peace symbol",
+      "name" : "símbolo da paz",
       "searchTokens" : [
-        "peace",
-        "symbol",
-        "peace symbol"
+        "paz",
+        "símbolo",
+        "símbolo da paz"
       ]
     },
     "262F-FE0F" : {
       "name" : "yin yang",
       "searchTokens" : [
-        "yin",
+        "religião",
+        "tao",
+        "taoista",
+        "taoistas",
         "yang",
+        "yin",
+        "yin-yang",
         "yin yang"
       ]
     },
     "2638-FE0F" : {
-      "name" : "wheel of dharma",
+      "name" : "roda do Dharma",
       "searchTokens" : [
-        "wheel",
-        "of",
+        "budista",
         "dharma",
-        "wheel of dharma"
+        "religião",
+        "roda",
+        "roda do Dharma"
       ]
     },
     "2639-FE0F" : {
-      "name" : "frowning face",
+      "name" : "rosto descontente",
       "searchTokens" : [
-        "frowning",
-        "face",
-        "frowning face"
+        "decepção",
+        "decepcionado",
+        "descontente",
+        "insatisfeito",
+        "rosto",
+        "rosto de desaprovação",
+        "triste",
+        "rosto descontente"
       ]
     },
     "263A-FE0F" : {
-      "name" : "smiling face",
+      "name" : "rosto sorridente",
       "searchTokens" : [
-        "smiling",
-        "face",
-        "smiling face"
+        "corada",
+        "corado",
+        "relaxado",
+        "rosto",
+        "rosto sorrindo",
+        "rosto sorrindo não preenchido",
+        "sorridente",
+        "sorriso",
+        "rosto sorridente"
       ]
     },
     "2640-FE0F" : {
-      "name" : "female sign",
+      "name" : "símbolo de feminino",
       "searchTokens" : [
-        "female",
-        "sign",
-        "female sign"
+        "feminino",
+        "mulher",
+        "símbolo de feminino"
       ]
     },
     "2642-FE0F" : {
-      "name" : "male sign",
+      "name" : "símbolo de masculino",
       "searchTokens" : [
-        "male",
-        "sign",
-        "male sign"
+        "homem",
+        "masculino",
+        "símbolo de masculino"
       ]
     },
     "2648" : {
@@ -18502,65 +19234,86 @@
       ]
     },
     "265F-FE0F" : {
-      "name" : "chess pawn",
+      "name" : "peão de xadrez",
       "searchTokens" : [
-        "chess",
-        "pawn",
-        "chess pawn"
+        "peão",
+        "peão de xadrez",
+        "truque",
+        "xadrez"
       ]
     },
     "2660-FE0F" : {
-      "name" : "spade suit",
+      "name" : "naipe de espadas",
       "searchTokens" : [
-        "spade",
-        "suit",
-        "spade suit"
+        "baralho",
+        "carta",
+        "espadas",
+        "jogo",
+        "naipe",
+        "naipe de espadas"
       ]
     },
     "2663-FE0F" : {
-      "name" : "club suit",
+      "name" : "naipe de paus",
       "searchTokens" : [
-        "club",
-        "suit",
-        "club suit"
+        "baralho",
+        "carta",
+        "jogo",
+        "naipe",
+        "naipe de paus",
+        "paus"
       ]
     },
     "2665-FE0F" : {
-      "name" : "heart suit",
+      "name" : "naipe de copas",
       "searchTokens" : [
-        "heart",
-        "suit",
-        "heart suit"
+        "baralho",
+        "carta",
+        "copas",
+        "jogo",
+        "naipe",
+        "s2",
+        "naipe de copas"
       ]
     },
     "2666-FE0F" : {
-      "name" : "diamond suit",
+      "name" : "naipe de ouros",
       "searchTokens" : [
-        "diamond",
-        "suit",
-        "diamond suit"
+        "baralho",
+        "carta",
+        "jogo",
+        "naipe",
+        "naipe de ouros",
+        "ouro"
       ]
     },
     "2668-FE0F" : {
-      "name" : "hot springs",
+      "name" : "chamas",
       "searchTokens" : [
-        "hot",
-        "springs",
-        "hot springs"
+        "calor",
+        "chamas",
+        "fogo",
+        "fumaça",
+        "quente"
       ]
     },
     "267B-FE0F" : {
-      "name" : "recycling symbol",
+      "name" : "símbolo de reciclagem",
       "searchTokens" : [
-        "recycling",
-        "symbol",
-        "recycling symbol"
+        "reciclagem",
+        "reclicar",
+        "símbolo de reciclagem",
+        "símbolo de reciclagem sólido universal",
+        "sinal"
       ]
     },
     "267E-FE0F" : {
-      "name" : "infinity",
+      "name" : "infinito",
       "searchTokens" : [
-        "infinity"
+        "eternidade",
+        "ilimitado",
+        "infinito",
+        "universal"
       ]
     },
     "267F" : {
@@ -18575,12 +19328,13 @@
       ]
     },
     "2692-FE0F" : {
-      "name" : "hammer and pick",
+      "name" : "martelo e picareta",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "pick",
-        "hammer and pick"
+        "ferramenta",
+        "geologia",
+        "martelo",
+        "picareta",
+        "martelo e picareta"
       ]
     },
     "2693" : {
@@ -18593,62 +19347,77 @@
       ]
     },
     "2694-FE0F" : {
-      "name" : "crossed swords",
+      "name" : "espadas cruzadas",
       "searchTokens" : [
-        "crossed",
-        "swords",
-        "crossed swords"
+        "arma",
+        "batalha",
+        "cruzadas",
+        "espadas",
+        "guerra",
+        "espadas cruzadas"
       ]
     },
     "2695-FE0F" : {
-      "name" : "medical symbol",
+      "name" : "símbolo da medicina",
       "searchTokens" : [
-        "medical",
-        "symbol",
-        "medical symbol"
+        "bastão de asclépio",
+        "esculápio",
+        "medicina",
+        "símbolo",
+        "símbolo da medicina"
       ]
     },
     "2696-FE0F" : {
-      "name" : "balance scale",
+      "name" : "balança",
       "searchTokens" : [
-        "balance",
-        "scale",
-        "balance scale"
+        "balança",
+        "ferramenta",
+        "justiça",
+        "libra",
+        "peso",
+        "zodíaco"
       ]
     },
     "2697-FE0F" : {
-      "name" : "alembic",
+      "name" : "alambique",
       "searchTokens" : [
-        "alembic"
+        "alambique",
+        "ferramenta",
+        "química"
       ]
     },
     "2699-FE0F" : {
-      "name" : "gear",
+      "name" : "engrenagem",
       "searchTokens" : [
-        "gear"
+        "engrenagem",
+        "ferramenta"
       ]
     },
     "269B-FE0F" : {
-      "name" : "atom symbol",
+      "name" : "símbolo de átomo",
       "searchTokens" : [
-        "atom",
-        "symbol",
-        "atom symbol"
+        "ateísmo",
+        "ateu",
+        "átomo",
+        "símbolo de átomo",
+        "símbolo do ateísmo"
       ]
     },
     "269C-FE0F" : {
-      "name" : "fleur-de-lis",
+      "name" : "flor-de-lis",
       "searchTokens" : [
-        "fleur",
-        "de",
-        "lis",
-        "fleur-de-lis"
+        "cavaleiros",
+        "flor-de-lis",
+        "símbolo"
       ]
     },
     "26A0-FE0F" : {
-      "name" : "warning",
+      "name" : "aviso",
       "searchTokens" : [
-        "warning"
+        "atenção",
+        "aviso",
+        "cuidado",
+        "sinal"
       ]
     },
     "26A1" : {
@@ -18665,11 +19434,10 @@
       ]
     },
     "26A7-FE0F" : {
-      "name" : "transgender symbol",
+      "name" : "símbolo transgênero",
       "searchTokens" : [
-        "transgender",
-        "symbol",
-        "transgender symbol"
+        "símbolo transgênero",
+        "transgênero"
       ]
     },
     "26AA" : {
@@ -18691,17 +19459,23 @@
       ]
     },
     "26B0-FE0F" : {
-      "name" : "coffin",
+      "name" : "caixão",
       "searchTokens" : [
-        "coffin"
+        "caixão",
+        "caixão funerário",
+        "funeral",
+        "morte",
+        "velório"
       ]
     },
     "26B1-FE0F" : {
-      "name" : "funeral urn",
+      "name" : "urna funerária",
       "searchTokens" : [
+        "cinzas",
         "funeral",
-        "urn",
-        "funeral urn"
+        "morte",
+        "urna",
+        "urna funerária"
       ]
     },
     "26BD" : {
@@ -18743,14 +19517,15 @@
       ]
     },
     "26C8-FE0F" : {
-      "name" : "cloud with lightning and rain",
+      "name" : "chuva com trovão",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "and",
-        "rain",
-        "cloud with lightning and rain"
+        "chuva",
+        "clima",
+        "nuvem",
+        "relâmpago",
+        "temporal",
+        "trovão",
+        "chuva com trovão"
       ]
     },
     "26CE" : {
@@ -18765,33 +19540,48 @@
       ]
     },
     "26CF-FE0F" : {
-      "name" : "pick",
+      "name" : "picareta",
       "searchTokens" : [
-        "pick"
+        "ferramenta",
+        "mineração",
+        "picareta"
       ]
     },
     "26D1-FE0F" : {
-      "name" : "rescue worker’s helmet",
+      "name" : "capacacete de socorrista",
       "searchTokens" : [
-        "rescue",
-        "worker",
-        "s",
-        "helmet",
-        "rescue worker’s helmet"
+        "ajuda",
+        "branca",
+        "capacete",
+        "cruz",
+        "primeiros",
+        "resgate",
+        "rosto",
+        "salvamento",
+        "socorrista",
+        "socorros",
+        "vermelho",
+        "capacacete de socorrista"
       ]
     },
     "26D3-FE0F" : {
-      "name" : "chains",
+      "name" : "correntes",
       "searchTokens" : [
-        "chains"
+        "corrente",
+        "metal",
+        "correntes"
       ]
     },
     "26D3-FE0F-200D-1F4A5" : {
-      "name" : "broken chain",
+      "name" : "corrente quebrada",
       "searchTokens" : [
-        "broken",
-        "chain",
-        "broken chain"
+        "algema",
+        "corrente",
+        "liberdade",
+        "quebrada",
+        "quebrando",
+        "quebrar",
+        "corrente quebrada"
       ]
     },
     "26D4" : {
@@ -18809,11 +19599,14 @@
       ]
     },
     "26E9-FE0F" : {
-      "name" : "shinto shrine",
+      "name" : "santuário japonês",
       "searchTokens" : [
-        "shinto",
-        "shrine",
-        "shinto shrine"
+        "japonês",
+        "oriental",
+        "religião",
+        "santuário",
+        "xintoísmo",
+        "santuário japonês"
       ]
     },
     "26EA" : {
@@ -18829,18 +19622,22 @@
       ]
     },
     "26F0-FE0F" : {
-      "name" : "mountain",
+      "name" : "montanha",
       "searchTokens" : [
-        "mountain"
+        "montanha",
+        "natureza"
       ]
     },
     "26F1-FE0F" : {
-      "name" : "umbrella on ground",
+      "name" : "guarda-sol",
       "searchTokens" : [
-        "umbrella",
-        "on",
-        "ground",
-        "umbrella on ground"
+        "chuva",
+        "clima",
+        "guarda-sol",
+        "praia",
+        "sol",
+        "sombra",
+        "sombrinha"
       ]
     },
     "26F2" : {
@@ -18863,9 +19660,14 @@
       ]
     },
     "26F4-FE0F" : {
-      "name" : "ferry",
+      "name" : "balsa",
       "searchTokens" : [
-        "ferry"
+        "balsa",
+        "barco",
+        "ferry",
+        "ferry boat",
+        "ferry-boat",
+        "navegar"
       ]
     },
     "26F5" : {
@@ -18882,44 +19684,62 @@
       ]
     },
     "26F7-FE0F" : {
-      "name" : "skier",
+      "name" : "esquiador",
       "searchTokens" : [
-        "skier"
+        "esporte",
+        "esqui",
+        "esquiador",
+        "frio",
+        "neve"
       ]
     },
     "26F8-FE0F" : {
-      "name" : "ice skate",
+      "name" : "patins de gelo",
       "searchTokens" : [
-        "ice",
-        "skate",
-        "ice skate"
+        "gelo",
+        "patinação",
+        "patins",
+        "patins de gelo"
       ]
     },
     "26F9-FE0F" : {
-      "name" : "person bouncing ball",
+      "name" : "pessoa jogando basquete",
       "searchTokens" : [
-        "person",
-        "bouncing",
-        "ball",
-        "person bouncing ball"
+        "arremesso",
+        "atleta",
+        "basquete",
+        "bater bola",
+        "bola",
+        "cesta",
+        "esporte",
+        "jogador",
+        "lance livre",
+        "pessoa jogando basquete"
       ]
     },
     "26F9-FE0F-200D-2640-FE0F" : {
-      "name" : "woman bouncing ball",
+      "name" : "mulher jogando basquete",
       "searchTokens" : [
-        "woman",
-        "bouncing",
-        "ball",
-        "woman bouncing ball"
+        "basketball",
+        "basquete",
+        "bola",
+        "esporte",
+        "garota",
+        "jogadora",
+        "jogo",
+        "menina",
+        "mulher",
+        "mulher jogando basquete"
       ]
     },
     "26F9-FE0F-200D-2642-FE0F" : {
-      "name" : "man bouncing ball",
+      "name" : "homem jogando basquete",
       "searchTokens" : [
-        "man",
-        "bouncing",
-        "ball",
-        "man bouncing ball"
+        "basquete",
+        "bola",
+        "esporte",
+        "homem",
+        "homem jogando basquete"
       ]
     },
     "26FA" : {
@@ -18943,9 +19763,12 @@
       ]
     },
     "2702-FE0F" : {
-      "name" : "scissors",
+      "name" : "tesoura",
       "searchTokens" : [
-        "scissors"
+        "aberta",
+        "cortar",
+        "ferramenta",
+        "tesoura"
       ]
     },
     "2705" : {
@@ -18965,14 +19788,23 @@
       ]
     },
     "2708-FE0F" : {
-      "name" : "airplane",
+      "name" : "avião",
       "searchTokens" : [
-        "airplane"
+        "aéreo",
+        "avião",
+        "veículo",
+        "viajar",
+        "voar",
+        "voo"
       ]
     },
     "2709-FE0F" : {
       "name" : "envelope",
       "searchTokens" : [
+        "carta",
+        "correspondência",
+        "e-mail",
+        "email",
         "envelope"
       ]
     },
@@ -19002,64 +19834,88 @@
       ]
     },
     "270C-FE0F" : {
-      "name" : "victory hand",
+      "name" : "mão em V de vitória",
       "searchTokens" : [
-        "victory",
-        "hand",
-        "victory hand"
+        "beleza",
+        "mão",
+        "paz",
+        "sim",
+        "V de vitória",
+        "vitória",
+        "mão em V de vitória"
       ]
     },
     "270D-FE0F" : {
-      "name" : "writing hand",
+      "name" : "escrevendo à mão",
       "searchTokens" : [
-        "writing",
-        "hand",
-        "writing hand"
+        "caneta",
+        "escrevendo",
+        "escrevendo à mão",
+        "mão"
       ]
     },
     "270F-FE0F" : {
-      "name" : "pencil",
+      "name" : "lápis",
       "searchTokens" : [
-        "pencil"
+        "lápis"
       ]
     },
     "2712-FE0F" : {
-      "name" : "black nib",
+      "name" : "ponta de caneta tinteiro",
       "searchTokens" : [
-        "black",
-        "nib",
-        "black nib"
+        "caneta",
+        "ponta",
+        "preto",
+        "tinta",
+        "tinteiro",
+        "ponta de caneta tinteiro"
       ]
     },
     "2714-FE0F" : {
-      "name" : "check mark",
+      "name" : "marca de seleção",
       "searchTokens" : [
+        "✓",
         "check",
-        "mark",
-        "check mark"
+        "feito",
+        "marca",
+        "marca de seleção",
+        "marca de verificação simples",
+        "marcar",
+        "selecionar",
+        "verificação"
       ]
     },
     "2716-FE0F" : {
-      "name" : "multiply",
+      "name" : "sinal de multiplicação",
       "searchTokens" : [
-        "multiply"
+        "×",
+        "cancelar",
+        "multiplicação",
+        "multiplicar",
+        "sinal de multiplicação",
+        "X",
+        "x de multiplicação",
+        "X preto"
       ]
     },
     "271D-FE0F" : {
-      "name" : "latin cross",
+      "name" : "cruz latina",
       "searchTokens" : [
-        "latin",
-        "cross",
-        "latin cross"
+        "cristão",
+        "cruz",
+        "cruz latina",
+        "religião"
       ]
     },
     "2721-FE0F" : {
-      "name" : "star of David",
+      "name" : "estrela de Davi",
       "searchTokens" : [
-        "star",
-        "of",
-        "David",
-        "star of David"
+        "davi",
+        "estrela",
+        "estrela de Davi",
+        "judaico",
+        "judeu",
+        "religião"
       ]
     },
     "2728" : {
@@ -19074,33 +19930,39 @@
       ]
     },
     "2733-FE0F" : {
-      "name" : "eight-spoked asterisk",
+      "name" : "asterisco de oito pontas",
       "searchTokens" : [
-        "eight",
-        "spoked",
-        "asterisk",
-        "eight-spoked asterisk"
+        "*",
+        "asterisco",
+        "asterisco de oito pontas",
+        "estrela"
       ]
     },
     "2734-FE0F" : {
-      "name" : "eight-pointed star",
+      "name" : "estrela de oito pontas",
       "searchTokens" : [
-        "eight",
-        "pointed",
-        "star",
-        "eight-pointed star"
+        "*",
+        "estrela",
+        "estrela de oito pontas",
+        "oito pontas"
       ]
     },
     "2744-FE0F" : {
-      "name" : "snowflake",
+      "name" : "floco de neve",
       "searchTokens" : [
-        "snowflake"
+        "clima",
+        "floco",
+        "floco de neve",
+        "frio",
+        "neve"
       ]
     },
     "2747-FE0F" : {
-      "name" : "sparkle",
+      "name" : "faísca",
       "searchTokens" : [
-        "sparkle"
+        "*",
+        "cruz",
+        "faísca"
       ]
     },
     "274C" : {
@@ -19179,36 +20041,48 @@
       ]
     },
     "2763-FE0F" : {
-      "name" : "heart exclamation",
+      "name" : "exclamação de coração",
       "searchTokens" : [
-        "heart",
-        "exclamation",
-        "heart exclamation"
+        "amor",
+        "coração",
+        "exclamação",
+        "pontuação",
+        "s2",
+        "sinal",
+        "exclamação de coração"
       ]
     },
     "2764-FE0F" : {
-      "name" : "red heart",
+      "name" : "coração vermelho",
       "searchTokens" : [
-        "red",
-        "heart",
-        "red heart"
+        "amor",
+        "coração",
+        "coração vermelho",
+        "s2"
       ]
     },
     "2764-FE0F-200D-1F525" : {
-      "name" : "heart on fire",
+      "name" : "coração em chamas",
       "searchTokens" : [
-        "heart",
-        "on",
-        "fire",
-        "heart on fire"
+        "amor",
+        "chamas",
+        "coração",
+        "coração em chamas",
+        "coração sagrado",
+        "fogo",
+        "luxúria"
       ]
     },
     "2764-FE0F-200D-1FA79" : {
-      "name" : "mending heart",
+      "name" : "coração remendado",
       "searchTokens" : [
-        "mending",
-        "heart",
-        "mending heart"
+        "bem",
+        "bom",
+        "coração remendado",
+        "curando",
+        "mais saudável",
+        "melhorando",
+        "recuperação"
       ]
     },
     "2795" : {
@@ -19253,11 +20127,14 @@
       ]
     },
     "27A1-FE0F" : {
-      "name" : "right arrow",
+      "name" : "seta para a direita",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "right arrow"
+        "direção",
+        "direita",
+        "flecha",
+        "leste",
+        "seta",
+        "seta para a direita"
       ]
     },
     "27B0" : {
@@ -19283,47 +20160,62 @@
       ]
     },
     "2934-FE0F" : {
-      "name" : "right arrow curving up",
+      "name" : "seta para a direita curvada para cima",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "up",
-        "right arrow curving up"
+        "curva",
+        "flecha",
+        "seta",
+        "seta curva de baixo para cima",
+        "seta para a direita curvada para cima",
+        "seta para cima"
       ]
     },
     "2935-FE0F" : {
-      "name" : "right arrow curving down",
+      "name" : "seta para a direita curvada para baixo",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "down",
-        "right arrow curving down"
+        "curva",
+        "embaixo",
+        "flecha",
+        "seta curva de cima para baixo",
+        "seta para a direita curvada para baixo",
+        "seta para baixo"
       ]
     },
     "2B05-FE0F" : {
-      "name" : "left arrow",
+      "name" : "seta para a esquerda",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "left arrow"
+        "atrás",
+        "direção",
+        "esquerda",
+        "flecha",
+        "oeste",
+        "seta",
+        "voltar",
+        "seta para a esquerda"
       ]
     },
     "2B06-FE0F" : {
-      "name" : "up arrow",
+      "name" : "seta para cima",
       "searchTokens" : [
-        "up",
-        "arrow",
-        "up arrow"
+        "cardinal",
+        "direção",
+        "norte",
+        "seta",
+        "seta para cima"
       ]
     },
     "2B07-FE0F" : {
-      "name" : "down arrow",
+      "name" : "seta para baixo",
       "searchTokens" : [
-        "down",
-        "arrow",
-        "down arrow"
+        "abaixo",
+        "baixo",
+        "cardinal",
+        "direção",
+        "embaixo",
+        "flecha",
+        "seta",
+        "sul",
+        "seta para baixo"
       ]
     },
     "2B1B" : {
@@ -19365,38 +20257,42 @@
       ]
     },
     "3030-FE0F" : {
-      "name" : "wavy dash",
+      "name" : "travessão ondulado",
       "searchTokens" : [
-        "wavy",
-        "dash",
-        "wavy dash"
+        "onda",
+        "ondulado",
+        "pontuação",
+        "travessão",
+        "travessão ondulado"
       ]
     },
     "303D-FE0F" : {
-      "name" : "part alternation mark",
+      "name" : "sinal japonês indicando início de música",
       "searchTokens" : [
-        "part",
-        "alternation",
-        "mark",
-        "part alternation mark"
+        "canto",
+        "japonês",
+        "símbolo japonês de canto",
+        "sinal japonês indicando início de música"
       ]
     },
     "3297-FE0F" : {
-      "name" : "Japanese “congratulations” button",
+      "name" : "botão japonês de “parabéns”",
       "searchTokens" : [
-        "Japanese",
-        "congratulations",
-        "button",
-        "Japanese “congratulations” button"
+        "botão",
+        "ideograma",
+        "japonês",
+        "parabéns",
+        "botão japonês de “parabéns”"
       ]
     },
     "3299-FE0F" : {
-      "name" : "Japanese “secret” button",
+      "name" : "botão japonês de “segredo”",
       "searchTokens" : [
-        "Japanese",
-        "secret",
-        "button",
-        "Japanese “secret” button"
+        "botão",
+        "ideograma",
+        "japonês",
+        "segredo",
+        "botão japonês de “segredo”"
       ]
     }
   },

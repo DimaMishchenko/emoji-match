@@ -202,7 +202,9 @@ final class EmojiMatchContent {
         let mixedItems: [EmojiMatchItem]
         if providers.contains(where: { !$0.matches.isEmpty }) {
           var lead = keywords.exact.map(\.id)
-          if lead.isEmpty, let first = keywords.strong.first { lead.append(first.id) }
+          if let first = keywords.strong.first, lead.first != first.id {
+            lead.insert(first.id, at: 0)
+          }
           let fused = EmojiSearchFusion.rankedIDs(
             exactIDs: lead, lexicalIDs: keywords.strong.map(\.id), providers: providers)
           let seen = Set(fused)

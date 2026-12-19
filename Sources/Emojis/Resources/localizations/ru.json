@@ -21,95 +21,116 @@
       ]
     },
     "0030-FE0F-20E3" : {
-      "name" : "keycap: 0",
+      "name" : "клавиша 0",
       "searchTokens" : [
-        "keycap",
         "0",
-        "keycap: 0"
+        "клавиша",
+        "ноль",
+        "клавиша 0"
       ]
     },
     "0031-FE0F-20E3" : {
-      "name" : "keycap: 1",
+      "name" : "клавиша 1",
       "searchTokens" : [
-        "keycap",
         "1",
-        "keycap: 1"
+        "клавиша",
+        "один",
+        "клавиша 1"
       ]
     },
     "0032-FE0F-20E3" : {
-      "name" : "keycap: 2",
+      "name" : "клавиша 2",
       "searchTokens" : [
-        "keycap",
         "2",
-        "keycap: 2"
+        "два",
+        "клавиша",
+        "клавиша 2"
       ]
     },
     "0033-FE0F-20E3" : {
-      "name" : "keycap: 3",
+      "name" : "клавиша 3",
       "searchTokens" : [
-        "keycap",
         "3",
-        "keycap: 3"
+        "клавиша",
+        "три",
+        "клавиша 3"
       ]
     },
     "0034-FE0F-20E3" : {
-      "name" : "keycap: 4",
+      "name" : "клавиша 4",
       "searchTokens" : [
-        "keycap",
         "4",
-        "keycap: 4"
+        "клавиша",
+        "четыре",
+        "клавиша 4"
       ]
     },
     "0035-FE0F-20E3" : {
-      "name" : "keycap: 5",
+      "name" : "клавиша 5",
       "searchTokens" : [
-        "keycap",
         "5",
-        "keycap: 5"
+        "клавиша",
+        "пять",
+        "клавиша 5"
       ]
     },
     "0036-FE0F-20E3" : {
-      "name" : "keycap: 6",
+      "name" : "клавиша 6",
       "searchTokens" : [
-        "keycap",
         "6",
-        "keycap: 6"
+        "клавиша",
+        "шесть",
+        "клавиша 6"
       ]
     },
     "0037-FE0F-20E3" : {
-      "name" : "keycap: 7",
+      "name" : "клавиша 7",
       "searchTokens" : [
-        "keycap",
         "7",
-        "keycap: 7"
+        "клавиша",
+        "семь",
+        "клавиша 7"
       ]
     },
     "0038-FE0F-20E3" : {
-      "name" : "keycap: 8",
+      "name" : "клавиша 8",
       "searchTokens" : [
-        "keycap",
         "8",
-        "keycap: 8"
+        "восемь",
+        "клавиша",
+        "клавиша 8"
       ]
     },
     "0039-FE0F-20E3" : {
-      "name" : "keycap: 9",
+      "name" : "клавиша 9",
       "searchTokens" : [
-        "keycap",
         "9",
-        "keycap: 9"
+        "девять",
+        "клавиша",
+        "клавиша 9"
       ]
     },
     "00A9-FE0F" : {
-      "name" : "copyright",
+      "name" : "значок защиты авторского права",
       "searchTokens" : [
-        "copyright"
+        "автор",
+        "авторские права",
+        "авторское",
+        "защита",
+        "значок",
+        "значок защиты авторского права",
+        "копирайт",
+        "право",
+        "символ"
       ]
     },
     "00AE-FE0F" : {
-      "name" : "registered",
+      "name" : "зарегистрированный товарный знак",
       "searchTokens" : [
-        "registered"
+        "зарегистрирован",
+        "зарегистрированный товарный знак",
+        "зарегистрировано",
+        "товарный знак"
       ]
     },
     "1F004" : {
@@ -132,41 +153,52 @@
       ]
     },
     "1F170-FE0F" : {
-      "name" : "A button (blood type)",
+      "name" : "II группа крови",
       "searchTokens" : [
-        "A",
-        "button",
-        "blood",
-        "type",
-        "A button (blood type)"
+        "2 группа крови",
+        "II группа крови",
+        "буква А",
+        "вторая группа крови",
+        "группа крови",
+        "группа крови А",
+        "кровь"
       ]
     },
     "1F171-FE0F" : {
-      "name" : "B button (blood type)",
+      "name" : "III группа крови",
       "searchTokens" : [
-        "B",
-        "button",
-        "blood",
-        "type",
-        "B button (blood type)"
+        "3 группа крови",
+        "III группа крови",
+        "буква В",
+        "группа крови",
+        "группа крови В",
+        "кровь",
+        "третья группа крови"
       ]
     },
     "1F17E-FE0F" : {
-      "name" : "O button (blood type)",
+      "name" : "I группа крови",
       "searchTokens" : [
-        "O",
-        "button",
-        "blood",
-        "type",
-        "O button (blood type)"
+        "1 группа крови",
+        "I группа крови",
+        "буква О",
+        "группа крови",
+        "группа крови O",
+        "кнопка с О",
+        "кровь",
+        "О",
+        "первая группа крови"
       ]
     },
     "1F17F-FE0F" : {
-      "name" : "P button",
+      "name" : "парковка",
       "searchTokens" : [
-        "P",
-        "button",
-        "P button"
+        "автостоянка",
+        "машины",
+        "парковаться",
+        "парковка",
+        "припарковаться",
+        "стоянка"
       ]
     },
     "1F18E" : {
@@ -2112,13 +2144,15 @@
       ]
     },
     "1F202-FE0F" : {
-      "name" : "Japanese “service charge” button",
+      "name" : "цена услуги",
       "searchTokens" : [
-        "Japanese",
-        "service",
-        "charge",
-        "button",
-        "Japanese “service charge” button"
+        "значок",
+        "кнопка",
+        "стоимость",
+        "услуги",
+        "цена",
+        "япония",
+        "цена услуги"
       ]
     },
     "1F21A" : {
@@ -2211,13 +2245,14 @@
       ]
     },
     "1F237-FE0F" : {
-      "name" : "Japanese “monthly amount” button",
+      "name" : "месяц",
       "searchTokens" : [
-        "Japanese",
-        "monthly",
-        "amount",
-        "button",
-        "Japanese “monthly amount” button"
+        "значок",
+        "иероглиф",
+        "кнопка",
+        "месяц",
+        "сумма",
+        "япония"
       ]
     },
     "1F238" : {
@@ -2655,86 +2690,109 @@
       ]
     },
     "1F321-FE0F" : {
-      "name" : "thermometer",
+      "name" : "термометр",
       "searchTokens" : [
-        "thermometer"
+        "градусник",
+        "измерение",
+        "температура",
+        "термометр"
       ]
     },
     "1F324-FE0F" : {
-      "name" : "sun behind small cloud",
+      "name" : "солнце за облачком",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "small",
-        "cloud",
-        "sun behind small cloud"
+        "облако",
+        "облачко",
+        "пасмурно",
+        "солнце",
+        "солнце за облачком",
+        "туча"
       ]
     },
     "1F325-FE0F" : {
-      "name" : "sun behind large cloud",
+      "name" : "солнце за облаком",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "large",
-        "cloud",
-        "sun behind large cloud"
+        "облако",
+        "облачно",
+        "солнце",
+        "солнце за облаком",
+        "туча"
       ]
     },
     "1F326-FE0F" : {
-      "name" : "sun behind rain cloud",
+      "name" : "слепой дождь",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "rain",
-        "cloud",
-        "sun behind rain cloud"
+        "грибной дождь",
+        "дождь",
+        "облако",
+        "осадки",
+        "слепой дождь",
+        "солнце",
+        "солнце за тучей",
+        "туча"
       ]
     },
     "1F327-FE0F" : {
-      "name" : "cloud with rain",
+      "name" : "дождь",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "rain",
-        "cloud with rain"
+        "дождь",
+        "осадки",
+        "туча"
       ]
     },
     "1F328-FE0F" : {
-      "name" : "cloud with snow",
+      "name" : "снег",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "snow",
-        "cloud with snow"
+        "облако",
+        "осадки",
+        "погода",
+        "снег",
+        "снегопад",
+        "туча"
       ]
     },
     "1F329-FE0F" : {
-      "name" : "cloud with lightning",
+      "name" : "молния",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "cloud with lightning"
+        "гром",
+        "молния",
+        "облако",
+        "погода",
+        "туча"
       ]
     },
     "1F32A-FE0F" : {
-      "name" : "tornado",
+      "name" : "торнадо",
       "searchTokens" : [
-        "tornado"
+        "ветер",
+        "вихрь",
+        "катастрофа",
+        "смерч",
+        "торнадо",
+        "ураган"
       ]
     },
     "1F32B-FE0F" : {
-      "name" : "fog",
+      "name" : "густой туман",
       "searchTokens" : [
-        "fog"
+        "видимость",
+        "густой туман",
+        "низкая",
+        "облачность",
+        "плохая видимость",
+        "туман"
       ]
     },
     "1F32C-FE0F" : {
-      "name" : "wind face",
+      "name" : "дует ветер",
       "searchTokens" : [
-        "wind",
-        "face",
-        "wind face"
+        "ветер",
+        "вьюга",
+        "дует",
+        "лицо",
+        "пурга",
+        "снежная королева",
+        "дует ветер"
       ]
     },
     "1F32D" : {
@@ -2828,11 +2886,14 @@
       ]
     },
     "1F336-FE0F" : {
-      "name" : "hot pepper",
+      "name" : "острый перец",
       "searchTokens" : [
-        "hot",
-        "pepper",
-        "hot pepper"
+        "красный",
+        "острый",
+        "перец",
+        "растение",
+        "чили",
+        "острый перец"
       ]
     },
     "1F337" : {
@@ -3575,14 +3636,16 @@
       ]
     },
     "1F37D-FE0F" : {
-      "name" : "fork and knife with plate",
+      "name" : "тарелка с приборами",
       "searchTokens" : [
-        "fork",
-        "and",
-        "knife",
-        "with",
-        "plate",
-        "fork and knife with plate"
+        "вилка",
+        "нож",
+        "прибор",
+        "сервировка",
+        "стол",
+        "столовый",
+        "тарелка",
+        "тарелка с приборами"
       ]
     },
     "1F37E" : {
@@ -3832,59 +3895,80 @@
       ]
     },
     "1F396-FE0F" : {
-      "name" : "military medal",
+      "name" : "военная медаль",
       "searchTokens" : [
-        "military",
-        "medal",
-        "military medal"
+        "военная медаль",
+        "война",
+        "заслуги",
+        "медаль",
+        "награда",
+        "одежда",
+        "орден"
       ]
     },
     "1F397-FE0F" : {
-      "name" : "reminder ribbon",
+      "name" : "памятная лента",
       "searchTokens" : [
-        "reminder",
-        "ribbon",
-        "reminder ribbon"
+        "лента",
+        "памятная лента",
+        "память"
       ]
     },
     "1F399-FE0F" : {
-      "name" : "studio microphone",
+      "name" : "студийный микрофон",
       "searchTokens" : [
-        "studio",
-        "microphone",
-        "studio microphone"
+        "вокал",
+        "звук",
+        "микрофон",
+        "музыка",
+        "пение",
+        "студийный микрофон"
       ]
     },
     "1F39A-FE0F" : {
-      "name" : "level slider",
+      "name" : "слайдер",
       "searchTokens" : [
-        "level",
-        "slider",
-        "level slider"
+        "звук",
+        "музыка",
+        "слайдер",
+        "уровень"
       ]
     },
     "1F39B-FE0F" : {
-      "name" : "control knobs",
+      "name" : "регуляторы",
       "searchTokens" : [
-        "control",
-        "knobs",
-        "control knobs"
+        "звук",
+        "музыка",
+        "регулятор",
+        "регуляторы",
+        "ручка",
+        "уровень"
       ]
     },
     "1F39E-FE0F" : {
-      "name" : "film frames",
+      "name" : "кинопленка",
       "searchTokens" : [
-        "film",
-        "frames",
-        "film frames"
+        "кадр",
+        "кинематограф",
+        "кино",
+        "кинопленка",
+        "пленка",
+        "фильм"
       ]
     },
     "1F39F-FE0F" : {
-      "name" : "admission tickets",
+      "name" : "билеты",
       "searchTokens" : [
-        "admission",
-        "tickets",
-        "admission tickets"
+        "билет",
+        "билеты",
+        "вход",
+        "квиток",
+        "концерт",
+        "пропуск",
+        "самолет",
+        "театр",
+        "транспорт",
+        "услуги"
       ]
     },
     "1F3A0" : {
@@ -4307,49 +4391,75 @@
       ]
     },
     "1F3C3-200D-2640-FE0F" : {
-      "name" : "woman running",
+      "name" : "женщина бежит",
       "searchTokens" : [
-        "woman",
-        "running",
-        "woman running"
+        "бег",
+        "бежит",
+        "женщина",
+        "марафон",
+        "спешу",
+        "спорт",
+        "трусцой",
+        "убегаю",
+        "женщина бежит"
       ]
     },
     "1F3C3-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman running facing right",
+      "name" : "женщина бежит: , направленные вправо",
       "searchTokens" : [
-        "woman",
-        "running",
-        "facing",
-        "right",
-        "woman running facing right"
+        ",",
+        "бег",
+        "бежит",
+        "вправо",
+        "женщина",
+        "марафон",
+        "направленные",
+        "спешу",
+        "спорт",
+        "трусцой",
+        "убегаю",
+        "женщина бежит: , направленные вправо"
       ]
     },
     "1F3C3-200D-2642-FE0F" : {
-      "name" : "man running",
+      "name" : "мужчина бежит",
       "searchTokens" : [
-        "man",
-        "running",
-        "man running"
+        "бег",
+        "марафон",
+        "мужчина",
+        "мужчина бежит",
+        "спорт",
+        "трусцой"
       ]
     },
     "1F3C3-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man running facing right",
+      "name" : "мужчина бежит: , направленные вправо",
       "searchTokens" : [
-        "man",
-        "running",
-        "facing",
-        "right",
-        "man running facing right"
+        ",",
+        "бег",
+        "вправо",
+        "марафон",
+        "мужчина",
+        "мужчина бежит",
+        "направленные",
+        "спорт",
+        "трусцой",
+        "мужчина бежит: , направленные вправо"
       ]
     },
     "1F3C3-200D-27A1-FE0F" : {
-      "name" : "person running facing right",
+      "name" : "человек бежит: , направленные вправо",
       "searchTokens" : [
-        "person",
-        "running",
-        "facing",
-        "right",
-        "person running facing right"
+        ",",
+        "бег",
+        "бежит",
+        "вправо",
+        "марафон",
+        "направленные",
+        "спорт",
+        "трусцой",
+        "человек",
+        "человек бежит: , направленные вправо"
       ]
     },
     "1F3C4" : {
@@ -4363,19 +4473,27 @@
       ]
     },
     "1F3C4-200D-2640-FE0F" : {
-      "name" : "woman surfing",
+      "name" : "серфингистка",
       "searchTokens" : [
-        "woman",
-        "surfing",
-        "woman surfing"
+        "вода",
+        "волны",
+        "доска",
+        "серфинг",
+        "серфингистка",
+        "спорт",
+        "спортсменка"
       ]
     },
     "1F3C4-200D-2642-FE0F" : {
-      "name" : "man surfing",
+      "name" : "серфингист",
       "searchTokens" : [
-        "man",
-        "surfing",
-        "man surfing"
+        "вода",
+        "волны",
+        "доска",
+        "серфинг",
+        "серфингист",
+        "спорт",
+        "спортсмен"
       ]
     },
     "1F3C5" : {
@@ -4449,84 +4567,107 @@
       ]
     },
     "1F3CA-200D-2640-FE0F" : {
-      "name" : "woman swimming",
+      "name" : "пловчиха",
       "searchTokens" : [
-        "woman",
-        "swimming",
-        "woman swimming"
+        "женщина",
+        "плавание",
+        "пловчиха",
+        "спорт"
       ]
     },
     "1F3CA-200D-2642-FE0F" : {
-      "name" : "man swimming",
+      "name" : "пловец",
       "searchTokens" : [
-        "man",
-        "swimming",
-        "man swimming"
+        "мужчина",
+        "плавание",
+        "пловец",
+        "спорт"
       ]
     },
     "1F3CB-FE0F" : {
-      "name" : "person lifting weights",
+      "name" : "тяжелоатлет",
       "searchTokens" : [
-        "person",
-        "lifting",
-        "weights",
-        "person lifting weights"
+        "атлет",
+        "атлетика",
+        "вес",
+        "помост",
+        "тяжелая",
+        "тяжелоатлет",
+        "штанга"
       ]
     },
     "1F3CB-FE0F-200D-2640-FE0F" : {
-      "name" : "woman lifting weights",
+      "name" : "женщина со штангой",
       "searchTokens" : [
-        "woman",
-        "lifting",
-        "weights",
-        "woman lifting weights"
+        "женщина",
+        "пауэрлифтинг",
+        "спорт",
+        "тяжелая атлетика",
+        "тяжеловеска",
+        "женщина со штангой"
       ]
     },
     "1F3CB-FE0F-200D-2642-FE0F" : {
-      "name" : "man lifting weights",
+      "name" : "мужчина со штангой",
       "searchTokens" : [
-        "man",
-        "lifting",
-        "weights",
-        "man lifting weights"
+        "мужчина",
+        "мужчина со штангой",
+        "пауэрлифтинг",
+        "спорт",
+        "тяжелая атлетика"
       ]
     },
     "1F3CC-FE0F" : {
-      "name" : "person golfing",
+      "name" : "гольфист",
       "searchTokens" : [
-        "person",
-        "golfing",
-        "person golfing"
+        "гольф",
+        "гольфист",
+        "игрок",
+        "клюшка",
+        "удар"
       ]
     },
     "1F3CC-FE0F-200D-2640-FE0F" : {
-      "name" : "woman golfing",
+      "name" : "женщина играет в гольф",
       "searchTokens" : [
-        "woman",
-        "golfing",
-        "woman golfing"
+        "гольф",
+        "гольфистка",
+        "женщина",
+        "женщина играет в гольф",
+        "клюшка",
+        "спорт",
+        "спортсменка",
+        "удар"
       ]
     },
     "1F3CC-FE0F-200D-2642-FE0F" : {
-      "name" : "man golfing",
+      "name" : "мужчина играет в гольф",
       "searchTokens" : [
-        "man",
-        "golfing",
-        "man golfing"
+        "гольф",
+        "гольфист",
+        "игрок",
+        "клюшка",
+        "мужчина играет в гольф"
       ]
     },
     "1F3CD-FE0F" : {
-      "name" : "motorcycle",
+      "name" : "мотоцикл",
       "searchTokens" : [
-        "motorcycle"
+        "байк",
+        "гонки",
+        "мотоцикл",
+        "опасность",
+        "скорость"
       ]
     },
     "1F3CE-FE0F" : {
-      "name" : "racing car",
+      "name" : "гоночный автомобиль",
       "searchTokens" : [
-        "racing",
-        "car",
-        "racing car"
+        "автомобиль",
+        "гонки",
+        "гоночный автомобиль",
+        "скорость",
+        "спортивный автомобиль"
       ]
     },
     "1F3CF" : {
@@ -4585,91 +4726,130 @@
       ]
     },
     "1F3D4-FE0F" : {
-      "name" : "snow-capped mountain",
+      "name" : "гора со снежной шапкой",
       "searchTokens" : [
-        "snow",
-        "capped",
-        "mountain",
-        "snow-capped mountain"
+        "вершина",
+        "гора",
+        "гора со снежной шапкой",
+        "снег"
       ]
     },
     "1F3D5-FE0F" : {
-      "name" : "camping",
+      "name" : "кемпинг",
       "searchTokens" : [
-        "camping"
+        "кемпинг",
+        "лагерь",
+        "палатка",
+        "поход"
       ]
     },
     "1F3D6-FE0F" : {
-      "name" : "beach with umbrella",
+      "name" : "пляж",
       "searchTokens" : [
-        "beach",
-        "with",
-        "umbrella",
-        "beach with umbrella"
+        "зонт",
+        "лето",
+        "море",
+        "остров",
+        "отпуск",
+        "пальма",
+        "песок",
+        "пляж",
+        "пляжный",
+        "солнце"
       ]
     },
     "1F3D7-FE0F" : {
-      "name" : "building construction",
+      "name" : "стройка",
       "searchTokens" : [
-        "building",
-        "construction",
-        "building construction"
+        "кран",
+        "строительство",
+        "стройка"
       ]
     },
     "1F3D8-FE0F" : {
-      "name" : "houses",
+      "name" : "дома",
       "searchTokens" : [
-        "houses"
+        "городок",
+        "дача",
+        "дома",
+        "здания",
+        "поселок"
       ]
     },
     "1F3D9-FE0F" : {
-      "name" : "cityscape",
+      "name" : "вид на город",
       "searchTokens" : [
-        "cityscape"
+        "вид",
+        "город",
+        "городской",
+        "многоэтажки",
+        "ночь",
+        "пейзаж",
+        "вид на город"
       ]
     },
     "1F3DA-FE0F" : {
-      "name" : "derelict house",
+      "name" : "заброшенный дом",
       "searchTokens" : [
-        "derelict",
-        "house",
-        "derelict house"
+        "дом",
+        "заброшенный",
+        "развалины",
+        "упадок",
+        "заброшенный дом"
       ]
     },
     "1F3DB-FE0F" : {
-      "name" : "classical building",
+      "name" : "античное здание",
       "searchTokens" : [
-        "classical",
-        "building",
-        "classical building"
+        "античное",
+        "античность",
+        "здание",
+        "классический",
+        "колонны",
+        "стиль",
+        "храм",
+        "античное здание"
       ]
     },
     "1F3DC-FE0F" : {
-      "name" : "desert",
+      "name" : "пустыня",
       "searchTokens" : [
-        "desert"
+        "кактус",
+        "песок",
+        "пустыня",
+        "солнце"
       ]
     },
     "1F3DD-FE0F" : {
-      "name" : "desert island",
+      "name" : "остров",
       "searchTokens" : [
-        "desert",
-        "island",
-        "desert island"
+        "кокос",
+        "лето",
+        "море",
+        "необитаемый",
+        "остров",
+        "отпуск",
+        "пальма",
+        "пустыня"
       ]
     },
     "1F3DE-FE0F" : {
-      "name" : "national park",
+      "name" : "национальный парк",
       "searchTokens" : [
-        "national",
-        "park",
-        "national park"
+        "заповедник",
+        "национальный парк",
+        "парк",
+        "природа"
       ]
     },
     "1F3DF-FE0F" : {
-      "name" : "stadium",
+      "name" : "стадион",
       "searchTokens" : [
-        "stadium"
+        "игры",
+        "матч",
+        "олимпийские",
+        "соревнования",
+        "стадион"
       ]
     },
     "1F3E0" : {
@@ -4857,27 +5037,41 @@
       ]
     },
     "1F3F3-FE0F" : {
-      "name" : "white flag",
+      "name" : "белый флаг",
       "searchTokens" : [
-        "white",
-        "flag",
-        "white flag"
+        "белый",
+        "капитуляция",
+        "плен",
+        "реет",
+        "сдавайся",
+        "сдаваться",
+        "сдаюсь",
+        "флаг",
+        "белый флаг"
       ]
     },
     "1F3F3-FE0F-200D-1F308" : {
-      "name" : "rainbow flag",
+      "name" : "радужный флаг",
       "searchTokens" : [
-        "rainbow",
-        "flag",
-        "rainbow flag"
+        "гей",
+        "гомосексульный",
+        "ЛГБТ",
+        "радуга",
+        "радужный",
+        "трансгендер",
+        "флаг",
+        "радужный флаг"
       ]
     },
     "1F3F3-FE0F-200D-26A7-FE0F" : {
-      "name" : "transgender flag",
+      "name" : "флаг трансгендерного сообщества",
       "searchTokens" : [
-        "transgender",
-        "flag",
-        "transgender flag"
+        "белый",
+        "розовый",
+        "светло-голубой",
+        "трансгендер",
+        "флаг",
+        "флаг трансгендерного сообщества"
       ]
     },
     "1F3F4" : {
@@ -4890,11 +5084,14 @@
       ]
     },
     "1F3F4-200D-2620-FE0F" : {
-      "name" : "pirate flag",
+      "name" : "пиратский флаг",
       "searchTokens" : [
-        "pirate",
-        "flag",
-        "pirate flag"
+        "веселый роджер",
+        "кости",
+        "пиратский флаг",
+        "пираты",
+        "флаг",
+        "череп"
       ]
     },
     "1F3F4-E0067-E0062-E0065-E006E-E0067-E007F" : {
@@ -4919,15 +5116,21 @@
       ]
     },
     "1F3F5-FE0F" : {
-      "name" : "rosette",
+      "name" : "розетка",
       "searchTokens" : [
-        "rosette"
+        "растение",
+        "розетка",
+        "розочка",
+        "цветок"
       ]
     },
     "1F3F7-FE0F" : {
-      "name" : "label",
+      "name" : "бирка",
       "searchTokens" : [
-        "label"
+        "бирка",
+        "сведения",
+        "этикетка",
+        "ярлык"
       ]
     },
     "1F3F8" : {
@@ -5709,11 +5912,14 @@
       ]
     },
     "1F43B-200D-2744-FE0F" : {
-      "name" : "polar bear",
+      "name" : "морда белого медведя",
       "searchTokens" : [
-        "polar",
-        "bear",
-        "polar bear"
+        "белый медведь",
+        "животное",
+        "медведь",
+        "морда белого медведя",
+        "полярный медведь",
+        "северный полюс"
       ]
     },
     "1F43C" : {
@@ -5750,9 +5956,12 @@
       ]
     },
     "1F43F-FE0F" : {
-      "name" : "chipmunk",
+      "name" : "бурундук",
       "searchTokens" : [
-        "chipmunk"
+        "белочка",
+        "бурундук",
+        "животное",
+        "орех"
       ]
     },
     "1F440" : {
@@ -5768,19 +5977,23 @@
       ]
     },
     "1F441-FE0F" : {
-      "name" : "eye",
+      "name" : "глаз",
       "searchTokens" : [
-        "eye"
+        "глаз",
+        "зрачок",
+        "тело",
+        "человек"
       ]
     },
     "1F441-FE0F-200D-1F5E8-FE0F" : {
-      "name" : "eye in speech bubble",
+      "name" : "значок свидетеля",
       "searchTokens" : [
-        "eye",
-        "in",
-        "speech",
-        "bubble",
-        "eye in speech bubble"
+        "глаз",
+        "подсматривать",
+        "преследование",
+        "свидетель",
+        "символ",
+        "значок свидетеля"
       ]
     },
     "1F442" : {
@@ -6640,15 +6853,19 @@
       ]
     },
     "1F468-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "man with white cane facing right",
+      "name" : "мужчина с тростью для ходьбы: , направленные вправо",
       "searchTokens" : [
-        "man",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "man with white cane facing right"
+        ",",
+        "вправо",
+        "инвалид",
+        "мужчина",
+        "мужчина с тростью для ходьбы",
+        "направленные",
+        "палочка",
+        "слепой",
+        "трость",
+        "человек",
+        "мужчина с тростью для ходьбы: , направленные вправо"
       ]
     },
     "1F468-200D-1F9B0" : {
@@ -6715,15 +6932,18 @@
       ]
     },
     "1F468-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "man in motorized wheelchair facing right",
+      "name" : "мужчина в электрическом кресле-коляске: , направленные вправо",
       "searchTokens" : [
-        "man",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in motorized wheelchair facing right"
+        ",",
+        "в кресле",
+        "вправо",
+        "инвалид",
+        "инвалидное кресло",
+        "кресло",
+        "мужчина",
+        "мужчина в электрическом кресле-коляске",
+        "направленные",
+        "мужчина в электрическом кресле-коляске: , направленные вправо"
       ]
     },
     "1F468-200D-1F9BD" : {
@@ -6739,58 +6959,76 @@
       ]
     },
     "1F468-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "man in manual wheelchair facing right",
+      "name" : "мужчина в ручном кресле-коляске: , направленные вправо",
       "searchTokens" : [
-        "man",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in manual wheelchair facing right"
+        ",",
+        "в кресле",
+        "вправо",
+        "инвалид",
+        "инвалидное кресло",
+        "кресло",
+        "мужчина",
+        "мужчина в ручном кресле-коляске",
+        "направленные",
+        "человек",
+        "мужчина в ручном кресле-коляске: , направленные вправо"
       ]
     },
     "1F468-200D-2695-FE0F" : {
-      "name" : "man health worker",
+      "name" : "врач",
       "searchTokens" : [
-        "man",
-        "health",
-        "worker",
-        "man health worker"
+        "врач",
+        "доктор",
+        "медбрат",
+        "мужчина",
+        "терапевт"
       ]
     },
     "1F468-200D-2696-FE0F" : {
-      "name" : "man judge",
+      "name" : "мужчина-судья",
       "searchTokens" : [
-        "man",
-        "judge",
-        "man judge"
+        "закон",
+        "мужчина",
+        "правосудие",
+        "справедливый",
+        "суд",
+        "судья",
+        "мужчина-судья"
       ]
     },
     "1F468-200D-2708-FE0F" : {
-      "name" : "man pilot",
+      "name" : "мужчина-пилот",
       "searchTokens" : [
-        "man",
-        "pilot",
-        "man pilot"
+        "мужчина",
+        "пилот",
+        "самолет",
+        "мужчина-пилот"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: man, man",
+      "name" : "влюбленная пара: мужчина мужчина",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "man",
-        "couple with heart: man, man"
+        "влюбленные",
+        "любовь",
+        "люди",
+        "мужчина",
+        "пара",
+        "свидание",
+        "сердце",
+        "чувства",
+        "влюбленная пара: мужчина мужчина"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: man, man",
+      "name" : "поцелуй: мужчина мужчина",
       "searchTokens" : [
-        "kiss",
-        "man",
-        "kiss: man, man"
+        "любовь",
+        "мужчина",
+        "пара",
+        "поцелуй",
+        "романтика",
+        "чувства",
+        "поцелуй: мужчина мужчина"
       ]
     },
     "1F469" : {
@@ -7126,15 +7364,19 @@
       ]
     },
     "1F469-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "woman with white cane facing right",
+      "name" : "женщина с тростью для ходьбы: , направленные вправо",
       "searchTokens" : [
-        "woman",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "woman with white cane facing right"
+        ",",
+        "вправо",
+        "женщина",
+        "женщина с тростью для ходьбы",
+        "инвалид",
+        "направленные",
+        "палочка",
+        "слепая",
+        "трость",
+        "человек",
+        "женщина с тростью для ходьбы: , направленные вправо"
       ]
     },
     "1F469-200D-1F9B0" : {
@@ -7206,15 +7448,19 @@
       ]
     },
     "1F469-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "woman in motorized wheelchair facing right",
+      "name" : "женщина в электрическом кресле-коляске: , направленные вправо",
       "searchTokens" : [
-        "woman",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in motorized wheelchair facing right"
+        ",",
+        "в кресле",
+        "вправо",
+        "женщина",
+        "женщина в электрическом кресле-коляске",
+        "инвалид",
+        "инвалидное кресло",
+        "кресло",
+        "направленные",
+        "человек",
+        "женщина в электрическом кресле-коляске: , направленные вправо"
       ]
     },
     "1F469-200D-1F9BD" : {
@@ -7229,78 +7475,106 @@
       ]
     },
     "1F469-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "woman in manual wheelchair facing right",
+      "name" : "женщина в ручном кресле-коляске: , направленные вправо",
       "searchTokens" : [
-        "woman",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in manual wheelchair facing right"
+        ",",
+        "в кресле",
+        "вправо",
+        "женщина",
+        "женщина в ручном кресле-коляске",
+        "инвалид",
+        "инвалидное кресло",
+        "кресло",
+        "направленные",
+        "женщина в ручном кресле-коляске: , направленные вправо"
       ]
     },
     "1F469-200D-2695-FE0F" : {
-      "name" : "woman health worker",
+      "name" : "женщина-врач",
       "searchTokens" : [
-        "woman",
-        "health",
-        "worker",
-        "woman health worker"
+        "врач",
+        "доктор",
+        "докторка",
+        "докторша",
+        "женщина",
+        "медсестра",
+        "женщина-врач"
       ]
     },
     "1F469-200D-2696-FE0F" : {
-      "name" : "woman judge",
+      "name" : "женщина-судья",
       "searchTokens" : [
-        "woman",
-        "judge",
-        "woman judge"
+        "женщина",
+        "закон",
+        "правосудие",
+        "справедливая",
+        "справедливость",
+        "суд",
+        "судья",
+        "женщина-судья"
       ]
     },
     "1F469-200D-2708-FE0F" : {
-      "name" : "woman pilot",
+      "name" : "женщина-пилот",
       "searchTokens" : [
-        "woman",
-        "pilot",
-        "woman pilot"
+        "женщина",
+        "женщина-пилот",
+        "пилот",
+        "самолет"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: woman, man",
+      "name" : "влюбленная пара: женщина мужчина",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "man",
-        "couple with heart: woman, man"
+        "влюбленные",
+        "женщина",
+        "любовь",
+        "люди",
+        "мужчина",
+        "пара",
+        "свидание",
+        "сердце",
+        "чувства",
+        "влюбленная пара: женщина мужчина"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F469" : {
-      "name" : "couple with heart: woman, woman",
+      "name" : "влюбленная пара: женщина женщина",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "couple with heart: woman, woman"
+        "влюбленные",
+        "женщина",
+        "любовь",
+        "люди",
+        "пара",
+        "свидание",
+        "сердце",
+        "чувства",
+        "влюбленная пара: женщина женщина"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: woman, man",
+      "name" : "поцелуй: женщина мужчина",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "man",
-        "kiss: woman, man"
+        "женщина",
+        "любовь",
+        "мужчина",
+        "пара",
+        "поцелуй",
+        "романтика",
+        "чувства",
+        "поцелуй: женщина мужчина"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F469" : {
-      "name" : "kiss: woman, woman",
+      "name" : "поцелуй: женщина женщина",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "kiss: woman, woman"
+        "женщина",
+        "любовь",
+        "пара",
+        "поцелуй",
+        "романтика",
+        "чувства",
+        "поцелуй: женщина женщина"
       ]
     },
     "1F46A" : {
@@ -7368,21 +7642,29 @@
       ]
     },
     "1F46E-200D-2640-FE0F" : {
-      "name" : "woman police officer",
+      "name" : "женщина-полицейский",
       "searchTokens" : [
-        "woman",
-        "police",
-        "officer",
-        "woman police officer"
+        "блюстительница",
+        "закон",
+        "коп",
+        "милиция",
+        "органы",
+        "полицейская",
+        "порядка",
+        "правоохранительные",
+        "женщина-полицейский"
       ]
     },
     "1F46E-200D-2642-FE0F" : {
-      "name" : "man police officer",
+      "name" : "мужчина-полицейский",
       "searchTokens" : [
-        "man",
-        "police",
-        "officer",
-        "man police officer"
+        "лицо",
+        "мужчина",
+        "мужчина-полицейский",
+        "охрана",
+        "полицейский",
+        "полиция",
+        "человек"
       ]
     },
     "1F46F" : {
@@ -7402,23 +7684,28 @@
       ]
     },
     "1F46F-200D-2640-FE0F" : {
-      "name" : "women with bunny ears",
+      "name" : "женщины с ушами кролика",
       "searchTokens" : [
-        "women",
-        "with",
-        "bunny",
-        "ears",
-        "women with bunny ears"
+        "вечеринка",
+        "женщины с ушами кролика",
+        "кордебалет",
+        "кролик",
+        "танец",
+        "уши",
+        "уши кролика"
       ]
     },
     "1F46F-200D-2642-FE0F" : {
-      "name" : "men with bunny ears",
+      "name" : "мужчины с ушами кролика",
       "searchTokens" : [
-        "men",
-        "with",
-        "bunny",
-        "ears",
-        "men with bunny ears"
+        "вечеринка",
+        "кордебалет",
+        "кролик",
+        "мужчины с ушами кролика",
+        "танец",
+        "танцор",
+        "уши",
+        "уши кролика"
       ]
     },
     "1F470" : {
@@ -7430,21 +7717,20 @@
       ]
     },
     "1F470-200D-2640-FE0F" : {
-      "name" : "woman with veil",
+      "name" : "женщина в фате",
       "searchTokens" : [
-        "woman",
-        "with",
-        "veil",
-        "woman with veil"
+        "женщина",
+        "женщина в фате",
+        "невеста",
+        "фата"
       ]
     },
     "1F470-200D-2642-FE0F" : {
-      "name" : "man with veil",
+      "name" : "мужчина в фате",
       "searchTokens" : [
-        "man",
-        "with",
-        "veil",
-        "man with veil"
+        "мужчина",
+        "мужчина в фате",
+        "фата"
       ]
     },
     "1F471" : {
@@ -7462,21 +7748,23 @@
       ]
     },
     "1F471-200D-2640-FE0F" : {
-      "name" : "woman: blond hair",
+      "name" : "блондинка",
       "searchTokens" : [
-        "woman",
-        "blond",
-        "hair",
-        "woman: blond hair"
+        "блондинка",
+        "женщина",
+        "женщина со светлыми волосами",
+        "светлые волосы",
+        "человек со светлыми волосами"
       ]
     },
     "1F471-200D-2642-FE0F" : {
-      "name" : "man: blond hair",
+      "name" : "блондин",
       "searchTokens" : [
-        "man",
-        "blond",
-        "hair",
-        "man: blond hair"
+        "блондин",
+        "мужчина",
+        "мужчина со светлыми волосами",
+        "светлые волосы",
+        "человек со светлыми волосами"
       ]
     },
     "1F472" : {
@@ -7504,21 +7792,19 @@
       ]
     },
     "1F473-200D-2640-FE0F" : {
-      "name" : "woman wearing turban",
+      "name" : "женщина в тюрбане",
       "searchTokens" : [
-        "woman",
-        "wearing",
-        "turban",
-        "woman wearing turban"
+        "женщина",
+        "женщина в тюрбане",
+        "тюрбан"
       ]
     },
     "1F473-200D-2642-FE0F" : {
-      "name" : "man wearing turban",
+      "name" : "мужчина в тюрбане",
       "searchTokens" : [
-        "man",
-        "wearing",
-        "turban",
-        "man wearing turban"
+        "мужчина",
+        "мужчина в тюрбане",
+        "тюрбан"
       ]
     },
     "1F474" : {
@@ -7573,21 +7859,28 @@
       ]
     },
     "1F477-200D-2640-FE0F" : {
-      "name" : "woman construction worker",
+      "name" : "женщина-строитель",
       "searchTokens" : [
-        "woman",
-        "construction",
-        "worker",
-        "woman construction worker"
+        "женщина",
+        "инженер",
+        "каска",
+        "мастерская",
+        "ремонтница",
+        "служба",
+        "строитель",
+        "женщина-строитель"
       ]
     },
     "1F477-200D-2642-FE0F" : {
-      "name" : "man construction worker",
+      "name" : "мужчина-строитель",
       "searchTokens" : [
-        "man",
-        "construction",
-        "worker",
-        "man construction worker"
+        "инженер",
+        "каска",
+        "мужчина",
+        "мужчина-строитель",
+        "рабочий",
+        "строитель",
+        "стройка"
       ]
     },
     "1F478" : {
@@ -7728,21 +8021,28 @@
       ]
     },
     "1F481-200D-2640-FE0F" : {
-      "name" : "woman tipping hand",
+      "name" : "женщина тянет руку",
       "searchTokens" : [
-        "woman",
-        "tipping",
-        "hand",
-        "woman tipping hand"
+        "женщина тянет руку",
+        "информация",
+        "помощь",
+        "рука"
       ]
     },
     "1F481-200D-2642-FE0F" : {
-      "name" : "man tipping hand",
+      "name" : "мужчина тянет руку",
       "searchTokens" : [
-        "man",
-        "tipping",
-        "hand",
-        "man tipping hand"
+        "выдать",
+        "жест",
+        "знаю",
+        "информацию",
+        "мужчина",
+        "не",
+        "себе",
+        "секрет",
+        "сплетни",
+        "так",
+        "мужчина тянет руку"
       ]
     },
     "1F482" : {
@@ -7759,19 +8059,29 @@
       ]
     },
     "1F482-200D-2640-FE0F" : {
-      "name" : "woman guard",
+      "name" : "женщина-гвардеец",
       "searchTokens" : [
-        "woman",
-        "guard",
-        "woman guard"
+        "букингемский",
+        "гвардеец",
+        "дворец",
+        "женщина",
+        "караул",
+        "королева",
+        "лондон",
+        "почетный",
+        "стража",
+        "женщина-гвардеец"
       ]
     },
     "1F482-200D-2642-FE0F" : {
-      "name" : "man guard",
+      "name" : "мужчина-гвардеец",
       "searchTokens" : [
-        "man",
-        "guard",
-        "man guard"
+        "гвардия",
+        "мужчина",
+        "мужчина-гвардеец",
+        "охрана",
+        "почетный караул",
+        "солдат"
       ]
     },
     "1F483" : {
@@ -7827,21 +8137,28 @@
       ]
     },
     "1F486-200D-2640-FE0F" : {
-      "name" : "woman getting massage",
+      "name" : "женщине массируют лицо",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "massage",
-        "woman getting massage"
+        "женщине массируют лицо",
+        "массаж",
+        "массаж головы",
+        "массаж лица",
+        "спа"
       ]
     },
     "1F486-200D-2642-FE0F" : {
-      "name" : "man getting massage",
+      "name" : "мужчине массируют лицо",
       "searchTokens" : [
-        "man",
-        "getting",
-        "massage",
-        "man getting massage"
+        "голова",
+        "лицо",
+        "массаж",
+        "массаж головы",
+        "массаж лица",
+        "мужчина",
+        "мужчине массируют лицо",
+        "процедура",
+        "салон",
+        "спа"
       ]
     },
     "1F487" : {
@@ -7862,21 +8179,31 @@
       ]
     },
     "1F487-200D-2640-FE0F" : {
-      "name" : "woman getting haircut",
+      "name" : "женщина у парикмахера",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "haircut",
-        "woman getting haircut"
+        "женщина",
+        "женщина у парикмахера",
+        "ножницы",
+        "парикмахер",
+        "прическа",
+        "салон",
+        "стрижка"
       ]
     },
     "1F487-200D-2642-FE0F" : {
-      "name" : "man getting haircut",
+      "name" : "мужчина у парикмахера",
       "searchTokens" : [
-        "man",
-        "getting",
-        "haircut",
-        "man getting haircut"
+        "барбер",
+        "барбершоп",
+        "мужчина",
+        "ножницы",
+        "парикмахер",
+        "прическа",
+        "салон",
+        "стилист",
+        "стрижка",
+        "тримминг",
+        "мужчина у парикмахера"
       ]
     },
     "1F488" : {
@@ -9237,11 +9564,13 @@
       ]
     },
     "1F4FD-FE0F" : {
-      "name" : "film projector",
+      "name" : "кинопроектор",
       "searchTokens" : [
-        "film",
-        "projector",
-        "film projector"
+        "видео",
+        "кино",
+        "кинопроектор",
+        "показ",
+        "проектор"
       ]
     },
     "1F4FF" : {
@@ -9942,15 +10271,23 @@
       ]
     },
     "1F549-FE0F" : {
-      "name" : "om",
+      "name" : "ом",
       "searchTokens" : [
-        "om"
+        "аум",
+        "мантра",
+        "ом",
+        "религия"
       ]
     },
     "1F54A-FE0F" : {
-      "name" : "dove",
+      "name" : "голубь",
       "searchTokens" : [
-        "dove"
+        "белый",
+        "голубь",
+        "мир",
+        "полет",
+        "преданность",
+        "чистота"
       ]
     },
     "1F54B" : {
@@ -10328,81 +10665,124 @@
       ]
     },
     "1F56F-FE0F" : {
-      "name" : "candle",
+      "name" : "свеча",
       "searchTokens" : [
-        "candle"
+        "воск",
+        "огонь",
+        "пламя",
+        "свет",
+        "свеча",
+        "свечка",
+        "тепло"
       ]
     },
     "1F570-FE0F" : {
-      "name" : "mantelpiece clock",
+      "name" : "каминные часы",
       "searchTokens" : [
-        "mantelpiece",
-        "clock",
-        "mantelpiece clock"
+        "винтажные",
+        "время",
+        "камин",
+        "каминные часы",
+        "старинные",
+        "украшение",
+        "часы"
       ]
     },
     "1F573-FE0F" : {
-      "name" : "hole",
+      "name" : "дыра",
       "searchTokens" : [
-        "hole"
+        "дыра",
+        "люк",
+        "отверстие",
+        "пропасть",
+        "черная"
       ]
     },
     "1F574-FE0F" : {
-      "name" : "person in suit levitating",
+      "name" : "бизнесмен в воздухе",
       "searchTokens" : [
-        "person",
-        "in",
-        "suit",
-        "levitating",
-        "person in suit levitating"
+        "бизнес",
+        "бизнесмен в воздухе",
+        "костюм",
+        "полет",
+        "человек"
       ]
     },
     "1F575-FE0F" : {
-      "name" : "detective",
+      "name" : "детектив",
       "searchTokens" : [
-        "detective"
+        "детектив",
+        "ищейка",
+        "расследование",
+        "сыщик",
+        "шпион"
       ]
     },
     "1F575-FE0F-200D-2640-FE0F" : {
-      "name" : "woman detective",
+      "name" : "женщина-детектив",
       "searchTokens" : [
-        "woman",
-        "detective",
-        "woman detective"
+        "детектив",
+        "женщина",
+        "женщина-детектив",
+        "ищейка",
+        "расследование",
+        "сыщик",
+        "шпионка"
       ]
     },
     "1F575-FE0F-200D-2642-FE0F" : {
-      "name" : "man detective",
+      "name" : "мужчина-детектив",
       "searchTokens" : [
-        "man",
-        "detective",
-        "man detective"
+        "детектив",
+        "ищейка",
+        "мужчина",
+        "мужчина-детектив",
+        "расследование",
+        "сыщик",
+        "шпион"
       ]
     },
     "1F576-FE0F" : {
-      "name" : "sunglasses",
+      "name" : "солнечные очки",
       "searchTokens" : [
-        "sunglasses"
+        "аксессуар",
+        "защита",
+        "очки",
+        "солнечные очки",
+        "солнце",
+        "солнцезащитные",
+        "темные"
       ]
     },
     "1F577-FE0F" : {
-      "name" : "spider",
+      "name" : "паук",
       "searchTokens" : [
-        "spider"
+        "насекомое",
+        "паук",
+        "черная вдова"
       ]
     },
     "1F578-FE0F" : {
-      "name" : "spider web",
+      "name" : "паутина",
       "searchTokens" : [
-        "spider",
-        "web",
-        "spider web"
+        "паук",
+        "паутина",
+        "сети",
+        "сеть"
       ]
     },
     "1F579-FE0F" : {
-      "name" : "joystick",
+      "name" : "джойстик",
       "searchTokens" : [
-        "joystick"
+        "видеоигра",
+        "видеоигры",
+        "джойстик",
+        "игра",
+        "игровая приставка",
+        "игры",
+        "компьютер",
+        "компьютерная приставка",
+        "приставка"
       ]
     },
     "1F57A" : {
@@ -10418,47 +10798,69 @@
       ]
     },
     "1F587-FE0F" : {
-      "name" : "linked paperclips",
+      "name" : "скрепки",
       "searchTokens" : [
-        "linked",
-        "paperclips",
-        "linked paperclips"
+        "бумаги",
+        "две",
+        "канцелярия",
+        "несколько скрепок",
+        "присоединить",
+        "скрепки"
       ]
     },
     "1F58A-FE0F" : {
-      "name" : "pen",
+      "name" : "шариковая ручка",
       "searchTokens" : [
-        "pen"
+        "ручка",
+        "чернила",
+        "шарик",
+        "шариковая",
+        "шариковая ручка"
       ]
     },
     "1F58B-FE0F" : {
-      "name" : "fountain pen",
+      "name" : "перьевая ручка",
       "searchTokens" : [
-        "fountain",
-        "pen",
-        "fountain pen"
+        "перо",
+        "перьевая",
+        "письмо",
+        "ручка",
+        "чернила",
+        "чернильная ручка",
+        "перьевая ручка"
       ]
     },
     "1F58C-FE0F" : {
-      "name" : "paintbrush",
+      "name" : "кисточка",
       "searchTokens" : [
-        "paintbrush"
+        "кисточка",
+        "кисть",
+        "рисование",
+        "щетина"
       ]
     },
     "1F58D-FE0F" : {
-      "name" : "crayon",
+      "name" : "восковой мелок",
       "searchTokens" : [
-        "crayon"
+        "восковой мелок",
+        "выделение",
+        "карандаш",
+        "красный",
+        "маркер",
+        "мелки",
+        "фломастер",
+        "цвет"
       ]
     },
     "1F590-FE0F" : {
-      "name" : "hand with fingers splayed",
+      "name" : "раскрытая ладонь",
       "searchTokens" : [
-        "hand",
-        "with",
-        "fingers",
-        "splayed",
-        "hand with fingers splayed"
+        "ладонь",
+        "пальцы",
+        "раскрытая",
+        "рука",
+        "стоп",
+        "раскрытая ладонь"
       ]
     },
     "1F595" : {
@@ -10494,159 +10896,226 @@
       ]
     },
     "1F5A5-FE0F" : {
-      "name" : "desktop computer",
+      "name" : "компьютер",
       "searchTokens" : [
-        "desktop",
-        "computer",
-        "desktop computer"
+        "компьютер",
+        "монитор",
+        "настольный",
+        "экран"
       ]
     },
     "1F5A8-FE0F" : {
-      "name" : "printer",
+      "name" : "принтер",
       "searchTokens" : [
-        "printer"
+        "бумага",
+        "печать",
+        "принтер"
       ]
     },
     "1F5B1-FE0F" : {
-      "name" : "computer mouse",
+      "name" : "мышка",
       "searchTokens" : [
-        "computer",
-        "mouse",
-        "computer mouse"
+        "кнопки",
+        "мышка",
+        "мышь",
+        "периферия",
+        "устройство"
       ]
     },
     "1F5B2-FE0F" : {
-      "name" : "trackball",
+      "name" : "трекбол",
       "searchTokens" : [
-        "trackball"
+        "ввод",
+        "компьютер",
+        "трекбол",
+        "шар"
       ]
     },
     "1F5BC-FE0F" : {
-      "name" : "framed picture",
+      "name" : "картина",
       "searchTokens" : [
-        "framed",
-        "picture",
-        "framed picture"
+        "картина",
+        "картина в раме",
+        "картина в рамке",
+        "пейзаж",
+        "природа",
+        "рама",
+        "рамка"
       ]
     },
     "1F5C2-FE0F" : {
-      "name" : "card index dividers",
+      "name" : "маркированные папки",
       "searchTokens" : [
-        "card",
-        "index",
-        "dividers",
-        "card index dividers"
+        "картотека",
+        "карточки",
+        "маркированные папки",
+        "оглавление",
+        "папка",
+        "папочка",
+        "разделители",
+        "файлы"
       ]
     },
     "1F5C3-FE0F" : {
-      "name" : "card file box",
+      "name" : "картотека",
       "searchTokens" : [
-        "card",
-        "file",
-        "box",
-        "card file box"
+        "картотека",
+        "карточки",
+        "коробка",
+        "сведения",
+        "учет",
+        "файлы",
+        "ящик"
       ]
     },
     "1F5C4-FE0F" : {
-      "name" : "file cabinet",
+      "name" : "архивный шкаф",
       "searchTokens" : [
-        "file",
-        "cabinet",
-        "file cabinet"
+        "архив",
+        "архивный шкаф",
+        "данные",
+        "кабинет",
+        "сведения",
+        "хранилище",
+        "шкаф",
+        "шкафчик"
       ]
     },
     "1F5D1-FE0F" : {
-      "name" : "wastebasket",
+      "name" : "корзина для мусора",
       "searchTokens" : [
-        "wastebasket"
+        "бумаги",
+        "корзина",
+        "корзина для бумаги",
+        "корзина для мусора",
+        "мусор",
+        "мусорка",
+        "мусорная",
+        "урна"
       ]
     },
     "1F5D2-FE0F" : {
-      "name" : "spiral notepad",
+      "name" : "перекидной блокнот",
       "searchTokens" : [
-        "spiral",
-        "notepad",
-        "spiral notepad"
+        "блокнот",
+        "записная книга",
+        "листы",
+        "откидной",
+        "перекидной блокнот",
+        "пружина"
       ]
     },
     "1F5D3-FE0F" : {
-      "name" : "spiral calendar",
+      "name" : "перекидной календарь",
       "searchTokens" : [
-        "spiral",
-        "calendar",
-        "spiral calendar"
+        "блокнот",
+        "календарь",
+        "листы",
+        "перекидной",
+        "пружина",
+        "расписание",
+        "перекидной календарь"
       ]
     },
     "1F5DC-FE0F" : {
-      "name" : "clamp",
+      "name" : "компрессор",
       "searchTokens" : [
-        "clamp"
+        "зажим",
+        "компрессор",
+        "тиски"
       ]
     },
     "1F5DD-FE0F" : {
-      "name" : "old key",
+      "name" : "старинный ключ",
       "searchTokens" : [
-        "old",
-        "key",
-        "old key"
+        "винтажный",
+        "замок",
+        "ключ",
+        "старинный",
+        "старый",
+        "старинный ключ"
       ]
     },
     "1F5DE-FE0F" : {
-      "name" : "rolled-up newspaper",
+      "name" : "свернутая газета",
       "searchTokens" : [
-        "rolled",
-        "up",
-        "newspaper",
-        "rolled-up newspaper"
+        "бумага",
+        "газета",
+        "новости",
+        "свернутая",
+        "свернутая газета"
       ]
     },
     "1F5E1-FE0F" : {
-      "name" : "dagger",
+      "name" : "кинжал",
       "searchTokens" : [
-        "dagger"
+        "кинжал",
+        "клинок",
+        "лезвие",
+        "нож",
+        "ножик",
+        "оружие",
+        "острый нож",
+        "холодное оружие"
       ]
     },
     "1F5E3-FE0F" : {
-      "name" : "speaking head",
+      "name" : "говорящая голова",
       "searchTokens" : [
-        "speaking",
-        "head",
-        "speaking head"
+        "говорить",
+        "говорящая",
+        "голова",
+        "кричать",
+        "речь",
+        "силуэт",
+        "говорящая голова"
       ]
     },
     "1F5E8-FE0F" : {
-      "name" : "left speech bubble",
+      "name" : "пустое облачко",
       "searchTokens" : [
-        "left",
-        "speech",
-        "bubble",
-        "left speech bubble"
+        "диалог",
+        "мнение",
+        "мысль",
+        "облачко",
+        "речь",
+        "слева",
+        "пустое облачко"
       ]
     },
     "1F5EF-FE0F" : {
-      "name" : "right anger bubble",
+      "name" : "гневное облачко",
       "searchTokens" : [
-        "right",
-        "anger",
-        "bubble",
-        "right anger bubble"
+        "бабл",
+        "гнев",
+        "комикс",
+        "негатив",
+        "облачко",
+        "справа",
+        "ярость",
+        "гневное облачко"
       ]
     },
     "1F5F3-FE0F" : {
-      "name" : "ballot box with ballot",
+      "name" : "избирательная урна",
       "searchTokens" : [
-        "ballot",
-        "box",
-        "with",
-        "ballot box with ballot"
+        "бюллетень",
+        "выборы",
+        "голосовать",
+        "избирательная урна",
+        "избирательный ящик",
+        "урна",
+        "ящик"
       ]
     },
     "1F5FA-FE0F" : {
-      "name" : "world map",
+      "name" : "карта мира",
       "searchTokens" : [
-        "world",
-        "map",
-        "world map"
+        "атлас",
+        "карта",
+        "мир",
+        "страны",
+        "карта мира"
       ]
     },
     "1F5FB" : {
@@ -11523,12 +11992,13 @@
       ]
     },
     "1F636-200D-1F32B-FE0F" : {
-      "name" : "face in clouds",
+      "name" : "лицо в облаках",
       "searchTokens" : [
-        "face",
-        "in",
-        "clouds",
-        "face in clouds"
+        "витающий в облаках",
+        "голова в облаках",
+        "лицо в облаках",
+        "лицо в тумане",
+        "рассеянный"
       ]
     },
     "1F637" : {
@@ -11695,21 +12165,22 @@
       ]
     },
     "1F642-200D-2194-FE0F" : {
-      "name" : "head shaking horizontally",
+      "name" : "отрицательно качает головой",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "horizontally",
-        "head shaking horizontally"
+        "несогласие",
+        "нет",
+        "отрицание",
+        "отрицательно качает головой"
       ]
     },
     "1F642-200D-2195-FE0F" : {
-      "name" : "head shaking vertically",
+      "name" : "положительно качает головой",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "vertically",
-        "head shaking vertically"
+        "да",
+        "кивок",
+        "подтверждение",
+        "положительно качает головой",
+        "согласие"
       ]
     },
     "1F643" : {
@@ -11755,21 +12226,29 @@
       ]
     },
     "1F645-200D-2640-FE0F" : {
-      "name" : "woman gesturing NO",
+      "name" : "женщина против",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "NO",
-        "woman gesturing NO"
+        "женщина",
+        "женщина против",
+        "жест",
+        "запрещено",
+        "нельзя",
+        "руки"
       ]
     },
     "1F645-200D-2642-FE0F" : {
-      "name" : "man gesturing NO",
+      "name" : "мужчина против",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "NO",
-        "man gesturing NO"
+        "возражение",
+        "жест",
+        "запрет",
+        "мужчина",
+        "нельзя",
+        "нет",
+        "отказ",
+        "против",
+        "хватит",
+        "мужчина против"
       ]
     },
     "1F646" : {
@@ -11788,21 +12267,31 @@
       ]
     },
     "1F646-200D-2640-FE0F" : {
-      "name" : "woman gesturing OK",
+      "name" : "женщина за",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "OK",
-        "woman gesturing OK"
+        "женщина",
+        "женщина за",
+        "жест",
+        "ок",
+        "окей",
+        "отлично",
+        "руки"
       ]
     },
     "1F646-200D-2642-FE0F" : {
-      "name" : "man gesturing OK",
+      "name" : "мужчина за",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "OK",
-        "man gesturing OK"
+        "вверх",
+        "жест",
+        "за",
+        "зарядка",
+        "мужчина",
+        "окей",
+        "омг",
+        "отлично",
+        "руки",
+        "хорошо",
+        "мужчина за"
       ]
     },
     "1F647" : {
@@ -11821,19 +12310,29 @@
       ]
     },
     "1F647-200D-2640-FE0F" : {
-      "name" : "woman bowing",
+      "name" : "женщина кланяется",
       "searchTokens" : [
-        "woman",
-        "bowing",
-        "woman bowing"
+        "виновата",
+        "жаль",
+        "извини",
+        "пожалуйста",
+        "поклон",
+        "прости",
+        "прошу",
+        "прощения",
+        "стыд",
+        "женщина кланяется"
       ]
     },
     "1F647-200D-2642-FE0F" : {
-      "name" : "man bowing",
+      "name" : "мужчина кланяется",
       "searchTokens" : [
-        "man",
-        "bowing",
-        "man bowing"
+        "извинение",
+        "мужчина",
+        "мужчина кланяется",
+        "поклон",
+        "просьба",
+        "прощение"
       ]
     },
     "1F648" : {
@@ -11887,21 +12386,28 @@
       ]
     },
     "1F64B-200D-2640-FE0F" : {
-      "name" : "woman raising hand",
+      "name" : "женщина с поднятой рукой",
       "searchTokens" : [
-        "woman",
-        "raising",
-        "hand",
-        "woman raising hand"
+        "женщина",
+        "женщина с поднятой рукой",
+        "жест",
+        "поднятая рука",
+        "рука"
       ]
     },
     "1F64B-200D-2642-FE0F" : {
-      "name" : "man raising hand",
+      "name" : "мужчина с поднятой рукой",
       "searchTokens" : [
-        "man",
-        "raising",
-        "hand",
-        "man raising hand"
+        "вопрос",
+        "задать",
+        "знаю",
+        "ответить",
+        "поднять",
+        "руку",
+        "сказать",
+        "спросить",
+        "хочу",
+        "мужчина с поднятой рукой"
       ]
     },
     "1F64C" : {
@@ -11932,19 +12438,23 @@
       ]
     },
     "1F64D-200D-2640-FE0F" : {
-      "name" : "woman frowning",
+      "name" : "нахмурившаяся женщина",
       "searchTokens" : [
-        "woman",
-        "frowning",
-        "woman frowning"
+        "женщина",
+        "нахмурившаяся женщина",
+        "расстроена",
+        "хмурая",
+        "человек"
       ]
     },
     "1F64D-200D-2642-FE0F" : {
-      "name" : "man frowning",
+      "name" : "нахмурившийся мужчина",
       "searchTokens" : [
-        "man",
-        "frowning",
-        "man frowning"
+        "мужчина",
+        "нахмурившийся мужчина",
+        "расстроен",
+        "хмурый",
+        "человек"
       ]
     },
     "1F64E" : {
@@ -11964,19 +12474,27 @@
       ]
     },
     "1F64E-200D-2640-FE0F" : {
-      "name" : "woman pouting",
+      "name" : "обиженная женщина",
       "searchTokens" : [
-        "woman",
-        "pouting",
-        "woman pouting"
+        "недовольство",
+        "обида",
+        "обиженная",
+        "обиженная женщина"
       ]
     },
     "1F64E-200D-2642-FE0F" : {
-      "name" : "man pouting",
+      "name" : "обиженный мужчина",
       "searchTokens" : [
-        "man",
-        "pouting",
-        "man pouting"
+        "губы",
+        "зол",
+        "надуть",
+        "обида",
+        "обижен",
+        "огорчен",
+        "разочарован",
+        "расстроен",
+        "хмурый",
+        "обиженный мужчина"
       ]
     },
     "1F64F" : {
@@ -12396,21 +12914,23 @@
       ]
     },
     "1F6A3-200D-2640-FE0F" : {
-      "name" : "woman rowing boat",
+      "name" : "гребчиха",
       "searchTokens" : [
-        "woman",
-        "rowing",
-        "boat",
-        "woman rowing boat"
+        "весла",
+        "вода",
+        "гребля",
+        "гребчиха",
+        "лодка"
       ]
     },
     "1F6A3-200D-2642-FE0F" : {
-      "name" : "man rowing boat",
+      "name" : "гребец",
       "searchTokens" : [
-        "man",
-        "rowing",
-        "boat",
-        "man rowing boat"
+        "весла",
+        "вода",
+        "гребец",
+        "гребля",
+        "лодка"
       ]
     },
     "1F6A4" : {
@@ -12623,19 +13143,24 @@
       ]
     },
     "1F6B4-200D-2640-FE0F" : {
-      "name" : "woman biking",
+      "name" : "женщина на велосипеде",
       "searchTokens" : [
-        "woman",
-        "biking",
-        "woman biking"
+        "велосипед",
+        "велосипедистка",
+        "женщина",
+        "кататься",
+        "педали",
+        "спорт",
+        "женщина на велосипеде"
       ]
     },
     "1F6B4-200D-2642-FE0F" : {
-      "name" : "man biking",
+      "name" : "мужчина на велосипеде",
       "searchTokens" : [
-        "man",
-        "biking",
-        "man biking"
+        "велосипед",
+        "мужчина",
+        "мужчина на велосипеде",
+        "спорт"
       ]
     },
     "1F6B5" : {
@@ -12654,21 +13179,24 @@
       ]
     },
     "1F6B5-200D-2640-FE0F" : {
-      "name" : "woman mountain biking",
+      "name" : "женщина на горном велосипеде",
       "searchTokens" : [
-        "woman",
-        "mountain",
-        "biking",
-        "woman mountain biking"
+        "велосипед",
+        "велосипедистка",
+        "горный велосипед",
+        "женщина",
+        "женщина на горном велосипеде",
+        "спорт"
       ]
     },
     "1F6B5-200D-2642-FE0F" : {
-      "name" : "man mountain biking",
+      "name" : "мужчина на горном велосипеде",
       "searchTokens" : [
-        "man",
-        "mountain",
-        "biking",
-        "man mountain biking"
+        "велосипед",
+        "горный велосипед",
+        "мужчина",
+        "мужчина на горном велосипеде",
+        "спорт"
       ]
     },
     "1F6B6" : {
@@ -12685,49 +13213,72 @@
       ]
     },
     "1F6B6-200D-2640-FE0F" : {
-      "name" : "woman walking",
+      "name" : "женщина идет",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "woman walking"
+        "дорога",
+        "женщина",
+        "идет",
+        "прогулка",
+        "тротуар",
+        "ходьба",
+        "женщина идет"
       ]
     },
     "1F6B6-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman walking facing right",
+      "name" : "женщина идет: , направленные вправо",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "facing",
-        "right",
-        "woman walking facing right"
+        ",",
+        "вправо",
+        "дорога",
+        "женщина",
+        "идет",
+        "направленные",
+        "прогулка",
+        "тротуар",
+        "ходьба",
+        "женщина идет: , направленные вправо"
       ]
     },
     "1F6B6-200D-2642-FE0F" : {
-      "name" : "man walking",
+      "name" : "мужчина идет",
       "searchTokens" : [
-        "man",
-        "walking",
-        "man walking"
+        "дорога",
+        "мужчина",
+        "мужчина идет",
+        "прогулка",
+        "тротуар",
+        "ходьба"
       ]
     },
     "1F6B6-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man walking facing right",
+      "name" : "мужчина идет: , направленные вправо",
       "searchTokens" : [
-        "man",
-        "walking",
-        "facing",
-        "right",
-        "man walking facing right"
+        ",",
+        "вправо",
+        "дорога",
+        "мужчина",
+        "мужчина идет",
+        "направленные",
+        "прогулка",
+        "тротуар",
+        "ходьба",
+        "мужчина идет: , направленные вправо"
       ]
     },
     "1F6B6-200D-27A1-FE0F" : {
-      "name" : "person walking facing right",
+      "name" : "человек идет: , направленные вправо",
       "searchTokens" : [
-        "person",
-        "walking",
-        "facing",
-        "right",
-        "person walking facing right"
+        ",",
+        "вправо",
+        "гулять",
+        "дорога",
+        "идет",
+        "направленные",
+        "прогулка",
+        "тротуар",
+        "ходьба",
+        "человек",
+        "человек идет: , направленные вправо"
       ]
     },
     "1F6B7" : {
@@ -12894,12 +13445,16 @@
       ]
     },
     "1F6CB-FE0F" : {
-      "name" : "couch and lamp",
+      "name" : "диван и торшер",
       "searchTokens" : [
-        "couch",
-        "and",
-        "lamp",
-        "couch and lamp"
+        "вечер",
+        "диван",
+        "диван и торшер",
+        "лампа",
+        "лень",
+        "отдых дома",
+        "торшер",
+        "уют"
       ]
     },
     "1F6CC" : {
@@ -12916,25 +13471,40 @@
       ]
     },
     "1F6CD-FE0F" : {
-      "name" : "shopping bags",
+      "name" : "пакеты",
       "searchTokens" : [
-        "shopping",
-        "bags",
-        "shopping bags"
+        "магазины",
+        "новое",
+        "обновки",
+        "пакеты",
+        "покупки",
+        "шопинг"
       ]
     },
     "1F6CE-FE0F" : {
-      "name" : "bellhop bell",
+      "name" : "гостиничный звонок",
       "searchTokens" : [
-        "bellhop",
-        "bell",
-        "bellhop bell"
+        "вызов",
+        "гостиница",
+        "гостиничный звонок",
+        "звоночек",
+        "звук",
+        "отель",
+        "портье"
       ]
     },
     "1F6CF-FE0F" : {
-      "name" : "bed",
+      "name" : "кровать",
       "searchTokens" : [
-        "bed"
+        "гостиница",
+        "дом",
+        "застеленная постель",
+        "кровать",
+        "отель",
+        "постель",
+        "пустая",
+        "спальня",
+        "спать"
       ]
     },
     "1F6D0" : {
@@ -13080,56 +13650,79 @@
       ]
     },
     "1F6E0-FE0F" : {
-      "name" : "hammer and wrench",
+      "name" : "молот и гаечный ключ",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "wrench",
-        "hammer and wrench"
+        "гаечный",
+        "инструмент",
+        "ключ",
+        "молот",
+        "молоток",
+        "молот и гаечный ключ"
       ]
     },
     "1F6E1-FE0F" : {
-      "name" : "shield",
+      "name" : "щит",
       "searchTokens" : [
-        "shield"
+        "безопасность",
+        "доспехи",
+        "защита",
+        "снаряжение",
+        "щит"
       ]
     },
     "1F6E2-FE0F" : {
-      "name" : "oil drum",
+      "name" : "бочка",
       "searchTokens" : [
-        "oil",
-        "drum",
-        "oil drum"
+        "бочка",
+        "емкость",
+        "нефть"
       ]
     },
     "1F6E3-FE0F" : {
-      "name" : "motorway",
+      "name" : "шоссе",
       "searchTokens" : [
-        "motorway"
+        "автомагистраль",
+        "автострада",
+        "дорога",
+        "магистраль",
+        "путь",
+        "разметка",
+        "шоссе"
       ]
     },
     "1F6E4-FE0F" : {
-      "name" : "railway track",
+      "name" : "железная дорога",
       "searchTokens" : [
-        "railway",
-        "track",
-        "railway track"
+        "ж\/д",
+        "железная дорога",
+        "путь",
+        "рельсы",
+        "шпалы"
       ]
     },
     "1F6E5-FE0F" : {
-      "name" : "motor boat",
+      "name" : "моторная лодка",
       "searchTokens" : [
-        "motor",
-        "boat",
-        "motor boat"
+        "вода",
+        "двигатель",
+        "катер",
+        "корабль",
+        "лодка",
+        "мотор",
+        "моторка",
+        "моторная лодка",
+        "яхта"
       ]
     },
     "1F6E9-FE0F" : {
-      "name" : "small airplane",
+      "name" : "маленький самолет",
       "searchTokens" : [
-        "small",
-        "airplane",
-        "small airplane"
+        "воздух",
+        "крылья",
+        "маленький",
+        "перевозки",
+        "самолет",
+        "маленький самолет"
       ]
     },
     "1F6EB" : {
@@ -13155,17 +13748,21 @@
       ]
     },
     "1F6F0-FE0F" : {
-      "name" : "satellite",
+      "name" : "спутник",
       "searchTokens" : [
-        "satellite"
+        "космос",
+        "спутник"
       ]
     },
     "1F6F3-FE0F" : {
-      "name" : "passenger ship",
+      "name" : "пассажирский лайнер",
       "searchTokens" : [
-        "passenger",
-        "ship",
-        "passenger ship"
+        "круиз",
+        "лайнер",
+        "пассажирский лайнер",
+        "пассажиры",
+        "перевозки",
+        "судно"
       ]
     },
     "1F6F4" : {
@@ -13752,19 +14349,33 @@
       ]
     },
     "1F926-200D-2640-FE0F" : {
-      "name" : "woman facepalming",
+      "name" : "женщина потеряла дар речи",
       "searchTokens" : [
-        "woman",
-        "facepalming",
-        "woman facepalming"
+        "женщина",
+        "надоело",
+        "нет",
+        "омг",
+        "позор",
+        "раздражение",
+        "слов",
+        "фейспалм",
+        "хватит",
+        "женщина потеряла дар речи"
       ]
     },
     "1F926-200D-2642-FE0F" : {
-      "name" : "man facepalming",
+      "name" : "мужчина потерял дар речи",
       "searchTokens" : [
-        "man",
-        "facepalming",
-        "man facepalming"
+        "мужчина",
+        "надоело",
+        "нет",
+        "омг",
+        "позор",
+        "раздражение",
+        "слов",
+        "фейспалм",
+        "хватит",
+        "мужчина потерял дар речи"
       ]
     },
     "1F927" : {
@@ -13970,21 +14581,19 @@
       ]
     },
     "1F935-200D-2640-FE0F" : {
-      "name" : "woman in tuxedo",
+      "name" : "женщина в смокинге",
       "searchTokens" : [
-        "woman",
-        "in",
-        "tuxedo",
-        "woman in tuxedo"
+        "женщина",
+        "женщина в смокинге",
+        "смокинг"
       ]
     },
     "1F935-200D-2642-FE0F" : {
-      "name" : "man in tuxedo",
+      "name" : "мужчина в смокинге",
       "searchTokens" : [
-        "man",
-        "in",
-        "tuxedo",
-        "man in tuxedo"
+        "мужчина",
+        "мужчина в смокинге",
+        "смокинг"
       ]
     },
     "1F936" : {
@@ -14012,19 +14621,31 @@
       ]
     },
     "1F937-200D-2640-FE0F" : {
-      "name" : "woman shrugging",
+      "name" : "женщина пожимает плечами",
       "searchTokens" : [
-        "woman",
-        "shrugging",
-        "woman shrugging"
+        "все",
+        "женщина",
+        "может",
+        "плечами",
+        "пожимает",
+        "равно",
+        "равнодушие",
+        "сомнение",
+        "женщина пожимает плечами"
       ]
     },
     "1F937-200D-2642-FE0F" : {
-      "name" : "man shrugging",
+      "name" : "мужчина пожимает плечами",
       "searchTokens" : [
-        "man",
-        "shrugging",
-        "man shrugging"
+        "все",
+        "может",
+        "мужчина",
+        "плечами",
+        "пожимает",
+        "равно",
+        "равнодушие",
+        "сомнение",
+        "мужчина пожимает плечами"
       ]
     },
     "1F938" : {
@@ -14043,19 +14664,26 @@
       ]
     },
     "1F938-200D-2640-FE0F" : {
-      "name" : "woman cartwheeling",
+      "name" : "женщина-акробат",
       "searchTokens" : [
-        "woman",
-        "cartwheeling",
-        "woman cartwheeling"
+        "акробат",
+        "акробатика",
+        "гимнастика",
+        "женщина",
+        "спорт",
+        "трюк",
+        "женщина-акробат"
       ]
     },
     "1F938-200D-2642-FE0F" : {
-      "name" : "man cartwheeling",
+      "name" : "акробат",
       "searchTokens" : [
-        "man",
-        "cartwheeling",
-        "man cartwheeling"
+        "акробат",
+        "акробатика",
+        "гимнастика",
+        "мужчина",
+        "спорт",
+        "трюк"
       ]
     },
     "1F939" : {
@@ -14069,19 +14697,21 @@
       ]
     },
     "1F939-200D-2640-FE0F" : {
-      "name" : "woman juggling",
+      "name" : "женщина-жонглер",
       "searchTokens" : [
-        "woman",
-        "juggling",
-        "woman juggling"
+        "женщина",
+        "женщина-жонглер",
+        "жонглер",
+        "многозадачность"
       ]
     },
     "1F939-200D-2642-FE0F" : {
-      "name" : "man juggling",
+      "name" : "мужчина-жонглер",
       "searchTokens" : [
-        "man",
-        "juggling",
-        "man juggling"
+        "жонглер",
+        "многозадачность",
+        "мужчина",
+        "мужчина-жонглер"
       ]
     },
     "1F93A" : {
@@ -14111,19 +14741,24 @@
       ]
     },
     "1F93C-200D-2640-FE0F" : {
-      "name" : "women wrestling",
+      "name" : "женщины-борцы",
       "searchTokens" : [
-        "women",
-        "wrestling",
-        "women wrestling"
+        "борцы",
+        "борчихи",
+        "борьба",
+        "женщины",
+        "спарринг",
+        "спорт",
+        "женщины-борцы"
       ]
     },
     "1F93C-200D-2642-FE0F" : {
-      "name" : "men wrestling",
+      "name" : "мужчины-борцы",
       "searchTokens" : [
-        "men",
-        "wrestling",
-        "men wrestling"
+        "борьба",
+        "мужчина",
+        "мужчины-борцы",
+        "спорт"
       ]
     },
     "1F93D" : {
@@ -14138,23 +14773,27 @@
       ]
     },
     "1F93D-200D-2640-FE0F" : {
-      "name" : "woman playing water polo",
+      "name" : "женщина играет в водное поло",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "water",
-        "polo",
-        "woman playing water polo"
+        "вода",
+        "водное",
+        "женщина",
+        "мяч",
+        "поло",
+        "спорт",
+        "женщина играет в водное поло"
       ]
     },
     "1F93D-200D-2642-FE0F" : {
-      "name" : "man playing water polo",
+      "name" : "мужчина играет в водное поло",
       "searchTokens" : [
-        "man",
-        "playing",
-        "water",
-        "polo",
-        "man playing water polo"
+        "вода",
+        "водное",
+        "мужчина",
+        "мяч",
+        "поло",
+        "спорт",
+        "мужчина играет в водное поло"
       ]
     },
     "1F93E" : {
@@ -14170,21 +14809,24 @@
       ]
     },
     "1F93E-200D-2640-FE0F" : {
-      "name" : "woman playing handball",
+      "name" : "гандболистка",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "handball",
-        "woman playing handball"
+        "бросок",
+        "гандбол",
+        "гандболистка",
+        "женщина",
+        "мяч",
+        "спорт",
+        "спортсменка"
       ]
     },
     "1F93E-200D-2642-FE0F" : {
-      "name" : "man playing handball",
+      "name" : "гандболист",
       "searchTokens" : [
-        "man",
-        "playing",
-        "handball",
-        "man playing handball"
+        "гандбол",
+        "гандболист",
+        "мужчина",
+        "спорт"
       ]
     },
     "1F93F" : {
@@ -15552,19 +16194,23 @@
       ]
     },
     "1F9B8-200D-2640-FE0F" : {
-      "name" : "woman superhero",
+      "name" : "женщина-супергерой",
       "searchTokens" : [
-        "woman",
-        "superhero",
-        "woman superhero"
+        "героиня",
+        "женщина-супергерой",
+        "супервумен",
+        "супергероиня",
+        "суперсила"
       ]
     },
     "1F9B8-200D-2642-FE0F" : {
-      "name" : "man superhero",
+      "name" : "мужчина-супергерой",
       "searchTokens" : [
-        "man",
-        "superhero",
-        "man superhero"
+        "герой",
+        "мужчина-супергерой",
+        "супергерой",
+        "супермен",
+        "суперсила"
       ]
     },
     "1F9B9" : {
@@ -15581,19 +16227,21 @@
       ]
     },
     "1F9B9-200D-2640-FE0F" : {
-      "name" : "woman supervillain",
+      "name" : "женщина-суперзлодей",
       "searchTokens" : [
-        "woman",
-        "supervillain",
-        "woman supervillain"
+        "женщина-суперзлодей",
+        "зло",
+        "злодей",
+        "суперзлодей"
       ]
     },
     "1F9B9-200D-2642-FE0F" : {
-      "name" : "man supervillain",
+      "name" : "мужчина-суперзлодей",
       "searchTokens" : [
-        "man",
-        "supervillain",
-        "man supervillain"
+        "зло",
+        "злодей",
+        "мужчина-суперзлодей",
+        "суперзлодей"
       ]
     },
     "1F9BA" : {
@@ -15840,19 +16488,24 @@
       ]
     },
     "1F9CD-200D-2640-FE0F" : {
-      "name" : "woman standing",
+      "name" : "женщина стоит",
       "searchTokens" : [
-        "woman",
-        "standing",
-        "woman standing"
+        "девушка",
+        "женщина",
+        "женщина стоит",
+        "стоя",
+        "стоять"
       ]
     },
     "1F9CD-200D-2642-FE0F" : {
-      "name" : "man standing",
+      "name" : "мужчина стоит",
       "searchTokens" : [
-        "man",
-        "standing",
-        "man standing"
+        "мальчик",
+        "мужчина",
+        "мужчина стоит",
+        "парень",
+        "стоя",
+        "стоять"
       ]
     },
     "1F9CE" : {
@@ -15867,49 +16520,70 @@
       ]
     },
     "1F9CE-200D-2640-FE0F" : {
-      "name" : "woman kneeling",
+      "name" : "женщина на коленях",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "woman kneeling"
+        "девочка",
+        "девушка",
+        "женщина",
+        "женщина на коленях",
+        "колени",
+        "на коленях"
       ]
     },
     "1F9CE-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman kneeling facing right",
+      "name" : "женщина на коленях: , направленные вправо",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "facing",
-        "right",
-        "woman kneeling facing right"
+        ",",
+        "вправо",
+        "девочка",
+        "девушка",
+        "женщина",
+        "женщина на коленях",
+        "колени",
+        "на коленях",
+        "направленные",
+        "женщина на коленях: , направленные вправо"
       ]
     },
     "1F9CE-200D-2642-FE0F" : {
-      "name" : "man kneeling",
+      "name" : "мужчина на коленях",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "man kneeling"
+        "колени",
+        "мальчик",
+        "мужчина",
+        "мужчина на коленях",
+        "на коленях",
+        "парень"
       ]
     },
     "1F9CE-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man kneeling facing right",
+      "name" : "мужчина на коленях: , направленные вправо",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "facing",
-        "right",
-        "man kneeling facing right"
+        ",",
+        "вправо",
+        "колени",
+        "мальчик",
+        "мужчина",
+        "мужчина на коленях",
+        "на коленях",
+        "направленные",
+        "парень",
+        "мужчина на коленях: , направленные вправо"
       ]
     },
     "1F9CE-200D-27A1-FE0F" : {
-      "name" : "person kneeling facing right",
+      "name" : "человек на коленях: , направленные вправо",
       "searchTokens" : [
-        "person",
-        "kneeling",
-        "facing",
-        "right",
-        "person kneeling facing right"
+        ",",
+        "вправо",
+        "йога",
+        "колени",
+        "на коленях",
+        "направленные",
+        "сидеть",
+        "человек",
+        "человек на коленях",
+        "человек на коленях: , направленные вправо"
       ]
     },
     "1F9CF" : {
@@ -15926,19 +16600,21 @@
       ]
     },
     "1F9CF-200D-2640-FE0F" : {
-      "name" : "deaf woman",
+      "name" : "глухая женщина",
       "searchTokens" : [
-        "deaf",
-        "woman",
-        "deaf woman"
+        "глухая",
+        "глухота",
+        "женщина",
+        "глухая женщина"
       ]
     },
     "1F9CF-200D-2642-FE0F" : {
-      "name" : "deaf man",
+      "name" : "глухой мужчина",
       "searchTokens" : [
-        "deaf",
-        "man",
-        "deaf man"
+        "глухой",
+        "глухота",
+        "мужчина",
+        "глухой мужчина"
       ]
     },
     "1F9D0" : {
@@ -16129,15 +16805,15 @@
       ]
     },
     "1F9D1-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "person with white cane facing right",
+      "name" : "человек с белой тростью: , направленные вправо",
       "searchTokens" : [
-        "person",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "person with white cane facing right"
+        ",",
+        "вправо",
+        "инвалид",
+        "направленные",
+        "слепой",
+        "человек с белой тростью",
+        "человек с белой тростью: , направленные вправо"
       ]
     },
     "1F9D1-200D-1F9B0" : {
@@ -16189,15 +16865,15 @@
       ]
     },
     "1F9D1-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "person in motorized wheelchair facing right",
+      "name" : "человек в кресле-коляске с мотором: , направленные вправо",
       "searchTokens" : [
-        "person",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in motorized wheelchair facing right"
+        ",",
+        "вправо",
+        "инвалид",
+        "инвалидная коляска",
+        "направленные",
+        "человек в кресле-коляске с мотором",
+        "человек в кресле-коляске с мотором: , направленные вправо"
       ]
     },
     "1F9D1-200D-1F9BD" : {
@@ -16209,15 +16885,15 @@
       ]
     },
     "1F9D1-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "person in manual wheelchair facing right",
+      "name" : "человек в кресле-коляске с ручным приводом: , направленные вправо",
       "searchTokens" : [
-        "person",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in manual wheelchair facing right"
+        ",",
+        "вправо",
+        "инвалид",
+        "инвалидная коляска",
+        "направленные",
+        "человек в кресле-коляске с ручным приводом",
+        "человек в кресле-коляске с ручным приводом: , направленные вправо"
       ]
     },
     "1F9D1-200D-1F9D1-200D-1F9D2" : {
@@ -16265,23 +16941,32 @@
       ]
     },
     "1F9D1-200D-2695-FE0F" : {
-      "name" : "health worker",
+      "name" : "медицинский работник",
       "searchTokens" : [
-        "health",
-        "worker",
-        "health worker"
+        "врач",
+        "доктор",
+        "медбрат",
+        "медицина",
+        "медицинский работник",
+        "медсестра",
+        "терапевт"
       ]
     },
     "1F9D1-200D-2696-FE0F" : {
-      "name" : "judge",
+      "name" : "судья",
       "searchTokens" : [
-        "judge"
+        "весы",
+        "правосудие",
+        "судья",
+        "фемида"
       ]
     },
     "1F9D1-200D-2708-FE0F" : {
-      "name" : "pilot",
+      "name" : "пилот",
       "searchTokens" : [
-        "pilot"
+        "летчик",
+        "пилот",
+        "самолет"
       ]
     },
     "1F9D2" : {
@@ -16313,19 +16998,19 @@
       ]
     },
     "1F9D4-200D-2640-FE0F" : {
-      "name" : "woman: beard",
+      "name" : "бородатая женщина",
       "searchTokens" : [
-        "woman",
-        "beard",
-        "woman: beard"
+        "борода",
+        "бородатая женщина",
+        "женщина"
       ]
     },
     "1F9D4-200D-2642-FE0F" : {
-      "name" : "man: beard",
+      "name" : "бородатый мужчина",
       "searchTokens" : [
-        "man",
-        "beard",
-        "man: beard"
+        "борода",
+        "бородатый мужчина",
+        "мужчина"
       ]
     },
     "1F9D5" : {
@@ -16358,23 +17043,19 @@
       ]
     },
     "1F9D6-200D-2640-FE0F" : {
-      "name" : "woman in steamy room",
+      "name" : "женщина в бане",
       "searchTokens" : [
-        "woman",
-        "in",
-        "steamy",
-        "room",
-        "woman in steamy room"
+        "женщина в бане",
+        "парная",
+        "сауна"
       ]
     },
     "1F9D6-200D-2642-FE0F" : {
-      "name" : "man in steamy room",
+      "name" : "мужчина в бане",
       "searchTokens" : [
-        "man",
-        "in",
-        "steamy",
-        "room",
-        "man in steamy room"
+        "мужчина в бане",
+        "парная",
+        "сауна"
       ]
     },
     "1F9D7" : {
@@ -16392,19 +17073,21 @@
       ]
     },
     "1F9D7-200D-2640-FE0F" : {
-      "name" : "woman climbing",
+      "name" : "женщина взбирается по скале",
       "searchTokens" : [
-        "woman",
-        "climbing",
-        "woman climbing"
+        "женщина",
+        "женщина взбирается по скале",
+        "скала",
+        "скалолаз"
       ]
     },
     "1F9D7-200D-2642-FE0F" : {
-      "name" : "man climbing",
+      "name" : "мужчина взбирается по скале",
       "searchTokens" : [
-        "man",
-        "climbing",
-        "man climbing"
+        "мужчина",
+        "мужчина взбирается по скале",
+        "скала",
+        "скалолаз"
       ]
     },
     "1F9D8" : {
@@ -16419,23 +17102,23 @@
       ]
     },
     "1F9D8-200D-2640-FE0F" : {
-      "name" : "woman in lotus position",
+      "name" : "женщина в позе лотоса",
       "searchTokens" : [
-        "woman",
-        "in",
-        "lotus",
-        "position",
-        "woman in lotus position"
+        "женщина",
+        "женщина в позе лотоса",
+        "йога",
+        "медитация",
+        "расслабление"
       ]
     },
     "1F9D8-200D-2642-FE0F" : {
-      "name" : "man in lotus position",
+      "name" : "мужчина в позе лотоса",
       "searchTokens" : [
-        "man",
-        "in",
-        "lotus",
-        "position",
-        "man in lotus position"
+        "йога",
+        "медитация",
+        "мужчина",
+        "мужчина в позе лотоса",
+        "расслабление"
       ]
     },
     "1F9D9" : {
@@ -16450,19 +17133,19 @@
       ]
     },
     "1F9D9-200D-2640-FE0F" : {
-      "name" : "woman mage",
+      "name" : "волшебница",
       "searchTokens" : [
-        "woman",
-        "mage",
-        "woman mage"
+        "ведьма",
+        "волшебница",
+        "чародейка"
       ]
     },
     "1F9D9-200D-2642-FE0F" : {
-      "name" : "man mage",
+      "name" : "волшебник",
       "searchTokens" : [
-        "man",
-        "mage",
-        "man mage"
+        "волшебник",
+        "маг",
+        "чародей"
       ]
     },
     "1F9DA" : {
@@ -16480,19 +17163,26 @@
       ]
     },
     "1F9DA-200D-2640-FE0F" : {
-      "name" : "woman fairy",
+      "name" : "женщина-фея",
       "searchTokens" : [
-        "woman",
-        "fairy",
-        "woman fairy"
+        "Динь-Динь",
+        "женщина-фея",
+        "крылья",
+        "сказка",
+        "Титания",
+        "фея",
+        "фэнтези"
       ]
     },
     "1F9DA-200D-2642-FE0F" : {
-      "name" : "man fairy",
+      "name" : "мужчина-фея",
       "searchTokens" : [
-        "man",
-        "fairy",
-        "man fairy"
+        "крылья",
+        "мужчина",
+        "мужчина-фея",
+        "сказка",
+        "фея",
+        "фэнтези"
       ]
     },
     "1F9DB" : {
@@ -16508,19 +17198,25 @@
       ]
     },
     "1F9DB-200D-2640-FE0F" : {
-      "name" : "woman vampire",
+      "name" : "женщина-вампир",
       "searchTokens" : [
-        "woman",
-        "vampire",
-        "woman vampire"
+        "вампирша",
+        "женщина",
+        "женщина-вампир",
+        "зубы",
+        "кровь"
       ]
     },
     "1F9DB-200D-2642-FE0F" : {
-      "name" : "man vampire",
+      "name" : "мужчина-вампир",
       "searchTokens" : [
-        "man",
-        "vampire",
-        "man vampire"
+        "вампир",
+        "граф",
+        "Дракула",
+        "зубы",
+        "кровь",
+        "мужчина",
+        "мужчина-вампир"
       ]
     },
     "1F9DC" : {
@@ -16537,15 +17233,21 @@
       ]
     },
     "1F9DC-200D-2640-FE0F" : {
-      "name" : "mermaid",
+      "name" : "женщина-русалка",
       "searchTokens" : [
-        "mermaid"
+        "женщина",
+        "женщина-русалка",
+        "полурыба",
+        "русалка"
       ]
     },
     "1F9DC-200D-2642-FE0F" : {
-      "name" : "merman",
+      "name" : "тритон",
       "searchTokens" : [
-        "merman"
+        "мужчина",
+        "полурыба",
+        "русалка",
+        "тритон"
       ]
     },
     "1F9DD" : {
@@ -16559,19 +17261,25 @@
       ]
     },
     "1F9DD-200D-2640-FE0F" : {
-      "name" : "woman elf",
+      "name" : "женщина-эльф",
       "searchTokens" : [
-        "woman",
-        "elf",
-        "woman elf"
+        "женщина-эльф",
+        "магия",
+        "фэнтези",
+        "эльф",
+        "эльфийка"
       ]
     },
     "1F9DD-200D-2642-FE0F" : {
-      "name" : "man elf",
+      "name" : "мужчина-эльф",
       "searchTokens" : [
-        "man",
-        "elf",
-        "man elf"
+        "магия",
+        "мужчина",
+        "мужчина-эльф",
+        "сказка",
+        "уши",
+        "фэнтези",
+        "эльф"
       ]
     },
     "1F9DE" : {
@@ -16584,19 +17292,25 @@
       ]
     },
     "1F9DE-200D-2640-FE0F" : {
-      "name" : "woman genie",
+      "name" : "женщина-джинн",
       "searchTokens" : [
-        "woman",
-        "genie",
-        "woman genie"
+        "джинн",
+        "женщина",
+        "женщина-джинн",
+        "лампа",
+        "потереть",
+        "сказка"
       ]
     },
     "1F9DE-200D-2642-FE0F" : {
-      "name" : "man genie",
+      "name" : "мужчина-джинн",
       "searchTokens" : [
-        "man",
-        "genie",
-        "man genie"
+        "джинн",
+        "лампа",
+        "мужчина",
+        "мужчина-джинн",
+        "потереть",
+        "сказка"
       ]
     },
     "1F9DF" : {
@@ -16613,19 +17327,24 @@
       ]
     },
     "1F9DF-200D-2640-FE0F" : {
-      "name" : "woman zombie",
+      "name" : "женщина-зомби",
       "searchTokens" : [
-        "woman",
-        "zombie",
-        "woman zombie"
+        "женщина",
+        "женщина-зомби",
+        "живой",
+        "зомби",
+        "мертвец"
       ]
     },
     "1F9DF-200D-2642-FE0F" : {
-      "name" : "man zombie",
+      "name" : "мужчина-зомби",
       "searchTokens" : [
-        "man",
-        "zombie",
-        "man zombie"
+        "живой",
+        "живой метрвец",
+        "зомби",
+        "мертвец",
+        "мужчина",
+        "мужчина-зомби"
       ]
     },
     "1F9E0" : {
@@ -18560,109 +19279,142 @@
       ]
     },
     "203C-FE0F" : {
-      "name" : "double exclamation mark",
+      "name" : "два восклицательных знака",
       "searchTokens" : [
-        "double",
-        "exclamation",
-        "mark",
-        "double exclamation mark"
+        "восклицание",
+        "восклицательные",
+        "восклицательный",
+        "восклицательных",
+        "два",
+        "знак",
+        "знака",
+        "знаки",
+        "пунктуация",
+        "два восклицательных знака"
       ]
     },
     "2049-FE0F" : {
-      "name" : "exclamation question mark",
+      "name" : "восклицательный и вопросительный знаки",
       "searchTokens" : [
-        "exclamation",
-        "question",
-        "mark",
-        "exclamation question mark"
+        "вопрос",
+        "вопросительный",
+        "восклицание",
+        "восклицательный",
+        "знак",
+        "знаки",
+        "и",
+        "пунктуация",
+        "восклицательный и вопросительный знаки"
       ]
     },
     "2122-FE0F" : {
-      "name" : "trade mark",
+      "name" : "товарный знак",
       "searchTokens" : [
-        "trade",
-        "mark",
-        "trade mark"
+        "ТМ",
+        "товарная марка",
+        "товарный знак",
+        "торговая марка",
+        "торговый знак"
       ]
     },
     "2139-FE0F" : {
-      "name" : "information",
+      "name" : "значок информации",
       "searchTokens" : [
-        "information"
+        "значок",
+        "инфо",
+        "информации",
+        "информация",
+        "подробнее",
+        "сведения",
+        "справка",
+        "справки",
+        "значок информации"
       ]
     },
     "2194-FE0F" : {
-      "name" : "left-right arrow",
+      "name" : "стрелка влево-вправо",
       "searchTokens" : [
-        "left",
-        "right",
-        "arrow",
-        "left-right arrow"
+        "влево",
+        "влево-вправо",
+        "вправо",
+        "двойная",
+        "стрелка",
+        "стрелка влево-вправо"
       ]
     },
     "2195-FE0F" : {
-      "name" : "up-down arrow",
+      "name" : "стрелка вверх-вниз",
       "searchTokens" : [
-        "up",
-        "down",
-        "arrow",
-        "up-down arrow"
+        "вверх",
+        "вверх-вниз",
+        "вниз",
+        "двойная",
+        "стрелка",
+        "стрелка вверх-вниз"
       ]
     },
     "2196-FE0F" : {
-      "name" : "up-left arrow",
+      "name" : "стрелка влево-вверх",
       "searchTokens" : [
-        "up",
-        "left",
-        "arrow",
-        "up-left arrow"
+        "влево-вверх",
+        "направление",
+        "северо-запад",
+        "стрелка",
+        "стрелка влево-вверх"
       ]
     },
     "2197-FE0F" : {
-      "name" : "up-right arrow",
+      "name" : "стрелка вправо-вверх",
       "searchTokens" : [
-        "up",
-        "right",
-        "arrow",
-        "up-right arrow"
+        "вправо-вверх",
+        "направление",
+        "северо-восток",
+        "стрелка",
+        "стрелка вправо-вверх"
       ]
     },
     "2198-FE0F" : {
-      "name" : "down-right arrow",
+      "name" : "стрелка вправо-вниз",
       "searchTokens" : [
-        "down",
-        "right",
-        "arrow",
-        "down-right arrow"
+        "вправо-вниз",
+        "направление",
+        "стрелка",
+        "юго-восток",
+        "стрелка вправо-вниз"
       ]
     },
     "2199-FE0F" : {
-      "name" : "down-left arrow",
+      "name" : "стрелка влево-вниз",
       "searchTokens" : [
-        "down",
-        "left",
-        "arrow",
-        "down-left arrow"
+        "влево-вниз",
+        "направление",
+        "стрелка",
+        "юго-запад",
+        "стрелка влево-вниз"
       ]
     },
     "21A9-FE0F" : {
-      "name" : "right arrow curving left",
+      "name" : "стрелка вправо с поворотом влево",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "left",
-        "right arrow curving left"
+        "влево",
+        "вправо",
+        "изгиб",
+        "изогнутая",
+        "поворот",
+        "стрелка",
+        "стрелка вправо с поворотом влево"
       ]
     },
     "21AA-FE0F" : {
-      "name" : "left arrow curving right",
+      "name" : "стрелка влево с поворотом вправо",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "curving",
-        "right",
-        "left arrow curving right"
+        "влево",
+        "вправо",
+        "изгиб",
+        "изогнутая",
+        "поворот",
+        "стрелка",
+        "стрелка влево с поворотом вправо"
       ]
     },
     "231A" : {
@@ -18686,17 +19438,18 @@
       ]
     },
     "2328-FE0F" : {
-      "name" : "keyboard",
+      "name" : "клавиатура",
       "searchTokens" : [
-        "keyboard"
+        "клавиатура",
+        "клавиши",
+        "периферия"
       ]
     },
     "23CF-FE0F" : {
-      "name" : "eject button",
+      "name" : "выброс",
       "searchTokens" : [
-        "eject",
-        "button",
-        "eject button"
+        "выброс",
+        "кнопка"
       ]
     },
     "23E9" : {
@@ -18747,31 +19500,51 @@
       ]
     },
     "23ED-FE0F" : {
-      "name" : "next track button",
+      "name" : "следующий трек",
       "searchTokens" : [
-        "next",
-        "track",
-        "button",
-        "next track button"
+        "вперед",
+        "вправо",
+        "далее",
+        "два треугольника",
+        "дорожка",
+        "кнопка",
+        "композиция",
+        "перемотать",
+        "перемотка",
+        "песня",
+        "следующая",
+        "следующий",
+        "трек",
+        "черта",
+        "следующий трек"
       ]
     },
     "23EE-FE0F" : {
-      "name" : "last track button",
+      "name" : "предыдущий трек",
       "searchTokens" : [
-        "last",
-        "track",
-        "button",
-        "last track button"
+        "влево",
+        "два треугольника",
+        "перемотать назад",
+        "перемотка",
+        "перемотка назад",
+        "предыдущая дорожка",
+        "предыдущая композиция",
+        "предыдущий трек"
       ]
     },
     "23EF-FE0F" : {
-      "name" : "play or pause button",
+      "name" : "воспроизведение\/пауза",
       "searchTokens" : [
-        "play",
-        "or",
-        "pause",
-        "button",
-        "play or pause button"
+        "воспроизведение",
+        "воспроизведение\/пауза",
+        "воспроизвести",
+        "воспроизвещение",
+        "две черты",
+        "играть",
+        "кнопка",
+        "пауза",
+        "приостановить",
+        "треугольник"
       ]
     },
     "23F0" : {
@@ -18788,17 +19561,25 @@
       ]
     },
     "23F1-FE0F" : {
-      "name" : "stopwatch",
+      "name" : "секундомер",
       "searchTokens" : [
-        "stopwatch"
+        "время",
+        "кнопка",
+        "секундомер",
+        "стрелки",
+        "таймер",
+        "точность",
+        "часы"
       ]
     },
     "23F2-FE0F" : {
-      "name" : "timer clock",
+      "name" : "таймер",
       "searchTokens" : [
-        "timer",
-        "clock",
-        "timer clock"
+        "время",
+        "отсчет",
+        "сигнал",
+        "таймер",
+        "часы"
       ]
     },
     "23F3" : {
@@ -18812,87 +19593,114 @@
       ]
     },
     "23F8-FE0F" : {
-      "name" : "pause button",
+      "name" : "пауза",
       "searchTokens" : [
-        "pause",
-        "button",
-        "pause button"
+        "две черты",
+        "кнопка",
+        "кнопка паузы",
+        "остановить",
+        "пауза",
+        "стоп"
       ]
     },
     "23F9-FE0F" : {
-      "name" : "stop button",
+      "name" : "стоп",
       "searchTokens" : [
-        "stop",
-        "button",
-        "stop button"
+        "кнопка",
+        "остановить",
+        "остановка",
+        "стоп"
       ]
     },
     "23FA-FE0F" : {
-      "name" : "record button",
+      "name" : "запись",
       "searchTokens" : [
-        "record",
-        "button",
-        "record button"
+        "записать",
+        "запись",
+        "кнопка",
+        "круг",
+        "начать запись"
       ]
     },
     "24C2-FE0F" : {
-      "name" : "circled M",
+      "name" : "буква «м» в кружке",
       "searchTokens" : [
-        "circled",
-        "M",
-        "circled M"
+        "буква",
+        "в кружке",
+        "кружок",
+        "м",
+        "буква «м» в кружке"
       ]
     },
     "25AA-FE0F" : {
-      "name" : "black small square",
+      "name" : "черный квадратик",
       "searchTokens" : [
-        "black",
-        "small",
-        "square",
-        "black small square"
+        "геометрия",
+        "квадрат",
+        "квадратик",
+        "маленький",
+        "фигура",
+        "черный",
+        "черный квадратик"
       ]
     },
     "25AB-FE0F" : {
-      "name" : "white small square",
+      "name" : "белый квадратик",
       "searchTokens" : [
-        "white",
-        "small",
-        "square",
-        "white small square"
+        "белый",
+        "геометрия",
+        "квадрат",
+        "квадратик",
+        "маленький",
+        "фигура",
+        "белый квадратик"
       ]
     },
     "25B6-FE0F" : {
-      "name" : "play button",
+      "name" : "воспроизведение",
       "searchTokens" : [
-        "play",
-        "button",
-        "play button"
+        "воспроизведение",
+        "вперед",
+        "вправо",
+        "геометрия",
+        "кнопка",
+        "перемотать",
+        "перемотка",
+        "проигрывание",
+        "треугольник",
+        "фигура"
       ]
     },
     "25C0-FE0F" : {
-      "name" : "reverse button",
+      "name" : "реверс",
       "searchTokens" : [
-        "reverse",
-        "button",
-        "reverse button"
+        "влево",
+        "кнопка",
+        "назад",
+        "обратный",
+        "реверс",
+        "стрелка"
       ]
     },
     "25FB-FE0F" : {
-      "name" : "white medium square",
+      "name" : "белый квадрат",
       "searchTokens" : [
-        "white",
-        "medium",
-        "square",
-        "white medium square"
+        "белый",
+        "геометрия",
+        "квадрат",
+        "фигура",
+        "белый квадрат"
       ]
     },
     "25FC-FE0F" : {
-      "name" : "black medium square",
+      "name" : "черный квадрат",
       "searchTokens" : [
-        "black",
-        "medium",
-        "square",
-        "black medium square"
+        "геометрия",
+        "квадрат",
+        "средний",
+        "фигура",
+        "черный",
+        "черный квадрат"
       ]
     },
     "25FD" : {
@@ -18918,48 +19726,80 @@
       ]
     },
     "2600-FE0F" : {
-      "name" : "sun",
+      "name" : "солнце",
       "searchTokens" : [
-        "sun"
+        "жарко",
+        "лучи",
+        "планета",
+        "погода",
+        "солнце"
       ]
     },
     "2601-FE0F" : {
-      "name" : "cloud",
+      "name" : "облако",
       "searchTokens" : [
-        "cloud"
+        "небо",
+        "облако",
+        "туча"
       ]
     },
     "2602-FE0F" : {
-      "name" : "umbrella",
+      "name" : "зонт",
       "searchTokens" : [
-        "umbrella"
+        "вода",
+        "дождь",
+        "зонт",
+        "зонтик",
+        "осадки",
+        "открытый зонт",
+        "погода"
       ]
     },
     "2603-FE0F" : {
-      "name" : "snowman",
+      "name" : "снеговик под снегом",
       "searchTokens" : [
-        "snowman"
+        "снег",
+        "снеговик",
+        "снеговик под снегом",
+        "фигура",
+        "человек",
+        "человечек"
       ]
     },
     "2604-FE0F" : {
-      "name" : "comet",
+      "name" : "комета",
       "searchTokens" : [
-        "comet"
+        "комета",
+        "космос",
+        "метеор",
+        "метеорит",
+        "метеоритный дождь",
+        "небо",
+        "планета"
       ]
     },
     "260E-FE0F" : {
-      "name" : "telephone",
+      "name" : "телефон",
       "searchTokens" : [
-        "telephone"
+        "аппарат",
+        "линия",
+        "телефон",
+        "трубка"
       ]
     },
     "2611-FE0F" : {
-      "name" : "check box with check",
+      "name" : "галочка в квадрате",
       "searchTokens" : [
-        "check",
-        "box",
-        "with",
-        "check box with check"
+        "бюллетень",
+        "бюллетень с галочкой",
+        "выполнено",
+        "галочка",
+        "галочка в квадрате",
+        "голосование",
+        "готово",
+        "проверено",
+        "проверка",
+        "сделано"
       ]
     },
     "2614" : {
@@ -18990,113 +19830,173 @@
       ]
     },
     "2618-FE0F" : {
-      "name" : "shamrock",
+      "name" : "трилистник",
       "searchTokens" : [
-        "shamrock"
+        "Ирландия",
+        "клевер",
+        "растение",
+        "трилистник"
       ]
     },
     "261D-FE0F" : {
-      "name" : "index pointing up",
+      "name" : "указательный палец вверх",
       "searchTokens" : [
-        "index",
-        "pointing",
-        "up",
-        "index pointing up"
+        "вверх",
+        "внимание",
+        "направление",
+        "палец",
+        "послушайте",
+        "рука",
+        "указательный",
+        "указательный палец вверх"
       ]
     },
     "2620-FE0F" : {
-      "name" : "skull and crossbones",
+      "name" : "череп и кости",
       "searchTokens" : [
-        "skull",
-        "and",
-        "crossbones",
-        "skull and crossbones"
+        "конец",
+        "кости",
+        "метка",
+        "опасно",
+        "пират",
+        "смерть",
+        "умереть",
+        "флаг",
+        "череп",
+        "череп и кости"
       ]
     },
     "2622-FE0F" : {
-      "name" : "radioactive",
+      "name" : "радиация",
       "searchTokens" : [
-        "radioactive"
+        "знак",
+        "опасность",
+        "радиация",
+        "радиоактивность",
+        "символ",
+        "угроза"
       ]
     },
     "2623-FE0F" : {
-      "name" : "biohazard",
+      "name" : "биологическая угроза",
       "searchTokens" : [
-        "biohazard"
+        "биологическая",
+        "знак",
+        "опасность",
+        "угроза",
+        "химическая",
+        "биологическая угроза"
       ]
     },
     "2626-FE0F" : {
-      "name" : "orthodox cross",
+      "name" : "православный крест",
       "searchTokens" : [
-        "orthodox",
-        "cross",
-        "orthodox cross"
+        "вера",
+        "крест",
+        "православие",
+        "православный",
+        "религия",
+        "христианин",
+        "христианство",
+        "православный крест"
       ]
     },
     "262A-FE0F" : {
-      "name" : "star and crescent",
+      "name" : "звезда и полумесяц",
       "searchTokens" : [
-        "star",
-        "and",
-        "crescent",
-        "star and crescent"
+        "вера",
+        "звезда",
+        "ислам",
+        "мечеть",
+        "мусульманин",
+        "мусульманство",
+        "полумесяц",
+        "Рамадан",
+        "религия",
+        "символ",
+        "звезда и полумесяц"
       ]
     },
     "262E-FE0F" : {
-      "name" : "peace symbol",
+      "name" : "пацифик",
       "searchTokens" : [
-        "peace",
-        "symbol",
-        "peace symbol"
+        "значок",
+        "мир",
+        "пацифизм",
+        "пацифик",
+        "символ"
       ]
     },
     "262F-FE0F" : {
-      "name" : "yin yang",
+      "name" : "инь-ян",
       "searchTokens" : [
-        "yin",
-        "yang",
-        "yin yang"
+        "вера",
+        "инь",
+        "инь-ян",
+        "инь-янь",
+        "религия",
+        "символ",
+        "тао",
+        "таоизм",
+        "ян",
+        "янь"
       ]
     },
     "2638-FE0F" : {
-      "name" : "wheel of dharma",
+      "name" : "колесо дхармы",
       "searchTokens" : [
-        "wheel",
-        "of",
-        "dharma",
-        "wheel of dharma"
+        "буддизм",
+        "буддийский",
+        "дхарма",
+        "колесо",
+        "религия",
+        "колесо дхармы"
       ]
     },
     "2639-FE0F" : {
-      "name" : "frowning face",
+      "name" : "грустит",
       "searchTokens" : [
-        "frowning",
-        "face",
-        "frowning face"
+        "грустный",
+        "досада",
+        "недовольный",
+        "несчастный",
+        "очень",
+        "печаль",
+        "плохо",
+        "расстроен",
+        "грустит"
       ]
     },
     "263A-FE0F" : {
-      "name" : "smiling face",
+      "name" : "улыбается",
       "searchTokens" : [
-        "smiling",
-        "face",
-        "smiling face"
+        "довольный",
+        "окей",
+        "радость",
+        "румянец",
+        "смайлик",
+        "счастье",
+        "улыбается",
+        "улыбка",
+        "хорошо"
       ]
     },
     "2640-FE0F" : {
-      "name" : "female sign",
+      "name" : "женский символ",
       "searchTokens" : [
-        "female",
-        "sign",
-        "female sign"
+        "венера",
+        "женский символ",
+        "женщина",
+        "символ"
       ]
     },
     "2642-FE0F" : {
-      "name" : "male sign",
+      "name" : "мужской символ",
       "searchTokens" : [
-        "male",
-        "sign",
-        "male sign"
+        "марс",
+        "мужской символ",
+        "мужчина",
+        "символ"
       ]
     },
     "2648" : {
@@ -19225,65 +20125,80 @@
       ]
     },
     "265F-FE0F" : {
-      "name" : "chess pawn",
+      "name" : "пешка",
       "searchTokens" : [
-        "chess",
-        "pawn",
-        "chess pawn"
+        "игра",
+        "пешка",
+        "фигура",
+        "шахматная фигура",
+        "шахматы"
       ]
     },
     "2660-FE0F" : {
-      "name" : "spade suit",
+      "name" : "пики",
       "searchTokens" : [
-        "spade",
-        "suit",
-        "spade suit"
+        "игра",
+        "карты",
+        "масть",
+        "пики"
       ]
     },
     "2663-FE0F" : {
-      "name" : "club suit",
+      "name" : "трефы",
       "searchTokens" : [
-        "club",
-        "suit",
-        "club suit"
+        "игра",
+        "карты",
+        "масть",
+        "трефы"
       ]
     },
     "2665-FE0F" : {
-      "name" : "heart suit",
+      "name" : "червы",
       "searchTokens" : [
-        "heart",
-        "suit",
-        "heart suit"
+        "игра",
+        "карты",
+        "масть",
+        "червы"
       ]
     },
     "2666-FE0F" : {
-      "name" : "diamond suit",
+      "name" : "бубны",
       "searchTokens" : [
-        "diamond",
-        "suit",
-        "diamond suit"
+        "бубны",
+        "игра",
+        "карты",
+        "масть"
       ]
     },
     "2668-FE0F" : {
-      "name" : "hot springs",
+      "name" : "горячие источники",
       "searchTokens" : [
-        "hot",
-        "springs",
-        "hot springs"
+        "гейзер",
+        "горячие",
+        "источники",
+        "пар",
+        "поток",
+        "горячие источники"
       ]
     },
     "267B-FE0F" : {
-      "name" : "recycling symbol",
+      "name" : "утилизация",
       "searchTokens" : [
-        "recycling",
-        "symbol",
-        "recycling symbol"
+        "мусор",
+        "мусорный",
+        "отходы",
+        "переработка",
+        "переработка отходов",
+        "утилизация"
       ]
     },
     "267E-FE0F" : {
-      "name" : "infinity",
+      "name" : "бесконечность",
       "searchTokens" : [
-        "infinity"
+        "бесконечность",
+        "знак бесконечности",
+        "навсегда",
+        "постоянно"
       ]
     },
     "267F" : {
@@ -19299,12 +20214,18 @@
       ]
     },
     "2692-FE0F" : {
-      "name" : "hammer and pick",
+      "name" : "кирка и молот",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "pick",
-        "hammer and pick"
+        "инструмент",
+        "кирка",
+        "кирка и молот",
+        "молот",
+        "молот и кирка",
+        "молоток",
+        "серп и молот",
+        "строитель",
+        "строить",
+        "шахта"
       ]
     },
     "2693" : {
@@ -19315,62 +20236,103 @@
       ]
     },
     "2694-FE0F" : {
-      "name" : "crossed swords",
+      "name" : "скрещенные мечи",
       "searchTokens" : [
-        "crossed",
-        "swords",
-        "crossed swords"
+        "битва",
+        "два меча",
+        "крестоносец",
+        "крестоносцы",
+        "мечи",
+        "оружие",
+        "рыцарь",
+        "скрещение мечей",
+        "скрещенные",
+        "холодное оружие",
+        "скрещенные мечи"
       ]
     },
     "2695-FE0F" : {
-      "name" : "medical symbol",
+      "name" : "медицинский символ",
       "searchTokens" : [
-        "medical",
-        "symbol",
-        "medical symbol"
+        "аптека",
+        "асклепий",
+        "врачевание",
+        "жезл",
+        "лекарства",
+        "лекарство",
+        "лечение",
+        "медицина",
+        "медицинский символ",
+        "посох",
+        "посох со змеей"
       ]
     },
     "2696-FE0F" : {
-      "name" : "balance scale",
+      "name" : "весы",
       "searchTokens" : [
-        "balance",
-        "scale",
-        "balance scale"
+        "весы",
+        "взвешивание",
+        "знак",
+        "зодиак",
+        "правосудие",
+        "справедливость"
       ]
     },
     "2697-FE0F" : {
-      "name" : "alembic",
+      "name" : "перегонный сосуд",
       "searchTokens" : [
-        "alembic"
+        "аппарат",
+        "куб",
+        "перегонный",
+        "сосуд",
+        "химия",
+        "перегонный сосуд"
       ]
     },
     "2699-FE0F" : {
-      "name" : "gear",
+      "name" : "шестеренка",
       "searchTokens" : [
-        "gear"
+        "деталь",
+        "зубчатое",
+        "колесо",
+        "шестеренка",
+        "шестерня"
       ]
     },
     "269B-FE0F" : {
-      "name" : "atom symbol",
+      "name" : "символ атома",
       "searchTokens" : [
-        "atom",
-        "symbol",
-        "atom symbol"
+        "атеизм",
+        "атеист",
+        "атом",
+        "атомный",
+        "символ",
+        "частица",
+        "символ атома"
       ]
     },
     "269C-FE0F" : {
-      "name" : "fleur-de-lis",
+      "name" : "геральдическая лилия",
       "searchTokens" : [
-        "fleur",
-        "de",
-        "lis",
-        "fleur-de-lis"
+        "геральдика",
+        "геральдическая лилия",
+        "герб",
+        "лилия",
+        "фигура",
+        "флер-де-лис"
       ]
     },
     "26A0-FE0F" : {
-      "name" : "warning",
+      "name" : "значок предупреждения",
       "searchTokens" : [
-        "warning"
+        "восклицательный",
+        "желтый",
+        "знак",
+        "оповещение",
+        "осторожно",
+        "предупреждение",
+        "треугольный",
+        "значок предупреждения"
       ]
     },
     "26A1" : {
@@ -19388,11 +20350,14 @@
       ]
     },
     "26A7-FE0F" : {
-      "name" : "transgender symbol",
+      "name" : "трансгендер",
       "searchTokens" : [
-        "transgender",
-        "symbol",
-        "transgender symbol"
+        "символ",
+        "трансгендер",
+        "трансгендерная",
+        "трансгендерное",
+        "трансгендерные",
+        "трансгендерный"
       ]
     },
     "26AA" : {
@@ -19418,17 +20383,25 @@
       ]
     },
     "26B0-FE0F" : {
-      "name" : "coffin",
+      "name" : "гроб",
       "searchTokens" : [
-        "coffin"
+        "гибель",
+        "гроб",
+        "погребение",
+        "похороны",
+        "смерть"
       ]
     },
     "26B1-FE0F" : {
-      "name" : "funeral urn",
+      "name" : "урна с прахом",
       "searchTokens" : [
-        "funeral",
-        "urn",
-        "funeral urn"
+        "останки",
+        "пепел",
+        "похороны",
+        "прах",
+        "смерть",
+        "урна",
+        "урна с прахом"
       ]
     },
     "26BD" : {
@@ -19477,14 +20450,14 @@
       ]
     },
     "26C8-FE0F" : {
-      "name" : "cloud with lightning and rain",
+      "name" : "гроза",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "and",
-        "rain",
-        "cloud with lightning and rain"
+        "гроза",
+        "гром",
+        "дождь",
+        "молния",
+        "облако",
+        "туча"
       ]
     },
     "26CE" : {
@@ -19498,33 +20471,44 @@
       ]
     },
     "26CF-FE0F" : {
-      "name" : "pick",
+      "name" : "кирка",
       "searchTokens" : [
-        "pick"
+        "добыча",
+        "инструмент",
+        "кирка",
+        "шахта"
       ]
     },
     "26D1-FE0F" : {
-      "name" : "rescue worker’s helmet",
+      "name" : "каска с белым крестом",
       "searchTokens" : [
-        "rescue",
-        "worker",
-        "s",
-        "helmet",
-        "rescue worker’s helmet"
+        "головной убор",
+        "каска с белым крестом",
+        "крест",
+        "лицо",
+        "спасатель",
+        "шлем"
       ]
     },
     "26D3-FE0F" : {
-      "name" : "chains",
+      "name" : "цепь",
       "searchTokens" : [
-        "chains"
+        "звено",
+        "звенья",
+        "цепи",
+        "цепочка",
+        "цепь"
       ]
     },
     "26D3-FE0F-200D-1F4A5" : {
-      "name" : "broken chain",
+      "name" : "разорванная цепь",
       "searchTokens" : [
-        "broken",
-        "chain",
-        "broken chain"
+        "оковы",
+        "разорванная цепь",
+        "разорвать",
+        "разрыв",
+        "свобода",
+        "цепь"
       ]
     },
     "26D4" : {
@@ -19543,11 +20527,16 @@
       ]
     },
     "26E9-FE0F" : {
-      "name" : "shinto shrine",
+      "name" : "синтоистский храм",
       "searchTokens" : [
-        "shinto",
-        "shrine",
-        "shinto shrine"
+        "религия",
+        "святилище",
+        "синто",
+        "синтоизм",
+        "синтоистский",
+        "храм",
+        "Япония",
+        "синтоистский храм"
       ]
     },
     "26EA" : {
@@ -19563,18 +20552,25 @@
       ]
     },
     "26F0-FE0F" : {
-      "name" : "mountain",
+      "name" : "гора",
       "searchTokens" : [
-        "mountain"
+        "вершина",
+        "гора",
+        "пик"
       ]
     },
     "26F1-FE0F" : {
-      "name" : "umbrella on ground",
+      "name" : "пляжный зонт",
       "searchTokens" : [
-        "umbrella",
-        "on",
-        "ground",
-        "umbrella on ground"
+        "аксессуар",
+        "дождь",
+        "защита",
+        "зонт",
+        "зонтик",
+        "непогода",
+        "пляж",
+        "пляжный зонт",
+        "солнце"
       ]
     },
     "26F2" : {
@@ -19600,9 +20596,11 @@
       ]
     },
     "26F4-FE0F" : {
-      "name" : "ferry",
+      "name" : "паром",
       "searchTokens" : [
-        "ferry"
+        "паром",
+        "перевозки",
+        "транспорт"
       ]
     },
     "26F5" : {
@@ -19617,44 +20615,61 @@
       ]
     },
     "26F7-FE0F" : {
-      "name" : "skier",
+      "name" : "горные лыжи",
       "searchTokens" : [
-        "skier"
+        "горнолыжный",
+        "горные",
+        "лыжи",
+        "склон",
+        "скорость",
+        "спортсмен",
+        "человек",
+        "горные лыжи"
       ]
     },
     "26F8-FE0F" : {
-      "name" : "ice skate",
+      "name" : "коньки",
       "searchTokens" : [
-        "ice",
-        "skate",
-        "ice skate"
+        "ботинок",
+        "катание",
+        "каток",
+        "конек",
+        "коньки",
+        "лед",
+        "лезвие",
+        "скорость",
+        "фигурное катание"
       ]
     },
     "26F9-FE0F" : {
-      "name" : "person bouncing ball",
+      "name" : "баскетболист",
       "searchTokens" : [
-        "person",
-        "bouncing",
-        "ball",
-        "person bouncing ball"
+        "баскетбол",
+        "баскетболист",
+        "ведение",
+        "игра",
+        "мяч"
       ]
     },
     "26F9-FE0F-200D-2640-FE0F" : {
-      "name" : "woman bouncing ball",
+      "name" : "женщина с мячом",
       "searchTokens" : [
-        "woman",
-        "bouncing",
-        "ball",
-        "woman bouncing ball"
+        "баскетбол",
+        "баскетболистка",
+        "женщина",
+        "мяч",
+        "спорт",
+        "женщина с мячом"
       ]
     },
     "26F9-FE0F-200D-2642-FE0F" : {
-      "name" : "man bouncing ball",
+      "name" : "мужчина с мячом",
       "searchTokens" : [
-        "man",
-        "bouncing",
-        "ball",
-        "man bouncing ball"
+        "баскетбол",
+        "мужчина",
+        "мяч",
+        "спорт",
+        "мужчина с мячом"
       ]
     },
     "26FA" : {
@@ -19681,9 +20696,11 @@
       ]
     },
     "2702-FE0F" : {
-      "name" : "scissors",
+      "name" : "ножницы",
       "searchTokens" : [
-        "scissors"
+        "инструмент",
+        "ножницы",
+        "резать"
       ]
     },
     "2705" : {
@@ -19700,15 +20717,22 @@
       ]
     },
     "2708-FE0F" : {
-      "name" : "airplane",
+      "name" : "самолет",
       "searchTokens" : [
-        "airplane"
+        "воздух",
+        "крылья",
+        "перевозки",
+        "самолет"
       ]
     },
     "2709-FE0F" : {
-      "name" : "envelope",
+      "name" : "конверт",
       "searchTokens" : [
-        "envelope"
+        "конверт",
+        "письмо",
+        "почта",
+        "сообщение",
+        "электронное"
       ]
     },
     "270A" : {
@@ -19735,64 +20759,101 @@
       ]
     },
     "270C-FE0F" : {
-      "name" : "victory hand",
+      "name" : "жест V",
       "searchTokens" : [
-        "victory",
-        "hand",
-        "victory hand"
+        "виктория",
+        "жест",
+        "мир",
+        "пальцы",
+        "победа",
+        "рука",
+        "жест V"
       ]
     },
     "270D-FE0F" : {
-      "name" : "writing hand",
+      "name" : "пишущая рука",
       "searchTokens" : [
-        "writing",
-        "hand",
-        "writing hand"
+        "бумага",
+        "написать",
+        "писать",
+        "письмо",
+        "пишет",
+        "пишу",
+        "пишущая",
+        "рука",
+        "ручка",
+        "пишущая рука"
       ]
     },
     "270F-FE0F" : {
-      "name" : "pencil",
+      "name" : "карандаш",
       "searchTokens" : [
-        "pencil"
+        "грифель",
+        "карандаш",
+        "простой",
+        "рисовать"
       ]
     },
     "2712-FE0F" : {
-      "name" : "black nib",
+      "name" : "перьевой наконечник",
       "searchTokens" : [
-        "black",
-        "nib",
-        "black nib"
+        "кончик пера",
+        "перо",
+        "перьевая ручка",
+        "перьевой наконечник",
+        "письмо",
+        "ручка"
       ]
     },
     "2714-FE0F" : {
-      "name" : "check mark",
+      "name" : "галочка",
       "searchTokens" : [
-        "check",
-        "mark",
-        "check mark"
+        "галка",
+        "галочка",
+        "готово",
+        "знак",
+        "значок",
+        "отметка",
+        "отмечено",
+        "помечено",
+        "черная галочка",
+        "черный"
       ]
     },
     "2716-FE0F" : {
-      "name" : "multiply",
+      "name" : "знак умножения",
       "searchTokens" : [
-        "multiply"
+        "знак",
+        "отмена",
+        "отмены",
+        "умножение",
+        "умножения",
+        "х",
+        "знак умножения"
       ]
     },
     "271D-FE0F" : {
-      "name" : "latin cross",
+      "name" : "латинский крест",
       "searchTokens" : [
-        "latin",
-        "cross",
-        "latin cross"
+        "крест",
+        "латинский",
+        "религия",
+        "христианский",
+        "христианство",
+        "латинский крест"
       ]
     },
     "2721-FE0F" : {
-      "name" : "star of David",
+      "name" : "звезда Давида",
       "searchTokens" : [
-        "star",
-        "of",
-        "David",
-        "star of David"
+        "вера",
+        "давид",
+        "еврей",
+        "звезда",
+        "иудаизм",
+        "религия",
+        "шестиконечная",
+        "звезда Давида"
       ]
     },
     "2728" : {
@@ -19808,33 +20869,40 @@
       ]
     },
     "2733-FE0F" : {
-      "name" : "eight-spoked asterisk",
+      "name" : "восьмиконечная звездочка",
       "searchTokens" : [
-        "eight",
-        "spoked",
-        "asterisk",
-        "eight-spoked asterisk"
+        "восьмиконечная",
+        "звезда",
+        "звездочка",
+        "восьмиконечная звездочка"
       ]
     },
     "2734-FE0F" : {
-      "name" : "eight-pointed star",
+      "name" : "восьмиконечная звезда",
       "searchTokens" : [
-        "eight",
-        "pointed",
-        "star",
-        "eight-pointed star"
+        "восьмиконечная",
+        "звезда",
+        "восьмиконечная звезда"
       ]
     },
     "2744-FE0F" : {
-      "name" : "snowflake",
+      "name" : "снежинка",
       "searchTokens" : [
-        "snowflake"
+        "зима",
+        "небо",
+        "рисунок",
+        "снег",
+        "снежинка",
+        "снежок",
+        "холод",
+        "холодно"
       ]
     },
     "2747-FE0F" : {
-      "name" : "sparkle",
+      "name" : "искра",
       "searchTokens" : [
-        "sparkle"
+        "искра",
+        "мерцание"
       ]
     },
     "274C" : {
@@ -19908,36 +20976,48 @@
       ]
     },
     "2763-FE0F" : {
-      "name" : "heart exclamation",
+      "name" : "восклицательный знак в виде сердца",
       "searchTokens" : [
-        "heart",
-        "exclamation",
-        "heart exclamation"
+        "восклицание",
+        "восклицательный знак в виде сердца",
+        "знак",
+        "препинания",
+        "сердце",
+        "сердце в виде восклицательного знака"
       ]
     },
     "2764-FE0F" : {
-      "name" : "red heart",
+      "name" : "алое сердце",
       "searchTokens" : [
-        "red",
-        "heart",
-        "red heart"
+        "красное",
+        "любовь",
+        "свидание",
+        "сердце",
+        "чувства",
+        "эмоции",
+        "алое сердце"
       ]
     },
     "2764-FE0F-200D-1F525" : {
-      "name" : "heart on fire",
+      "name" : "горящее сердце",
       "searchTokens" : [
-        "heart",
-        "on",
-        "fire",
-        "heart on fire"
+        "горящее сердце",
+        "любовь",
+        "огонь",
+        "пламенное сердце",
+        "пламя",
+        "страсть"
       ]
     },
     "2764-FE0F-200D-1FA79" : {
-      "name" : "mending heart",
+      "name" : "заживающее сердце",
       "searchTokens" : [
-        "mending",
-        "heart",
-        "mending heart"
+        "выздоровление",
+        "заживающее сердце",
+        "излечение",
+        "поправка",
+        "улучшение",
+        "хорошо"
       ]
     },
     "2795" : {
@@ -19976,11 +21056,13 @@
       ]
     },
     "27A1-FE0F" : {
-      "name" : "right arrow",
+      "name" : "стрелка вправо",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "right arrow"
+        "восток",
+        "вправо",
+        "направление",
+        "стрелка",
+        "стрелка вправо"
       ]
     },
     "27B0" : {
@@ -20004,47 +21086,57 @@
       ]
     },
     "2934-FE0F" : {
-      "name" : "right arrow curving up",
+      "name" : "стрелка вправо с поворотом вверх",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "up",
-        "right arrow curving up"
+        "вверх",
+        "вправо",
+        "изгиб",
+        "изогнутая",
+        "поворот",
+        "стрелка",
+        "стрелка вправо с поворотом вверх"
       ]
     },
     "2935-FE0F" : {
-      "name" : "right arrow curving down",
+      "name" : "стрелка вправо с поворотом вниз",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "down",
-        "right arrow curving down"
+        "вниз",
+        "вправо",
+        "изгиб",
+        "изогнутая",
+        "поворот",
+        "стрелка",
+        "стрелка вправо с поворотом вниз"
       ]
     },
     "2B05-FE0F" : {
-      "name" : "left arrow",
+      "name" : "стрелка влево",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "left arrow"
+        "влево",
+        "запад",
+        "направление",
+        "стрелка",
+        "стрелка влево"
       ]
     },
     "2B06-FE0F" : {
-      "name" : "up arrow",
+      "name" : "стрелка вверх",
       "searchTokens" : [
-        "up",
-        "arrow",
-        "up arrow"
+        "вверх",
+        "направление",
+        "север",
+        "стрелка",
+        "стрелка вверх"
       ]
     },
     "2B07-FE0F" : {
-      "name" : "down arrow",
+      "name" : "стрелка вниз",
       "searchTokens" : [
-        "down",
-        "arrow",
-        "down arrow"
+        "вниз",
+        "направление",
+        "стрелка",
+        "юг",
+        "стрелка вниз"
       ]
     },
     "2B1B" : {
@@ -20093,38 +21185,45 @@
       ]
     },
     "3030-FE0F" : {
-      "name" : "wavy dash",
+      "name" : "волнистая линия",
       "searchTokens" : [
-        "wavy",
-        "dash",
-        "wavy dash"
+        "волна",
+        "волнистая",
+        "знак",
+        "линия",
+        "пунктуация",
+        "волнистая линия"
       ]
     },
     "303D-FE0F" : {
-      "name" : "part alternation mark",
+      "name" : "вступает другой голос",
       "searchTokens" : [
-        "part",
-        "alternation",
-        "mark",
-        "part alternation mark"
+        "вступает другой голос",
+        "голос",
+        "другой голос",
+        "знак",
+        "певцы",
+        "япония"
       ]
     },
     "3297-FE0F" : {
-      "name" : "Japanese “congratulations” button",
+      "name" : "поздравление",
       "searchTokens" : [
-        "Japanese",
-        "congratulations",
-        "button",
-        "Japanese “congratulations” button"
+        "значок",
+        "кнопка",
+        "поздравление",
+        "праздник",
+        "япония"
       ]
     },
     "3299-FE0F" : {
-      "name" : "Japanese “secret” button",
+      "name" : "секрет",
       "searchTokens" : [
-        "Japanese",
-        "secret",
-        "button",
-        "Japanese “secret” button"
+        "значок",
+        "кнопка",
+        "секрет",
+        "тайна",
+        "япония"
       ]
     }
   },

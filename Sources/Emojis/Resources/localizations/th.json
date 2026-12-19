@@ -19,95 +19,110 @@
       ]
     },
     "0030-FE0F-20E3" : {
-      "name" : "keycap: 0",
+      "name" : "ปุ่มกดเลข: 0",
       "searchTokens" : [
-        "keycap",
         "0",
-        "keycap: 0"
+        "ปุ่มกดเลข",
+        "ศูนย์",
+        "ปุ่มกดเลข: 0"
       ]
     },
     "0031-FE0F-20E3" : {
-      "name" : "keycap: 1",
+      "name" : "ปุ่มกดเลข: 1",
       "searchTokens" : [
-        "keycap",
         "1",
-        "keycap: 1"
+        "ปุ่มกดเลข",
+        "หนึ่ง",
+        "ปุ่มกดเลข: 1"
       ]
     },
     "0032-FE0F-20E3" : {
-      "name" : "keycap: 2",
+      "name" : "ปุ่มกดเลข: 2",
       "searchTokens" : [
-        "keycap",
         "2",
-        "keycap: 2"
+        "ปุ่มกดเลข",
+        "สอง",
+        "ปุ่มกดเลข: 2"
       ]
     },
     "0033-FE0F-20E3" : {
-      "name" : "keycap: 3",
+      "name" : "ปุ่มกดเลข: 3",
       "searchTokens" : [
-        "keycap",
         "3",
-        "keycap: 3"
+        "ปุ่มกดเลข",
+        "สาม",
+        "ปุ่มกดเลข: 3"
       ]
     },
     "0034-FE0F-20E3" : {
-      "name" : "keycap: 4",
+      "name" : "ปุ่มกดเลข: 4",
       "searchTokens" : [
-        "keycap",
         "4",
-        "keycap: 4"
+        "ปุ่มกดเลข",
+        "สี่",
+        "ปุ่มกดเลข: 4"
       ]
     },
     "0035-FE0F-20E3" : {
-      "name" : "keycap: 5",
+      "name" : "ปุ่มกดเลข: 5",
       "searchTokens" : [
-        "keycap",
         "5",
-        "keycap: 5"
+        "ปุ่มกดเลข",
+        "ห้า",
+        "ปุ่มกดเลข: 5"
       ]
     },
     "0036-FE0F-20E3" : {
-      "name" : "keycap: 6",
+      "name" : "ปุ่มกดเลข: 6",
       "searchTokens" : [
-        "keycap",
         "6",
-        "keycap: 6"
+        "ปุ่มกดเลข",
+        "หก",
+        "ปุ่มกดเลข: 6"
       ]
     },
     "0037-FE0F-20E3" : {
-      "name" : "keycap: 7",
+      "name" : "ปุ่มกดเลข: 7",
       "searchTokens" : [
-        "keycap",
         "7",
-        "keycap: 7"
+        "เจ็ด",
+        "ปุ่มกดเลข",
+        "ปุ่มกดเลข: 7"
       ]
     },
     "0038-FE0F-20E3" : {
-      "name" : "keycap: 8",
+      "name" : "ปุ่มกดเลข: 8",
       "searchTokens" : [
-        "keycap",
         "8",
-        "keycap: 8"
+        "ปุ่มกดเลข",
+        "แปด",
+        "ปุ่มกดเลข: 8"
       ]
     },
     "0039-FE0F-20E3" : {
-      "name" : "keycap: 9",
+      "name" : "ปุ่มกดเลข: 9",
       "searchTokens" : [
-        "keycap",
         "9",
-        "keycap: 9"
+        "เก้า",
+        "ปุ่มกดเลข",
+        "ปุ่มกดเลข: 9"
       ]
     },
     "00A9-FE0F" : {
-      "name" : "copyright",
+      "name" : "ลิขสิทธิ์",
       "searchTokens" : [
-        "copyright"
+        "เครื่องหมาย",
+        "ลิขสิทธิ์",
+        "สงวน",
+        "สัญลักษณ์"
       ]
     },
     "00AE-FE0F" : {
-      "name" : "registered",
+      "name" : "จดทะเบียน",
       "searchTokens" : [
-        "registered"
+        "เครื่องหมาย",
+        "จดทะเบียน",
+        "สัญลักษณ์"
       ]
     },
     "1F004" : {
@@ -131,41 +146,36 @@
       ]
     },
     "1F170-FE0F" : {
-      "name" : "A button (blood type)",
+      "name" : "เลือดกรุ๊ปเอ",
       "searchTokens" : [
-        "A",
-        "button",
-        "blood",
-        "type",
-        "A button (blood type)"
+        "กรุ๊ปเลือด",
+        "กรุ๊ปเอ",
+        "เลือดกรุ๊ปเอ"
       ]
     },
     "1F171-FE0F" : {
-      "name" : "B button (blood type)",
+      "name" : "เลือดกรุ๊ปบี",
       "searchTokens" : [
-        "B",
-        "button",
-        "blood",
-        "type",
-        "B button (blood type)"
+        "กรุ๊ปบี",
+        "ชนิด",
+        "ปุ่ม",
+        "เลือด",
+        "เลือดกรุ๊ปบี"
       ]
     },
     "1F17E-FE0F" : {
-      "name" : "O button (blood type)",
+      "name" : "เลือดกรุ๊ปโอ",
       "searchTokens" : [
-        "O",
-        "button",
-        "blood",
-        "type",
-        "O button (blood type)"
+        "กรุ๊ปเลือด",
+        "กรุ๊ปโอ",
+        "เลือดกรุ๊ปโอ"
       ]
     },
     "1F17F-FE0F" : {
-      "name" : "P button",
+      "name" : "ที่จอดรถ",
       "searchTokens" : [
-        "P",
-        "button",
-        "P button"
+        "จอดรถ",
+        "ที่จอดรถ"
       ]
     },
     "1F18E" : {
@@ -2081,13 +2091,12 @@
       ]
     },
     "1F202-FE0F" : {
-      "name" : "Japanese “service charge” button",
+      "name" : "ภาษาญี่ปุ่นคำว่า “ค่าบริการ”",
       "searchTokens" : [
-        "Japanese",
-        "service",
-        "charge",
-        "button",
-        "Japanese “service charge” button"
+        "คะตะกะนะ",
+        "ค่าบริการ",
+        "ภาษาญี่ปุ่นคำว่าซะ",
+        "ภาษาญี่ปุ่นคำว่า “ค่าบริการ”"
       ]
     },
     "1F21A" : {
@@ -2164,13 +2173,15 @@
       ]
     },
     "1F237-FE0F" : {
-      "name" : "Japanese “monthly amount” button",
+      "name" : "ภาษาญี่ปุ่นคำว่า “จำนวนต่อเดือน”",
       "searchTokens" : [
-        "Japanese",
-        "monthly",
-        "amount",
-        "button",
-        "Japanese “monthly amount” button"
+        "จำนวน",
+        "ตัวอักษรจีน",
+        "ปุ่ม",
+        "พระจันทร์",
+        "ภาษาญี่ปุ่น",
+        "รายเดือน",
+        "ภาษาญี่ปุ่นคำว่า “จำนวนต่อเดือน”"
       ]
     },
     "1F238" : {
@@ -2513,86 +2524,92 @@
       ]
     },
     "1F321-FE0F" : {
-      "name" : "thermometer",
+      "name" : "เครื่องวัดอุณหภูมิ",
       "searchTokens" : [
-        "thermometer"
+        "เครื่องวัด",
+        "เครื่องวัดอุณหภูมิ",
+        "อุณหภูมิ"
       ]
     },
     "1F324-FE0F" : {
-      "name" : "sun behind small cloud",
+      "name" : "เมฆน้อยบดบังพระอาทิตย์",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "small",
-        "cloud",
-        "sun behind small cloud"
+        "พระอาทิตย์",
+        "เมฆ",
+        "เมฆน้อยบดบังพระอาทิตย์",
+        "สภาพอากาศ"
       ]
     },
     "1F325-FE0F" : {
-      "name" : "sun behind large cloud",
+      "name" : "เมฆก้อนใหญ่บังพระอาทิตย์",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "large",
-        "cloud",
-        "sun behind large cloud"
+        "พระอาทิตย์",
+        "เมฆ",
+        "เมฆก้อนใหญ่บังพระอาทิตย์",
+        "สภาพอากาศ"
       ]
     },
     "1F326-FE0F" : {
-      "name" : "sun behind rain cloud",
+      "name" : "เมฆฝนบดบังพระอาทิตย์",
       "searchTokens" : [
-        "sun",
-        "behind",
-        "rain",
-        "cloud",
-        "sun behind rain cloud"
+        "ฝน",
+        "พระอาทิตย์",
+        "เมฆ",
+        "เมฆฝนบดบังพระอาทิตย์",
+        "สภาพอากาศ"
       ]
     },
     "1F327-FE0F" : {
-      "name" : "cloud with rain",
+      "name" : "เมฆฝน",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "rain",
-        "cloud with rain"
+        "ฝน",
+        "เมฆ",
+        "เมฆฝน",
+        "สภาพอากาศ"
       ]
     },
     "1F328-FE0F" : {
-      "name" : "cloud with snow",
+      "name" : "เมฆและหิมะ",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "snow",
-        "cloud with snow"
+        "เมฆ",
+        "เมฆและหิมะ",
+        "สภาพอากาศ",
+        "หิมะ"
       ]
     },
     "1F329-FE0F" : {
-      "name" : "cloud with lightning",
+      "name" : "เมฆและฟ้าแลบ",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "cloud with lightning"
+        "ฟ้าแลบ",
+        "เมฆ",
+        "เมฆและฟ้าแลบ",
+        "สภาพอากาศ"
       ]
     },
     "1F32A-FE0F" : {
-      "name" : "tornado",
+      "name" : "พายุทอร์นาโด",
       "searchTokens" : [
-        "tornado"
+        "พายุทอร์นาโด",
+        "พายุหมุน",
+        "เมฆ",
+        "อากาศ"
       ]
     },
     "1F32B-FE0F" : {
-      "name" : "fog",
+      "name" : "หมอก",
       "searchTokens" : [
-        "fog"
+        "เมฆ",
+        "สภาพอากาศ",
+        "หมอก"
       ]
     },
     "1F32C-FE0F" : {
-      "name" : "wind face",
+      "name" : "พ่นลม",
       "searchTokens" : [
-        "wind",
-        "face",
-        "wind face"
+        "พ่นลม",
+        "เมฆ",
+        "ลมพัด",
+        "สภาพอากาศ"
       ]
     },
     "1F32D" : {
@@ -2662,11 +2679,11 @@
       ]
     },
     "1F336-FE0F" : {
-      "name" : "hot pepper",
+      "name" : "พริก",
       "searchTokens" : [
-        "hot",
-        "pepper",
-        "hot pepper"
+        "เผ็ด",
+        "พริก",
+        "พืช"
       ]
     },
     "1F337" : {
@@ -3260,14 +3277,13 @@
       ]
     },
     "1F37D-FE0F" : {
-      "name" : "fork and knife with plate",
+      "name" : "จานพร้อมส้อมและมีด",
       "searchTokens" : [
-        "fork",
-        "and",
-        "knife",
-        "with",
-        "plate",
-        "fork and knife with plate"
+        "จาน",
+        "จานพร้อมส้อมและมีด",
+        "ทำอาหาร",
+        "มีด",
+        "ส้อม"
       ]
     },
     "1F37E" : {
@@ -3466,59 +3482,70 @@
       ]
     },
     "1F396-FE0F" : {
-      "name" : "military medal",
+      "name" : "เหรียญกล้าหาญ",
       "searchTokens" : [
-        "military",
-        "medal",
-        "military medal"
+        "กองทัพ",
+        "ยกย่อง",
+        "เหรียญ",
+        "เหรียญกล้าหาญ"
       ]
     },
     "1F397-FE0F" : {
-      "name" : "reminder ribbon",
+      "name" : "ริบบิ้นรำลึก",
       "searchTokens" : [
-        "reminder",
-        "ribbon",
-        "reminder ribbon"
+        "รณรงค์",
+        "รำลึก",
+        "ริบบิ้น",
+        "ริบบิ้นรำลึก"
       ]
     },
     "1F399-FE0F" : {
-      "name" : "studio microphone",
+      "name" : "ไมค์สตูดิโอ",
       "searchTokens" : [
-        "studio",
-        "microphone",
-        "studio microphone"
+        "เพลง",
+        "ไมค์",
+        "ไมค์สตูดิโอ",
+        "ไมโครโฟน",
+        "สตูดิโอ"
       ]
     },
     "1F39A-FE0F" : {
-      "name" : "level slider",
+      "name" : "ที่ปรับระดับเสียง",
       "searchTokens" : [
-        "level",
-        "slider",
-        "level slider"
+        "ที่ปรับ",
+        "ที่ปรับระดับเสียง",
+        "เพลง",
+        "ระดับ",
+        "เสียง"
       ]
     },
     "1F39B-FE0F" : {
-      "name" : "control knobs",
+      "name" : "ปุ่มควบคุมเสียง",
       "searchTokens" : [
-        "control",
-        "knobs",
-        "control knobs"
+        "ควบคุม",
+        "ปรับ",
+        "ปุ่ม",
+        "ปุ่มควบคุมเสียง",
+        "เพลง",
+        "เสียง"
       ]
     },
     "1F39E-FE0F" : {
-      "name" : "film frames",
+      "name" : "เฟรมภาพยนตร์",
       "searchTokens" : [
-        "film",
-        "frames",
-        "film frames"
+        "เฟรม",
+        "เฟรมภาพยนตร์",
+        "ภาพยนตร์",
+        "หนัง"
       ]
     },
     "1F39F-FE0F" : {
-      "name" : "admission tickets",
+      "name" : "ตั๋วเข้าชม",
       "searchTokens" : [
-        "admission",
-        "tickets",
-        "admission tickets"
+        "เข้าชม",
+        "ตั๋ว",
+        "บัตร",
+        "ตั๋วเข้าชม"
       ]
     },
     "1F3A0" : {
@@ -3830,49 +3857,85 @@
       ]
     },
     "1F3C3-200D-2640-FE0F" : {
-      "name" : "woman running",
+      "name" : "ผู้หญิงวิ่ง",
       "searchTokens" : [
-        "woman",
-        "running",
-        "woman running"
+        "กีฬา",
+        "แข่งขัน",
+        "คน",
+        "ความเร็ว",
+        "นักวิ่ง",
+        "ผู้หญิง",
+        "มาราธอน",
+        "รีบ",
+        "เร่งรีบ",
+        "วิ่ง",
+        "ผู้หญิงวิ่ง"
       ]
     },
     "1F3C3-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman running facing right",
+      "name" : "ผู้หญิงวิ่ง: หันขวา",
       "searchTokens" : [
-        "woman",
-        "running",
-        "facing",
-        "right",
-        "woman running facing right"
+        "กีฬา",
+        "แข่งขัน",
+        "คน",
+        "ความเร็ว",
+        "นักวิ่ง",
+        "ผู้หญิง",
+        "มาราธอน",
+        "รีบ",
+        "เร่งรีบ",
+        "วิ่ง",
+        "หันขวา",
+        "ผู้หญิงวิ่ง: หันขวา"
       ]
     },
     "1F3C3-200D-2642-FE0F" : {
-      "name" : "man running",
+      "name" : "ผู้ชายวิ่ง",
       "searchTokens" : [
-        "man",
-        "running",
-        "man running"
+        "กีฬา",
+        "แข่งขัน",
+        "คน",
+        "ความเร็ว",
+        "นักวิ่ง",
+        "ผู้ชาย",
+        "มาราธอน",
+        "รีบ",
+        "เร่งรีบ",
+        "วิ่ง",
+        "ผู้ชายวิ่ง"
       ]
     },
     "1F3C3-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man running facing right",
+      "name" : "ผู้ชายวิ่ง: หันขวา",
       "searchTokens" : [
-        "man",
-        "running",
-        "facing",
-        "right",
-        "man running facing right"
+        "กีฬา",
+        "แข่งขัน",
+        "คน",
+        "ความเร็ว",
+        "นักวิ่ง",
+        "ผู้ชาย",
+        "มาราธอน",
+        "รีบ",
+        "เร่งรีบ",
+        "วิ่ง",
+        "หันขวา",
+        "ผู้ชายวิ่ง: หันขวา"
       ]
     },
     "1F3C3-200D-27A1-FE0F" : {
-      "name" : "person running facing right",
+      "name" : "คนวิ่ง: หันขวา",
       "searchTokens" : [
-        "person",
-        "running",
-        "facing",
-        "right",
-        "person running facing right"
+        "กีฬา",
+        "แข่งขัน",
+        "คน",
+        "ความเร็ว",
+        "นักวิ่ง",
+        "มาราธอน",
+        "รีบ",
+        "เร่งรีบ",
+        "วิ่ง",
+        "หันขวา",
+        "คนวิ่ง: หันขวา"
       ]
     },
     "1F3C4" : {
@@ -3891,19 +3954,35 @@
       ]
     },
     "1F3C4-200D-2640-FE0F" : {
-      "name" : "woman surfing",
+      "name" : "ผู้หญิงโต้คลื่น",
       "searchTokens" : [
-        "woman",
-        "surfing",
-        "woman surfing"
+        "กีฬา",
+        "คน",
+        "คลื่น",
+        "ชายหาด",
+        "เซิร์ฟ",
+        "โต้คลื่น",
+        "ทะเล",
+        "นักเซิร์ฟ",
+        "ผู้หญิง",
+        "มหาสมุทร",
+        "ผู้หญิงโต้คลื่น"
       ]
     },
     "1F3C4-200D-2642-FE0F" : {
-      "name" : "man surfing",
+      "name" : "ผู้ชายโต้คลื่น",
       "searchTokens" : [
-        "man",
-        "surfing",
-        "man surfing"
+        "กีฬา",
+        "คน",
+        "คลื่น",
+        "ชายหาด",
+        "เซิร์ฟ",
+        "โต้คลื่น",
+        "ทะเล",
+        "นักเซิร์ฟ",
+        "ผู้ชาย",
+        "มหาสมุทร",
+        "ผู้ชายโต้คลื่น"
       ]
     },
     "1F3C5" : {
@@ -3961,84 +4040,132 @@
       ]
     },
     "1F3CA-200D-2640-FE0F" : {
-      "name" : "woman swimming",
+      "name" : "ผู้หญิงว่ายน้ำ",
       "searchTokens" : [
-        "woman",
-        "swimming",
-        "woman swimming"
+        "กีฬา",
+        "คน",
+        "ไตรกีฬา",
+        "นักว่ายน้ำ",
+        "ผู้หญิง",
+        "ฟรีสไตล์",
+        "ว่ายน้ำ",
+        "ผู้หญิงว่ายน้ำ"
       ]
     },
     "1F3CA-200D-2642-FE0F" : {
-      "name" : "man swimming",
+      "name" : "ผู้ชายว่ายน้ำ",
       "searchTokens" : [
-        "man",
-        "swimming",
-        "man swimming"
+        "กีฬา",
+        "คน",
+        "ไตรกีฬา",
+        "นักว่ายน้ำ",
+        "ผู้ชาย",
+        "ฟรีสไตล์",
+        "ว่ายน้ำ",
+        "ผู้ชายว่ายน้ำ"
       ]
     },
     "1F3CB-FE0F" : {
-      "name" : "person lifting weights",
+      "name" : "นักยกน้ำหนัก",
       "searchTokens" : [
-        "person",
-        "lifting",
-        "weights",
-        "person lifting weights"
+        "กีฬา",
+        "คน",
+        "ดัมเบล",
+        "บาร์เบล",
+        "เพาะกาย",
+        "ยกน้ำหนัก",
+        "เล่นเวท",
+        "ออกกำลังกาย",
+        "นักยกน้ำหนัก"
       ]
     },
     "1F3CB-FE0F-200D-2640-FE0F" : {
-      "name" : "woman lifting weights",
+      "name" : "ผู้หญิงยกน้ำหนัก",
       "searchTokens" : [
-        "woman",
-        "lifting",
-        "weights",
-        "woman lifting weights"
+        "กีฬา",
+        "คน",
+        "ดัมเบล",
+        "บาร์เบล",
+        "ผู้หญิง",
+        "เพาะกาย",
+        "ยกน้ำหนัก",
+        "เล่นเวท",
+        "ออกกำลังกาย",
+        "ผู้หญิงยกน้ำหนัก"
       ]
     },
     "1F3CB-FE0F-200D-2642-FE0F" : {
-      "name" : "man lifting weights",
+      "name" : "ผู้ชายยกน้ำหนัก",
       "searchTokens" : [
-        "man",
-        "lifting",
-        "weights",
-        "man lifting weights"
+        "กีฬา",
+        "คน",
+        "ดัมเบล",
+        "บาร์เบล",
+        "ผู้ชาย",
+        "เพาะกาย",
+        "ยกน้ำหนัก",
+        "เล่นเวท",
+        "ออกกำลังกาย",
+        "ผู้ชายยกน้ำหนัก"
       ]
     },
     "1F3CC-FE0F" : {
-      "name" : "person golfing",
+      "name" : "นักกอล์ฟ",
       "searchTokens" : [
-        "person",
-        "golfing",
-        "person golfing"
+        "กอล์ฟ",
+        "กีฬา",
+        "คน",
+        "แคดดี้",
+        "ไดร์ฟ",
+        "ตี",
+        "พัตต์",
+        "ออกรอบ",
+        "นักกอล์ฟ"
       ]
     },
     "1F3CC-FE0F-200D-2640-FE0F" : {
-      "name" : "woman golfing",
+      "name" : "ผู้หญิงตีกอล์ฟ",
       "searchTokens" : [
-        "woman",
-        "golfing",
-        "woman golfing"
+        "กอล์ฟ",
+        "กีฬา",
+        "คน",
+        "แคดดี้",
+        "ไดร์ฟ",
+        "ตี",
+        "ผู้หญิง",
+        "พัตต์",
+        "ออกรอบ",
+        "ผู้หญิงตีกอล์ฟ"
       ]
     },
     "1F3CC-FE0F-200D-2642-FE0F" : {
-      "name" : "man golfing",
+      "name" : "ผู้ชายตีกอล์ฟ",
       "searchTokens" : [
-        "man",
-        "golfing",
-        "man golfing"
+        "กอล์ฟ",
+        "กีฬา",
+        "คน",
+        "แคดดี้",
+        "ไดร์ฟ",
+        "ตี",
+        "ผู้ชาย",
+        "พัตต์",
+        "ออกรอบ",
+        "ผู้ชายตีกอล์ฟ"
       ]
     },
     "1F3CD-FE0F" : {
-      "name" : "motorcycle",
+      "name" : "มอเตอร์ไซค์",
       "searchTokens" : [
-        "motorcycle"
+        "แข่ง",
+        "มอเตอร์ไซค์"
       ]
     },
     "1F3CE-FE0F" : {
-      "name" : "racing car",
+      "name" : "รถแข่ง",
       "searchTokens" : [
-        "racing",
-        "car",
-        "racing car"
+        "แข่ง",
+        "รถ",
+        "รถแข่ง"
       ]
     },
     "1F3CF" : {
@@ -4089,91 +4216,96 @@
       ]
     },
     "1F3D4-FE0F" : {
-      "name" : "snow-capped mountain",
+      "name" : "ภูเขามีหิมะ",
       "searchTokens" : [
-        "snow",
-        "capped",
-        "mountain",
-        "snow-capped mountain"
+        "ภูเขา",
+        "ภูเขามีหิมะ",
+        "หนาว",
+        "หิมะ"
       ]
     },
     "1F3D5-FE0F" : {
-      "name" : "camping",
+      "name" : "ตั้งแคมป์",
       "searchTokens" : [
-        "camping"
+        "แคมป์",
+        "ตั้งแคมป์",
+        "เต็นท์"
       ]
     },
     "1F3D6-FE0F" : {
-      "name" : "beach with umbrella",
+      "name" : "ร่มชายหาด",
       "searchTokens" : [
-        "beach",
-        "with",
-        "umbrella",
-        "beach with umbrella"
+        "ชายหาด",
+        "ร่ม",
+        "ร่มชายหาด"
       ]
     },
     "1F3D7-FE0F" : {
-      "name" : "building construction",
+      "name" : "ก่อสร้างอาคาร",
       "searchTokens" : [
-        "building",
-        "construction",
-        "building construction"
+        "ก่อสร้าง",
+        "ก่อสร้างอาคาร",
+        "อาคาร"
       ]
     },
     "1F3D8-FE0F" : {
-      "name" : "houses",
+      "name" : "บ้านหลายหลัง",
       "searchTokens" : [
-        "houses"
+        "บ้าน",
+        "บ้านหลายหลัง"
       ]
     },
     "1F3D9-FE0F" : {
-      "name" : "cityscape",
+      "name" : "หมู่ตึกสูง",
       "searchTokens" : [
-        "cityscape"
+        "ตึกสูง",
+        "เมือง",
+        "หมู่ตึกสูง"
       ]
     },
     "1F3DA-FE0F" : {
-      "name" : "derelict house",
+      "name" : "บ้านร้าง",
       "searchTokens" : [
-        "derelict",
-        "house",
-        "derelict house"
+        "บ้าน",
+        "บ้านร้าง",
+        "รกร้าง"
       ]
     },
     "1F3DB-FE0F" : {
-      "name" : "classical building",
+      "name" : "อาคารสไตล์คลาสสิก",
       "searchTokens" : [
-        "classical",
-        "building",
-        "classical building"
+        "คลาสสิก",
+        "อาคาร",
+        "อาคารสไตล์คลาสสิก"
       ]
     },
     "1F3DC-FE0F" : {
-      "name" : "desert",
+      "name" : "ทะเลทราย",
       "searchTokens" : [
-        "desert"
+        "ทะเลทราย"
       ]
     },
     "1F3DD-FE0F" : {
-      "name" : "desert island",
+      "name" : "เกาะ",
       "searchTokens" : [
-        "desert",
-        "island",
-        "desert island"
+        "เกาะ",
+        "เกาะร้าง",
+        "ทะเล"
       ]
     },
     "1F3DE-FE0F" : {
-      "name" : "national park",
+      "name" : "อุทยาน",
       "searchTokens" : [
-        "national",
-        "park",
-        "national park"
+        "ต้นไม้",
+        "อุทยาน",
+        "อุทยานแห่งชาติ"
       ]
     },
     "1F3DF-FE0F" : {
-      "name" : "stadium",
+      "name" : "สนามกีฬา",
       "searchTokens" : [
-        "stadium"
+        "สนามกีฬา",
+        "อัฒจันทร์"
       ]
     },
     "1F3E0" : {
@@ -4320,27 +4452,29 @@
       ]
     },
     "1F3F3-FE0F" : {
-      "name" : "white flag",
+      "name" : "ธงขาว",
       "searchTokens" : [
-        "white",
-        "flag",
-        "white flag"
+        "ธง",
+        "ธงขาว"
       ]
     },
     "1F3F3-FE0F-200D-1F308" : {
-      "name" : "rainbow flag",
+      "name" : "ธงสีรุ้ง",
       "searchTokens" : [
-        "rainbow",
-        "flag",
-        "rainbow flag"
+        "ธง",
+        "ธงสีรุ้ง",
+        "สายรุ้ง"
       ]
     },
     "1F3F3-FE0F-200D-26A7-FE0F" : {
-      "name" : "transgender flag",
+      "name" : "ธงคนข้ามเพศ",
       "searchTokens" : [
-        "transgender",
-        "flag",
-        "transgender flag"
+        "คนข้ามเพศ",
+        "ธง",
+        "ธงคนข้ามเพศ",
+        "สีขาว",
+        "สีชมพู",
+        "สีฟ้า"
       ]
     },
     "1F3F4" : {
@@ -4351,11 +4485,13 @@
       ]
     },
     "1F3F4-200D-2620-FE0F" : {
-      "name" : "pirate flag",
+      "name" : "ธงโจรสลัด",
       "searchTokens" : [
-        "pirate",
-        "flag",
-        "pirate flag"
+        "ขุมทรัพย์",
+        "จอลลีโรเจอร์",
+        "โจรสลัด",
+        "ธงโจรสลัด",
+        "ปล้น"
       ]
     },
     "1F3F4-E0067-E0062-E0065-E006E-E0067-E007F" : {
@@ -4380,15 +4516,16 @@
       ]
     },
     "1F3F5-FE0F" : {
-      "name" : "rosette",
+      "name" : "ลายดอกกุหลาบ",
       "searchTokens" : [
-        "rosette"
+        "ดอกไม้",
+        "ลายดอกกุหลาบ"
       ]
     },
     "1F3F7-FE0F" : {
-      "name" : "label",
+      "name" : "ป้าย",
       "searchTokens" : [
-        "label"
+        "ป้าย"
       ]
     },
     "1F3F8" : {
@@ -5004,11 +5141,12 @@
       ]
     },
     "1F43B-200D-2744-FE0F" : {
-      "name" : "polar bear",
+      "name" : "หมีขั้วโลก",
       "searchTokens" : [
-        "polar",
-        "bear",
-        "polar bear"
+        "ขั้วโลกเหนือ",
+        "ขาว",
+        "หมี",
+        "หมีขั้วโลก"
       ]
     },
     "1F43C" : {
@@ -5036,9 +5174,11 @@
       ]
     },
     "1F43F-FE0F" : {
-      "name" : "chipmunk",
+      "name" : "ชิปมังก์",
       "searchTokens" : [
-        "chipmunk"
+        "กระรอก",
+        "ชิปมังก์",
+        "สัตว์"
       ]
     },
     "1F440" : {
@@ -5050,19 +5190,24 @@
       ]
     },
     "1F441-FE0F" : {
-      "name" : "eye",
+      "name" : "ตาข้างเดียว",
       "searchTokens" : [
-        "eye"
+        "ข้างเดียว",
+        "ดวงตา",
+        "เพ่งมอง",
+        "อวัยวะ",
+        "ตาข้างเดียว"
       ]
     },
     "1F441-FE0F-200D-1F5E8-FE0F" : {
-      "name" : "eye in speech bubble",
+      "name" : "ตาในลูกโป่งคำพูด",
       "searchTokens" : [
-        "eye",
-        "in",
-        "speech",
-        "bubble",
-        "eye in speech bubble"
+        "คำพูด",
+        "ตา",
+        "พยาน",
+        "ลูกโป่ง",
+        "เห็น",
+        "ตาในลูกโป่งคำพูด"
       ]
     },
     "1F442" : {
@@ -5834,15 +5979,17 @@
       ]
     },
     "1F468-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "man with white cane facing right",
+      "name" : "ผู้ชายเดินถือไม้เท้านำทาง: หันขวา",
       "searchTokens" : [
-        "man",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "man with white cane facing right"
+        "การเข้าถึง",
+        "การช่วยเหลือพิเศษ",
+        "คนตาบอด",
+        "เดิน",
+        "ผู้ชาย",
+        "ไม้เท้า",
+        "สำรวจ",
+        "หันขวา",
+        "ผู้ชายเดินถือไม้เท้านำทาง: หันขวา"
       ]
     },
     "1F468-200D-1F9B0" : {
@@ -5894,15 +6041,16 @@
       ]
     },
     "1F468-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "man in motorized wheelchair facing right",
+      "name" : "ผู้ชายนั่งวีลแชร์ไฟฟ้า: หันขวา",
       "searchTokens" : [
-        "man",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in motorized wheelchair facing right"
+        "การเข้าถึง",
+        "การช่วยเหลือพิเศษ",
+        "คน",
+        "ผู้ชาย",
+        "รถเข็น",
+        "วีลแชร์ไฟฟ้า",
+        "หันขวา",
+        "ผู้ชายนั่งวีลแชร์ไฟฟ้า: หันขวา"
       ]
     },
     "1F468-200D-1F9BD" : {
@@ -5918,58 +6066,74 @@
       ]
     },
     "1F468-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "man in manual wheelchair facing right",
+      "name" : "ผู้ชายนั่งวีลแชร์ธรรมดา: หันขวา",
       "searchTokens" : [
-        "man",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "man in manual wheelchair facing right"
+        "เข้าถึง",
+        "คน",
+        "ผู้ชาย",
+        "แมนวล",
+        "รถเข็น",
+        "วีลแชร์",
+        "หันขวา",
+        "ผู้ชายนั่งวีลแชร์ธรรมดา: หันขวา"
       ]
     },
     "1F468-200D-2695-FE0F" : {
-      "name" : "man health worker",
+      "name" : "หมอชาย",
       "searchTokens" : [
-        "man",
-        "health",
-        "worker",
-        "man health worker"
+        "การดูแลสุขภาพ",
+        "นักบำบัด",
+        "นายแพทย์",
+        "ผู้ชาย",
+        "พยาบาล",
+        "หมอ",
+        "หมอชาย"
       ]
     },
     "1F468-200D-2696-FE0F" : {
-      "name" : "man judge",
+      "name" : "ผู้พิพากษาชาย",
       "searchTokens" : [
-        "man",
-        "judge",
-        "man judge"
+        "กฎหมาย",
+        "ชาย",
+        "ตราชั่ง",
+        "ผู้พิพากษา",
+        "ยุติธรรม",
+        "ศาล",
+        "ผู้พิพากษาชาย"
       ]
     },
     "1F468-200D-2708-FE0F" : {
-      "name" : "man pilot",
+      "name" : "นักบินชาย",
       "searchTokens" : [
-        "man",
-        "pilot",
-        "man pilot"
+        "เครื่องบิน",
+        "นักบิน",
+        "นักบินชาย",
+        "ผู้ชาย"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: man, man",
+      "name" : "คู่รัก: ผู้ชาย ผู้ชาย",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "man",
-        "couple with heart: man, man"
+        "คู่รัก",
+        "ผู้ชาย",
+        "รักกัน",
+        "โรแมนติก",
+        "คู่รัก: ผู้ชาย ผู้ชาย"
       ]
     },
     "1F468-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: man, man",
+      "name" : "จูบ: ผู้ชาย ผู้ชาย",
       "searchTokens" : [
-        "kiss",
-        "man",
-        "kiss: man, man"
+        "คน",
+        "คู่รัก",
+        "จูบ",
+        "เดท",
+        "ผู้ชาย",
+        "ร่วมกัน",
+        "โรแมนติก",
+        "วันครบรอบ",
+        "หัวใจ",
+        "จูบ: ผู้ชาย ผู้ชาย"
       ]
     },
     "1F469" : {
@@ -6299,15 +6463,16 @@
       ]
     },
     "1F469-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "woman with white cane facing right",
+      "name" : "ผู้หญิงเดินถือไม้เท้านำทาง: หันขวา",
       "searchTokens" : [
-        "woman",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "woman with white cane facing right"
+        "เข้าถึง",
+        "คนตาบอด",
+        "เดิน",
+        "ผู้หญิง",
+        "ไม้เท้า",
+        "สำรวจ",
+        "หันขวา",
+        "ผู้หญิงเดินถือไม้เท้านำทาง: หันขวา"
       ]
     },
     "1F469-200D-1F9B0" : {
@@ -6358,15 +6523,15 @@
       ]
     },
     "1F469-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "woman in motorized wheelchair facing right",
+      "name" : "ผู้หญิงนั่งวีลแชร์ไฟฟ้า: หันขวา",
       "searchTokens" : [
-        "woman",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in motorized wheelchair facing right"
+        "เข้าถึง",
+        "คน",
+        "ผู้หญิง",
+        "รถเข็น",
+        "วีลแชร์ไฟฟ้า",
+        "หันขวา",
+        "ผู้หญิงนั่งวีลแชร์ไฟฟ้า: หันขวา"
       ]
     },
     "1F469-200D-1F9BD" : {
@@ -6382,78 +6547,98 @@
       ]
     },
     "1F469-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "woman in manual wheelchair facing right",
+      "name" : "ผู้หญิงนั่งวีลแชร์ธรรมดา: หันขวา",
       "searchTokens" : [
-        "woman",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "woman in manual wheelchair facing right"
+        "เข้าถึง",
+        "คน",
+        "ผู้หญิง",
+        "แมนวล",
+        "รถเข็น",
+        "วีลแชร์",
+        "หันขวา",
+        "ผู้หญิงนั่งวีลแชร์ธรรมดา: หันขวา"
       ]
     },
     "1F469-200D-2695-FE0F" : {
-      "name" : "woman health worker",
+      "name" : "หมอหญิง",
       "searchTokens" : [
-        "woman",
-        "health",
-        "worker",
-        "woman health worker"
+        "การดูแลสุขภาพ",
+        "คน",
+        "นักบำบัด",
+        "พยาบาล",
+        "แพทย์หญิง",
+        "หมอ",
+        "หมอหญิง"
       ]
     },
     "1F469-200D-2696-FE0F" : {
-      "name" : "woman judge",
+      "name" : "ผู้พิพากษาหญิง",
       "searchTokens" : [
-        "woman",
-        "judge",
-        "woman judge"
+        "การตัดสิน",
+        "ตราชั่ง",
+        "ผู้พิพากษาหญิง",
+        "ผู้หญิง"
       ]
     },
     "1F469-200D-2708-FE0F" : {
-      "name" : "woman pilot",
+      "name" : "นักบินหญิง",
       "searchTokens" : [
-        "woman",
-        "pilot",
-        "woman pilot"
+        "เครื่องบิน",
+        "นักบิน",
+        "นักบินหญิง",
+        "ผู้หญิง"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F468" : {
-      "name" : "couple with heart: woman, man",
+      "name" : "คู่รัก: ผู้หญิง ผู้ชาย",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "man",
-        "couple with heart: woman, man"
+        "คู่รัก",
+        "ผู้ชาย",
+        "ผู้หญิง",
+        "รักกัน",
+        "โรแมนติก",
+        "คู่รัก: ผู้หญิง ผู้ชาย"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F469" : {
-      "name" : "couple with heart: woman, woman",
+      "name" : "คู่รัก: ผู้หญิง ผู้หญิง",
       "searchTokens" : [
-        "couple",
-        "with",
-        "heart",
-        "woman",
-        "couple with heart: woman, woman"
+        "คู่รัก",
+        "ผู้หญิง",
+        "รักกัน",
+        "โรแมนติก",
+        "คู่รัก: ผู้หญิง ผู้หญิง"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F468" : {
-      "name" : "kiss: woman, man",
+      "name" : "จูบ: ผู้หญิง ผู้ชาย",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "man",
-        "kiss: woman, man"
+        "คน",
+        "คู่รัก",
+        "จูบ",
+        "เดท",
+        "ผู้ชาย",
+        "ผู้หญิง",
+        "ร่วมกัน",
+        "โรแมนติก",
+        "วันครบรอบ",
+        "หัวใจ",
+        "จูบ: ผู้หญิง ผู้ชาย"
       ]
     },
     "1F469-200D-2764-FE0F-200D-1F48B-200D-1F469" : {
-      "name" : "kiss: woman, woman",
+      "name" : "จูบ: ผู้หญิง ผู้หญิง",
       "searchTokens" : [
-        "kiss",
-        "woman",
-        "kiss: woman, woman"
+        "คน",
+        "คู่รัก",
+        "จูบ",
+        "เดท",
+        "ผู้หญิง",
+        "ร่วมกัน",
+        "โรแมนติก",
+        "วันครบรอบ",
+        "หัวใจ",
+        "จูบ: ผู้หญิง ผู้หญิง"
       ]
     },
     "1F46A" : {
@@ -6524,21 +6709,26 @@
       ]
     },
     "1F46E-200D-2640-FE0F" : {
-      "name" : "woman police officer",
+      "name" : "ตำรวจหญิง",
       "searchTokens" : [
-        "woman",
-        "police",
-        "officer",
-        "woman police officer"
+        "กฎหมาย",
+        "งาน",
+        "จับกุม",
+        "เจ้าหน้าที่",
+        "ตั้งด่าน",
+        "ตำรวจ",
+        "นอกเครื่องแบบ",
+        "ผู้หญิง",
+        "ตำรวจหญิง"
       ]
     },
     "1F46E-200D-2642-FE0F" : {
-      "name" : "man police officer",
+      "name" : "ตำรวจชาย",
       "searchTokens" : [
-        "man",
-        "police",
-        "officer",
-        "man police officer"
+        "เจ้าหน้าที่",
+        "ตำรวจ",
+        "ตำรวจชาย",
+        "ผู้ชาย"
       ]
     },
     "1F46F" : {
@@ -6557,23 +6747,35 @@
       ]
     },
     "1F46F-200D-2640-FE0F" : {
-      "name" : "women with bunny ears",
+      "name" : "ผู้หญิงในชุดหูกระต่าย",
       "searchTokens" : [
-        "women",
-        "with",
-        "bunny",
-        "ears",
-        "women with bunny ears"
+        "กระต่าย",
+        "คน",
+        "ชุด",
+        "แดนเซอร์",
+        "เต้น",
+        "ปาร์ตี้",
+        "ผู้หญิง",
+        "ฝาแฝด",
+        "เพื่อน",
+        "หู",
+        "ผู้หญิงในชุดหูกระต่าย"
       ]
     },
     "1F46F-200D-2642-FE0F" : {
-      "name" : "men with bunny ears",
+      "name" : "ผู้ชายในชุดหูกระต่าย",
       "searchTokens" : [
-        "men",
-        "with",
-        "bunny",
-        "ears",
-        "men with bunny ears"
+        "กระต่าย",
+        "คน",
+        "ชุด",
+        "แดนเซอร์",
+        "เต้น",
+        "ปาร์ตี้",
+        "ผู้ชาย",
+        "ฝาแฝด",
+        "เพื่อน",
+        "หู",
+        "ผู้ชายในชุดหูกระต่าย"
       ]
     },
     "1F470" : {
@@ -6584,21 +6786,19 @@
       ]
     },
     "1F470-200D-2640-FE0F" : {
-      "name" : "woman with veil",
+      "name" : "ผู้หญิงที่มีผ้าคลุมหน้า",
       "searchTokens" : [
-        "woman",
-        "with",
-        "veil",
-        "woman with veil"
+        "ผ้าคลุมหน้า",
+        "ผู้หญิง",
+        "ผู้หญิงที่มีผ้าคลุมหน้า"
       ]
     },
     "1F470-200D-2642-FE0F" : {
-      "name" : "man with veil",
+      "name" : "ผู้ชายที่มีผ้าคลุมหน้า",
       "searchTokens" : [
-        "man",
-        "with",
-        "veil",
-        "man with veil"
+        "ผ้าคลุมหน้า",
+        "ผู้ชาย",
+        "ผู้ชายที่มีผ้าคลุมหน้า"
       ]
     },
     "1F471" : {
@@ -6613,21 +6813,21 @@
       ]
     },
     "1F471-200D-2640-FE0F" : {
-      "name" : "woman: blond hair",
+      "name" : "ผู้หญิงผมทอง",
       "searchTokens" : [
-        "woman",
-        "blond",
-        "hair",
-        "woman: blond hair"
+        "ผม",
+        "ผมทอง",
+        "ผู้หญิง",
+        "ผู้หญิงผมทอง"
       ]
     },
     "1F471-200D-2642-FE0F" : {
-      "name" : "man: blond hair",
+      "name" : "ผู้ชายผมทอง",
       "searchTokens" : [
-        "man",
-        "blond",
-        "hair",
-        "man: blond hair"
+        "ผม",
+        "ผมทอง",
+        "ผู้ชาย",
+        "ผู้ชายผมทอง"
       ]
     },
     "1F472" : {
@@ -6652,21 +6852,22 @@
       ]
     },
     "1F473-200D-2640-FE0F" : {
-      "name" : "woman wearing turban",
+      "name" : "ผู้หญิงโพกหัว",
       "searchTokens" : [
-        "woman",
-        "wearing",
-        "turban",
-        "woman wearing turban"
+        "คน",
+        "ชาวมุสลิม",
+        "ผ้า",
+        "ผู้หญิง",
+        "โพกหัว",
+        "ผู้หญิงโพกหัว"
       ]
     },
     "1F473-200D-2642-FE0F" : {
-      "name" : "man wearing turban",
+      "name" : "ผู้ชายโพกหัว",
       "searchTokens" : [
-        "man",
-        "wearing",
-        "turban",
-        "man wearing turban"
+        "ผ้าโพกหัว",
+        "ผู้ชาย",
+        "ผู้ชายโพกหัว"
       ]
     },
     "1F474" : {
@@ -6711,21 +6912,25 @@
       ]
     },
     "1F477-200D-2640-FE0F" : {
-      "name" : "woman construction worker",
+      "name" : "พนักงานก่อสร้างหญิง",
       "searchTokens" : [
-        "woman",
-        "construction",
-        "worker",
-        "woman construction worker"
+        "ก่อสร้าง",
+        "คนงาน",
+        "ช่าง",
+        "ซ่อมแซม",
+        "ปลอดภัยไว้ก่อน",
+        "ผู้หญิง",
+        "หมวกนิรภัย",
+        "พนักงานก่อสร้างหญิง"
       ]
     },
     "1F477-200D-2642-FE0F" : {
-      "name" : "man construction worker",
+      "name" : "พนักงานก่อสร้างชาย",
       "searchTokens" : [
-        "man",
-        "construction",
-        "worker",
-        "man construction worker"
+        "ก่อสร้าง",
+        "คนงาน",
+        "ผู้ชาย",
+        "พนักงานก่อสร้างชาย"
       ]
     },
     "1F478" : {
@@ -6834,21 +7039,19 @@
       ]
     },
     "1F481-200D-2640-FE0F" : {
-      "name" : "woman tipping hand",
+      "name" : "ผู้หญิงแบมือ",
       "searchTokens" : [
-        "woman",
-        "tipping",
-        "hand",
-        "woman tipping hand"
+        "แบมือ",
+        "ผู้หญิง",
+        "ผู้หญิงแบมือ"
       ]
     },
     "1F481-200D-2642-FE0F" : {
-      "name" : "man tipping hand",
+      "name" : "ผู้ชายแบมือ",
       "searchTokens" : [
-        "man",
-        "tipping",
-        "hand",
-        "man tipping hand"
+        "แบมือ",
+        "ผู้ชาย",
+        "ผู้ชายแบมือ"
       ]
     },
     "1F482" : {
@@ -6867,19 +7070,26 @@
       ]
     },
     "1F482-200D-2640-FE0F" : {
-      "name" : "woman guard",
+      "name" : "องครักษ์หญิง",
       "searchTokens" : [
-        "woman",
-        "guard",
-        "woman guard"
+        "คุ้มกัน",
+        "งาน",
+        "ทหาร",
+        "บัคกิงแฮม",
+        "ผู้หญิง",
+        "พระราชวัง",
+        "ลอนดอน",
+        "หมวก",
+        "องครักษ์",
+        "องครักษ์หญิง"
       ]
     },
     "1F482-200D-2642-FE0F" : {
-      "name" : "man guard",
+      "name" : "องครักษ์ชาย",
       "searchTokens" : [
-        "man",
-        "guard",
-        "man guard"
+        "ผู้ชาย",
+        "องครักษ์",
+        "องครักษ์ชาย"
       ]
     },
     "1F483" : {
@@ -6930,21 +7140,35 @@
       ]
     },
     "1F486-200D-2640-FE0F" : {
-      "name" : "woman getting massage",
+      "name" : "ผู้หญิงกำลังนวดหน้า",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "massage",
-        "woman getting massage"
+        "คน",
+        "ซาลอน",
+        "ทรีทเมนท์",
+        "นวด",
+        "บำบัด",
+        "ผ่อนคลาย",
+        "ผู้หญิง",
+        "สปา",
+        "เสริมสวย",
+        "หน้า",
+        "ผู้หญิงกำลังนวดหน้า"
       ]
     },
     "1F486-200D-2642-FE0F" : {
-      "name" : "man getting massage",
+      "name" : "ผู้ชายกำลังนวดหน้า",
       "searchTokens" : [
-        "man",
-        "getting",
-        "massage",
-        "man getting massage"
+        "คน",
+        "ซาลอน",
+        "ทรีทเมนท์",
+        "นวด",
+        "บำบัด",
+        "ผ่อนคลาย",
+        "ผู้ชาย",
+        "สปา",
+        "เสริมสวย",
+        "หน้า",
+        "ผู้ชายกำลังนวดหน้า"
       ]
     },
     "1F487" : {
@@ -6961,21 +7185,33 @@
       ]
     },
     "1F487-200D-2640-FE0F" : {
-      "name" : "woman getting haircut",
+      "name" : "ผู้หญิงกำลังตัดผม",
       "searchTokens" : [
-        "woman",
-        "getting",
-        "haircut",
-        "woman getting haircut"
+        "คน",
+        "ความงาม",
+        "เซ็ตผม",
+        "ตัด",
+        "ตัดผม",
+        "ทำผม",
+        "ผม",
+        "ผู้หญิง",
+        "เสริมสวย",
+        "ผู้หญิงกำลังตัดผม"
       ]
     },
     "1F487-200D-2642-FE0F" : {
-      "name" : "man getting haircut",
+      "name" : "ผู้ชายกำลังตัดผม",
       "searchTokens" : [
-        "man",
-        "getting",
-        "haircut",
-        "man getting haircut"
+        "คน",
+        "ความงาม",
+        "เซ็ตผม",
+        "ตัด",
+        "ตัดผม",
+        "ทำผม",
+        "ผม",
+        "ผู้ชาย",
+        "เสริมสวย",
+        "ผู้ชายกำลังตัดผม"
       ]
     },
     "1F488" : {
@@ -8020,11 +8256,13 @@
       ]
     },
     "1F4FD-FE0F" : {
-      "name" : "film projector",
+      "name" : "เครื่องฉายหนัง",
       "searchTokens" : [
-        "film",
-        "projector",
-        "film projector"
+        "เครื่องฉาย",
+        "เครื่องฉายหนัง",
+        "ภาพยนตร์",
+        "วิดีโอ",
+        "หนัง"
       ]
     },
     "1F4FF" : {
@@ -8606,15 +8844,23 @@
       ]
     },
     "1F549-FE0F" : {
-      "name" : "om",
+      "name" : "เครื่องหมายโอม",
       "searchTokens" : [
-        "om"
+        "เครื่องหมายโอม",
+        "ศาสนา",
+        "ฮินดู"
       ]
     },
     "1F54A-FE0F" : {
-      "name" : "dove",
+      "name" : "นกพิราบขาว",
       "searchTokens" : [
-        "dove"
+        "นก",
+        "นางนวล",
+        "บิน",
+        "ปักษี",
+        "พิราบขาว",
+        "สันติภาพ",
+        "นกพิราบขาว"
       ]
     },
     "1F54B" : {
@@ -8911,81 +9157,93 @@
       ]
     },
     "1F56F-FE0F" : {
-      "name" : "candle",
+      "name" : "เทียน",
       "searchTokens" : [
-        "candle"
+        "เทียน",
+        "แสง"
       ]
     },
     "1F570-FE0F" : {
-      "name" : "mantelpiece clock",
+      "name" : "นาฬิกาบนหิ้ง",
       "searchTokens" : [
-        "mantelpiece",
-        "clock",
-        "mantelpiece clock"
+        "นาฬิกา",
+        "นาฬิกาบนหิ้ง",
+        "เวลา"
       ]
     },
     "1F573-FE0F" : {
-      "name" : "hole",
+      "name" : "หลุม",
       "searchTokens" : [
-        "hole"
+        "หลุม",
+        "หลุมดำ"
       ]
     },
     "1F574-FE0F" : {
-      "name" : "person in suit levitating",
+      "name" : "คนใส่สูทลอยได้",
       "searchTokens" : [
-        "person",
-        "in",
-        "suit",
-        "levitating",
-        "person in suit levitating"
+        "คน",
+        "ผู้ชาย",
+        "ลอย",
+        "สูท",
+        "คนใส่สูทลอยได้"
       ]
     },
     "1F575-FE0F" : {
-      "name" : "detective",
+      "name" : "นักสืบ",
       "searchTokens" : [
-        "detective"
+        "แกะรอย",
+        "งาน",
+        "นักสืบ"
       ]
     },
     "1F575-FE0F-200D-2640-FE0F" : {
-      "name" : "woman detective",
+      "name" : "นักสืบหญิง",
       "searchTokens" : [
-        "woman",
-        "detective",
-        "woman detective"
+        "นักสืบ",
+        "นักสืบหญิง",
+        "ผู้หญิง",
+        "สายลับ"
       ]
     },
     "1F575-FE0F-200D-2642-FE0F" : {
-      "name" : "man detective",
+      "name" : "นักสืบชาย",
       "searchTokens" : [
-        "man",
-        "detective",
-        "man detective"
+        "นักสืบ",
+        "นักสืบชาย",
+        "ผู้ชาย",
+        "สายลับ"
       ]
     },
     "1F576-FE0F" : {
-      "name" : "sunglasses",
+      "name" : "แว่นกันแดด",
       "searchTokens" : [
-        "sunglasses"
+        "แดด",
+        "ตา",
+        "แว่นกันแดด",
+        "แว่นตา"
       ]
     },
     "1F577-FE0F" : {
-      "name" : "spider",
+      "name" : "แมงมุม",
       "searchTokens" : [
-        "spider"
+        "แมงมุม",
+        "แมลง"
       ]
     },
     "1F578-FE0F" : {
-      "name" : "spider web",
+      "name" : "ใยแมงมุม",
       "searchTokens" : [
-        "spider",
-        "web",
-        "spider web"
+        "แมงมุม",
+        "ใย",
+        "ใยแมงมุม"
       ]
     },
     "1F579-FE0F" : {
-      "name" : "joystick",
+      "name" : "จอยสติ๊ก",
       "searchTokens" : [
-        "joystick"
+        "เกม",
+        "จอยสติ๊ก",
+        "วิดีโอ"
       ]
     },
     "1F57A" : {
@@ -9003,47 +9261,58 @@
       ]
     },
     "1F587-FE0F" : {
-      "name" : "linked paperclips",
+      "name" : "คลิปหนีบกระดาษคู่",
       "searchTokens" : [
-        "linked",
-        "paperclips",
-        "linked paperclips"
+        "กระดาษ",
+        "คลิป",
+        "เชื่อมโยง",
+        "ลิงก์",
+        "หนีบ",
+        "คลิปหนีบกระดาษคู่"
       ]
     },
     "1F58A-FE0F" : {
-      "name" : "pen",
+      "name" : "ปากกา",
       "searchTokens" : [
-        "pen"
+        "ปากกา",
+        "ลูกลื่น",
+        "หมึก"
       ]
     },
     "1F58B-FE0F" : {
-      "name" : "fountain pen",
+      "name" : "ปากกาหมึกซึม",
       "searchTokens" : [
-        "fountain",
-        "pen",
-        "fountain pen"
+        "ปากกา",
+        "ปากกาหมึกซึม",
+        "หมึกซึม"
       ]
     },
     "1F58C-FE0F" : {
-      "name" : "paintbrush",
+      "name" : "แปรงทาสี",
       "searchTokens" : [
-        "paintbrush"
+        "แปรงทาสี",
+        "ภาพวาด",
+        "สี"
       ]
     },
     "1F58D-FE0F" : {
-      "name" : "crayon",
+      "name" : "ดินสอสี",
       "searchTokens" : [
-        "crayon"
+        "ดินสอสี",
+        "วาดเขียน",
+        "สี"
       ]
     },
     "1F590-FE0F" : {
-      "name" : "hand with fingers splayed",
+      "name" : "ชูมือกางนิ้ว",
       "searchTokens" : [
-        "hand",
-        "with",
-        "fingers",
-        "splayed",
-        "hand with fingers splayed"
+        "กางนิ้ว",
+        "ชูมือ",
+        "ผาย",
+        "ยกขึ้น",
+        "หยุด",
+        "อวัยวะ",
+        "ชูมือกางนิ้ว"
       ]
     },
     "1F595" : {
@@ -9079,159 +9348,183 @@
       ]
     },
     "1F5A5-FE0F" : {
-      "name" : "desktop computer",
+      "name" : "คอมพิวเตอร์เดสก์ท็อป",
       "searchTokens" : [
-        "desktop",
-        "computer",
-        "desktop computer"
+        "คอมพิวเตอร์",
+        "คอมพิวเตอร์เดสก์ท็อป",
+        "เดสก์ท็อป",
+        "ตั้งโต๊ะ"
       ]
     },
     "1F5A8-FE0F" : {
-      "name" : "printer",
+      "name" : "เครื่องพิมพ์",
       "searchTokens" : [
-        "printer"
+        "คอมพิวเตอร์",
+        "เครื่องพิมพ์"
       ]
     },
     "1F5B1-FE0F" : {
-      "name" : "computer mouse",
+      "name" : "เมาส์",
       "searchTokens" : [
-        "computer",
-        "mouse",
-        "computer mouse"
+        "คอมพิวเตอร์",
+        "เมาส์"
       ]
     },
     "1F5B2-FE0F" : {
-      "name" : "trackball",
+      "name" : "แทร็กบอล",
       "searchTokens" : [
-        "trackball"
+        "คอมพิวเตอร์",
+        "แทร็กบอล"
       ]
     },
     "1F5BC-FE0F" : {
-      "name" : "framed picture",
+      "name" : "รูปใส่กรอบ",
       "searchTokens" : [
-        "framed",
-        "picture",
-        "framed picture"
+        "กรอบรูป",
+        "พิพิธภัณฑ์",
+        "ภาพวาด",
+        "รูปภาพ",
+        "รูปใส่กรอบ",
+        "ศิลปะ"
       ]
     },
     "1F5C2-FE0F" : {
-      "name" : "card index dividers",
+      "name" : "ที่คั่นบัตรรายการ",
       "searchTokens" : [
-        "card",
-        "index",
-        "dividers",
-        "card index dividers"
+        "ดัชนี",
+        "ที่คั่น",
+        "บรรณารักษ์",
+        "บัตร",
+        "แฟ้ม",
+        "รายการ",
+        "ที่คั่นบัตรรายการ"
       ]
     },
     "1F5C3-FE0F" : {
-      "name" : "card file box",
+      "name" : "กล่องใส่แฟ้ม",
       "searchTokens" : [
-        "card",
-        "file",
-        "box",
-        "card file box"
+        "กระดาษ",
+        "กล่อง",
+        "กล่องใส่แฟ้ม",
+        "แฟ้ม",
+        "เอกสาร"
       ]
     },
     "1F5C4-FE0F" : {
-      "name" : "file cabinet",
+      "name" : "ตู้เอกสาร",
       "searchTokens" : [
-        "file",
-        "cabinet",
-        "file cabinet"
+        "ตู้",
+        "ตู้เอกสาร",
+        "แฟ้ม",
+        "เอกสาร"
       ]
     },
     "1F5D1-FE0F" : {
-      "name" : "wastebasket",
+      "name" : "ตะกร้าขยะ",
       "searchTokens" : [
-        "wastebasket"
+        "ขยะ",
+        "ตะกร้า",
+        "ตะกร้าขยะ"
       ]
     },
     "1F5D2-FE0F" : {
-      "name" : "spiral notepad",
+      "name" : "สมุดโน้ตสันห่วง",
       "searchTokens" : [
-        "spiral",
-        "notepad",
-        "spiral notepad"
+        "จด",
+        "ฉีก",
+        "โน้ต",
+        "สมุด",
+        "สันห่วง",
+        "สมุดโน้ตสันห่วง"
       ]
     },
     "1F5D3-FE0F" : {
-      "name" : "spiral calendar",
+      "name" : "ปฏิทินสันห่วง",
       "searchTokens" : [
-        "spiral",
-        "calendar",
-        "spiral calendar"
+        "ปฏิทิน",
+        "ปฏิทินสันห่วง",
+        "ห่วง"
       ]
     },
     "1F5DC-FE0F" : {
-      "name" : "clamp",
+      "name" : "เครื่องบีบอัด",
       "searchTokens" : [
-        "clamp"
+        "เครื่องบีบอัด",
+        "เครื่องมือ",
+        "บีบอัด",
+        "หนีบ"
       ]
     },
     "1F5DD-FE0F" : {
-      "name" : "old key",
+      "name" : "กุญแจเก่า",
       "searchTokens" : [
-        "old",
-        "key",
-        "old key"
+        "กุญแจ",
+        "กุญแจเก่า",
+        "เก่า",
+        "ล็อค"
       ]
     },
     "1F5DE-FE0F" : {
-      "name" : "rolled-up newspaper",
+      "name" : "ม้วนหนังสือพิมพ์",
       "searchTokens" : [
-        "rolled",
-        "up",
-        "newspaper",
-        "rolled-up newspaper"
+        "กระดาษ",
+        "ข่าว",
+        "ม้วน",
+        "ม้วนหนังสือพิมพ์",
+        "หนังสือพิมพ์"
       ]
     },
     "1F5E1-FE0F" : {
-      "name" : "dagger",
+      "name" : "ดาบสั้น",
       "searchTokens" : [
-        "dagger"
+        "ดาบ",
+        "ดาบสั้น",
+        "อาวุธ"
       ]
     },
     "1F5E3-FE0F" : {
-      "name" : "speaking head",
+      "name" : "เงาคนกำลังพูด",
       "searchTokens" : [
-        "speaking",
-        "head",
-        "speaking head"
+        "คน",
+        "เงา",
+        "เงาคนกำลังพูด",
+        "พูด"
       ]
     },
     "1F5E8-FE0F" : {
-      "name" : "left speech bubble",
+      "name" : "ฟองคำพูด",
       "searchTokens" : [
-        "left",
-        "speech",
-        "bubble",
-        "left speech bubble"
+        "คำพูด",
+        "บทสนทนา",
+        "ฟอง",
+        "ลูกโป่ง",
+        "ฟองคำพูด"
       ]
     },
     "1F5EF-FE0F" : {
-      "name" : "right anger bubble",
+      "name" : "ฟองคำพูดรุนแรง",
       "searchTokens" : [
-        "right",
-        "anger",
-        "bubble",
-        "right anger bubble"
+        "โกรธ",
+        "ฟองคำพูด",
+        "ฟองคำพูดรุนแรง",
+        "ลูกโป่ง"
       ]
     },
     "1F5F3-FE0F" : {
-      "name" : "ballot box with ballot",
+      "name" : "หีบบัตรลงคะแนน",
       "searchTokens" : [
-        "ballot",
-        "box",
-        "with",
-        "ballot box with ballot"
+        "บัตร",
+        "ลงคะแนน",
+        "หีบ",
+        "หีบบัตรลงคะแนน"
       ]
     },
     "1F5FA-FE0F" : {
-      "name" : "world map",
+      "name" : "แผนที่โลก",
       "searchTokens" : [
-        "world",
-        "map",
-        "world map"
+        "แผนที่",
+        "แผนที่โลก",
+        "โลก"
       ]
     },
     "1F5FB" : {
@@ -9849,12 +10142,14 @@
       ]
     },
     "1F636-200D-1F32B-FE0F" : {
-      "name" : "face in clouds",
+      "name" : "หน้าในหมู่เมฆ",
       "searchTokens" : [
-        "face",
-        "in",
-        "clouds",
-        "face in clouds"
+        "ใบหน้า",
+        "เมฆ",
+        "หมอก",
+        "เหม่อลอย",
+        "แอบมอง",
+        "หน้าในหมู่เมฆ"
       ]
     },
     "1F637" : {
@@ -9990,21 +10285,21 @@
       ]
     },
     "1F642-200D-2194-FE0F" : {
-      "name" : "head shaking horizontally",
+      "name" : "ส่ายหน้า",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "horizontally",
-        "head shaking horizontally"
+        "ไม่",
+        "สั่น",
+        "ส่ายหน้า",
+        "ส่ายหัว"
       ]
     },
     "1F642-200D-2195-FE0F" : {
-      "name" : "head shaking vertically",
+      "name" : "พยักหน้า",
       "searchTokens" : [
-        "head",
-        "shaking",
-        "vertically",
-        "head shaking vertically"
+        "ใช่",
+        "ผงกหัว",
+        "พยักหน้า",
+        "เห็นด้วย"
       ]
     },
     "1F643" : {
@@ -10042,21 +10337,26 @@
       ]
     },
     "1F645-200D-2640-FE0F" : {
-      "name" : "woman gesturing NO",
+      "name" : "ผู้หญิงทำท่าไม่โอเค",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "NO",
-        "woman gesturing NO"
+        "ต้องห้าม",
+        "ท่าทาง",
+        "ผู้หญิง",
+        "ผู้หญิงทำท่าไม่โอเค",
+        "ห้าม"
       ]
     },
     "1F645-200D-2642-FE0F" : {
-      "name" : "man gesturing NO",
+      "name" : "ผู้ชายทำท่าไม่โอเค",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "NO",
-        "man gesturing NO"
+        "คน",
+        "ท่าทาง",
+        "ผู้ชาย",
+        "มือ",
+        "ไม่",
+        "ห้าม",
+        "อย่า",
+        "ผู้ชายทำท่าไม่โอเค"
       ]
     },
     "1F646" : {
@@ -10073,21 +10373,26 @@
       ]
     },
     "1F646-200D-2640-FE0F" : {
-      "name" : "woman gesturing OK",
+      "name" : "ผู้หญิงทำท่าโอเค",
       "searchTokens" : [
-        "woman",
-        "gesturing",
-        "OK",
-        "woman gesturing OK"
+        "ท่าทาง",
+        "ผู้หญิง",
+        "ผู้หญิงทำท่าโอเค",
+        "มือ",
+        "โอเค"
       ]
     },
     "1F646-200D-2642-FE0F" : {
-      "name" : "man gesturing OK",
+      "name" : "ผู้ชายทำท่าโอเค",
       "searchTokens" : [
-        "man",
-        "gesturing",
-        "OK",
-        "man gesturing OK"
+        "ตกลง",
+        "ท่าทาง",
+        "ผู้ชาย",
+        "มือ",
+        "ไม่น่าเชื่อ",
+        "ออกกำลังกาย",
+        "โอเค",
+        "ผู้ชายทำท่าโอเค"
       ]
     },
     "1F647" : {
@@ -10106,19 +10411,28 @@
       ]
     },
     "1F647-200D-2640-FE0F" : {
-      "name" : "woman bowing",
+      "name" : "ผู้หญิงหมอบคำนับ",
       "searchTokens" : [
-        "woman",
-        "bowing",
-        "woman bowing"
+        "ขอโทษ",
+        "ขอร้อง",
+        "ขออภัย",
+        "โค้งคำนับ",
+        "ท่าทาง",
+        "ผู้หญิง",
+        "สมาธิ",
+        "สำนึกผิด",
+        "เสียใจ",
+        "ผู้หญิงหมอบคำนับ"
       ]
     },
     "1F647-200D-2642-FE0F" : {
-      "name" : "man bowing",
+      "name" : "ผู้ชายหมอบคำนับ",
       "searchTokens" : [
-        "man",
-        "bowing",
-        "man bowing"
+        "กราบ",
+        "ขอโทษ",
+        "ท่าทาง",
+        "ผู้ชาย",
+        "ผู้ชายหมอบคำนับ"
       ]
     },
     "1F648" : {
@@ -10160,21 +10474,21 @@
       ]
     },
     "1F64B-200D-2640-FE0F" : {
-      "name" : "woman raising hand",
+      "name" : "ผู้หญิงยกมือ",
       "searchTokens" : [
-        "woman",
-        "raising",
-        "hand",
-        "woman raising hand"
+        "ท่าทาง",
+        "ผู้หญิง",
+        "ผู้หญิงยกมือ",
+        "ยกมือ"
       ]
     },
     "1F64B-200D-2642-FE0F" : {
-      "name" : "man raising hand",
+      "name" : "ผู้ชายยกมือ",
       "searchTokens" : [
-        "man",
-        "raising",
-        "hand",
-        "man raising hand"
+        "ท่าทาง",
+        "ผู้ชาย",
+        "ผู้ชายยกมือ",
+        "ยกมือ"
       ]
     },
     "1F64C" : {
@@ -10203,19 +10517,21 @@
       ]
     },
     "1F64D-200D-2640-FE0F" : {
-      "name" : "woman frowning",
+      "name" : "ผู้หญิงหน้าบึ้ง",
       "searchTokens" : [
-        "woman",
-        "frowning",
-        "woman frowning"
+        "ท่าทาง",
+        "ผู้หญิง",
+        "ผู้หญิงหน้าบึ้ง",
+        "หน้าบึ้ง"
       ]
     },
     "1F64D-200D-2642-FE0F" : {
-      "name" : "man frowning",
+      "name" : "ผู้ชายหน้าบึ้ง",
       "searchTokens" : [
-        "man",
-        "frowning",
-        "man frowning"
+        "ท่าทาง",
+        "ผู้ชาย",
+        "ผู้ชายหน้าบึ้ง",
+        "หน้าบึ้ง"
       ]
     },
     "1F64E" : {
@@ -10233,19 +10549,21 @@
       ]
     },
     "1F64E-200D-2640-FE0F" : {
-      "name" : "woman pouting",
+      "name" : "ผู้หญิงโกรธ",
       "searchTokens" : [
-        "woman",
-        "pouting",
-        "woman pouting"
+        "โกรธ",
+        "ท่าทาง",
+        "ผู้หญิง",
+        "ผู้หญิงโกรธ"
       ]
     },
     "1F64E-200D-2642-FE0F" : {
-      "name" : "man pouting",
+      "name" : "ผู้ชายโกรธ",
       "searchTokens" : [
-        "man",
-        "pouting",
-        "man pouting"
+        "โกรธ",
+        "ท่าทาง",
+        "ผู้ชาย",
+        "ผู้ชายโกรธ"
       ]
     },
     "1F64F" : {
@@ -10577,21 +10895,35 @@
       ]
     },
     "1F6A3-200D-2640-FE0F" : {
-      "name" : "woman rowing boat",
+      "name" : "ผู้หญิงพายเรือ",
       "searchTokens" : [
-        "woman",
-        "rowing",
-        "boat",
-        "woman rowing boat"
+        "กีฬา",
+        "คน",
+        "แจว",
+        "ตกปลา",
+        "ทะเลสาบ",
+        "ผู้หญิง",
+        "พาย",
+        "แม่น้ำ",
+        "ไม้พาย",
+        "เรือ",
+        "ผู้หญิงพายเรือ"
       ]
     },
     "1F6A3-200D-2642-FE0F" : {
-      "name" : "man rowing boat",
+      "name" : "ผู้ชายพายเรือ",
       "searchTokens" : [
-        "man",
-        "rowing",
-        "boat",
-        "man rowing boat"
+        "กีฬา",
+        "คน",
+        "แจว",
+        "ตกปลา",
+        "ทะเลสาบ",
+        "ผู้ชาย",
+        "พาย",
+        "แม่น้ำ",
+        "ไม้พาย",
+        "เรือ",
+        "ผู้ชายพายเรือ"
       ]
     },
     "1F6A4" : {
@@ -10744,19 +11076,27 @@
       ]
     },
     "1F6B4-200D-2640-FE0F" : {
-      "name" : "woman biking",
+      "name" : "ผู้หญิงปั่นจักรยาน",
       "searchTokens" : [
-        "woman",
-        "biking",
-        "woman biking"
+        "กีฬา",
+        "ขี่",
+        "คน",
+        "จักรยาน",
+        "ปั่น",
+        "ผู้หญิง",
+        "ผู้หญิงปั่นจักรยาน"
       ]
     },
     "1F6B4-200D-2642-FE0F" : {
-      "name" : "man biking",
+      "name" : "ผู้ชายปั่นจักรยาน",
       "searchTokens" : [
-        "man",
-        "biking",
-        "man biking"
+        "กีฬา",
+        "ขี่",
+        "คน",
+        "จักรยาน",
+        "ปั่น",
+        "ผู้ชาย",
+        "ผู้ชายปั่นจักรยาน"
       ]
     },
     "1F6B5" : {
@@ -10772,21 +11112,29 @@
       ]
     },
     "1F6B5-200D-2640-FE0F" : {
-      "name" : "woman mountain biking",
+      "name" : "ผู้หญิงปั่นจักรยานเสือภูเขา",
       "searchTokens" : [
-        "woman",
-        "mountain",
-        "biking",
-        "woman mountain biking"
+        "กีฬา",
+        "ขี่",
+        "คน",
+        "จักรยาน",
+        "ปั่น",
+        "ผู้หญิง",
+        "เสือภูเขา",
+        "ผู้หญิงปั่นจักรยานเสือภูเขา"
       ]
     },
     "1F6B5-200D-2642-FE0F" : {
-      "name" : "man mountain biking",
+      "name" : "ผู้ชายปั่นจักรยานเสือภูเขา",
       "searchTokens" : [
-        "man",
-        "mountain",
-        "biking",
-        "man mountain biking"
+        "กีฬา",
+        "ขี่",
+        "คน",
+        "จักรยาน",
+        "ปั่น",
+        "ผู้ชาย",
+        "เสือภูเขา",
+        "ผู้ชายปั่นจักรยานเสือภูเขา"
       ]
     },
     "1F6B6" : {
@@ -10799,49 +11147,55 @@
       ]
     },
     "1F6B6-200D-2640-FE0F" : {
-      "name" : "woman walking",
+      "name" : "ผู้หญิงเดิน",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "woman walking"
+        "ก้าว",
+        "คน",
+        "เดิน",
+        "ผู้หญิง",
+        "ผู้หญิงเดิน"
       ]
     },
     "1F6B6-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman walking facing right",
+      "name" : "ผู้หญิงเดิน: หันขวา",
       "searchTokens" : [
-        "woman",
-        "walking",
-        "facing",
-        "right",
-        "woman walking facing right"
+        "ก้าว",
+        "คน",
+        "เดิน",
+        "ผู้หญิง",
+        "หันขวา",
+        "ผู้หญิงเดิน: หันขวา"
       ]
     },
     "1F6B6-200D-2642-FE0F" : {
-      "name" : "man walking",
+      "name" : "ผู้ชายเดิน",
       "searchTokens" : [
-        "man",
-        "walking",
-        "man walking"
+        "ก้าว",
+        "คน",
+        "เดิน",
+        "ผู้ชาย",
+        "ผู้ชายเดิน"
       ]
     },
     "1F6B6-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man walking facing right",
+      "name" : "ผู้ชายเดิน: หันขวา",
       "searchTokens" : [
-        "man",
-        "walking",
-        "facing",
-        "right",
-        "man walking facing right"
+        "ก้าว",
+        "คน",
+        "เดิน",
+        "ผู้ชาย",
+        "หันขวา",
+        "ผู้ชายเดิน: หันขวา"
       ]
     },
     "1F6B6-200D-27A1-FE0F" : {
-      "name" : "person walking facing right",
+      "name" : "คนเดิน: หันขวา",
       "searchTokens" : [
-        "person",
-        "walking",
-        "facing",
-        "right",
-        "person walking facing right"
+        "ก้าว",
+        "คน",
+        "เดิน",
+        "หันขวา",
+        "คนเดิน: หันขวา"
       ]
     },
     "1F6B7" : {
@@ -10979,12 +11333,12 @@
       ]
     },
     "1F6CB-FE0F" : {
-      "name" : "couch and lamp",
+      "name" : "โซฟากับโคมไฟ",
       "searchTokens" : [
-        "couch",
-        "and",
-        "lamp",
-        "couch and lamp"
+        "โคมไฟ",
+        "โซฟา",
+        "โซฟากับโคมไฟ",
+        "โรงแรม"
       ]
     },
     "1F6CC" : {
@@ -11004,25 +11358,31 @@
       ]
     },
     "1F6CD-FE0F" : {
-      "name" : "shopping bags",
+      "name" : "ถุงช็อปปิ้ง",
       "searchTokens" : [
-        "shopping",
-        "bags",
-        "shopping bags"
+        "ช็อปปิ้ง",
+        "ถุง",
+        "โรงแรม",
+        "ห้าง",
+        "หิ้ว",
+        "ถุงช็อปปิ้ง"
       ]
     },
     "1F6CE-FE0F" : {
-      "name" : "bellhop bell",
+      "name" : "กระดิ่งโรงแรม",
       "searchTokens" : [
-        "bellhop",
-        "bell",
-        "bellhop bell"
+        "กระดิ่ง",
+        "กระดิ่งโรงแรม",
+        "พนักงาน",
+        "โรงแรม"
       ]
     },
     "1F6CF-FE0F" : {
-      "name" : "bed",
+      "name" : "เตียง",
       "searchTokens" : [
-        "bed"
+        "เตียง",
+        "โรงแรม",
+        "หลับ"
       ]
     },
     "1F6D0" : {
@@ -11168,56 +11528,58 @@
       ]
     },
     "1F6E0-FE0F" : {
-      "name" : "hammer and wrench",
+      "name" : "ค้อนและประแจ",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "wrench",
-        "hammer and wrench"
+        "ค้อน",
+        "ค้อนและประแจ",
+        "เครื่องมือ",
+        "ประแจ"
       ]
     },
     "1F6E1-FE0F" : {
-      "name" : "shield",
+      "name" : "โล่",
       "searchTokens" : [
-        "shield"
+        "ป้องกัน",
+        "โล่",
+        "อาวุธ"
       ]
     },
     "1F6E2-FE0F" : {
-      "name" : "oil drum",
+      "name" : "ถังน้ำมัน",
       "searchTokens" : [
-        "oil",
-        "drum",
-        "oil drum"
+        "ถัง",
+        "ถังน้ำมัน",
+        "น้ำมัน"
       ]
     },
     "1F6E3-FE0F" : {
-      "name" : "motorway",
+      "name" : "ทางด่วน",
       "searchTokens" : [
-        "motorway"
+        "ถนน",
+        "ทางด่วน"
       ]
     },
     "1F6E4-FE0F" : {
-      "name" : "railway track",
+      "name" : "รางรถไฟ",
       "searchTokens" : [
-        "railway",
-        "track",
-        "railway track"
+        "รถไฟ",
+        "รางรถไฟ"
       ]
     },
     "1F6E5-FE0F" : {
-      "name" : "motor boat",
+      "name" : "เรือยนต์",
       "searchTokens" : [
-        "motor",
-        "boat",
-        "motor boat"
+        "ยานพาหนะ",
+        "เรือ",
+        "เรือยนต์"
       ]
     },
     "1F6E9-FE0F" : {
-      "name" : "small airplane",
+      "name" : "เครื่องบินเล็ก",
       "searchTokens" : [
-        "small",
-        "airplane",
-        "small airplane"
+        "เครื่องบิน",
+        "เครื่องบินเล็ก",
+        "ยานพาหนะ"
       ]
     },
     "1F6EB" : {
@@ -11239,17 +11601,18 @@
       ]
     },
     "1F6F0-FE0F" : {
-      "name" : "satellite",
+      "name" : "ดาวเทียม",
       "searchTokens" : [
-        "satellite"
+        "ดาวเทียม",
+        "เทคโนโลยี",
+        "อวกาศ"
       ]
     },
     "1F6F3-FE0F" : {
-      "name" : "passenger ship",
+      "name" : "เรือโดยสาร",
       "searchTokens" : [
-        "passenger",
-        "ship",
-        "passenger ship"
+        "เรือ",
+        "เรือโดยสาร"
       ]
     },
     "1F6F4" : {
@@ -11742,19 +12105,35 @@
       ]
     },
     "1F926-200D-2640-FE0F" : {
-      "name" : "woman facepalming",
+      "name" : "ผู้หญิงเอามือก่ายหน้าผาก",
       "searchTokens" : [
-        "woman",
-        "facepalming",
-        "woman facepalming"
+        "กุมขมับ",
+        "งง",
+        "ช็อค",
+        "ตกใจ",
+        "โธ่",
+        "ผิดหวัง",
+        "ผู้หญิง",
+        "ไม่นะ",
+        "เสียใจ",
+        "เหลือเชื่อ",
+        "ผู้หญิงเอามือก่ายหน้าผาก"
       ]
     },
     "1F926-200D-2642-FE0F" : {
-      "name" : "man facepalming",
+      "name" : "ผู้ชายเอามือก่ายหน้าผาก",
       "searchTokens" : [
-        "man",
-        "facepalming",
-        "man facepalming"
+        "กุมขมับ",
+        "งง",
+        "ช็อค",
+        "ตกใจ",
+        "โธ่",
+        "ผิดหวัง",
+        "ผู้ชาย",
+        "ไม่นะ",
+        "เสียใจ",
+        "เหลือเชื่อ",
+        "ผู้ชายเอามือก่ายหน้าผาก"
       ]
     },
     "1F927" : {
@@ -11921,21 +12300,19 @@
       ]
     },
     "1F935-200D-2640-FE0F" : {
-      "name" : "woman in tuxedo",
+      "name" : "ผู้หญิงใส่ทักซิโด้",
       "searchTokens" : [
-        "woman",
-        "in",
-        "tuxedo",
-        "woman in tuxedo"
+        "ทักซิโด้",
+        "ผู้หญิง",
+        "ผู้หญิงใส่ทักซิโด้"
       ]
     },
     "1F935-200D-2642-FE0F" : {
-      "name" : "man in tuxedo",
+      "name" : "ผู้ชายใส่ทักซิโด้",
       "searchTokens" : [
-        "man",
-        "in",
-        "tuxedo",
-        "man in tuxedo"
+        "ทักซิโด้",
+        "ผู้ชาย",
+        "ผู้ชายใส่ทักซิโด้"
       ]
     },
     "1F936" : {
@@ -11963,19 +12340,33 @@
       ]
     },
     "1F937-200D-2640-FE0F" : {
-      "name" : "woman shrugging",
+      "name" : "ผู้หญิงยักไหล่",
       "searchTokens" : [
-        "woman",
-        "shrugging",
-        "woman shrugging"
+        "เฉยเมย",
+        "เดา",
+        "ผู้หญิง",
+        "ไม่ทราบ",
+        "ไม่สนใจ",
+        "ยักไหล่",
+        "รู้",
+        "สงสัย",
+        "อาจจะ",
+        "ผู้หญิงยักไหล่"
       ]
     },
     "1F937-200D-2642-FE0F" : {
-      "name" : "man shrugging",
+      "name" : "ผู้ชายยักไหล่",
       "searchTokens" : [
-        "man",
-        "shrugging",
-        "man shrugging"
+        "เฉยเมย",
+        "เดา",
+        "ผู้ชาย",
+        "ไม่ทราบ",
+        "ไม่สนใจ",
+        "ยักไหล่",
+        "รู้",
+        "สงสัย",
+        "อาจจะ",
+        "ผู้ชายยักไหล่"
       ]
     },
     "1F938" : {
@@ -11992,19 +12383,31 @@
       ]
     },
     "1F938-200D-2640-FE0F" : {
-      "name" : "woman cartwheeling",
+      "name" : "ผู้หญิงตีลังกา",
       "searchTokens" : [
-        "woman",
-        "cartwheeling",
-        "woman cartwheeling"
+        "คน",
+        "คล่องแคล่ว",
+        "ตีลังกา",
+        "ท่า",
+        "ผู้หญิง",
+        "มีความสุข",
+        "ยิมนาสติก",
+        "ล้อเกวียน",
+        "ผู้หญิงตีลังกา"
       ]
     },
     "1F938-200D-2642-FE0F" : {
-      "name" : "man cartwheeling",
+      "name" : "ผู้ชายตีลังกา",
       "searchTokens" : [
-        "man",
-        "cartwheeling",
-        "man cartwheeling"
+        "คน",
+        "คล่องแคล่ว",
+        "ตีลังกา",
+        "ท่า",
+        "ผู้ชาย",
+        "มีความสุข",
+        "ยิมนาสติก",
+        "ล้อเกวียน",
+        "ผู้ชายตีลังกา"
       ]
     },
     "1F939" : {
@@ -12023,19 +12426,35 @@
       ]
     },
     "1F939-200D-2640-FE0F" : {
-      "name" : "woman juggling",
+      "name" : "ผู้หญิงเล่นจั๊กกลิ้ง",
       "searchTokens" : [
-        "woman",
-        "juggling",
-        "woman juggling"
+        "คน",
+        "จั๊กกลิ้ง",
+        "ทรงตัว",
+        "ทักษะ",
+        "บาลานซ์",
+        "ผู้หญิง",
+        "มัลติทาสก์",
+        "มายากล",
+        "โยนบอล",
+        "เล่นกล",
+        "ผู้หญิงเล่นจั๊กกลิ้ง"
       ]
     },
     "1F939-200D-2642-FE0F" : {
-      "name" : "man juggling",
+      "name" : "ผู้ชายเล่นจั๊กกลิ้ง",
       "searchTokens" : [
-        "man",
-        "juggling",
-        "man juggling"
+        "คน",
+        "จั๊กกลิ้ง",
+        "ทรงตัว",
+        "ทักษะ",
+        "บาลานซ์",
+        "ผู้ชาย",
+        "มัลติทาสก์",
+        "มายากล",
+        "โยนบอล",
+        "เล่นกล",
+        "ผู้ชายเล่นจั๊กกลิ้ง"
       ]
     },
     "1F93A" : {
@@ -12063,19 +12482,31 @@
       ]
     },
     "1F93C-200D-2640-FE0F" : {
-      "name" : "women wrestling",
+      "name" : "ผู้หญิงเล่นมวยปล้ำ",
       "searchTokens" : [
-        "women",
-        "wrestling",
-        "women wrestling"
+        "กีฬา",
+        "แข่งขัน",
+        "คน",
+        "ดวล",
+        "ต่อสู้",
+        "ผู้หญิง",
+        "มวยปล้ำ",
+        "สังเวียน",
+        "ผู้หญิงเล่นมวยปล้ำ"
       ]
     },
     "1F93C-200D-2642-FE0F" : {
-      "name" : "men wrestling",
+      "name" : "ผู้ชายเล่นมวยปล้ำ",
       "searchTokens" : [
-        "men",
-        "wrestling",
-        "men wrestling"
+        "กีฬา",
+        "แข่งขัน",
+        "คน",
+        "ดวล",
+        "ต่อสู้",
+        "ผู้ชาย",
+        "มวยปล้ำ",
+        "สังเวียน",
+        "ผู้ชายเล่นมวยปล้ำ"
       ]
     },
     "1F93D" : {
@@ -12089,23 +12520,25 @@
       ]
     },
     "1F93D-200D-2640-FE0F" : {
-      "name" : "woman playing water polo",
+      "name" : "ผู้หญิงเล่นโปโลน้ำ",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "water",
-        "polo",
-        "woman playing water polo"
+        "กีฬา",
+        "คน",
+        "น้ำ",
+        "โปโล",
+        "ผู้หญิง",
+        "ผู้หญิงเล่นโปโลน้ำ"
       ]
     },
     "1F93D-200D-2642-FE0F" : {
-      "name" : "man playing water polo",
+      "name" : "ผู้ชายเล่นโปโลน้ำ",
       "searchTokens" : [
-        "man",
-        "playing",
-        "water",
-        "polo",
-        "man playing water polo"
+        "กีฬา",
+        "คน",
+        "น้ำ",
+        "โปโล",
+        "ผู้ชาย",
+        "ผู้ชายเล่นโปโลน้ำ"
       ]
     },
     "1F93E" : {
@@ -12122,21 +12555,31 @@
       ]
     },
     "1F93E-200D-2640-FE0F" : {
-      "name" : "woman playing handball",
+      "name" : "ผู้หญิงเล่นแฮนด์บอล",
       "searchTokens" : [
-        "woman",
-        "playing",
-        "handball",
-        "woman playing handball"
+        "กีฬา",
+        "ขว้าง",
+        "คน",
+        "บอล",
+        "ผู้หญิง",
+        "โยน",
+        "ลูก",
+        "แฮนด์บอล",
+        "ผู้หญิงเล่นแฮนด์บอล"
       ]
     },
     "1F93E-200D-2642-FE0F" : {
-      "name" : "man playing handball",
+      "name" : "ผู้ชายเล่นแฮนด์บอล",
       "searchTokens" : [
-        "man",
-        "playing",
-        "handball",
-        "man playing handball"
+        "กีฬา",
+        "ขว้าง",
+        "คน",
+        "บอล",
+        "ผู้ชาย",
+        "โยน",
+        "ลูก",
+        "แฮนด์บอล",
+        "ผู้ชายเล่นแฮนด์บอล"
       ]
     },
     "1F93F" : {
@@ -13368,19 +13811,25 @@
       ]
     },
     "1F9B8-200D-2640-FE0F" : {
-      "name" : "woman superhero",
+      "name" : "ยอดหญิง",
       "searchTokens" : [
-        "woman",
-        "superhero",
-        "woman superhero"
+        "เก่ง",
+        "จอมพลัง",
+        "ตัวแม่",
+        "ผู้หญิง",
+        "ยอดหญิง",
+        "ฮีโร่"
       ]
     },
     "1F9B8-200D-2642-FE0F" : {
-      "name" : "man superhero",
+      "name" : "พระเอก",
       "searchTokens" : [
-        "man",
-        "superhero",
-        "man superhero"
+        "เก่ง",
+        "จอมพลัง",
+        "ตัวพ่อ",
+        "ผู้ชาย",
+        "พระเอก",
+        "ฮีโร่"
       ]
     },
     "1F9B9" : {
@@ -13397,19 +13846,25 @@
       ]
     },
     "1F9B9-200D-2640-FE0F" : {
-      "name" : "woman supervillain",
+      "name" : "นางร้าย",
       "searchTokens" : [
-        "woman",
-        "supervillain",
-        "woman supervillain"
+        "ตัวร้าย",
+        "นางร้าย",
+        "ปีศาจ",
+        "ผู้ร้าย",
+        "ผู้หญิง",
+        "อาชญากร"
       ]
     },
     "1F9B9-200D-2642-FE0F" : {
-      "name" : "man supervillain",
+      "name" : "ตัวโกง",
       "searchTokens" : [
-        "man",
-        "supervillain",
-        "man supervillain"
+        "ตัวโกง",
+        "ตัวร้าย",
+        "ปีศาจ",
+        "ผู้ชาย",
+        "ผู้ร้าย",
+        "อาชญากร"
       ]
     },
     "1F9BA" : {
@@ -13624,19 +14079,23 @@
       ]
     },
     "1F9CD-200D-2640-FE0F" : {
-      "name" : "woman standing",
+      "name" : "ผู้หญิงกำลังยืน",
       "searchTokens" : [
-        "woman",
-        "standing",
-        "woman standing"
+        "คน",
+        "ตัวตรง",
+        "ผู้หญิง",
+        "ยืน",
+        "ผู้หญิงกำลังยืน"
       ]
     },
     "1F9CD-200D-2642-FE0F" : {
-      "name" : "man standing",
+      "name" : "ผู้ชายกำลังยืน",
       "searchTokens" : [
-        "man",
-        "standing",
-        "man standing"
+        "คน",
+        "ตัวตรง",
+        "ผู้ชาย",
+        "ยืน",
+        "ผู้ชายกำลังยืน"
       ]
     },
     "1F9CE" : {
@@ -13649,49 +14108,55 @@
       ]
     },
     "1F9CE-200D-2640-FE0F" : {
-      "name" : "woman kneeling",
+      "name" : "ผู้หญิงกำลังคุกเข่า",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "woman kneeling"
+        "คน",
+        "คุกเข่า",
+        "นั่ง",
+        "ผู้หญิง",
+        "ผู้หญิงกำลังคุกเข่า"
       ]
     },
     "1F9CE-200D-2640-FE0F-200D-27A1-FE0F" : {
-      "name" : "woman kneeling facing right",
+      "name" : "ผู้หญิงกำลังคุกเข่า: หันขวา",
       "searchTokens" : [
-        "woman",
-        "kneeling",
-        "facing",
-        "right",
-        "woman kneeling facing right"
+        "คน",
+        "คุกเข่า",
+        "นั่ง",
+        "ผู้หญิง",
+        "หันขวา",
+        "ผู้หญิงกำลังคุกเข่า: หันขวา"
       ]
     },
     "1F9CE-200D-2642-FE0F" : {
-      "name" : "man kneeling",
+      "name" : "ผู้ชายกำลังคุกเข่า",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "man kneeling"
+        "คน",
+        "คุกเข่า",
+        "นั่ง",
+        "ผู้ชาย",
+        "ผู้ชายกำลังคุกเข่า"
       ]
     },
     "1F9CE-200D-2642-FE0F-200D-27A1-FE0F" : {
-      "name" : "man kneeling facing right",
+      "name" : "ผู้ชายกำลังคุกเข่า: หันขวา",
       "searchTokens" : [
-        "man",
-        "kneeling",
-        "facing",
-        "right",
-        "man kneeling facing right"
+        "คน",
+        "คุกเข่า",
+        "นั่ง",
+        "ผู้ชาย",
+        "หันขวา",
+        "ผู้ชายกำลังคุกเข่า: หันขวา"
       ]
     },
     "1F9CE-200D-27A1-FE0F" : {
-      "name" : "person kneeling facing right",
+      "name" : "คนกำลังคุกเข่า: หันขวา",
       "searchTokens" : [
-        "person",
-        "kneeling",
-        "facing",
-        "right",
-        "person kneeling facing right"
+        "คน",
+        "คุกเข่า",
+        "นั่ง",
+        "หันขวา",
+        "คนกำลังคุกเข่า: หันขวา"
       ]
     },
     "1F9CF" : {
@@ -13708,19 +14173,19 @@
       ]
     },
     "1F9CF-200D-2640-FE0F" : {
-      "name" : "deaf woman",
+      "name" : "ผู้หญิงหูหนวก",
       "searchTokens" : [
-        "deaf",
-        "woman",
-        "deaf woman"
+        "ผู้หญิง",
+        "ผู้หญิงหูหนวก",
+        "หูหนวก"
       ]
     },
     "1F9CF-200D-2642-FE0F" : {
-      "name" : "deaf man",
+      "name" : "ผู้ชายหูหนวก",
       "searchTokens" : [
-        "deaf",
-        "man",
-        "deaf man"
+        "ผู้ชาย",
+        "ผู้ชายหูหนวก",
+        "หูหนวก"
       ]
     },
     "1F9D0" : {
@@ -13907,15 +14372,14 @@
       ]
     },
     "1F9D1-200D-1F9AF-200D-27A1-FE0F" : {
-      "name" : "person with white cane facing right",
+      "name" : "คนเดินถือไม้เท้านำทาง: หันขวา",
       "searchTokens" : [
-        "person",
-        "with",
-        "white",
-        "cane",
-        "facing",
-        "right",
-        "person with white cane facing right"
+        "การเข้าถึง",
+        "การช่วยเหลือพิเศษ",
+        "คนเดินถือไม้เท้านำทาง",
+        "ตาบอด",
+        "หันขวา",
+        "คนเดินถือไม้เท้านำทาง: หันขวา"
       ]
     },
     "1F9D1-200D-1F9B0" : {
@@ -13972,15 +14436,14 @@
       ]
     },
     "1F9D1-200D-1F9BC-200D-27A1-FE0F" : {
-      "name" : "person in motorized wheelchair facing right",
+      "name" : "คนนั่งวีลแชร์ไฟฟ้า: หันขวา",
       "searchTokens" : [
-        "person",
-        "in",
-        "motorized",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in motorized wheelchair facing right"
+        "การเข้าถึง",
+        "การช่วยเหลือพิเศษ",
+        "คนนั่งวีลแชร์ไฟฟ้า",
+        "วีลแชร์",
+        "หันขวา",
+        "คนนั่งวีลแชร์ไฟฟ้า: หันขวา"
       ]
     },
     "1F9D1-200D-1F9BD" : {
@@ -13993,15 +14456,14 @@
       ]
     },
     "1F9D1-200D-1F9BD-200D-27A1-FE0F" : {
-      "name" : "person in manual wheelchair facing right",
+      "name" : "คนนั่งวีลแชร์ธรรมดา: หันขวา",
       "searchTokens" : [
-        "person",
-        "in",
-        "manual",
-        "wheelchair",
-        "facing",
-        "right",
-        "person in manual wheelchair facing right"
+        "การเข้าถึง",
+        "การช่วยเหลือพิเศษ",
+        "คนนั่งวีลแชร์ธรรมดา",
+        "วีลแชร์",
+        "หันขวา",
+        "คนนั่งวีลแชร์ธรรมดา: หันขวา"
       ]
     },
     "1F9D1-200D-1F9D1-200D-1F9D2" : {
@@ -14051,23 +14513,26 @@
       ]
     },
     "1F9D1-200D-2695-FE0F" : {
-      "name" : "health worker",
+      "name" : "หมอ",
       "searchTokens" : [
-        "health",
-        "worker",
-        "health worker"
+        "เจ้าหน้าที่อนามัย",
+        "นักบำบัด",
+        "พยาบาล",
+        "หมอ"
       ]
     },
     "1F9D1-200D-2696-FE0F" : {
-      "name" : "judge",
+      "name" : "ผู้พิพากษา",
       "searchTokens" : [
-        "judge"
+        "ตราชั่ง",
+        "ผู้พิพากษา"
       ]
     },
     "1F9D1-200D-2708-FE0F" : {
-      "name" : "pilot",
+      "name" : "นักบิน",
       "searchTokens" : [
-        "pilot"
+        "เครื่องบิน",
+        "นักบิน"
       ]
     },
     "1F9D2" : {
@@ -14101,19 +14566,22 @@
       ]
     },
     "1F9D4-200D-2640-FE0F" : {
-      "name" : "woman: beard",
+      "name" : "ผู้หญิงมีเครา",
       "searchTokens" : [
-        "woman",
-        "beard",
-        "woman: beard"
+        "ผู้หญิง",
+        "ผู้หญิงมีเครา",
+        "มีเครา"
       ]
     },
     "1F9D4-200D-2642-FE0F" : {
-      "name" : "man: beard",
+      "name" : "ชายมีเครา",
       "searchTokens" : [
-        "man",
-        "beard",
-        "man: beard"
+        "คน",
+        "เครา",
+        "จอน",
+        "ผู้ชาย",
+        "หนวด",
+        "ชายมีเครา"
       ]
     },
     "1F9D5" : {
@@ -14145,23 +14613,31 @@
       ]
     },
     "1F9D6-200D-2640-FE0F" : {
-      "name" : "woman in steamy room",
+      "name" : "ผู้หญิงในห้องอบไอน้ำ",
       "searchTokens" : [
-        "woman",
-        "in",
-        "steamy",
-        "room",
-        "woman in steamy room"
+        "คน",
+        "ซาวน่า",
+        "ผ่อนคลาย",
+        "ผู้หญิง",
+        "ร้อน",
+        "สปา",
+        "ห้อง",
+        "อบไอน้ำ",
+        "ผู้หญิงในห้องอบไอน้ำ"
       ]
     },
     "1F9D6-200D-2642-FE0F" : {
-      "name" : "man in steamy room",
+      "name" : "ผู้ชายในห้องอบไอน้ำ",
       "searchTokens" : [
-        "man",
-        "in",
-        "steamy",
-        "room",
-        "man in steamy room"
+        "คน",
+        "ซาวน่า",
+        "ผ่อนคลาย",
+        "ผู้ชาย",
+        "ร้อน",
+        "สปา",
+        "ห้อง",
+        "อบไอน้ำ",
+        "ผู้ชายในห้องอบไอน้ำ"
       ]
     },
     "1F9D7" : {
@@ -14177,19 +14653,29 @@
       ]
     },
     "1F9D7-200D-2640-FE0F" : {
-      "name" : "woman climbing",
+      "name" : "ผู้หญิงไต่เขา",
       "searchTokens" : [
-        "woman",
-        "climbing",
-        "woman climbing"
+        "กีฬา",
+        "คน",
+        "ไต่เขา",
+        "ปีนเขา",
+        "ปีนผา",
+        "ผู้หญิง",
+        "ภูเขา",
+        "ผู้หญิงไต่เขา"
       ]
     },
     "1F9D7-200D-2642-FE0F" : {
-      "name" : "man climbing",
+      "name" : "ผู้ชายไต่เขา",
       "searchTokens" : [
-        "man",
-        "climbing",
-        "man climbing"
+        "กีฬา",
+        "คน",
+        "ไต่เขา",
+        "ปีนเขา",
+        "ปีนผา",
+        "ผู้ชาย",
+        "ภูเขา",
+        "ผู้ชายไต่เขา"
       ]
     },
     "1F9D8" : {
@@ -14207,23 +14693,33 @@
       ]
     },
     "1F9D8-200D-2640-FE0F" : {
-      "name" : "woman in lotus position",
+      "name" : "ผู้หญิงนั่งสมาธิ",
       "searchTokens" : [
-        "woman",
-        "in",
-        "lotus",
-        "position",
-        "woman in lotus position"
+        "ขัดสมาธิ",
+        "คน",
+        "นั่ง",
+        "ผ่อนคลาย",
+        "ผู้หญิง",
+        "โยคะ",
+        "สงบ",
+        "สติ",
+        "สมาธิ",
+        "ผู้หญิงนั่งสมาธิ"
       ]
     },
     "1F9D8-200D-2642-FE0F" : {
-      "name" : "man in lotus position",
+      "name" : "ผู้ชายนั่งสมาธิ",
       "searchTokens" : [
-        "man",
-        "in",
-        "lotus",
-        "position",
-        "man in lotus position"
+        "ขัดสมาธิ",
+        "คน",
+        "นั่ง",
+        "ผ่อนคลาย",
+        "ผู้ชาย",
+        "โยคะ",
+        "สงบ",
+        "สติ",
+        "สมาธิ",
+        "ผู้ชายนั่งสมาธิ"
       ]
     },
     "1F9D9" : {
@@ -14242,19 +14738,17 @@
       ]
     },
     "1F9D9-200D-2640-FE0F" : {
-      "name" : "woman mage",
+      "name" : "แม่มด",
       "searchTokens" : [
-        "woman",
-        "mage",
-        "woman mage"
+        "ผู้วิเศษ",
+        "แม่มด"
       ]
     },
     "1F9D9-200D-2642-FE0F" : {
-      "name" : "man mage",
+      "name" : "พ่อมด",
       "searchTokens" : [
-        "man",
-        "mage",
-        "man mage"
+        "ผู้วิเศษ",
+        "พ่อมด"
       ]
     },
     "1F9DA" : {
@@ -14268,19 +14762,17 @@
       ]
     },
     "1F9DA-200D-2640-FE0F" : {
-      "name" : "woman fairy",
+      "name" : "เทพธิดา",
       "searchTokens" : [
-        "woman",
-        "fairy",
-        "woman fairy"
+        "เทพธิดา",
+        "แฟรี่ผู้หญิง"
       ]
     },
     "1F9DA-200D-2642-FE0F" : {
-      "name" : "man fairy",
+      "name" : "เทพบุตร",
       "searchTokens" : [
-        "man",
-        "fairy",
-        "man fairy"
+        "เทพบุตร",
+        "แฟรี่ผู้ชาย"
       ]
     },
     "1F9DB" : {
@@ -14299,19 +14791,18 @@
       ]
     },
     "1F9DB-200D-2640-FE0F" : {
-      "name" : "woman vampire",
+      "name" : "แวมไพร์ผู้หญิง",
       "searchTokens" : [
-        "woman",
-        "vampire",
-        "woman vampire"
+        "แวมไพร์ผู้หญิง",
+        "อมตะ"
       ]
     },
     "1F9DB-200D-2642-FE0F" : {
-      "name" : "man vampire",
+      "name" : "แวมไพร์ผู้ชาย",
       "searchTokens" : [
-        "man",
-        "vampire",
-        "man vampire"
+        "แดร็กคูล่า",
+        "แวมไพร์ผู้ชาย",
+        "อมตะ"
       ]
     },
     "1F9DC" : {
@@ -14327,15 +14818,15 @@
       ]
     },
     "1F9DC-200D-2640-FE0F" : {
-      "name" : "mermaid",
+      "name" : "เงือก",
       "searchTokens" : [
-        "mermaid"
+        "เงือก"
       ]
     },
     "1F9DC-200D-2642-FE0F" : {
-      "name" : "merman",
+      "name" : "เงือกชาย",
       "searchTokens" : [
-        "merman"
+        "เงือกชาย"
       ]
     },
     "1F9DD" : {
@@ -14350,19 +14841,17 @@
       ]
     },
     "1F9DD-200D-2640-FE0F" : {
-      "name" : "woman elf",
+      "name" : "เอลฟ์ผู้หญิง",
       "searchTokens" : [
-        "woman",
-        "elf",
-        "woman elf"
+        "จอมเวทย์",
+        "เอลฟ์ผู้หญิง"
       ]
     },
     "1F9DD-200D-2642-FE0F" : {
-      "name" : "man elf",
+      "name" : "เอลฟ์ผู้ชาย",
       "searchTokens" : [
-        "man",
-        "elf",
-        "man elf"
+        "จอมเวทย์",
+        "เอลฟ์ผู้ชาย"
       ]
     },
     "1F9DE" : {
@@ -14379,19 +14868,31 @@
       ]
     },
     "1F9DE-200D-2640-FE0F" : {
-      "name" : "woman genie",
+      "name" : "ยักษ์จีนี่หญิง",
       "searchTokens" : [
-        "woman",
-        "genie",
-        "woman genie"
+        "ขอพร",
+        "จินนี่",
+        "จีนี่",
+        "ตะเกียง",
+        "ถู",
+        "ผู้หญิง",
+        "แฟนตาซี",
+        "ยักษ์",
+        "ยักษ์จีนี่หญิง"
       ]
     },
     "1F9DE-200D-2642-FE0F" : {
-      "name" : "man genie",
+      "name" : "ยักษ์จีนี่ชาย",
       "searchTokens" : [
-        "man",
-        "genie",
-        "man genie"
+        "ขอพร",
+        "จินนี่",
+        "จีนี่",
+        "ตะเกียง",
+        "ถู",
+        "ผู้ชาย",
+        "แฟนตาซี",
+        "ยักษ์",
+        "ยักษ์จีนี่ชาย"
       ]
     },
     "1F9DF" : {
@@ -14407,19 +14908,17 @@
       ]
     },
     "1F9DF-200D-2640-FE0F" : {
-      "name" : "woman zombie",
+      "name" : "ซอมบี้ผู้หญิง",
       "searchTokens" : [
-        "woman",
-        "zombie",
-        "woman zombie"
+        "ซอมบี้ผู้หญิง",
+        "ผีดิบ"
       ]
     },
     "1F9DF-200D-2642-FE0F" : {
-      "name" : "man zombie",
+      "name" : "ซอมบี้ผู้ชาย",
       "searchTokens" : [
-        "man",
-        "zombie",
-        "man zombie"
+        "ซอมบี้ผู้ชาย",
+        "ผีดิบ"
       ]
     },
     "1F9E0" : {
@@ -16286,109 +16785,123 @@
       ]
     },
     "203C-FE0F" : {
-      "name" : "double exclamation mark",
+      "name" : "เครื่องหมายอัศเจรีย์คู่",
       "searchTokens" : [
-        "double",
-        "exclamation",
-        "mark",
-        "double exclamation mark"
+        "!",
+        "!!",
+        "เครื่องหมาย",
+        "ตกใจ",
+        "ปังปัง",
+        "วรรคตอน",
+        "อัศเจรีย์",
+        "อัศเจรีย์คู่",
+        "เครื่องหมายอัศเจรีย์คู่"
       ]
     },
     "2049-FE0F" : {
-      "name" : "exclamation question mark",
+      "name" : "เครื่องหมายอัศเจรีย์และคำถาม",
       "searchTokens" : [
-        "exclamation",
-        "question",
-        "mark",
-        "exclamation question mark"
+        "!",
+        "!?",
+        "?",
+        "คำถาม",
+        "เครื่องหมาย",
+        "ตกใจ",
+        "วรรคตอน",
+        "อัศเจรีย์",
+        "อัศเจรีย์และคำถาม",
+        "เครื่องหมายอัศเจรีย์และคำถาม"
       ]
     },
     "2122-FE0F" : {
-      "name" : "trade mark",
+      "name" : "เครื่องหมายการค้า",
       "searchTokens" : [
-        "trade",
-        "mark",
-        "trade mark"
+        "เครื่องหมายการค้า",
+        "ป้ายเครื่องหมายการค้า"
       ]
     },
     "2139-FE0F" : {
-      "name" : "information",
+      "name" : "แหล่งข้อมูล",
       "searchTokens" : [
-        "information"
+        "ข้อมูล",
+        "ที่มา",
+        "แหล่ง",
+        "แหล่งข้อมูล"
       ]
     },
     "2194-FE0F" : {
-      "name" : "left-right arrow",
+      "name" : "ลูกศรชี้ซ้ายขวา",
       "searchTokens" : [
-        "left",
-        "right",
-        "arrow",
-        "left-right arrow"
+        "ขวา",
+        "ซ้าย",
+        "ลูกศร",
+        "ลูกศรชี้ซ้ายขวา"
       ]
     },
     "2195-FE0F" : {
-      "name" : "up-down arrow",
+      "name" : "ลูกศรชี้ขึ้นลง",
       "searchTokens" : [
-        "up",
-        "down",
-        "arrow",
-        "up-down arrow"
+        "ขี้น",
+        "ลง",
+        "ลูกศร",
+        "ลูกศรชี้ขึ้นลง"
       ]
     },
     "2196-FE0F" : {
-      "name" : "up-left arrow",
+      "name" : "ลูกศรชี้มุมซ้ายบน",
       "searchTokens" : [
-        "up",
-        "left",
-        "arrow",
-        "up-left arrow"
+        "ตะวันตกเฉียงเหนือ",
+        "ทิศทาง",
+        "ลูกศร",
+        "ลูกศรชี้มุมซ้ายบน"
       ]
     },
     "2197-FE0F" : {
-      "name" : "up-right arrow",
+      "name" : "ลูกศรชี้มุมขวาบน",
       "searchTokens" : [
-        "up",
-        "right",
-        "arrow",
-        "up-right arrow"
+        "ตะวันออกเฉียงเหนือ",
+        "ทิศทาง",
+        "มุมขวาบน",
+        "ลูกศร",
+        "ลูกศรชี้มุมขวาบน"
       ]
     },
     "2198-FE0F" : {
-      "name" : "down-right arrow",
+      "name" : "ลูกศรชี้มุมขวาล่าง",
       "searchTokens" : [
-        "down",
-        "right",
-        "arrow",
-        "down-right arrow"
+        "ตะวันออกเฉียงใต้",
+        "ทิศทาง",
+        "ลูกศร",
+        "ลูกศรชี้มุมขวาล่าง"
       ]
     },
     "2199-FE0F" : {
-      "name" : "down-left arrow",
+      "name" : "ลูกศรชี้มุุมซ้ายล่าง",
       "searchTokens" : [
-        "down",
-        "left",
-        "arrow",
-        "down-left arrow"
+        "ชี้ลง",
+        "ตะวันตกเฉียงใต้",
+        "ทิศทาง",
+        "มุมซ้ายล่าง",
+        "ลูกศร",
+        "ลูกศรชี้มุุมซ้ายล่าง"
       ]
     },
     "21A9-FE0F" : {
-      "name" : "right arrow curving left",
+      "name" : "ลูกศรวนซ้าย",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "left",
-        "right arrow curving left"
+        "ซ้าย",
+        "ลูกศร",
+        "ลูกศรวนซ้าย",
+        "วน"
       ]
     },
     "21AA-FE0F" : {
-      "name" : "left arrow curving right",
+      "name" : "ลูกศรวนขวา",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "curving",
-        "right",
-        "left arrow curving right"
+        "ขวา",
+        "ลูกศร",
+        "ลูกศรวนขวา",
+        "วน"
       ]
     },
     "231A" : {
@@ -16406,17 +16919,20 @@
       ]
     },
     "2328-FE0F" : {
-      "name" : "keyboard",
+      "name" : "แป้นพิมพ์",
       "searchTokens" : [
-        "keyboard"
+        "คอมพิวเตอร์",
+        "แป้นพิมพ์"
       ]
     },
     "23CF-FE0F" : {
-      "name" : "eject button",
+      "name" : "ปุ่มดีดออก",
       "searchTokens" : [
-        "eject",
-        "button",
-        "eject button"
+        "ดีดออก",
+        "ปฏิเสธ",
+        "ปุ่ม",
+        "ปุ่มดีดออก",
+        "อีเจ็กต์"
       ]
     },
     "23E9" : {
@@ -16461,31 +16977,36 @@
       ]
     },
     "23ED-FE0F" : {
-      "name" : "next track button",
+      "name" : "เล่นแทร็กถัดไป",
       "searchTokens" : [
-        "next",
-        "track",
-        "button",
-        "next track button"
+        "ฉาก",
+        "ถัดไป",
+        "แทร็ก",
+        "ลูกศร",
+        "เล่นแทร็กถัดไป",
+        "สามเหลี่ยม"
       ]
     },
     "23EE-FE0F" : {
-      "name" : "last track button",
+      "name" : "ปุ่มแทร็กก่อนหน้า",
       "searchTokens" : [
-        "last",
-        "track",
-        "button",
-        "last track button"
+        "ก่อนหน้า",
+        "ฉาก",
+        "แทร็ก",
+        "ปุ่มแทร็กก่อนหน้า",
+        "ลูกศร",
+        "สามเหลี่ยม"
       ]
     },
     "23EF-FE0F" : {
-      "name" : "play or pause button",
+      "name" : "เล่นหรือหยุดชั่วคราว",
       "searchTokens" : [
-        "play",
-        "or",
-        "pause",
-        "button",
-        "play or pause button"
+        "ขวา",
+        "ลูกศร",
+        "เล่น",
+        "เล่นหรือหยุดชั่วคราว",
+        "สามเหลี่ยม",
+        "หยุดชั่วคราว"
       ]
     },
     "23F0" : {
@@ -16496,17 +17017,19 @@
       ]
     },
     "23F1-FE0F" : {
-      "name" : "stopwatch",
+      "name" : "นาฬิกาจับเวลา",
       "searchTokens" : [
-        "stopwatch"
+        "นาฬิกา",
+        "นาฬิกาจับเวลา"
       ]
     },
     "23F2-FE0F" : {
-      "name" : "timer clock",
+      "name" : "นาฬิกานับถอยหลัง",
       "searchTokens" : [
-        "timer",
-        "clock",
-        "timer clock"
+        "จับเวลา",
+        "นับถอยหลัง",
+        "นาฬิกา",
+        "นาฬิกานับถอยหลัง"
       ]
     },
     "23F3" : {
@@ -16517,87 +17040,94 @@
       ]
     },
     "23F8-FE0F" : {
-      "name" : "pause button",
+      "name" : "ปุ่มหยุุดชั่วคราว",
       "searchTokens" : [
-        "pause",
-        "button",
-        "pause button"
+        "แนวตั้ง",
+        "ปุ่ม",
+        "ปุ่มหยุุดชั่วคราว",
+        "หยุดชั่วคราว"
       ]
     },
     "23F9-FE0F" : {
-      "name" : "stop button",
+      "name" : "ปุ่มหยุด",
       "searchTokens" : [
-        "stop",
-        "button",
-        "stop button"
+        "ปุ่มหยุด",
+        "สี่เหลี่ยม",
+        "หยุด"
       ]
     },
     "23FA-FE0F" : {
-      "name" : "record button",
+      "name" : "ปุ่มอัด",
       "searchTokens" : [
-        "record",
-        "button",
-        "record button"
+        "บันทึก",
+        "ปุ่ม",
+        "วงกลม",
+        "อัด",
+        "ปุ่มอัด"
       ]
     },
     "24C2-FE0F" : {
-      "name" : "circled M",
+      "name" : "ตัวเอ็มในวงกลม",
       "searchTokens" : [
-        "circled",
-        "M",
-        "circled M"
+        "ตัวเอ็ม",
+        "โรมัน",
+        "ละติน",
+        "วงกลม",
+        "อักษร",
+        "อังกฤษ",
+        "ตัวเอ็มในวงกลม"
       ]
     },
     "25AA-FE0F" : {
-      "name" : "black small square",
+      "name" : "สี่เหลี่ยมเล็กสีดำ",
       "searchTokens" : [
-        "black",
-        "small",
-        "square",
-        "black small square"
+        "เรขาคณิต",
+        "สี่เหลี่ยม",
+        "สี่เหลี่ยมเล็กสีดำ"
       ]
     },
     "25AB-FE0F" : {
-      "name" : "white small square",
+      "name" : "สี่เหลี่ยมเล็กสีขาว",
       "searchTokens" : [
-        "white",
-        "small",
-        "square",
-        "white small square"
+        "เรขาคณิต",
+        "สี่เหลี่ยม",
+        "สี่เหลี่ยมเล็กสีขาว"
       ]
     },
     "25B6-FE0F" : {
-      "name" : "play button",
+      "name" : "เล่น",
       "searchTokens" : [
-        "play",
-        "button",
-        "play button"
+        "ขวา",
+        "ลูกศร",
+        "เล่น",
+        "สามเหลี่ยม"
       ]
     },
     "25C0-FE0F" : {
-      "name" : "reverse button",
+      "name" : "ย้อนกลับ",
       "searchTokens" : [
-        "reverse",
-        "button",
-        "reverse button"
+        "ซ้าย",
+        "ย้อนกลับ",
+        "ลูกศร",
+        "สามเหลี่ยม"
       ]
     },
     "25FB-FE0F" : {
-      "name" : "white medium square",
+      "name" : "สี่เหลี่ยมขนาดกลางสีขาว",
       "searchTokens" : [
-        "white",
-        "medium",
-        "square",
-        "white medium square"
+        "เรขาคณิต",
+        "สี่เหลี่ยม",
+        "สี่เหลี่ยมขนาดกลางสีขาว"
       ]
     },
     "25FC-FE0F" : {
-      "name" : "black medium square",
+      "name" : "สี่เหลี่ยมขนาดกลางสีดำ",
       "searchTokens" : [
-        "black",
-        "medium",
-        "square",
-        "black medium square"
+        "จัตุรัส",
+        "เรขาคณิต",
+        "สีดำ",
+        "สี่เหลี่ยม",
+        "สี่เหลี่ยมขนาดกลางสีดำ"
       ]
     },
     "25FD" : {
@@ -16617,48 +17147,70 @@
       ]
     },
     "2600-FE0F" : {
-      "name" : "sun",
+      "name" : "พระอาทิตย์",
       "searchTokens" : [
-        "sun"
+        "พระอาทิตย์",
+        "สว่าง",
+        "แสงแดด",
+        "อากาศ"
       ]
     },
     "2601-FE0F" : {
-      "name" : "cloud",
+      "name" : "เมฆ",
       "searchTokens" : [
-        "cloud"
+        "เมฆ",
+        "เมฆดำ",
+        "สภาพอากาศ"
       ]
     },
     "2602-FE0F" : {
-      "name" : "umbrella",
+      "name" : "ร่ม",
       "searchTokens" : [
-        "umbrella"
+        "ฝน",
+        "ร่ม",
+        "สภาพอากาศ"
       ]
     },
     "2603-FE0F" : {
-      "name" : "snowman",
+      "name" : "สโนว์แมนและหิมะ",
       "searchTokens" : [
-        "snowman"
+        "คน",
+        "ตุ๊กตา",
+        "เย็น",
+        "สโนว์แมน",
+        "สภาพอากาศ",
+        "หนาว",
+        "หิมะ",
+        "สโนว์แมนและหิมะ"
       ]
     },
     "2604-FE0F" : {
-      "name" : "comet",
+      "name" : "ดาวหาง",
       "searchTokens" : [
-        "comet"
+        "ดาวหาง",
+        "อวกาศ"
       ]
     },
     "260E-FE0F" : {
-      "name" : "telephone",
+      "name" : "โทรศัพท์",
       "searchTokens" : [
-        "telephone"
+        "โทรศัพท์"
       ]
     },
     "2611-FE0F" : {
-      "name" : "check box with check",
+      "name" : "กล่องกาเครื่องหมายมีเครื่องหมายถูก",
       "searchTokens" : [
-        "check",
-        "box",
-        "with",
-        "check box with check"
+        "✓",
+        "กล่อง",
+        "กา",
+        "เครื่องหมาย",
+        "เช็ค",
+        "ถูก",
+        "ถูกต้อง",
+        "เรียบร้อย",
+        "เลือก",
+        "เสร็จแล้ว",
+        "กล่องกาเครื่องหมายมีเครื่องหมายถูก"
       ]
     },
     "2614" : {
@@ -16681,113 +17233,126 @@
       ]
     },
     "2618-FE0F" : {
-      "name" : "shamrock",
+      "name" : "ใบโคลเวอร์",
       "searchTokens" : [
-        "shamrock"
+        "ใบโคลเวอร์",
+        "พืช"
       ]
     },
     "261D-FE0F" : {
-      "name" : "index pointing up",
+      "name" : "นิ้วชี้ขึ้น",
       "searchTokens" : [
-        "index",
-        "pointing",
-        "up",
-        "index pointing up"
+        "ขึ้น",
+        "ชี้",
+        "นิ้ว",
+        "บน",
+        "มือ",
+        "เหนือ",
+        "นิ้วชี้ขึ้น"
       ]
     },
     "2620-FE0F" : {
-      "name" : "skull and crossbones",
+      "name" : "กะโหลกไขว้",
       "searchTokens" : [
-        "skull",
-        "and",
-        "crossbones",
-        "skull and crossbones"
+        "กระดูก",
+        "กะโหลก",
+        "กะโหลกไขว้",
+        "ความตาย",
+        "ปิศาจ",
+        "อันตราย"
       ]
     },
     "2622-FE0F" : {
-      "name" : "radioactive",
+      "name" : "กัมมันตรังสี",
       "searchTokens" : [
-        "radioactive"
+        "กัมมันตภาพรังสี",
+        "กัมมันตรังสี",
+        "พิษ",
+        "สารเคมี"
       ]
     },
     "2623-FE0F" : {
-      "name" : "biohazard",
+      "name" : "เชื้อโรคอันตราย",
       "searchTokens" : [
-        "biohazard"
+        "เชื้อโรค",
+        "เชื้อโรคอันตราย",
+        "อันตราย"
       ]
     },
     "2626-FE0F" : {
-      "name" : "orthodox cross",
+      "name" : "ไม้กางเขนออร์โธดอกซ์",
       "searchTokens" : [
-        "orthodox",
-        "cross",
-        "orthodox cross"
+        "คริสต์",
+        "ไม้กางเขน",
+        "ไม้กางเขนออร์โธดอกซ์",
+        "ศาสนา"
       ]
     },
     "262A-FE0F" : {
-      "name" : "star and crescent",
+      "name" : "พระจันทร์เสี้ยวและดาว",
       "searchTokens" : [
-        "star",
-        "and",
-        "crescent",
-        "star and crescent"
+        "พระจันทร์เสี้ยวและดาว",
+        "มุสลิม",
+        "ศาสนา",
+        "อิสลาม"
       ]
     },
     "262E-FE0F" : {
-      "name" : "peace symbol",
+      "name" : "เครื่องหมายสันติภาพ",
       "searchTokens" : [
-        "peace",
-        "symbol",
-        "peace symbol"
+        "เครื่องหมายสันติภาพ",
+        "สันติ",
+        "สันติภาพ",
+        "สันติสุข"
       ]
     },
     "262F-FE0F" : {
-      "name" : "yin yang",
+      "name" : "หยินหยาง",
       "searchTokens" : [
-        "yin",
-        "yang",
-        "yin yang"
+        "เต๋า",
+        "ลัทธิ",
+        "หยินหยาง"
       ]
     },
     "2638-FE0F" : {
-      "name" : "wheel of dharma",
+      "name" : "ธรรมจักร",
       "searchTokens" : [
-        "wheel",
-        "of",
-        "dharma",
-        "wheel of dharma"
+        "จักร",
+        "ธรรมจักร",
+        "ธรรมะ",
+        "พุทธ",
+        "ศาสนา"
       ]
     },
     "2639-FE0F" : {
-      "name" : "frowning face",
+      "name" : "หน้าบึ้ง",
       "searchTokens" : [
-        "frowning",
-        "face",
-        "frowning face"
+        "บึ้ง",
+        "หน้า",
+        "หน้าบึ้ง"
       ]
     },
     "263A-FE0F" : {
-      "name" : "smiling face",
+      "name" : "หน้ายิ้ม",
       "searchTokens" : [
-        "smiling",
-        "face",
-        "smiling face"
+        "ยิ้ม",
+        "หน้า",
+        "หน้ายิ้ม",
+        "หุหุ"
       ]
     },
     "2640-FE0F" : {
-      "name" : "female sign",
+      "name" : "สัญลักษณ์เพศหญิง",
       "searchTokens" : [
-        "female",
-        "sign",
-        "female sign"
+        "ผู้หญิง",
+        "สัญลักษณ์เพศหญิง"
       ]
     },
     "2642-FE0F" : {
-      "name" : "male sign",
+      "name" : "สัญลักษณ์เพศชาย",
       "searchTokens" : [
-        "male",
-        "sign",
-        "male sign"
+        "ผู้ชาย",
+        "สัญลักษณ์เพศชาย"
       ]
     },
     "2648" : {
@@ -16875,65 +17440,72 @@
       ]
     },
     "265F-FE0F" : {
-      "name" : "chess pawn",
+      "name" : "หมากรุก",
       "searchTokens" : [
-        "chess",
-        "pawn",
-        "chess pawn"
+        "เกม",
+        "เบี้ย",
+        "หมากรุก"
       ]
     },
     "2660-FE0F" : {
-      "name" : "spade suit",
+      "name" : "โพดำ",
       "searchTokens" : [
-        "spade",
-        "suit",
-        "spade suit"
+        "เกม",
+        "โพดำ",
+        "ไพ่"
       ]
     },
     "2663-FE0F" : {
-      "name" : "club suit",
+      "name" : "ดอกจิก",
       "searchTokens" : [
-        "club",
-        "suit",
-        "club suit"
+        "เกม",
+        "ดอกจิก",
+        "ไพ่"
       ]
     },
     "2665-FE0F" : {
-      "name" : "heart suit",
+      "name" : "โพแดง",
       "searchTokens" : [
-        "heart",
-        "suit",
-        "heart suit"
+        "เกม",
+        "พนัน",
+        "โพแดง",
+        "ไพ่",
+        "หัวใจ",
+        "อารมณ์"
       ]
     },
     "2666-FE0F" : {
-      "name" : "diamond suit",
+      "name" : "ข้าวหลามตัด",
       "searchTokens" : [
-        "diamond",
-        "suit",
-        "diamond suit"
+        "เกม",
+        "ข้าวหลามตัด",
+        "ไพ่"
       ]
     },
     "2668-FE0F" : {
-      "name" : "hot springs",
+      "name" : "น้ำพุร้อน",
       "searchTokens" : [
-        "hot",
-        "springs",
-        "hot springs"
+        "น้ำพุ",
+        "น้ำพุร้อน",
+        "ไอน้ำ"
       ]
     },
     "267B-FE0F" : {
-      "name" : "recycling symbol",
+      "name" : "สัญลักษณ์รีไซเคิล",
       "searchTokens" : [
-        "recycling",
-        "symbol",
-        "recycling symbol"
+        "ป้าย",
+        "รีไซเคิล",
+        "สัญลักษณ์",
+        "สัญลักษณ์รีไซเคิล"
       ]
     },
     "267E-FE0F" : {
-      "name" : "infinity",
+      "name" : "ไม่มีที่สิ้นสุด",
       "searchTokens" : [
-        "infinity"
+        "ตลอดกาล",
+        "ตลอดไป",
+        "ไม่มีขอบเขต",
+        "ไม่มีที่สิ้นสุด"
       ]
     },
     "267F" : {
@@ -16944,12 +17516,12 @@
       ]
     },
     "2692-FE0F" : {
-      "name" : "hammer and pick",
+      "name" : "ค้อนและจอบ",
       "searchTokens" : [
-        "hammer",
-        "and",
-        "pick",
-        "hammer and pick"
+        "ค้อน",
+        "ค้อนและจอบ",
+        "เครื่องมือ",
+        "จอบ"
       ]
     },
     "2693" : {
@@ -16962,62 +17534,76 @@
       ]
     },
     "2694-FE0F" : {
-      "name" : "crossed swords",
+      "name" : "ดาบไขว้",
       "searchTokens" : [
-        "crossed",
-        "swords",
-        "crossed swords"
+        "ไขว้",
+        "ดาบไขว้",
+        "ดาว",
+        "อาวุธ"
       ]
     },
     "2695-FE0F" : {
-      "name" : "medical symbol",
+      "name" : "เครื่องหมายการแพทย์",
       "searchTokens" : [
-        "medical",
-        "symbol",
-        "medical symbol"
+        "การแพทย์",
+        "คทางูไขว้",
+        "เครื่องหมายการแพทย์",
+        "ไม้เท้า",
+        "แอสคูลาปิอุส"
       ]
     },
     "2696-FE0F" : {
-      "name" : "balance scale",
+      "name" : "ตราชั่ง",
       "searchTokens" : [
-        "balance",
-        "scale",
-        "balance scale"
+        "เครื่องมือ",
+        "ตราชั่ง",
+        "ตุลย์",
+        "น้ำหนัก",
+        "ยุติธรรม",
+        "ราศี",
+        "สมดุล"
       ]
     },
     "2697-FE0F" : {
-      "name" : "alembic",
+      "name" : "อุปกรณ์กลั่น",
       "searchTokens" : [
-        "alembic"
+        "เครื่องมือ",
+        "วิทยาศาสตร์",
+        "สารเคมี",
+        "อุปกรณ์กลั่น"
       ]
     },
     "2699-FE0F" : {
-      "name" : "gear",
+      "name" : "เฟือง",
       "searchTokens" : [
-        "gear"
+        "เครื่องมือ",
+        "เฟือง"
       ]
     },
     "269B-FE0F" : {
-      "name" : "atom symbol",
+      "name" : "อะตอม",
       "searchTokens" : [
-        "atom",
-        "symbol",
-        "atom symbol"
+        "อเทวนิยม",
+        "อะตอม"
       ]
     },
     "269C-FE0F" : {
-      "name" : "fleur-de-lis",
+      "name" : "สัญลักษณ์ดอกลิลลี่",
       "searchTokens" : [
-        "fleur",
-        "de",
-        "lis",
-        "fleur-de-lis"
+        "ดอกไม้",
+        "ลิลลี่",
+        "สัญลักษณ์",
+        "อัศวิน",
+        "ไอริส",
+        "สัญลักษณ์ดอกลิลลี่"
       ]
     },
     "26A0-FE0F" : {
-      "name" : "warning",
+      "name" : "ป้ายระวัง",
       "searchTokens" : [
-        "warning"
+        "ป้าย",
+        "ระวัง",
+        "ป้ายระวัง"
       ]
     },
     "26A1" : {
@@ -17028,11 +17614,10 @@
       ]
     },
     "26A7-FE0F" : {
-      "name" : "transgender symbol",
+      "name" : "สัญลักษณ์คนข้ามเพศ",
       "searchTokens" : [
-        "transgender",
-        "symbol",
-        "transgender symbol"
+        "คนข้ามเพศ",
+        "สัญลักษณ์คนข้ามเพศ"
       ]
     },
     "26AA" : {
@@ -17052,17 +17637,20 @@
       ]
     },
     "26B0-FE0F" : {
-      "name" : "coffin",
+      "name" : "โลงศพ",
       "searchTokens" : [
-        "coffin"
+        "ความตาย",
+        "โลงศพ"
       ]
     },
     "26B1-FE0F" : {
-      "name" : "funeral urn",
+      "name" : "โกศกระดูก",
       "searchTokens" : [
-        "funeral",
-        "urn",
-        "funeral urn"
+        "กระดูก",
+        "โกศ",
+        "โกศกระดูก",
+        "ความตาย",
+        "งานศพ"
       ]
     },
     "26BD" : {
@@ -17096,14 +17684,13 @@
       ]
     },
     "26C8-FE0F" : {
-      "name" : "cloud with lightning and rain",
+      "name" : "ฝนฟ้าคะนอง",
       "searchTokens" : [
-        "cloud",
-        "with",
-        "lightning",
-        "and",
-        "rain",
-        "cloud with lightning and rain"
+        "ฝน",
+        "ฝนฟ้าคะนอง",
+        "ฟ้าร้อง",
+        "เมฆ",
+        "สภาพอากาศ"
       ]
     },
     "26CE" : {
@@ -17114,33 +17701,37 @@
       ]
     },
     "26CF-FE0F" : {
-      "name" : "pick",
+      "name" : "จอบ",
       "searchTokens" : [
-        "pick"
+        "เครื่องมือ",
+        "จอบ",
+        "เหมือง"
       ]
     },
     "26D1-FE0F" : {
-      "name" : "rescue worker’s helmet",
+      "name" : "หมวกนิรภัยมีกากบาทขาว",
       "searchTokens" : [
-        "rescue",
-        "worker",
-        "s",
-        "helmet",
-        "rescue worker’s helmet"
+        "กากบาท",
+        "ปลอดภัย",
+        "หมวกนิรภัย",
+        "หมวกนิรภัยมีกากบาทขาว"
       ]
     },
     "26D3-FE0F" : {
-      "name" : "chains",
+      "name" : "โซ่",
       "searchTokens" : [
-        "chains"
+        "โซ่"
       ]
     },
     "26D3-FE0F-200D-1F4A5" : {
-      "name" : "broken chain",
+      "name" : "โซ่ขาด",
       "searchTokens" : [
-        "broken",
-        "chain",
-        "broken chain"
+        "กุญแจมือ",
+        "โซ่ขาด",
+        "ตรวน",
+        "แตก",
+        "หัก",
+        "อิสรภาพ"
       ]
     },
     "26D4" : {
@@ -17155,11 +17746,12 @@
       ]
     },
     "26E9-FE0F" : {
-      "name" : "shinto shrine",
+      "name" : "ศาลเจ้าชินโต",
       "searchTokens" : [
-        "shinto",
-        "shrine",
-        "shinto shrine"
+        "ชินโต",
+        "ลัทธิ",
+        "ศาลเจ้า",
+        "ศาลเจ้าชินโต"
       ]
     },
     "26EA" : {
@@ -17173,18 +17765,19 @@
       ]
     },
     "26F0-FE0F" : {
-      "name" : "mountain",
+      "name" : "ภูเขา",
       "searchTokens" : [
-        "mountain"
+        "ภูเขา"
       ]
     },
     "26F1-FE0F" : {
-      "name" : "umbrella on ground",
+      "name" : "ร่มปักดิน",
       "searchTokens" : [
-        "umbrella",
-        "on",
-        "ground",
-        "umbrella on ground"
+        "ฝน",
+        "พระอาทิตย์",
+        "ร่ม",
+        "ร่มปักดิน",
+        "สภาพอากาศ"
       ]
     },
     "26F2" : {
@@ -17201,9 +17794,10 @@
       ]
     },
     "26F4-FE0F" : {
-      "name" : "ferry",
+      "name" : "เรือเฟอร์รี",
       "searchTokens" : [
-        "ferry"
+        "เรือ",
+        "เรือเฟอร์รี"
       ]
     },
     "26F5" : {
@@ -17215,44 +17809,63 @@
       ]
     },
     "26F7-FE0F" : {
-      "name" : "skier",
+      "name" : "นักสกี",
       "searchTokens" : [
-        "skier"
+        "นักสกี",
+        "สกี",
+        "หิมะ"
       ]
     },
     "26F8-FE0F" : {
-      "name" : "ice skate",
+      "name" : "สเก็ตน้ำแข็ง",
       "searchTokens" : [
-        "ice",
-        "skate",
-        "ice skate"
+        "น้ำแข็ง",
+        "สเก็ต",
+        "สเก็ตน้ำแข็ง"
       ]
     },
     "26F9-FE0F" : {
-      "name" : "person bouncing ball",
+      "name" : "คนเล่นบอล",
       "searchTokens" : [
-        "person",
-        "bouncing",
-        "ball",
-        "person bouncing ball"
+        "กีฬา",
+        "คน",
+        "ชิงแชมป์",
+        "นักกีฬา",
+        "นักบาส",
+        "บาส",
+        "บาสเก็ตบอล",
+        "ลูก",
+        "คนเล่นบอล"
       ]
     },
     "26F9-FE0F-200D-2640-FE0F" : {
-      "name" : "woman bouncing ball",
+      "name" : "ผู้หญิงเล่นบอล",
       "searchTokens" : [
-        "woman",
-        "bouncing",
-        "ball",
-        "woman bouncing ball"
+        "กีฬา",
+        "คน",
+        "ชิงแชมป์",
+        "นักกีฬา",
+        "นักบาส",
+        "บาส",
+        "บาสเก็ตบอล",
+        "ผู้หญิง",
+        "ลูก",
+        "ผู้หญิงเล่นบอล"
       ]
     },
     "26F9-FE0F-200D-2642-FE0F" : {
-      "name" : "man bouncing ball",
+      "name" : "ผู้ชายเล่นบอล",
       "searchTokens" : [
-        "man",
-        "bouncing",
-        "ball",
-        "man bouncing ball"
+        "กีฬา",
+        "คน",
+        "ชิงแชมป์",
+        "นักกีฬา",
+        "นักบาส",
+        "บาส",
+        "บาสเก็ตบอล",
+        "ผู้ชาย",
+        "ลูก",
+        "ผู้ชายเล่นบอล"
       ]
     },
     "26FA" : {
@@ -17270,9 +17883,10 @@
       ]
     },
     "2702-FE0F" : {
-      "name" : "scissors",
+      "name" : "กรรไกร",
       "searchTokens" : [
-        "scissors"
+        "กรรไกร",
+        "เครื่องมือ"
       ]
     },
     "2705" : {
@@ -17292,15 +17906,18 @@
       ]
     },
     "2708-FE0F" : {
-      "name" : "airplane",
+      "name" : "เครื่องบิน",
       "searchTokens" : [
-        "airplane"
+        "เครื่องบิน",
+        "ยานพาหนะ"
       ]
     },
     "2709-FE0F" : {
-      "name" : "envelope",
+      "name" : "ซองจดหมาย",
       "searchTokens" : [
-        "envelope"
+        "จดหมาย",
+        "ซองจดหมาย",
+        "อีเมล"
       ]
     },
     "270A" : {
@@ -17321,64 +17938,80 @@
       ]
     },
     "270C-FE0F" : {
-      "name" : "victory hand",
+      "name" : "ชู 2 นิ้ว",
       "searchTokens" : [
-        "victory",
-        "hand",
-        "victory hand"
+        "ชู 2 นิ้ว",
+        "ชูสองนิ้ว"
       ]
     },
     "270D-FE0F" : {
-      "name" : "writing hand",
+      "name" : "เขียนหนังสือ",
       "searchTokens" : [
-        "writing",
-        "hand",
-        "writing hand"
+        "เขียน",
+        "เขียนหนังสือ",
+        "มือ",
+        "อวัยวะ"
       ]
     },
     "270F-FE0F" : {
-      "name" : "pencil",
+      "name" : "ดินสอ",
       "searchTokens" : [
-        "pencil"
+        "ดินสอ"
       ]
     },
     "2712-FE0F" : {
-      "name" : "black nib",
+      "name" : "ปลายปากกาสีดำ",
       "searchTokens" : [
-        "black",
-        "nib",
-        "black nib"
+        "ปลายปากกา",
+        "ปลายปากกาสีดำ",
+        "ปากกา",
+        "สีดำ"
       ]
     },
     "2714-FE0F" : {
-      "name" : "check mark",
+      "name" : "เครื่องหมายถูก",
       "searchTokens" : [
-        "check",
-        "mark",
-        "check mark"
+        "✓",
+        "เครื่องหมาย",
+        "เช็ค",
+        "ติ๊ก",
+        "ถูก",
+        "เลือก",
+        "เสร็จแล้ว",
+        "หนา",
+        "เครื่องหมายถูก"
       ]
     },
     "2716-FE0F" : {
-      "name" : "multiply",
+      "name" : "คูณ",
       "searchTokens" : [
-        "multiply"
+        "×",
+        "x",
+        "การคูณ",
+        "คูณ",
+        "เครื่องหมาย",
+        "เครื่องหมายคูณ",
+        "ยกเลิก"
       ]
     },
     "271D-FE0F" : {
-      "name" : "latin cross",
+      "name" : "ไม้กางเขนละติน",
       "searchTokens" : [
-        "latin",
-        "cross",
-        "latin cross"
+        "คริสต์",
+        "ไม้กางเขน",
+        "ไม้กางเขนละติน",
+        "ศาสนา"
       ]
     },
     "2721-FE0F" : {
-      "name" : "star of David",
+      "name" : "สตาร์ออฟเดวิด",
       "searchTokens" : [
-        "star",
-        "of",
-        "David",
-        "star of David"
+        "ดาว",
+        "ดาวิด",
+        "ยิว",
+        "ยูดาย",
+        "ศาสนา",
+        "สตาร์ออฟเดวิด"
       ]
     },
     "2728" : {
@@ -17391,33 +18024,39 @@
       ]
     },
     "2733-FE0F" : {
-      "name" : "eight-spoked asterisk",
+      "name" : "ดอกจัน 8 ซี่",
       "searchTokens" : [
-        "eight",
-        "spoked",
-        "asterisk",
-        "eight-spoked asterisk"
+        "*",
+        "เครื่องหมาย",
+        "ดอกจัน",
+        "แปดแฉก",
+        "แปดซี่",
+        "ดอกจัน 8 ซี่"
       ]
     },
     "2734-FE0F" : {
-      "name" : "eight-pointed star",
+      "name" : "ดาว 8 แฉก",
       "searchTokens" : [
-        "eight",
-        "pointed",
-        "star",
-        "eight-pointed star"
+        "*",
+        "ดาว",
+        "ดาว 8 แฉก"
       ]
     },
     "2744-FE0F" : {
-      "name" : "snowflake",
+      "name" : "เกล็ดหิมะ",
       "searchTokens" : [
-        "snowflake"
+        "เกล็ดหิมะ",
+        "สภาพอากาศ",
+        "หนาว",
+        "หิมะ"
       ]
     },
     "2747-FE0F" : {
-      "name" : "sparkle",
+      "name" : "เปล่งประกาย",
       "searchTokens" : [
-        "sparkle"
+        "*",
+        "ประกาย",
+        "เปล่งประกาย"
       ]
     },
     "274C" : {
@@ -17486,36 +18125,47 @@
       ]
     },
     "2763-FE0F" : {
-      "name" : "heart exclamation",
+      "name" : "เครื่องหมายอัศเจรีย์รูปหัวใจ",
       "searchTokens" : [
-        "heart",
-        "exclamation",
-        "heart exclamation"
+        "เครื่องหมายอัศเจรีย์",
+        "ตกใจ",
+        "เลือด",
+        "วรรคตอน",
+        "หัวใจ",
+        "เครื่องหมายอัศเจรีย์รูปหัวใจ"
       ]
     },
     "2764-FE0F" : {
-      "name" : "red heart",
+      "name" : "หัวใจสีแดง",
       "searchTokens" : [
-        "red",
-        "heart",
-        "red heart"
+        "หัวใจ",
+        "หัวใจแดง",
+        "หัวใจสีแดง"
       ]
     },
     "2764-FE0F-200D-1F525" : {
-      "name" : "heart on fire",
+      "name" : "ไฟไหม้หัวใจ",
       "searchTokens" : [
-        "heart",
-        "on",
-        "fire",
-        "heart on fire"
+        "เผ็ด",
+        "ไฟไหม้",
+        "ร้อนรุ่ม",
+        "รัก",
+        "หลง",
+        "หัวใจ",
+        "ไฟไหม้หัวใจ"
       ]
     },
     "2764-FE0F-200D-1FA79" : {
-      "name" : "mending heart",
+      "name" : "หัวใจที่มีการซ่อมแซม",
       "searchTokens" : [
-        "mending",
-        "heart",
-        "mending heart"
+        "ซ่อมแซม",
+        "ดีขึ้น",
+        "พักฟื้น",
+        "เยียวยา",
+        "รักษา",
+        "สุขภาพดี",
+        "หัวใจ",
+        "หัวใจที่มีการซ่อมแซม"
       ]
     },
     "2795" : {
@@ -17550,11 +18200,12 @@
       ]
     },
     "27A1-FE0F" : {
-      "name" : "right arrow",
+      "name" : "ลูกศรชี้ไปทางขวา",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "right arrow"
+        "ตะวันออก",
+        "ทิศทาง",
+        "ลูกศร",
+        "ลูกศรชี้ไปทางขวา"
       ]
     },
     "27B0" : {
@@ -17573,47 +18224,47 @@
       ]
     },
     "2934-FE0F" : {
-      "name" : "right arrow curving up",
+      "name" : "ลูกศรโค้งขึ้น",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "up",
-        "right arrow curving up"
+        "ขี้น",
+        "ลูกศร",
+        "ลูกศรโค้งขึ้น"
       ]
     },
     "2935-FE0F" : {
-      "name" : "right arrow curving down",
+      "name" : "ลูกศรโค้งลง",
       "searchTokens" : [
-        "right",
-        "arrow",
-        "curving",
-        "down",
-        "right arrow curving down"
+        "ลง",
+        "ลูกศร",
+        "ลูกศรโค้งลง"
       ]
     },
     "2B05-FE0F" : {
-      "name" : "left arrow",
+      "name" : "ลูกศรชี้ไปทางซ้าย",
       "searchTokens" : [
-        "left",
-        "arrow",
-        "left arrow"
+        "ตะวันตก",
+        "ทิศทาง",
+        "ลูกศร",
+        "ลูกศรชี้ไปทางซ้าย"
       ]
     },
     "2B06-FE0F" : {
-      "name" : "up arrow",
+      "name" : "ลูกศรชี้ขึ้น",
       "searchTokens" : [
-        "up",
-        "arrow",
-        "up arrow"
+        "ทิศทาง",
+        "ลูกศร",
+        "ลูกศรชี้ขึ้น",
+        "เหนือ"
       ]
     },
     "2B07-FE0F" : {
-      "name" : "down arrow",
+      "name" : "ลูกศรชี้ลง",
       "searchTokens" : [
-        "down",
-        "arrow",
-        "down arrow"
+        "ใต้",
+        "ทิศทาง",
+        "ลง",
+        "ลูกศร",
+        "ลูกศรชี้ลง"
       ]
     },
     "2B1B" : {
@@ -17650,38 +18301,40 @@
       ]
     },
     "3030-FE0F" : {
-      "name" : "wavy dash",
+      "name" : "เส้นคลื่น",
       "searchTokens" : [
-        "wavy",
-        "dash",
-        "wavy dash"
+        "คลื่น",
+        "เครื่องหมาย",
+        "เส้น",
+        "เส้นคลื่น"
       ]
     },
     "303D-FE0F" : {
-      "name" : "part alternation mark",
+      "name" : "เครื่องหมายเปลี่ยนท่อน",
       "searchTokens" : [
-        "part",
-        "alternation",
-        "mark",
-        "part alternation mark"
+        "เครื่องหมาย",
+        "เครื่องหมายเปลี่ยนท่อน",
+        "ท่อน"
       ]
     },
     "3297-FE0F" : {
-      "name" : "Japanese “congratulations” button",
+      "name" : "ภาษาญี่ปุ่นคำว่า “แสดงความยินดี”",
       "searchTokens" : [
-        "Japanese",
-        "congratulations",
-        "button",
-        "Japanese “congratulations” button"
+        "ตัวอักษรจีน",
+        "ปุ่ม",
+        "ภาษาญี่ปุ่น",
+        "แสดงความยินดี",
+        "ภาษาญี่ปุ่นคำว่า “แสดงความยินดี”"
       ]
     },
     "3299-FE0F" : {
-      "name" : "Japanese “secret” button",
+      "name" : "ภาษาญี่ปุ่นคำว่า “ความลับ”",
       "searchTokens" : [
-        "Japanese",
-        "secret",
-        "button",
-        "Japanese “secret” button"
+        "ความลับ",
+        "ตัวอักษรจีน",
+        "ปุ่ม",
+        "ภาษาญี่ปุ่น",
+        "ภาษาญี่ปุ่นคำว่า “ความลับ”"
       ]
     }
   },

@@ -147,6 +147,16 @@ import Testing
     #expect(store.results(for: "cofee").map(\.id) == ["literal", "typo"])
   }
 
+  @Test func translatedNamesSurvivePresentationSelectorAndRegionalFallbacks() {
+    let store = EmojiSearchStore()
+    for (name, value) in [
+      ("corazón rojo", "❤️"), ("coração vermelho", "❤️"),
+      ("vliegtuig", "✈️"), ("飛機", "✈️")
+    ] {
+      #expect(store.results(for: name).first?.value == value)
+    }
+  }
+
   @Test func framedSubjectsAndCuratedIntentAreStrongLocalMatches() {
     let store = EmojiSearchStore()
     let subjects: [(String, Set<String>)] = [
