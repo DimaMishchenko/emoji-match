@@ -19,7 +19,8 @@ nonisolated struct EmojiSearchResult: Identifiable, Equatable, Sendable {
 @Observable
 final class EmojiSearchStore {
   @ObservationIgnored private var index: EmojiKeywordIndex?
-  @ObservationIgnored private var cache: (query: String, matches: EmojiKeywordIndex.Matches)?
+  @ObservationIgnored private var cache:
+    (query: String, spelling: String?, matches: EmojiKeywordIndex.Matches)?
   @ObservationIgnored private let loader: (@MainActor () throws -> EmojiKeywordIndex)?
   @ObservationIgnored private var preparation: Task<Void, Never>?
   private(set) var revision: UInt = 0
@@ -93,8 +94,9 @@ final class EmojiSearchStore {
 
   static func literal(for query: String) -> EmojiSearchResult? {
     guard let value = EmojiSearchQuery.normalized(query),
-      value.unicodeScalars.first?.properties.isEmoji == true, value.count == 1,
-      let match = try? EmojiCatalogMapping.apple.get().literal(for: value),
+      value.unicodeScalars.first?.properties.isEmoji == true, let first = value.first,
+      value.dropFirst().allSatisfy({ $0 == first }),
+      let match = try? EmojiCatalogMapping.apple.get().literal(for: String(first)),
       EmojiBrowserCatalog.supports(match.value)
     else { return nil }
     return match
@@ -109,9 +111,16 @@ final class EmojiSearchStore {
     guard let index else { return .init() }
     let normalized = EmojiSearchNormalization.searchQuery(query)
     guard !normalized.isEmpty else { return .init() }
-    if let cache, cache.query == normalized { return cache.matches }
-    let matches = index.matches(normalized)
-    cache = (normalized, matches)
+    let spelling: String?
+    if !query.utf8.allSatisfy({ $0 < 128 }), normalized.utf8.allSatisfy({ $0 < 128 }) {
+      let subject = EmojiSearchNormalization.localModelInput(query)
+      spelling = subject.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    } else {
+      spelling = nil
+    }
+    if let cache, cache.query == normalized, cache.spelling == spelling { return cache.matches }
+    let matches = index.matches(normalized, spelling: spelling)
+    cache = (normalized, spelling, matches)
     return matches
   }
 

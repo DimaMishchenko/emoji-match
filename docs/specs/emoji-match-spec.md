@@ -542,14 +542,15 @@ composition, but is not dispatched. Committing composition applies the cap befor
 query reaches search. Limits never split a grapheme to use remaining scalar or byte capacity.
 
 When Names & Keywords is enabled a single supported emoji resolves locally without dispatch,
-including supported skin tones, joined sequences and optional presentation selectors. Keep the
+including supported skin tones, joined sequences, optional presentation selectors and a run of
+identical copies of the same emoji. Different sequences stay distinct. Keep the
 catalog spelling and requested variant even when a different tone is preferred. Local titles
 containing a direct match follow it. Skip unavailable originals throughout the picker and group
 available custom selections by their saved collection, including adaptive glyphs in Stickers.
 
-Exact names, shortcodes and emoji values remain first. When no direct hit exists, protect the first
-strong lexical hit in a mixed list. Hide missing-E5 suggestions for such hits while keeping Settings
-and grouped recovery available. Only complete authoritative exact, prefix, full-token and bounded-typo lexical matches participate in fusion. Partial, substring-only and category matches remain selectable after fused candidates. Remaining candidates use source-aware
+Keep direct names, shortcodes and emoji values in the leading group. Preserve the first three
+whole-alias matches in lexical order, or the first strong lexical hit if no whole alias matches. Hide missing-E5 suggestions for such hits while keeping Settings
+and grouped recovery available. Only authoritative exact, prefix, full-token, bounded-typo and whole product phrase matches participate in fusion. Partial, substring-only and category matches remain selectable after fused candidates. Remaining candidates use source-aware
 rank agreement across lexical, MiniLM, E5 and Luna lists. Support from two lists
 precedes singleton evidence; within each group, reciprocal-rank fusion sums `1/(60+rank)`.
 Stable ties use lexical, MiniLM, E5, Luna positions then ID. Duplicate rows never add votes. This
@@ -667,7 +668,13 @@ Other matches use CLDR keywords ahead of maintained aliases. Group and subgroup
 evidence ranks below complete name/keyword/curated matches, including complete typo
 matches. Multi-token completeness uses the weakest contributing field priority; a partial exact word
 does not suppress complete typo-aware retrieval. Weak exact tokens also do not suppress stronger
-authoritative corrections; ranking considers the best complete evidence from either path. Equal evidence falls back to Unicode order, value and ID.
+authoritative corrections. For a single word of at least five ASCII letters, a one-edit correction
+to a preferred or English name precedes a keyword-only prefix in another language. Break exact
+keyword ties using the original spelling when folding loses accents, then a corresponding whole
+name token. Include that spelling in the cache key. Prefer meaningful words over isolated
+English function words for incomplete matches. In requests of 3–12 words, a whole, consecutive
+2–4 word maintained phrase may lead partial results, below complete names and corrections.
+Skip this phrase rule for explicit English negation. Equal evidence falls back to catalog order.
 All bundled locales and every matching logical emoji remain visible by default; explicit limits apply
 only when requested. Existing Apple support filtering remains at production load time.
 
@@ -681,9 +688,11 @@ cache on every reload, including failed loads. This is lexical retrieval, not se
 
 ### Query interpretation
 
-The lexical path recognizes framing such as `emoji for` and uses an immediately quoted
-subject when present. Bare aesthetic requests ending in “vibe”, “vibes”, “mood” or
-“aesthetic” search for the subject. Provider input keeps the original query.
+Lexical search and local encoders extract the subject of requests framed with “emoji for”,
+including immediately quoted phrases and section titles or headings, or introductory phrases
+such as “I need a” and “time for a”. Bare aesthetic requests ending in “vibe”, “vibes”, “mood”
+or “aesthetic” search for the subject. Local model input keeps its case and accents. Language
+routing, request identity and the opt-in Luna provider use the original trimmed query.
 
 ## Technical Notes
 

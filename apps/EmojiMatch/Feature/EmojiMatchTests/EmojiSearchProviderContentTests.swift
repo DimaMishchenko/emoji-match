@@ -261,6 +261,27 @@ import Testing
     }
   }
 
+  @Test func localAlternativesForTheSameSubjectStayTogetherInMixedResults() throws {
+    try withStore { usage in
+      let store = EmojiSearchStore()
+      for (query, expected) in [
+        ("emoji for an Architecture section header", Set(["🏛️", "🏗️"])),
+        ("사과", Set(["🍏", "🍎"]))
+      ] {
+        let content = EmojiMatchContent(
+          query: query, searchStore: store, usageStore: usage, catalog: catalog(),
+          enabledSearchProviders: [.lexical, .miniLM],
+          providerResults: [result(.miniLM, ["1F375", "2615", "1FA81"])])
+        let values = content.navigationLayout.items.map(\.selection.value)
+        #expect(Set(values.prefix(2)) == expected)
+        #expect(values.contains("🍵"))
+      }
+      #expect(EmojiSearchStore.literal(for: "😀😀")?.value == "😀")
+      #expect(EmojiSearchStore.literal(for: "😀😍") == nil)
+      #expect(EmojiSearchStore.literal(for: "👍👍🏻") == nil)
+    }
+  }
+
   @Test func usefulLexicalHitsNeedNoDownloadPromptButEmptySearchStillOffersOne() throws {
     try withStore { usage in
       let search = EmojiSearchStore()

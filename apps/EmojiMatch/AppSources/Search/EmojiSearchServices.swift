@@ -79,7 +79,8 @@ final class EmojiSearchServices {
           search: { [localSearch] query, locale in
             do {
               return try await localSearch.matches(
-                for: query, localeIdentifier: locale, provider: provider)
+                for: EmojiSearchNormalization.localModelInput(query),
+                localeIdentifier: locale, provider: provider)
             } catch {
               try Task.checkCancellation()
               if error is CancellationError { throw error }

@@ -173,6 +173,86 @@ import Testing
     }
   }
 
+  @Test func wholeSubjectPreservesSpellingAndStripsOnlyRecognizedFrames() {
+    for (query, expected) in [
+      ("Emoji for the “Café Noir” section heading", "Café Noir"),
+      ("emoji for an Architecture section header", "Architecture"),
+      ("emoji for a rain cloud title", "rain cloud"),
+      ("emoji for a section header", "section header"),
+      ("I need an  espresso", "espresso"), ("time for a Lunch Break", "Lunch Break"),
+      ("SOFT Frühling vibe", "Frühling"), ("What a Mood!", "What a Mood!"),
+      ("A cat's  favorite meal", "A cat's  favorite meal")
+    ] {
+      #expect(EmojiSearchNormalization.localModelInput(query) == expected)
+      #expect(
+        EmojiSearchNormalization.searchQuery(query) == EmojiSearchNormalization.normalize(expected))
+    }
+  }
+
+  @Test func completeNamesResolveUnrelatedPrefixesAndKeywordTies() {
+    let store = EmojiSearchStore()
+    #expect(store.results(for: "pengin").first?.value == "🐧")
+    #expect(Set(store.results(for: "사과").prefix(2).map(\.value)) == ["🍎", "🍏"])
+    let index = SearchIndex(
+      availableLocaleIdentifiers: ["en", "id"],
+      entries: [
+        entry(
+          id: "reminder", value: "🎗️",
+          localizations: [
+            localization("id", name: "pita", tokens: ["pengingat"])
+          ]),
+        entry(
+          id: "bird", value: "🐧",
+          localizations: [
+            localization("en", name: "penguin", tokens: [])
+          ])
+      ])
+    let local = EmojiSearchStore(searchIndex: index, preferredLocaleIdentifier: "id")
+    let english = EmojiSearchStore(searchIndex: index, preferredLocaleIdentifier: "en")
+    #expect(local.results(for: "pengin").map(\.id) == ["reminder", "bird"])
+    #expect(english.results(for: "pengin").map(\.id) == ["bird", "reminder"])
+    #expect(english.results(for: "pengingat").first?.id == "reminder")
+  }
+
+  @Test func foldedKeywordTiesRespectSpellingEvenOnAdjacentCacheHits() {
+    let store = makeStore(entries: [
+      entry(
+        id: "bowl", value: "🥣",
+        localizations: [
+          localization("tr", name: "kaşıklı kase", tokens: ["kase"])
+        ]),
+      entry(
+        id: "cheese", value: "🧀",
+        localizations: [
+          localization("de", name: "Käsestück", tokens: ["Käse"])
+        ])
+    ])
+    #expect(store.results(for: "kase").map(\.id) == ["bowl", "cheese"])
+    #expect(store.results(for: "KÄSE").map(\.id) == ["cheese", "bowl"])
+    #expect(store.results(for: "ka\u{308}se").map(\.id) == ["cheese", "bowl"])
+    #expect(store.results(for: "kase").map(\.id) == ["bowl", "cheese"])
+  }
+
+  @Test func wholeAuthoredPhrasesSurviveFramingButNeverOverrideCompleteNames() {
+    let store = makeStore(
+      entries: [
+        entry(
+          id: "flower", value: "🌸",
+          localizations: [
+            localization("en", name: "cherry blossom", tokens: [])
+          ]),
+        entry(
+          id: "book", value: "📕",
+          localizations: [
+            localization("en", name: "a fresh start", tokens: [])
+          ])
+      ], curatedAliases: ["flower": ["fresh start"]])
+    #expect(store.strongResults(for: "this is a fresh start").first?.id == "flower")
+    #expect(store.strongResults(for: "a fresh start").first?.id == "book")
+    #expect(store.strongResults(for: "not a fresh start").isEmpty)
+    #expect(store.strongResults(for: "a fresh starter kit").isEmpty)
+  }
+
   @Test func productionCoffeeAliasesAndCuratedShortcodes() {
     let store = EmojiSearchStore()
     #expect(store.results(for: ":thumbsup:").first?.id == "1F44D")
