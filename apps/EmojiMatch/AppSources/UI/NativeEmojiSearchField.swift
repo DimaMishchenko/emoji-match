@@ -11,8 +11,7 @@ struct NativeEmojiSearchField: NSViewRepresentable {
   }
 
   func makeNSView(context: Context) -> NSSearchField {
-    let field = NSSearchField()
-    field.cell = EmojiSearchFieldCell(textCell: "")
+    let field = EmojiSearchField()
     field.font = .systemFont(ofSize: EmojiPickerMetrics.searchFontSize)
     field.controlSize = .large
     field.drawsBackground = false
@@ -32,11 +31,9 @@ struct NativeEmojiSearchField: NSViewRepresentable {
 
   func updateNSView(_ field: NSSearchField, context: Context) {
     context.coordinator.parent = self
-    field.controlSize = .large
     if field.stringValue != text, (field.currentEditor() as? NSTextView)?.hasMarkedText() != true {
       field.stringValue = text
     }
-    field.focusRingType = .default
   }
 
   func sizeThatFits(
@@ -104,7 +101,7 @@ struct NativeEmojiSearchField: NSViewRepresentable {
       guard (field.currentEditor() as? NSTextView)?.hasMarkedText() != true else { return }
       let value = EmojiSearchQuery.limited(field.stringValue)
       if value != field.stringValue { field.stringValue = value }
-      parent.text = value
+      if parent.text != value { parent.text = value }
     }
 
     func stop() {
@@ -114,17 +111,42 @@ struct NativeEmojiSearchField: NSViewRepresentable {
   }
 }
 
+/// Let NSSearchField configure the cell during initialization. Replacing it
+/// afterwards loses the editable, selectable, bezel and field-editor defaults.
+private final class EmojiSearchField: NSSearchField {
+  override class var cellClass: AnyClass? {
+    get { EmojiSearchFieldCell.self }
+    set {}
+  }
+}
+
 private final class EmojiSearchFieldCell: NSSearchFieldCell {
   private let editor = EmojiSearchFieldEditor()
 
   override func fieldEditor(for controlView: NSView) -> NSTextView? {
     editor.isFieldEditor = true
     editor.isRichText = false
+    editor.allowsUndo = true
     return editor
   }
 }
 
 private final class EmojiSearchFieldEditor: NSTextView {
+  // AppKit can paste directly into text storage without calling insertText.
+  // Route the plain-text paste through the same range-aware edit as typing;
+  // clipping the entire field afterwards would erase the suffix and reset Undo.
+  override func readSelection(
+    from pasteboard: NSPasteboard, type: NSPasteboard.PasteboardType
+  )
+    -> Bool
+  {
+    guard isEditable, let text = pasteboard.string(forType: .string) else { return false }
+    breakUndoCoalescing()
+    insertText(text, replacementRange: NSRange(location: NSNotFound, length: 0))
+    breakUndoCoalescing()
+    return true
+  }
+
   override func insertText(_ insertString: Any, replacementRange: NSRange) {
     let replacement: String
     if let value = insertString as? NSAttributedString {
@@ -150,6 +172,8 @@ private final class EmojiSearchFieldEditor: NSTextView {
       let insertedEnd = edit.text.utf16.count - suffix.utf16.count
       let acceptedRange = NSRange(
         location: prefix.utf16.count, length: max(0, insertedEnd - prefix.utf16.count))
+      // A rejected keystroke at capacity must not add an empty undo operation.
+      if acceptedRange.length == 0 && range.length == 0 && !hasMarkedText() { return }
       let accepted = (edit.text as NSString).substring(with: acceptedRange)
       super.insertText(accepted, replacementRange: range)
     } else {

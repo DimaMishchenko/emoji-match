@@ -530,10 +530,13 @@ cancellation takes precedence. Programmatic query updates use a bounded whole-gr
 prefill requires the entire selection to fit, including a 1,024 UTF-16 unit capture ceiling. The app search boundary rejects oversized raw queries before
 provider dispatch; standalone model/tokenizer safety bounds remain unchanged.
 
+The search field uses AppKit's cell factory for the bounded editor. Preserve native editability,
+selection, padding and Undo when the field first gains focus and after opening a variants menu.
 Native typing and paste apply the actual replacement range, preserving the untouched prefix and
 suffix while accepting only the longest whole-grapheme insertion that fits all three limits. The
 caret stays immediately after the accepted insertion, including middle-of-query edits and selection
-replacement. An explicit replacement range takes precedence; otherwise a marked range is replaced
+replacement. Command-V uses the same range-aware insertion as typed text. A rejected keystroke at
+capacity leaves Undo unchanged. An explicit replacement range takes precedence. Otherwise a marked range is replaced
 before falling back to the selected range. IME marked text may temporarily exceed the cap during
 composition, but is not dispatched. Committing composition applies the cap before the committed
 query reaches search. Limits never split a grapheme to use remaining scalar or byte capacity.

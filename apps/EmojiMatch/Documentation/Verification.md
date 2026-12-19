@@ -239,6 +239,9 @@ Test missing ranges, competing copies and quitting immediately after dispatch. E
 write failures and recovery on a unique named board only. Verify a conflicting shortcut restores
 the previously working binding or reports failure if both are unavailable.
 
+Open an empty picker and type directly, without clicking the search field. Check the focused
+search value, caret and vertical alignment. Use Down and Space to open variants, dismiss with
+Escape and check editing again. Repeat without native support.
 In the native search field, type and paste at the end and middle of a full query, replace a selected
 range, and verify the untouched suffix survives and the caret follows the accepted insertion.
 Exercise an explicit replacement range different from the selection. Check whole-grapheme clipping
