@@ -207,10 +207,12 @@ final class EmojiMatchPanel<Content: View>: NSPanel, NSPopoverDelegate {
       else { return nil }
       return button
     }
-    picker.contentViewController = NSHostingController(
+    let controller = NSHostingController(
       rootView: content({ [weak self] in self?.close() })
         .environment(\.emojiMatchPresentation, presentation)
     )
+    controller.sizingOptions = []
+    picker.contentViewController = controller
     picker.contentSize = contentSize
   }
 

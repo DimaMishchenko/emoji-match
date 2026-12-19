@@ -1,59 +1,10 @@
 import AppKit
-import SwiftUI
-
-struct NativeEmojiVariants: NSViewRepresentable {
-  let identity: String
-  let selection: EmojiSelection
-  @Binding var isPresented: Bool
-  let onSelect: (EmojiSelection) -> Void
-
-  func makeNSView(context: Context) -> EmojiVariantAnchor {
-    EmojiVariantAnchor()
-  }
-
-  func sizeThatFits(
-    _ proposal: ProposedViewSize, nsView: EmojiVariantAnchor, context: Context
-  ) -> CGSize? {
-    CGSize(width: EmojiPickerMetrics.emojiCellSize, height: EmojiPickerMetrics.emojiCellSize)
-  }
-
-  func updateNSView(_ view: EmojiVariantAnchor, context: Context) {
-    if view.identity != identity || view.selection != selection {
-      view.cancel()
-      view.identity = identity
-    }
-    view.selection = selection
-    view.onSelect = onSelect
-    view.onDismiss = { isPresented = false }
-    view.requestsPresentation = isPresented
-    if isPresented {
-      DispatchQueue.main.async { [weak view] in
-        guard let view, view.identity == identity, view.requestsPresentation else { return }
-        view.requestsPresentation = false
-        view.present(tracking: false)
-      }
-    }
-  }
-
-  static func dismantleNSView(_ view: EmojiVariantAnchor, coordinator: ()) {
-    view.tearDown()
-  }
-}
 
 final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
   var identity = ""
   var selection: EmojiSelection?
   private var variants: [EmojiSelection] = []
   var onSelect: ((EmojiSelection) -> Void)?
-  var onDismiss: (() -> Void)?
-  var requestsPresentation = false
-  private final class WeakAnchor {
-    weak var value: EmojiVariantAnchor?
-    init(_ value: EmojiVariantAnchor) { self.value = value }
-  }
-
-  private static var anchors: [ObjectIdentifier: WeakAnchor] = [:]
-  private static var sourceMonitor: Any?
   private static weak var activeAnchor: EmojiVariantAnchor?
   private var sessionID: UInt = 0
   private var sessionMonitor: Any?
@@ -68,26 +19,9 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
 
   override func hitTest(_ point: NSPoint) -> NSView? { nil }
 
-  override func viewDidMoveToWindow() {
-    super.viewDidMoveToWindow()
-    tearDown()
-    guard window != nil else { return }
-    Self.anchors[ObjectIdentifier(self)] = WeakAnchor(self)
-    guard Self.sourceMonitor == nil else { return }
-    Self.sourceMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseDown) { event in
-      guard let window = event.window else { return event }
-      let screenPoint = window.convertPoint(toScreen: event.locationInWindow)
-      var hit: EmojiVariantAnchor?
-      for reference in Self.anchors.values {
-        guard let anchor = reference.value, anchor.window === window,
-          anchor.selection != nil, anchor.containsSource(screenPoint)
-        else { continue }
-        guard hit == nil else { return event }
-        hit = anchor
-      }
-      if let hit, hit.popover == nil { hit.beginPress(at: screenPoint) }
-      return event
-    }
+  override func viewWillMove(toWindow newWindow: NSWindow?) {
+    if newWindow !== window { cancel() }
+    super.viewWillMove(toWindow: newWindow)
   }
 
   private var sourceScreenRect: NSRect? {
@@ -97,11 +31,12 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
     return window.convertToScreen(convert(visible, to: nil))
   }
 
-  func containsSource(_ screenPoint: NSPoint) -> Bool {
+  private func containsSource(_ screenPoint: NSPoint) -> Bool {
     sourceScreenRect?.contains(screenPoint) == true
   }
 
-  private func beginPress(at screenPoint: NSPoint) {
+  func beginPress(at screenPoint: NSPoint) {
+    guard popover == nil, containsSource(screenPoint) else { return }
     Self.activeAnchor?.cancel()
     cancel()
     Self.activeAnchor = self
@@ -128,7 +63,6 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
     variants = catalog.variants(for: selection)
     guard variants.count > 1 else {
       cancel()
-      onDismiss?()
       return
     }
     if Self.activeAnchor !== self {
@@ -141,7 +75,6 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
     if variants.count == 6 {
       let token = sessionID
       let presentationIdentity = identity
-      let dismiss = onDismiss
       let select = onSelect
       if let sessionMonitor { NSEvent.removeMonitor(sessionMonitor) }
       if let outsideMonitor { NSEvent.removeMonitor(outsideMonitor) }
@@ -156,13 +89,11 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
       ) { [weak self] selection in
         guard let self, self.sessionID == token, Self.activeAnchor === self else { return }
         self.cancel()
-        dismiss?()
         select?(selection)
       }
       if handled {
         if sessionID == token, identity == presentationIdentity {
           cancel()
-          dismiss?()
         }
         return
       }
@@ -291,12 +222,9 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
 
   func cancel() {
     guard
-      Self.activeAnchor === self || requestsPresentation || popover != nil
+      Self.activeAnchor === self || popover != nil
         || holdTimer != nil || !observers.isEmpty
     else { return }
-    let shouldDismiss = nativeMenu.isPresenting || popover != nil || requestsPresentation
-    let dismiss = onDismiss
-    requestsPresentation = false
     sessionID &+= 1
     variants = []
     nativeMenu.cancel()
@@ -315,17 +243,8 @@ final class EmojiVariantAnchor: NSView, NSPopoverDelegate {
     choices = nil
     previous?.delegate = nil
     previous?.close()
-    if shouldDismiss { dismiss?() }
   }
 
-  func tearDown() {
-    cancel()
-    Self.anchors.removeValue(forKey: ObjectIdentifier(self))
-    if Self.anchors.isEmpty, let sourceMonitor = Self.sourceMonitor {
-      NSEvent.removeMonitor(sourceMonitor)
-      Self.sourceMonitor = nil
-    }
-  }
 }
 
 final class EmojiVariantChoices: NSView {

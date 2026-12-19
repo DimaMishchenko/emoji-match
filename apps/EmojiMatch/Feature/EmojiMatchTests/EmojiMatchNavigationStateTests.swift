@@ -15,6 +15,22 @@ import Testing
     #expect(state.resolvedSelection(in: layout) == layout.items.first?.selection)
   }
 
+  @Test func scrollAnchorBelongsToTheSelectedRowAcrossPartialSections() {
+    let rows = makeLayout(rowCounts: [2, 6, 4]).rows
+    let sections = [
+      EmojiMatchContent.Section(id: "first", title: "", symbolName: "", items: rows[0]),
+      EmojiMatchContent.Section(id: "next", title: "", symbolName: "", items: rows[1] + rows[2])
+    ]
+    for (index, row) in rows.enumerated() {
+      let expected = EmojiMatchNavigationLayout.RowID(
+        section: index == 0 ? "first" : "next", index: index == 2 ? 1 : 0)
+      for item in row {
+        #expect(EmojiMatchNavigationLayout.rowID(containing: item.id, in: sections) == expected)
+      }
+    }
+    #expect(EmojiMatchNavigationLayout.rowID(containing: "removed", in: sections) == nil)
+  }
+
   @Test func horizontalMovementClampsAtRowEdges() {
     var state = EmojiMatchNavigationState()
     let layout = makeLayout(rowCounts: [6, 6])

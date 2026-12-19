@@ -302,6 +302,10 @@ have visible, accessible headings. Mixed results with strong local matches have 
 Static symbol glyphs use
 the adaptive text color rather than label color. The scroll content continues behind the material footer, with bottom
 content padding so final items can scroll fully clear of the controls.
+Each visible row draws its catalog glyphs in one pass. A bounded cache keeps up to 384 shaped
+catalog glyphs. Each item retains its own accessible button and selected state. Context menus
+open on demand. A press or menu action cannot select a replacement item after a ranking change.
+Keyboard scrolling follows the row within its section, including a partial final row.
 Search uses AppKit's NSSearchField at 13 points, retaining the system bezel, focus ring, clear
 button and text-editing behavior. Settings is available from the status menu; library import lives in Settings → Stickers; the footer
 chevron pages between emoji and symbols in the same picker. Eight emoji category arrays, their
@@ -658,7 +662,8 @@ Favorites retain the selected concrete sequence. Catalog items may apply a separ
 family preference. Variant IDs are supplied by the dataset, never constructed from tone tuples;
 base/reset, single and multiple-person variants use their exact supplied Unicode sequences after
 Apple-font rendering validation. Context actions, press-and-hold and keyboard Space expose variants.
-Only variant-bearing cells register a press target. Resolve the requested default tone independently,
+Only variant-bearing cells create an anchor, on press or on a keyboard or accessibility request.
+Resolve the requested default tone independently,
 and build the complete choices and their accessibility labels only when needed.
 For base plus five tones, a signature-checked CPKHorizontalPopupMenu supplies the actual native
 335 × 60-point window, default-tone divider and press-drag-release tracking. Its returned string

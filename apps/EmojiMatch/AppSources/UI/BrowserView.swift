@@ -28,6 +28,7 @@ struct BrowserView: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @State private var visibleSectionIDs: [String] = []
   @State private var activeCategoryID: String?
+  @State private var scrolledAwayFromTop = false
 
   init(
     contentWidth: CGFloat = EmojiPickerMetrics.contentWidth,
@@ -107,6 +108,11 @@ struct BrowserView: View {
           )
           .padding(.bottom, EmojiPickerMetrics.categoryBarHeight + .ds.spacing.xs)
         }
+        .onScrollGeometryChange(for: Bool.self) { geometry in
+          geometry.contentOffset.y + geometry.contentInsets.top > 0.5
+        } action: { _, scrolled in
+          scrolledAwayFromTop = scrolled
+        }
         .onScrollPhaseChange { _, phase in
           if phase == .interacting { activeCategoryID = nil }
         }
@@ -125,15 +131,18 @@ struct BrowserView: View {
         selectCategory(section, proxy: proxy)
       }
       .onChange(of: searchQuery) { _, newQuery in
-        guard !newQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        guard scrolledAwayFromTop, !newQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        else { return }
         proxy.scrollTo("browser-top", anchor: .top)
       }
       .onChange(of: selectedItemID) { _, id in
         // New searches already reset the scroll position. Follow only explicit
         // movement so an arriving provider cannot animate a second scroll.
-        guard followsSelection, let id else { return }
+        guard followsSelection, let id,
+          let row = EmojiMatchNavigationLayout.rowID(containing: id, in: content.sections)
+        else { return }
         withAnimation(reduceMotion ? nil : .snappy(duration: .ds.motion.quick)) {
-          proxy.scrollTo(id)
+          proxy.scrollTo(row)
         }
       }
     }
@@ -176,19 +185,24 @@ struct BrowserView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 8))
       }
-      LazyVGrid(
-        columns: Array(
-          repeating: GridItem(.flexible(), spacing: .zero), count: EmojiPickerMetrics.columnCount),
-        spacing: EmojiPickerMetrics.rowSpacing
-      ) {
-        ForEach(section.items) { item in
-          EmojiMatchCell(
-            item: item, isSelected: item.id == selectedItemID, usageStore: usageStore,
-            onSelect: onSelectEmoji, onCopy: onCopySelection, variantRequestID: $variantRequestID
+      let columns = EmojiPickerMetrics.columnCount
+      let rowCount = (section.items.count + columns - 1) / columns
+      let extraHeight = EmojiPickerMetrics.selectionSize.height - EmojiPickerMetrics.emojiCellSize
+      LazyVStack(spacing: EmojiPickerMetrics.rowSpacing - extraHeight) {
+        ForEach(0..<rowCount, id: \.self) { row in
+          let first = row * columns
+          let end = min(first + columns, section.items.count)
+          EmojiMatchRow(
+            items: section.items[first..<end], horizontalInset: horizontalContentInset,
+            selectedItemID: selectedItemID, usageStore: usageStore, onSelect: onSelectEmoji,
+            onCopy: onCopySelection, variantRequestID: $variantRequestID
           )
-          .id(item.id)
+          .frame(width: contentWidth, height: EmojiPickerMetrics.selectionSize.height)
+          .id(EmojiMatchNavigationLayout.RowID(section: section.id, index: row))
         }
       }
+      .padding(.horizontal, -horizontalContentInset)
+      .padding(.vertical, rowCount == 0 ? 0 : -extraHeight / 2)
     }
   }
 

@@ -90,6 +90,22 @@ struct EmojiMatchNavigationLayout: Equatable, Sendable {
     self.items = columnCount > 0 ? items : []
   }
 
+  /// Each section starts a new row. The same slot survives a change in rank,
+  /// while selection and submission continue to follow the item's identity.
+  struct RowID: Hashable {
+    let section: String
+    let index: Int
+  }
+
+  static func rowID(containing id: String, in sections: [EmojiMatchContent.Section]) -> RowID? {
+    for section in sections {
+      if let index = section.items.firstIndex(where: { $0.id == id }) {
+        return RowID(section: section.id, index: index / EmojiPickerMetrics.columnCount)
+      }
+    }
+    return nil
+  }
+
   private static func rows(for items: [EmojiMatchItem], columnCount: Int) -> [[EmojiMatchItem]] {
     guard columnCount > 0 else { return [] }
     return stride(from: 0, to: items.count, by: columnCount)

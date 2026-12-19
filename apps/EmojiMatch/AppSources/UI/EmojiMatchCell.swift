@@ -2,107 +2,371 @@ import AppKit
 import DesignSystem
 import SwiftUI
 
-struct EmojiMatchCell: View {
-  let item: EmojiMatchItem
-  let isSelected: Bool
+/// SwiftUI scrolls by row. One bridge per visible row keeps search edits
+/// independent of the number of gestures, menus and actions on each item.
+struct EmojiMatchRow: NSViewRepresentable {
+  let items: ArraySlice<EmojiMatchItem>
+  let horizontalInset: CGFloat
+  let selectedItemID: String?
   let usageStore: EmojiUsageStore
   let onSelect: (EmojiSelection) -> Void
   let onCopy: ((EmojiSelection) -> Void)?
   @Binding var variantRequestID: String?
 
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  @State private var showsVariants = false
-  private let catalog = EmojiBrowserCatalog.shared
-
-  var body: some View {
-    let hasVariants = catalog.hasVariants(for: item.selection)
-    preview(item.selection)
-      .offset(y: 1)
-      .frame(width: EmojiPickerMetrics.emojiCellSize, height: EmojiPickerMetrics.emojiCellSize)
-      .background {
-        Capsule()
-          .fill(isSelected ? Color.primary.opacity(EmojiPickerMetrics.selectionOpacity) : .clear)
-          .frame(
-            width: EmojiPickerMetrics.selectionSize.width,
-            height: EmojiPickerMetrics.selectionSize.height)
-      }
-      .contentShape(Rectangle())
-      .onTapGesture { onSelect(item.selection) }
-      .background {
-        if hasVariants {
-          NativeEmojiVariants(
-            identity: item.id, selection: item.selection, isPresented: $showsVariants
-          ) { variant in
-            guard let base = catalog.base(for: item.selection) else { return }
-            if !usageStore.setPreferredSelection(variant, for: base) { NSSound.beep() }
-            onSelect(variant)
-          }
-          .frame(width: EmojiPickerMetrics.emojiCellSize, height: EmojiPickerMetrics.emojiCellSize)
-        }
-      }
-      .accessibilityAddTraits(.isButton)
-      .accessibilityAction { onSelect(item.selection) }
-      .accessibilityLabel(item.accessibilityLabel)
-      .accessibilityAddTraits(isSelected ? .isSelected : [])
-      .accessibilityActions {
-        if hasVariants {
-          Button(String(localized: "Variants")) { openVariants() }
-        }
-      }
-      .contextMenu {
-        if hasVariants {
-          Button(String(localized: .emVariantsMenuTitle)) { openVariants() }
-        }
-        Button(
-          usageStore.isFavorite(item.selection)
-            ? String(localized: "Remove from Favorites") : String(localized: "Add to Favorites")
-        ) {
-          if !usageStore.toggleFavorite(item.selection) { NSSound.beep() }
-        }
-        if item.id.hasPrefix("recent:") {
-          Button(String(localized: "Remove from Recents")) {
-            usageStore.removeRecent(item.selection)
-          }
-        }
-        if let onCopy {
-          Button(String(localized: "Copy")) { onCopy(item.selection) }
-        }
-        if item.selection.asset != nil {
-          Divider()
-          Button(String(localized: "Delete from Custom"), role: .destructive) {
-            usageStore.deleteImported(item.selection)
-          }
-        }
-      }
-      .onChange(of: variantRequestID) { _, id in
-        guard id == item.id else { return }
-        openVariants()
-        variantRequestID = nil
-      }
+  func makeNSView(context: Context) -> EmojiMatchRowView {
+    EmojiMatchRowView()
   }
 
-  @ViewBuilder private func preview(_ selection: EmojiSelection) -> some View {
-    if selection.asset != nil {
-      if let image = usageStore.image(for: selection) {
-        EmojiAssetArtwork(image: image, animates: !reduceMotion && selection.asset?.kind == .image)
-          .frame(width: EmojiPickerMetrics.emojiFontSize, height: EmojiPickerMetrics.emojiFontSize)
-          .clipped()
-      } else {
-        Image(systemName: "exclamationmark.triangle")
-          .foregroundStyle(Color.ds.warning)
-          .help("Unavailable item. Reimport it to repair or choose Delete from Custom.")
+  func updateNSView(_ row: EmojiMatchRowView, context: Context) {
+    row.configure(
+      self, rightToLeft: context.environment.layoutDirection == .rightToLeft,
+      animates: !context.environment.accessibilityReduceMotion)
+    if let request = variantRequestID, let cell = row.cell(for: request) {
+      DispatchQueue.main.async { [weak cell] in
+        guard variantRequestID == request, let cell, cell.item?.id == request,
+          cell.window?.isVisible == true
+        else { return }
+        variantRequestID = nil
+        cell.presentVariants()
       }
-    } else {
-      Text(selection.value)
-        .font(.system(size: EmojiPickerMetrics.emojiFontSize))
-        .foregroundStyle(
-          selection.id.hasPrefix("symbol:") ? Color(nsColor: .textColor) : Color.primary)
     }
   }
 
-  private func openVariants() {
-    guard catalog.hasVariants(for: item.selection) else { return }
-    showsVariants = true
+  static func dismantleNSView(_ view: EmojiMatchRowView, coordinator: ()) {
+    view.reset()
+  }
+}
+
+final class EmojiMatchRowView: NSView {
+  override var isFlipped: Bool { true }
+  private var cells: [EmojiMatchCell] = []
+  private var inset: CGFloat = 0
+  private var rightToLeft = false
+  private var selectedColumn: Int?
+  fileprivate var usageStore: EmojiUsageStore?
+  fileprivate var onSelect: ((EmojiSelection) -> Void)?
+  fileprivate var onCopy: ((EmojiSelection) -> Void)?
+
+  func configure(_ row: EmojiMatchRow, rightToLeft: Bool, animates: Bool) {
+    usageStore = row.usageStore
+    onSelect = row.onSelect
+    onCopy = row.onCopy
+    if inset != row.horizontalInset || self.rightToLeft != rightToLeft {
+      inset = row.horizontalInset
+      self.rightToLeft = rightToLeft
+      needsLayout = true
+      needsDisplay = true
+    }
+    while cells.count > row.items.count {
+      needsDisplay = true
+      let cell = cells.removeLast()
+      cell.reset()
+      cell.removeFromSuperview()
+    }
+    var selected: Int?
+    for (column, item) in row.items.enumerated() {
+      if column == cells.count {
+        let cell = EmojiMatchCell()
+        cells.append(cell)
+        addSubview(cell)
+        needsLayout = true
+      }
+      if cells[column].item != item { needsDisplay = true }
+      let isSelected = row.selectedItemID == item.id
+      if isSelected { selected = column }
+      cells[column]
+        .configure(
+          item, isSelected: isSelected, usageStore: row.usageStore, animates: animates)
+    }
+    if selected != selectedColumn {
+      selectedColumn = selected
+      needsDisplay = true
+    }
+  }
+
+  func cell(for id: String) -> EmojiMatchCell? {
+    cells.first { $0.item?.id == id }
+  }
+
+  private func centerX(_ column: Int) -> CGFloat {
+    let count = EmojiPickerMetrics.columnCount
+    let index = rightToLeft ? count - 1 - column : column
+    return inset + (CGFloat(index) + 0.5) * (bounds.width - 2 * inset) / CGFloat(count)
+  }
+
+  override func layout() {
+    super.layout()
+    let side = EmojiPickerMetrics.emojiCellSize
+    for (column, cell) in cells.enumerated() {
+      cell.frame = backingAlignedRect(
+        NSRect(
+          x: centerX(column) - side / 2, y: bounds.midY - side / 2,
+          width: side, height: side), options: .alignAllEdgesNearest)
+    }
+  }
+
+  override func draw(_ dirtyRect: NSRect) {
+    if let selectedColumn {
+      let size = EmojiPickerMetrics.selectionSize
+      let rect = NSRect(
+        x: centerX(selectedColumn) - size.width / 2, y: bounds.midY - size.height / 2,
+        width: size.width, height: size.height)
+      NSColor.labelColor.withAlphaComponent(EmojiPickerMetrics.selectionOpacity).setFill()
+      NSBezierPath(roundedRect: rect, xRadius: size.height / 2, yRadius: size.height / 2).fill()
+    }
+    for cell in cells where cell.frame.intersects(dirtyRect) {
+      guard let selection = cell.item?.selection, selection.asset == nil else { continue }
+      EmojiGlyph.draw(selection, in: cell.frame)
+    }
+  }
+
+  func reset() {
+    for cell in cells { cell.reset() }
+    onSelect = nil
+    onCopy = nil
+    usageStore = nil
+  }
+}
+
+final class EmojiMatchCell: NSView {
+  private(set) var item: EmojiMatchItem?
+  private var row: EmojiMatchRowView? { superview as? EmojiMatchRowView }
+  private var anchor: EmojiVariantAnchor?
+  private var artwork: NSImageView?
+  private var press: NSPoint?
+  private var selected = false
+  private var hasVariants = false
+
+  override var isFlipped: Bool { true }
+  override var mouseDownCanMoveWindow: Bool { false }
+
+  func configure(
+    _ item: EmojiMatchItem, isSelected: Bool, usageStore: EmojiUsageStore, animates: Bool
+  ) {
+    if selected != isSelected {
+      selected = isSelected
+      setAccessibilitySelected(selected)
+    }
+    if self.item != item {
+      if self.item == nil {
+        setAccessibilityElement(true)
+        setAccessibilityRole(.button)
+      }
+      reset()
+      self.item = item
+      setAccessibilityLabel(item.accessibilityLabel)
+      if EmojiBrowserCatalog.shared.hasVariants(for: item.selection) {
+        hasVariants = true
+        setAccessibilityCustomActions([
+          NSAccessibilityCustomAction(name: String(localized: "Variants")) { [weak self] in
+            guard let self, self.item == item else { return false }
+            self.presentVariants()
+            return true
+          }
+        ])
+      }
+    }
+    guard let asset = item.selection.asset else { return }
+    let image = usageStore.image(for: item.selection)
+    let view: NSImageView
+    if let artwork {
+      view = artwork
+    } else {
+      view = NSImageView()
+      view.imageScaling = .scaleProportionallyUpOrDown
+      view.setAccessibilityElement(false)
+      artwork = view
+      addSubview(view)
+      needsLayout = true
+    }
+    if let image {
+      if view.image !== image { view.image = image }
+      view.animates = animates && asset.kind == .image
+      toolTip = nil
+    } else {
+      view.image = NSImage(
+        systemSymbolName: "exclamationmark.triangle", accessibilityDescription: nil)
+      view.animates = false
+      toolTip = String(
+        localized: "Unavailable item. Reimport it to repair or choose Delete from Custom.")
+    }
+  }
+
+  func reset() {
+    press = nil
+    item = nil
+    if let anchor {
+      anchor.cancel()
+      anchor.removeFromSuperview()
+      self.anchor = nil
+    }
+    if hasVariants {
+      hasVariants = false
+      setAccessibilityCustomActions(nil)
+    }
+    if let artwork {
+      artwork.animates = false
+      artwork.removeFromSuperview()
+      self.artwork = nil
+      toolTip = nil
+    }
+  }
+
+  override func layout() {
+    super.layout()
+    let side = EmojiPickerMetrics.emojiFontSize
+    artwork?.frame = NSRect(
+      x: bounds.midX - side / 2, y: bounds.midY - side / 2 + 1, width: side, height: side)
+  }
+
+  private func variantAnchor() -> EmojiVariantAnchor? {
+    guard hasVariants, let item else { return nil }
+    if let anchor { return anchor }
+    let anchor = EmojiVariantAnchor(frame: bounds)
+    anchor.autoresizingMask = [.width, .height]
+    anchor.identity = item.id
+    anchor.selection = item.selection
+    anchor.onSelect = { [weak self] variant in
+      guard let self, self.item == item, let row = self.row,
+        let base = EmojiBrowserCatalog.shared.base(for: item.selection)
+      else { return }
+      if row.usageStore?.setPreferredSelection(variant, for: base) == false { NSSound.beep() }
+      row.onSelect?(variant)
+    }
+    self.anchor = anchor
+    addSubview(anchor)
+    return anchor
+  }
+
+  override func hitTest(_ point: NSPoint) -> NSView? {
+    super.hitTest(point) == nil ? nil : self
+  }
+
+  override func mouseDown(with event: NSEvent) {
+    press = event.locationInWindow
+    if let window {
+      variantAnchor()?.beginPress(at: window.convertPoint(toScreen: event.locationInWindow))
+    }
+  }
+
+  override func mouseDragged(with event: NSEvent) {
+    if let press, hypot(press.x - event.locationInWindow.x, press.y - event.locationInWindow.y) > 6
+    {
+      self.press = nil
+    }
+  }
+
+  override func mouseUp(with event: NSEvent) {
+    defer { press = nil }
+    guard press != nil, bounds.contains(convert(event.locationInWindow, from: nil)) else { return }
+    _ = accessibilityPerformPress()
+  }
+
+  override func accessibilityPerformPress() -> Bool {
+    guard let item, let select = row?.onSelect, window?.isVisible == true else { return false }
+    select(item.selection)
+    return true
+  }
+
+  func presentVariants() {
+    press = nil
+    variantAnchor()?.present(tracking: false)
+  }
+
+  override func accessibilityPerformShowMenu() -> Bool {
+    guard let menu = contextMenu() else { return false }
+    return menu.popUp(positioning: nil, at: NSPoint(x: bounds.midX, y: bounds.midY), in: self)
+  }
+
+  override func menu(for event: NSEvent) -> NSMenu? { contextMenu() }
+
+  private enum Command: Int { case variants, favorite, recent, copy, delete }
+
+  private func contextMenu() -> NSMenu? {
+    guard let item, let row, let usageStore = row.usageStore else { return nil }
+    let menu = NSMenu()
+    func add(_ title: String, _ command: Command) {
+      let entry = menu.addItem(
+        withTitle: title, action: #selector(performCommand(_:)), keyEquivalent: "")
+      entry.target = self
+      entry.tag = command.rawValue
+      entry.representedObject = item
+    }
+    if hasVariants { add(String(localized: .emVariantsMenuTitle), .variants) }
+    add(
+      usageStore.isFavorite(item.selection)
+        ? String(localized: "Remove from Favorites") : String(localized: "Add to Favorites"),
+      .favorite)
+    if item.id.hasPrefix("recent:") { add(String(localized: "Remove from Recents"), .recent) }
+    if row.onCopy != nil { add(String(localized: "Copy"), .copy) }
+    if item.selection.asset != nil {
+      menu.addItem(.separator())
+      add(String(localized: "Delete from Custom"), .delete)
+    }
+    return menu
+  }
+
+  @objc private func performCommand(_ sender: NSMenuItem) {
+    guard let expected = sender.representedObject as? EmojiMatchItem, expected == item,
+      let row, let usageStore = row.usageStore, let command = Command(rawValue: sender.tag)
+    else { return }
+    let selection = expected.selection
+    switch command {
+    case .variants: presentVariants()
+    case .favorite: if !usageStore.toggleFavorite(selection) { NSSound.beep() }
+    case .recent: usageStore.removeRecent(selection)
+    case .copy: row.onCopy?(selection)
+    case .delete: usageStore.deleteImported(selection)
+    }
+  }
+}
+
+/// Keep emoji shaping out of the system-font fallback path. The cache
+/// contains catalog glyphs only. Text symbols use the current appearance.
+private enum EmojiGlyph {
+  private static let font = CTFontCreateWithName(
+    "AppleColorEmoji" as CFString, EmojiPickerMetrics.emojiFontSize, nil)
+  private static let lines: NSCache<NSString, CTLine> = {
+    let cache = NSCache<NSString, CTLine>()
+    cache.countLimit = 384
+    return cache
+  }()
+
+  static func draw(_ selection: EmojiSelection, in frame: NSRect) {
+    let value = selection.value as NSString
+    if selection.id.hasPrefix("symbol:") {
+      let attributes: [NSAttributedString.Key: Any] = [
+        .font: NSFont.systemFont(ofSize: EmojiPickerMetrics.emojiFontSize),
+        .foregroundColor: NSColor.textColor
+      ]
+      let size = value.size(withAttributes: attributes)
+      value.draw(
+        at: NSPoint(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2 + 1),
+        withAttributes: attributes)
+      return
+    }
+    guard let context = NSGraphicsContext.current?.cgContext else { return }
+    let line: CTLine
+    if let cached = lines.object(forKey: value) {
+      line = cached
+    } else {
+      line = CTLineCreateWithAttributedString(
+        NSAttributedString(string: selection.value, attributes: [.font: font]))
+      lines.setObject(line, forKey: value)
+    }
+    var ascent: CGFloat = 0
+    var descent: CGFloat = 0
+    let width = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
+    let matrix = context.textMatrix
+    context.saveGState()
+    context.textMatrix = .identity
+    context.translateBy(
+      x: frame.midX - width / 2, y: frame.midY + 1 + (ascent - descent) / 2)
+    context.scaleBy(x: 1, y: -1)
+    context.textPosition = .zero
+    CTLineDraw(line, context)
+    context.restoreGState()
+    context.textMatrix = matrix
   }
 }
 
