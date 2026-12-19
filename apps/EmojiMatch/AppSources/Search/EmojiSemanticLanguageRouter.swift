@@ -18,9 +18,13 @@ nonisolated enum EmojiSemanticLanguageRouter {
     return .miniLM
   }
 
-  static func activeProviders(
+  @MainActor static func activeProviders(
     in enabled: Set<EmojiSearchProvider>, for query: String
   ) -> Set<EmojiSearchProvider> {
+    if enabled.contains(.lexical), EmojiSearchStore.literal(for: query) != nil {
+      return [.lexical]
+    }
+    guard enabled.contains(.miniLM) || enabled.contains(.multilingual) else { return enabled }
     let selected = encoder(for: query)
     return enabled.filter { $0 != .miniLM && $0 != .multilingual || $0 == selected }
   }

@@ -147,6 +147,21 @@ import Testing
     #expect(store.results(for: "cofee").map(\.id) == ["literal", "typo"])
   }
 
+  @Test func framedSubjectsAndCuratedIntentAreStrongLocalMatches() {
+    let store = EmojiSearchStore()
+    let subjects: [(String, Set<String>)] = [
+      (#"emoji for an "Architecture" section header"#, ["🏛️", "🏗️"]),
+      ("emoji for the “red heart” heading", ["❤️"]),
+      ("heart", ["❤️"]), ("anime", ["🌸", "🍥"]), ("soft spring vibe", ["🌸"]),
+      ("winter aesthetic", ["❄️"]), ("rizz", ["😉", "😏"]),
+      ("subtle celebration", ["✨"])
+    ]
+    for (query, accepted) in subjects {
+      #expect(accepted.contains(store.results(for: query).first?.value ?? ""), "\(query)")
+      #expect(accepted.contains(store.strongResults(for: query).first?.value ?? ""), "\(query)")
+    }
+  }
+
   @Test func productionCoffeeAliasesAndCuratedShortcodes() {
     let store = EmojiSearchStore()
     #expect(store.results(for: ":thumbsup:").first?.id == "1F44D")

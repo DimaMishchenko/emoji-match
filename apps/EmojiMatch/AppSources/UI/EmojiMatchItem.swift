@@ -31,14 +31,17 @@ struct EmojiBrowserSection: Identifiable, Sendable {
 
 @Observable
 final class EmojiBrowserCatalog {
+  private(set) var revision: UInt = 0
   private(set) var sections: [EmojiBrowserSection] = []
+  @ObservationIgnored private var symbolIndex: [(name: String, item: EmojiMatchItem)] = []
   private(set) var symbolSections: [EmojiBrowserSection] = []
   private(set) var categoryImages: [String: NSImage] = [:]
   private(set) var loadError: String?
   private var emojisByID: [String: Emoji] = [:]
   private var basesByVariantID: [String: EmojiSelection] = [:]
   @ObservationIgnored private var variantsByBaseID: [String: [EmojiSelection]] = [:]
-  @ObservationIgnored private var renderSupport: [String: Bool] = [:]
+  private static var renderSupport: [String: Bool] = [:]
+  private static let emojiFont = CTFontCreateWithName("AppleColorEmoji" as CFString, 30, nil)
 
   private let loader: @MainActor () throws -> [Emoji]
   private let nativeLoader: @MainActor () throws -> [NativeEmojiCategory]
@@ -67,7 +70,20 @@ final class EmojiBrowserCatalog {
 }
 
 extension EmojiBrowserCatalog {
+  func symbols(matching query: String) -> [EmojiMatchItem] {
+    let name = EmojiSearchNormalization.normalize(query)
+    guard !name.isEmpty else { return [] }
+    return symbolIndex.compactMap { symbol in
+      if symbol.name.contains(name) || symbol.item.selection.value.contains(query) {
+        return symbol.item
+      }
+      return nil
+    }
+  }
+
   func reload() {
+    defer { revision &+= 1 }
+    symbolIndex = []
     do {
       let emojis = try loader()
       let native = (try? nativeLoader()) ?? []
@@ -84,6 +100,13 @@ extension EmojiBrowserCatalog {
               accessibilityLabel: category.descriptionsByID[selection.id] ?? selection.value)
           })
       }
+      symbolIndex = symbolSections.flatMap(\.items)
+        .map { item in
+          let hit = EmojiMatchItem(
+            id: "search:\(item.id)", selection: item.selection,
+            accessibilityLabel: item.accessibilityLabel)
+          return (EmojiSearchNormalization.normalize(item.accessibilityLabel), hit)
+        }
       categoryImages = [:]
       for category in native { categoryImages[category.id] = category.image }
       for category in symbols { categoryImages[category.id] = category.image }
@@ -131,7 +154,7 @@ extension EmojiBrowserCatalog {
     let variants =
       [base]
       + emoji.skinToneVariants.compactMap { variant in
-        supports(variant.value)
+        Self.supports(variant.value)
           ? EmojiSelection(id: variant.id.rawValue, value: variant.value) : nil
       }
     variantsByBaseID[base.id] = variants
@@ -196,9 +219,9 @@ extension EmojiBrowserCatalog {
       }
   }
 
-  private func supports(_ value: String) -> Bool {
+  static func supports(_ value: String) -> Bool {
     if let cached = renderSupport[value] { return cached }
-    let font = CTFontCreateWithName("AppleColorEmoji" as CFString, 30, nil)
+    let font = emojiFont
     let line = CTLineCreateWithAttributedString(
       NSAttributedString(
         string: value, attributes: [kCTFontAttributeName as NSAttributedString.Key: font])

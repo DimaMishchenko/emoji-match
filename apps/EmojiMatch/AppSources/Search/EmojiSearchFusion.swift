@@ -1,39 +1,61 @@
 import Foundation
 
 nonisolated enum EmojiSearchFusion {
+  private struct Evidence {
+    var count = 0
+    var score = 0.0
+    var positions: [Int]
+
+    mutating func add(rank: Int, source: Int) {
+      count += 1
+      score += 1 / Double(60 + rank)
+      positions[source] = rank
+    }
+  }
+
+  /// Each source contributes at most one vote per family. Only families suggested by
+  /// a model can have consensus. All other scores decrease monotonically with rank.
   static func rankedIDs(
     exactIDs: [String], lexicalIDs: [String], providers: [EmojiSearchProviderResult]
   ) -> [String] {
-    let sources = EmojiSearchProvider.allCases.filter { $0 != .lexical }
-    var lists = [ranks(lexicalIDs)]
-    for source in sources {
-      let matches = providers.filter { $0.provider == source }.flatMap(\.matches)
-      lists.append(ranks(matches.map(\.id)))
+    var lists = [unique(lexicalIDs)]
+    for provider in EmojiSearchProvider.allCases where provider != .lexical {
+      let ids = providers.filter { $0.provider == provider }.flatMap { $0.matches.map(\.id) }
+      if !ids.isEmpty { lists.append(unique(ids)) }
     }
-    let candidates = Set(lists.flatMap(\.keys))
-    let ranked = candidates.sorted { lhs, rhs in
-      let left = lists.compactMap { $0[lhs] }
-      let right = lists.compactMap { $0[rhs] }
-      let leftCorroborated = left.count > 1
-      let rightCorroborated = right.count > 1
-      if leftCorroborated != rightCorroborated { return leftCorroborated }
-      let leftScore = left.reduce(0.0) { $0 + 1 / Double(60 + $1) }
-      let rightScore = right.reduce(0.0) { $0 + 1 / Double(60 + $1) }
-      if leftScore != rightScore { return leftScore > rightScore }
-      for list in lists {
-        let leftRank = list[lhs] ?? .max
-        let rightRank = list[rhs] ?? .max
-        if leftRank != rightRank { return leftRank < rightRank }
-      }
-      return lhs < rhs
-    }
+
     var seen = Set<String>()
-    return (exactIDs + ranked).filter { seen.insert($0).inserted }
+    var result = exactIDs.filter { seen.insert($0).inserted }
+    let suggested = Set(lists.dropFirst().joined())
+    if !suggested.isEmpty {
+      var evidence: [String: Evidence] = [:]
+      let empty = Evidence(positions: Array(repeating: .max, count: lists.count))
+      for (source, list) in lists.enumerated() {
+        for (index, id) in list.enumerated() where source > 0 || suggested.contains(id) {
+          evidence[id, default: empty].add(rank: index + 1, source: source)
+        }
+      }
+      let consensus = evidence.filter { $0.value.count > 1 }
+        .sorted { lhs, rhs in
+          if lhs.value.score != rhs.value.score { return lhs.value.score > rhs.value.score }
+          if lhs.value.positions != rhs.value.positions {
+            return lhs.value.positions.lexicographicallyPrecedes(rhs.value.positions)
+          }
+          return lhs.key < rhs.key
+        }
+      for (id, _) in consensus where seen.insert(id).inserted { result.append(id) }
+    }
+    for rank in 0..<(lists.map(\.count).max() ?? 0) {
+      for list in lists where rank < list.count {
+        let id = list[rank]
+        if seen.insert(id).inserted { result.append(id) }
+      }
+    }
+    return result
   }
 
-  private static func ranks(_ ids: [String]) -> [String: Int] {
-    var result: [String: Int] = [:]
-    for id in ids where result[id] == nil { result[id] = result.count + 1 }
-    return result
+  private static func unique(_ ids: [String]) -> [String] {
+    var seen = Set<String>()
+    return ids.filter { seen.insert($0).inserted }
   }
 }

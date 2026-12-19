@@ -203,6 +203,83 @@ import Testing
     }
   }
 
+  @Test func literalKeepsItsOwnToneAheadOfTitlesPreferencesAndLateModels() throws {
+    try withStore { usage in
+      let catalog = catalog()
+      let search = EmojiSearchStore()
+      let title = try importImage(into: usage, title: "coffee shop ☕ decal")
+      let preferred = try #require(EmojiSearchStore.literal(for: "👍🏻")?.selection)
+      let base = try #require(catalog.base(for: preferred))
+      #expect(usage.setPreferredSelection(preferred, for: base))
+      for grouped in [false, true] {
+        for sequence in ["☕", "👍🏽", "👍", "👩🏿‍💻", "🫱🏼‍🫲🏿"] {
+          let content = EmojiMatchContent(
+            query: sequence, searchStore: search, usageStore: usage, catalog: catalog,
+            defaultSkinTone: .dark, enabledSearchProviders: Set(EmojiSearchProvider.allCases),
+            groupSearchResultsByProvider: grouped,
+            providerResults: [result(.miniLM, ["1F375", "2615"])])
+          let first = try #require(content.navigationLayout.items.first)
+          #expect(first.selection.value == sequence)
+          #expect(first.familyBase != nil)
+          #expect(content.sections.count == 1)
+          if sequence == "☕" {
+            #expect(content.navigationLayout.items.last?.selection.id == title.id)
+          }
+        }
+      }
+    }
+  }
+
+  @Test func reliableLeadAndNavigatedTargetsSurviveProviderUpdates() throws {
+    try withStore { usage in
+      let search = EmojiSearchStore()
+      let catalog = catalog()
+      func snapshot(_ query: String, _ matches: [String] = []) -> EmojiMatchContent {
+        EmojiMatchContent(
+          query: query, searchStore: search, usageStore: usage, catalog: catalog,
+          enabledSearchProviders: [.lexical, .miniLM],
+          providerResults: [result(.miniLM, matches)])
+      }
+      var navigation = EmojiMatchNavigationState()
+      let early = snapshot("cofee")
+      navigation.update(for: early, newQuery: true, navigating: false)
+      let late = snapshot("cofee", ["1F375", "1FA81"])
+      navigation.update(for: late, newQuery: false, navigating: false)
+      #expect(navigation.resolvedSelection(in: late.navigationLayout)?.value == "☕")
+      #expect(late.navigationLayout.items.first?.selection.value == "☕")
+      let moved = navigation.move(.right, in: late.navigationLayout)
+      #expect(moved)
+      let chosen = navigation.selectedItemID
+      let last = snapshot("cofee", ["1FA81", "1F375"])
+      navigation.update(for: last, newQuery: false, navigating: true)
+      #expect(navigation.selectedItemID == chosen)
+      let other = snapshot("tea")
+      navigation.update(for: other, newQuery: true, navigating: false)
+      #expect(navigation.selectedItemID == other.navigationLayout.items.first?.id)
+    }
+  }
+
+  @Test func usefulLexicalHitsNeedNoDownloadPromptButEmptySearchStillOffersOne() throws {
+    try withStore { usage in
+      let search = EmojiSearchStore()
+      let catalog = catalog()
+      let missing = EmojiMultilingualModelFeedback.result(
+        .init(provider: .multilingual, matches: []), state: .notInstalled)
+      func showsDownload(_ query: String, grouped: Bool) -> Bool {
+        EmojiMatchContent(
+          query: query, searchStore: search, usageStore: usage, catalog: catalog,
+          enabledSearchProviders: [.lexical, .multilingual],
+          groupSearchResultsByProvider: grouped, providerResults: [missing],
+          canDownloadMultilingualModel: true
+        )
+        .sections.contains(where: \.downloadsModel)
+      }
+      #expect(!showsDownload("avocado", grouped: false))
+      #expect(showsDownload("avocado", grouped: true))
+      #expect(showsDownload("zzzzxxyy", grouped: false))
+    }
+  }
+
   private func result(_ provider: EmojiSearchProvider, _ ids: [String]) -> EmojiSearchProviderResult
   {
     .init(

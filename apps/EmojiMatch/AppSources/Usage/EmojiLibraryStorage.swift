@@ -76,9 +76,14 @@ final class EmojiLibraryStorage {
   private let directory: URL
   private let countLimit: Int
   private let byteLimit: Int
-  private var manifest = Manifest()
+  private(set) var revision: UInt = 0
+  private var manifest = Manifest() {
+    didSet { revision &+= 1 }
+  }
   private var writable = true
-  private var availableIDs: Set<String> = []
+  private var availableIDs: Set<String> = [] {
+    didSet { if availableIDs != oldValue { revision &+= 1 } }
+  }
   private var thumbnails: [String: NSImage] = [:]
 
   init(directory: URL, countLimit: Int, byteLimit: Int) {

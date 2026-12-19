@@ -5,6 +5,31 @@ import Testing
 @testable import EmojiMatch
 
 @Suite struct EmojiCatalogMappingTests {
+  @Test func allSupportedSequencesHaveAnExactLiteralAndSkipInference() throws {
+    let store = EmojiSearchStore()
+    let catalog = EmojiBrowserCatalog.shared
+    let enabled = Set(EmojiSearchProvider.allCases)
+    let emojis = try Emojis.fetch(filter: .apple).filter { $0.group != .component }
+    var missing: [String] = []
+    for emoji in emojis {
+      let base = EmojiSelection(id: emoji.id.rawValue, value: emoji.value)
+      for choice in catalog.variants(for: base) {
+        let found = store.exactResults(for: choice.value).first
+        let providers = EmojiSemanticLanguageRouter.activeProviders(in: enabled, for: choice.value)
+        if found?.id != choice.id || found?.value != choice.value || providers != [.lexical] {
+          missing.append(choice.id)
+        }
+      }
+    }
+    #expect(missing.isEmpty)
+    #expect(store.exactResults(for: " ☕️ ").first?.value == "☕")
+    #expect(store.exactResults(for: "❤︎").first?.value == "❤️")
+    #expect(EmojiSearchStore.literal(for: "😀😃") == nil)
+    #expect(EmojiSearchStore.literal(for: "🏿") == nil)
+    #expect(EmojiSearchStore.literal(for: "👩‍🦄") == nil)
+    #expect(EmojiSemanticLanguageRouter.activeProviders(in: [.luna], for: "☕") == [.luna])
+  }
+
   @Test func completeSequencesPreserveFamiliesAndOrder() throws {
     let emojis = try Emojis.fetch(locale: Locale(identifier: "en"), filter: .none)
     let mapper = EmojiCatalogMapping(emojis: emojis)

@@ -1,10 +1,8 @@
-import Emojis
 import Foundation
 
 final class EmojiSearchServices {
   typealias Search = @Sendable (String, String) async throws -> [EmojiSearchMatch]
 
-  private let catalog = SearchCatalog()
   private let localSearch: SemanticProviderCache
   private let injectedLunaSearch: Search?
   private let lunaTransport: EmojiLunaSearchProvider.Transport
@@ -88,7 +86,6 @@ final class EmojiSearchServices {
     let readCredential = lunaCredential
     let transport = lunaTransport
     let gate = lunaGate
-    let catalog = catalog
     let currentTime: @Sendable () -> Date = self.now
     return EmojiAsyncSearchModel(search: { query, locale in
       let savedKey: String?
@@ -102,7 +99,7 @@ final class EmojiSearchServices {
       }
       let mapper: EmojiCatalogMapping
       do {
-        mapper = try await catalog.mapping()
+        mapper = try EmojiCatalogMapping.apple.get()
       } catch {
         throw EmojiSearchIssue(.modelUnavailable)
       }
@@ -172,18 +169,5 @@ private actor SemanticProviderCache {
 
   private enum ModelError: Error {
     case missingResources
-  }
-}
-
-private actor SearchCatalog {
-  private var mapper: EmojiCatalogMapping?
-
-  func mapping() throws -> EmojiCatalogMapping {
-    try Task.checkCancellation()
-    if let mapper { return mapper }
-    let mapper = try EmojiCatalogMapping(emojis: Emojis.fetch())
-    try Task.checkCancellation()
-    self.mapper = mapper
-    return mapper
   }
 }

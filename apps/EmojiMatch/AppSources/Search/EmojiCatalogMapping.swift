@@ -2,37 +2,57 @@ import Emojis
 import Foundation
 
 nonisolated struct EmojiCatalogMapping: Sendable {
-  private struct Family: Equatable, Sendable {
-    let id: String
-    let value: String
+  private struct Entry: Equatable, Sendable {
+    let family: EmojiSelection
+    let literal: EmojiSearchResult
   }
 
-  private let exact: [String: Family]
-  private let aliases: [String: [Family]]
+  /// The app's local picker and the online response parser share the same family identities.
+  static let apple = Result { try EmojiCatalogMapping(emojis: Emojis.fetch(filter: .apple)) }
+
+  private let exact: [String: Entry]
+  private let aliases: [String: Entry]
 
   init(emojis: [Emoji]) {
-    var exact: [String: Family] = [:]
-    var aliases: [String: [Family]] = [:]
+    var exact: [String: Entry] = [:]
+    var aliases: [String: Entry] = [:]
+    var ambiguous = Set<String>()
     for emoji in emojis where emoji.group != .component {
-      let family = Family(id: emoji.id.rawValue, value: emoji.value)
-      for sequence in [emoji.value] + emoji.skinToneVariants.map(\.value) {
-        guard sequence.count == 1, !Self.isComponent(sequence) else { continue }
-        exact[sequence] = family
-        for form in Self.presentationForms(sequence)
-        where !aliases[form, default: []].contains(family) {
-          aliases[form, default: []].append(family)
+      let family = EmojiSelection(id: emoji.id.rawValue, value: emoji.value)
+      func add(_ id: String, _ sequence: String) {
+        guard sequence.count == 1, !Self.isComponent(sequence) else { return }
+        let entry = Entry(
+          family: family,
+          literal: EmojiSearchResult(
+            id: id, value: sequence, displayName: emoji.localization.name))
+        exact[sequence] = entry
+        for form in Self.presentationForms(sequence) where form != sequence {
+          if let other = aliases[form], other != entry { ambiguous.insert(form) }
+          aliases[form] = entry
         }
       }
+      add(family.id, family.value)
+      for variant in emoji.skinToneVariants { add(variant.id.rawValue, variant.value) }
     }
     self.exact = exact
-    self.aliases = aliases
+    self.aliases = aliases.filter { !ambiguous.contains($0.key) }
   }
 
   func match(for sequence: String) -> EmojiSearchMatch? {
-    guard sequence.count == 1 else { return nil }
-    let family = exact[sequence] ?? aliases[sequence].flatMap { $0.count == 1 ? $0.first : nil }
-    guard let family else { return nil }
+    guard let family = (exact[sequence] ?? aliases[sequence])?.family else { return nil }
     return EmojiSearchMatch(id: family.id, value: family.value, score: 1, sourceURLs: [])
+  }
+
+  /// Be forgiving of an extra presentation selector on pasted single pictographs such
+  /// as ☕️. The provider parser still requires a catalog sequence or its defined forms.
+  func literal(for sequence: String) -> EmojiSearchResult? {
+    guard sequence.count == 1 else { return nil }
+    if let entry = exact[sequence] ?? aliases[sequence] { return entry.literal }
+    let scalars = sequence.unicodeScalars
+    guard scalars.count == 2, let first = scalars.first, first.properties.isEmoji,
+      scalars.last == "\u{FE0E}" || scalars.last == "\u{FE0F}"
+    else { return nil }
+    return exact[String(first)]?.literal
   }
 
   func matches(for sequences: [String], limit: Int = 6) -> [EmojiSearchMatch] {

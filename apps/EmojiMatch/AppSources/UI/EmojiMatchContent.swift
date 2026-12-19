@@ -1,6 +1,6 @@
 import Foundation
 
-struct EmojiMatchContent {
+final class EmojiMatchContent {
   struct Section: Identifiable {
     let id: String
     let title: String
@@ -21,14 +21,38 @@ struct EmojiMatchContent {
 
   let sections: [Section]
   let categories: [Category]
+  private(set) var hasLeadingMatch = false
 
-  var navigationLayout: EmojiMatchNavigationLayout {
-    EmojiMatchNavigationLayout(
-      rows: sections.flatMap {
-        EmojiMatchNavigationLayout(items: $0.items, columnCount: EmojiPickerMetrics.columnCount)
-          .rows
-      }
-    )
+  private(set) lazy var navigationLayout = EmojiMatchNavigationLayout(
+    sections: sections, columnCount: EmojiPickerMetrics.columnCount)
+
+  /// Each picker owns one snapshot. Arrow keys, submission and drawing consume the
+  /// same items until the query, source results, page or underlying data changes.
+  final class Cache {
+    struct Key: Equatable {
+      let query: String
+      let page: Int
+      let indexRevision: UInt
+      let preparing: Bool
+      let catalogRevision: UInt
+      let libraryRevision: UInt
+      let localeIdentifier: String
+      let providers: Set<EmojiSearchProvider>
+      let responses: [EmojiSearchProviderResult]
+      let canDownload: Bool
+      let canCancel: Bool
+    }
+
+    private var last: (key: Key, content: EmojiMatchContent)?
+
+    func snapshot(for key: Key, make: () -> EmojiMatchContent) -> EmojiMatchContent {
+      if let last, last.key == key { return last.content }
+      let content = make()
+      last = (key, content)
+      return content
+    }
+
+    func clear() { last = nil }
   }
 
   init(
@@ -53,7 +77,9 @@ struct EmojiMatchContent {
       return
     }
     if !query.isEmpty {
-      if searchStore.isPreparing && enabledSearchProviders.contains(.lexical) {
+      let lexicalEnabled = enabledSearchProviders.contains(.lexical)
+      let keywords = lexicalEnabled ? searchStore.lookup(query) : .init()
+      if lexicalEnabled && searchStore.isPreparing && keywords.literal == nil {
         sections = [
           Section(
             id: "search", title: "", symbolName: "magnifyingglass", items: [],
@@ -73,26 +99,26 @@ struct EmojiMatchContent {
         ]
         return
       }
-      let lexicalEnabled = enabledSearchProviders.contains(.lexical)
-      let imported = (lexicalEnabled && allowsRichContent ? usageStore.importedSelections : [])
-        .filter {
-          $0.value
-            .folding(
-              options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
-              locale: .current
-            )
-            .contains(
-              query.folding(
-                options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
-                locale: .current))
+      let imported: [EmojiMatchItem]
+      if lexicalEnabled && allowsRichContent {
+        let term = EmojiSearchNormalization.normalize(query)
+        imported = usageStore.availableImports.compactMap { selection in
+          guard EmojiSearchNormalization.normalize(selection.value).contains(term) else {
+            return nil
+          }
+          return EmojiMatchItem(
+            id: "search:\(selection.id)", selection: selection, accessibilityLabel: selection.value)
         }
-        .map {
-          EmojiMatchItem(id: "search:\($0.id)", selection: $0, accessibilityLabel: $0.value)
-        }
-      let lexical = lexicalEnabled ? searchStore.results(for: query) : []
-      let providers = providerResults.filter {
-        $0.provider != .lexical && enabledSearchProviders.contains($0.provider)
+      } else {
+        imported = []
       }
+      let activeProviders = keywords.literal == nil ? enabledSearchProviders : [.lexical]
+      let providers = providerResults.filter {
+        $0.provider != .lexical && activeProviders.contains($0.provider)
+      }
+      hasLeadingMatch =
+        !keywords.strong.isEmpty || !imported.isEmpty
+        || providers.contains { !$0.matches.isEmpty }
       func cancelsModel(_ result: EmojiSearchProviderResult?) -> Bool {
         canCancelMultilingualModel && result?.provider == .multilingual
           && result?.progressMessage != nil
@@ -101,36 +127,50 @@ struct EmojiMatchContent {
         canDownloadMultilingualModel && result?.provider == .multilingual
           && result?.issue?.kind == .modelNotInstalled
       }
-      func items(for ids: [String], deduplicateFamilies: Bool = false) -> [EmojiMatchItem] {
+      func items(
+        for results: [EmojiSearchResult], deduplicateFamilies: Bool = false
+      ) -> [EmojiMatchItem] {
         var seen = Set<String>()
-        return ids.compactMap { id in
-          guard let result = searchStore.result(id: id) else { return nil }
+        return results.compactMap { result in
           var item = EmojiMatchItem.searchResult(result)
           item.familyBase = catalog.base(for: item.selection)
-          let identity = deduplicateFamilies ? item.familyBase?.id ?? result.id : result.id
-          guard seen.insert(identity).inserted else { return nil }
+          if deduplicateFamilies, !seen.insert(item.familyBase?.id ?? result.id).inserted {
+            return nil
+          }
+          if result.id == keywords.literal?.id {
+            if item.familyBase != nil {
+              item = EmojiMatchItem(
+                id: item.id, selection: item.selection,
+                accessibilityLabel: catalog.label(for: item.selection),
+                familyBase: item.familyBase)
+            }
+            return item
+          }
           return catalog.preferredItem(
             item, usageStore: usageStore, defaultSkinTone: defaultSkinTone)
         }
       }
-      let symbols = (lexicalEnabled ? catalog.symbolSections.flatMap(\.items) : [])
-        .filter {
-          $0.accessibilityLabel.localizedStandardContains(query)
-            || $0.selection.value.contains(query)
+      let symbols =
+        lexicalEnabled && keywords.literal == nil ? catalog.symbols(matching: query) : []
+      func localItems(_ ranked: [EmojiSearchResult], grouped: Bool) -> [EmojiMatchItem] {
+        var local = items(for: ranked, deduplicateFamilies: grouped)
+        if !imported.isEmpty {
+          // A title containing an emoji or shortcode cannot displace that direct hit.
+          local.insert(contentsOf: imported, at: min(keywords.exact.count, local.count))
         }
-        .map { item in
-          EmojiMatchItem(
-            id: "search:\(item.id)", selection: item.selection,
-            accessibilityLabel: item.accessibilityLabel)
-        }
+        local.append(contentsOf: symbols)
+        return local
+      }
       if groupSearchResultsByProvider {
-        sections = EmojiSearchProvider.allCases.filter { enabledSearchProviders.contains($0) }
+        sections = EmojiSearchProvider.allCases.filter { activeProviders.contains($0) }
           .map { provider in
             let result = providers.first { $0.provider == provider }
             let sourceItems =
               provider == .lexical
-              ? imported + items(for: lexical.map(\.id), deduplicateFamilies: true) + symbols
-              : items(for: result?.matches.map(\.id) ?? [], deduplicateFamilies: true)
+              ? localItems(keywords.all, grouped: true)
+              : items(
+                for: result?.matches.compactMap { searchStore.result(id: $0.id) } ?? [],
+                deduplicateFamilies: true)
             var seen = Set<String>()
             let namespacedItems = sourceItems.filter { seen.insert($0.selection.id).inserted }
               .map { item in
@@ -159,17 +199,19 @@ struct EmojiMatchContent {
               downloadsModel: downloadsModel(result), cancelsModel: cancelsModel(result))
           }
       } else {
-        let hasProviderMatches = providers.contains { !$0.matches.isEmpty }
-        let fusedIDs =
-          hasProviderMatches
-          ? EmojiSearchFusion.rankedIDs(
-            exactIDs: lexicalEnabled ? searchStore.exactResults(for: query).map(\.id) : [],
-            lexicalIDs: lexicalEnabled ? searchStore.strongResults(for: query).map(\.id) : [],
-            providers: providers)
-          : lexical.map(\.id)
-        let mixedItems =
-          imported + items(for: hasProviderMatches ? fusedIDs + lexical.map(\.id) : fusedIDs)
-          + symbols
+        let mixedItems: [EmojiMatchItem]
+        if providers.contains(where: { !$0.matches.isEmpty }) {
+          var lead = keywords.exact.map(\.id)
+          if lead.isEmpty, let first = keywords.strong.first { lead.append(first.id) }
+          let fused = EmojiSearchFusion.rankedIDs(
+            exactIDs: lead, lexicalIDs: keywords.strong.map(\.id), providers: providers)
+          let seen = Set(fused)
+          var ranked = fused.compactMap { searchStore.result(id: $0) }
+          ranked.append(contentsOf: keywords.all.filter { !seen.contains($0.id) })
+          mixedItems = localItems(ranked, grouped: false)
+        } else {
+          mixedItems = localItems(keywords.all, grouped: false)
+        }
         let progress = providers.first { $0.progressMessage != nil }
         let waiting = providers.contains {
           $0.isPending || $0.isLoading || $0.progressMessage != nil
@@ -196,6 +238,7 @@ struct EmojiMatchContent {
           mixedItems.isEmpty ? (waiting ? progress?.provider : failed?.provider) : nil
         if let multilingual = providers.first(where: { $0.provider == .multilingual }),
           displayedProvider != .multilingual,
+          multilingual.issue?.kind != .modelNotInstalled || keywords.strong.isEmpty,
           let message = multilingual.progressMessage ?? multilingual.failure
         {
           mixedSections.append(
@@ -236,13 +279,14 @@ struct EmojiMatchContent {
     append(
       "recent", String(localized: .emRecentSectionTitle), "clock",
       usageStore.suggestions().map(\.selection))
+    let imports = allowsRichContent ? usageStore.availableImports : []
     append(
       "imported", String(localized: "Stickers"), "face.smiling.inverse",
-      usageStore.importedSelections.filter { $0.asset?.kind == .image }
+      imports.filter { !usageStore.isGenmoji($0) }
     )
     append(
       "genmoji", String(localized: "Genmoji"), "apple.intelligence",
-      usageStore.importedSelections.filter { $0.asset?.kind == .adaptiveGlyph })
+      imports.filter(usageStore.isGenmoji))
     sections += catalogSections
     self.sections = sections
   }
@@ -257,9 +301,9 @@ struct EmojiMatchContent {
           firstItemID: $0.items.first?.id)
       }
     guard page == 0 else { return catalogCategories }
-    let imported = usageStore.importedSelections
-    let stickers = imported.first { $0.asset?.kind == .image }
-    let genmoji = imported.first { $0.asset?.kind == .adaptiveGlyph }
+    let imported = allowsRichContent ? usageStore.availableImports : []
+    let stickers = imported.first { !usageStore.isGenmoji($0) }
+    let genmoji = imported.first(where: usageStore.isGenmoji)
     let recent = usageStore.suggestions().first { allowsRichContent || $0.selection.asset == nil }?
       .selection
     var categories: [Category] = []

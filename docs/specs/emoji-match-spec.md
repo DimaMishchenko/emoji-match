@@ -278,8 +278,10 @@ Exact keyboard shortcuts are:
 - `Escape`: clear a non-empty query first, then close the launcher when the query is already empty
 - `Tab`: keeps the platform focus chain and is not used as the primary emoji navigation key
 
-Opening and typing do not display a grid selection. Return resolves to the first result until
-keyboard navigation or a category choice establishes an explicit selection. The highlight is a
+Empty browsing starts without a highlight. A nonempty search shows its Return target even while
+the field retains typing focus. Each edit establishes a new target. With an authoritative match,
+provider result or explicit grid choice, late responses keep that item selected if it survives.
+Weak partial hits may yield to the first relevant provider list. The highlight is a
 56 × 42-point gray capsule with no colored outline. A changed nonempty query scrolls to the top;
 clicking a category clears search and scrolls to that category.
 
@@ -519,7 +521,15 @@ before falling back to the selected range. IME marked text may temporarily excee
 composition, but is not dispatched. Committing composition applies the cap before the committed
 query reaches search. Limits never split a grapheme to use remaining scalar or byte capacity.
 
-Exact names, shortcodes and emoji values remain first. Only complete authoritative exact, prefix, full-token and bounded-typo lexical matches participate in fusion. Partial, substring-only, category and legacy-extension matches remain selectable after fused candidates. Remaining candidates use source-aware
+When Names & Keywords is enabled a single supported emoji resolves locally without dispatch,
+including supported skin tones, joined sequences and optional presentation selectors. Keep the
+catalog spelling and requested variant even when a different tone is preferred. Local titles
+containing a direct match follow it. Skip unavailable originals throughout the picker and group
+available custom selections by their saved collection, including adaptive glyphs in Stickers.
+
+Exact names, shortcodes and emoji values remain first. When no direct hit exists, protect the first
+strong lexical hit in a mixed list. Hide missing-E5 suggestions for such hits while keeping Settings
+and grouped recovery available. Only complete authoritative exact, prefix, full-token and bounded-typo lexical matches participate in fusion. Partial, substring-only, category and legacy-extension matches remain selectable after fused candidates. Remaining candidates use source-aware
 rank agreement across lexical, MiniLM, E5 and Luna lists. Support from two lists
 precedes singleton evidence; within each group, reciprocal-rank fusion sums `1/(60+rank)`.
 Stable ties use lexical, MiniLM, E5, Luna positions then ID. Duplicate rows never add votes. This
@@ -539,8 +549,9 @@ ordinary browser, with no provider sections or searches.
 Local and online work run independently, with separate 64-key/five-minute per-picker memory caches.
 Query-and-locale identity, cancellation and generation checks reject stale results, including providers
 that ignore cancellation. Empty input returns to browsing without dispatch. Clear/dismiss cancels
-all provider operations. Keyboard selection follows the leading item until navigation begins, then retains
-a surviving selected item. Loading and owned failure messages stay accessible without exposing keys
+all provider operations. A single per-picker content snapshot supplies the visible highlight,
+arrow-key navigation and Return. Invalidate it on changes to the query, data, page, locale or
+source responses. Loading and owned failure messages stay accessible without exposing keys
 or raw server errors.
 
 Provider switches, grouping and credentials come only from Settings and its Keychain namespace in
@@ -614,7 +625,8 @@ Use the bundled emoji dataset for:
 - exact, prefix, complete-token, substring, bounded typo and partial-token ranking
 
 Ranking retains field and locale evidence. Preferred-language names precede English and other-language
-names on equal match quality, followed by CLDR keywords and curated aliases. Group/subgroup and
+names on equal match quality. A whole maintained alias resolves keyword collisions after names
+and shortcodes. Other matches use CLDR keywords ahead of maintained aliases. Group/subgroup and
 legacy extension evidence ranks below complete name/keyword/curated matches, including complete typo
 matches. Multi-token completeness uses the weakest contributing field priority; a partial exact word
 does not suppress complete typo-aware retrieval. Weak exact tokens also do not suppress stronger
@@ -632,9 +644,9 @@ cache on every reload, including failed loads. This is lexical retrieval, not se
 
 ### Query interpretation
 
-The app should treat the query as a normalized keyword lookup rather than a natural-language
-inference problem for this pass. Framing text such as `emoji for` should not outrank real matches,
-but it does not require model-based rewriting.
+The lexical path recognizes framing such as `emoji for` and uses an immediately quoted
+subject when present. Bare aesthetic requests ending in “vibe”, “vibes”, “mood” or
+“aesthetic” search for the subject. Provider input keeps the original query.
 
 ## Technical Notes
 

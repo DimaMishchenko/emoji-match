@@ -92,9 +92,22 @@ final class EmojiSearchStore {
 
   func clearQuery() { cache = nil }
 
-  private func lookup(_ query: String) -> EmojiKeywordIndex.Matches {
+  static func literal(for query: String) -> EmojiSearchResult? {
+    guard let value = EmojiSearchQuery.normalized(query),
+      value.unicodeScalars.first?.properties.isEmoji == true, value.count == 1,
+      let match = try? EmojiCatalogMapping.apple.get().literal(for: value),
+      EmojiBrowserCatalog.supports(match.value)
+    else { return nil }
+    return match
+  }
+
+  func lookup(_ query: String) -> EmojiKeywordIndex.Matches {
     _ = revision
-    guard let index, EmojiSearchQuery.accepts(query) else { return .init() }
+    guard EmojiSearchQuery.accepts(query) else { return .init() }
+    if loader == nil, let literal = Self.literal(for: query) {
+      return .init(all: [literal], strong: [literal], exact: [literal], literal: literal)
+    }
+    guard let index else { return .init() }
     let normalized = EmojiSearchNormalization.searchQuery(query)
     guard !normalized.isEmpty else { return .init() }
     if let cache, cache.query == normalized { return cache.matches }
@@ -142,6 +155,7 @@ final class EmojiSearchStore {
       })
     let supportedEmojiIDs = Set(displayEmojis.map(\.id.rawValue))
 
+    _ = EmojiCatalogMapping.apple
     let searchIndex = try Emojis.searchIndex(locales: .all)
 
     return EmojiKeywordIndex(

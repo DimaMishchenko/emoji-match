@@ -315,6 +315,13 @@ import Testing
     #expect(store.data(for: item) == nil)
     #expect(context.store().suggestions().map(\.selection) == [plain])
     #expect(context.store().importedSelections == [item])
+    store.refreshLibrary()
+    #expect(store.availableImports.isEmpty)
+    let search = EmojiSearchStore()
+    for query in ["Tile", ""] {
+      let content = EmojiMatchContent(query: query, searchStore: search, usageStore: store)
+      #expect(!content.navigationLayout.items.contains { $0.selection == item })
+    }
     try FileManager.default.removeItem(at: asset)
     #expect(context.store().data(for: item) == nil)
   }

@@ -34,6 +34,7 @@ struct EmojiMatchView: View {
   @State private var categoryPage = 0
   @State private var variantRequestID: String?
   @State private var navigation = EmojiMatchNavigationState()
+  @State private var contentCache = EmojiMatchContent.Cache()
 
   init(
     contentWidth: CGFloat,
@@ -85,7 +86,9 @@ struct EmojiMatchView: View {
         searchStore: searchStore,
         usageStore: usageStore,
         searchQuery: query,
-        selectedItemID: gridNavigationActive ? navigation.selectedItemID : nil,
+        selectedItemID: gridNavigationActive
+          || !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          ? navigation.selectedItemID : nil,
         onSelectItemID: { itemID in
           if !query.isEmpty { updateQuery("") }
           gridNavigationActive = !itemID.isEmpty
@@ -141,12 +144,8 @@ struct EmojiMatchView: View {
     .onChange(of: isGridFocused) { _, focused in
       if focused { gridNavigationActive = true }
     }
-    .onChange(of: content.navigationLayout, initial: true) { _, layout in
-      if gridNavigationActive {
-        navigation.clampSelection(in: layout)
-      } else {
-        navigation.resetSelection(in: layout)
-      }
+    .onChange(of: ObjectIdentifier(content), initial: true) { _, _ in
+      navigation.update(for: content, newQuery: false, navigating: gridNavigationActive)
     }
     .task(
       id: SearchInput(
@@ -176,7 +175,10 @@ struct EmojiMatchView: View {
       multilingualRefresh?.cancel()
       multilingualRefresh = nil
     }
-    .onDisappear { cancelSearches() }
+    .onDisappear {
+      cancelSearches()
+      contentCache.clear()
+    }
   }
 
   private var showsHeaderClose: Bool {
@@ -298,17 +300,7 @@ struct EmojiMatchView: View {
     query = value
     showsSearchDetails = false
     gridNavigationActive = false
-    let content = EmojiMatchContent(
-      query: value, searchStore: searchStore, usageStore: usageStore, page: categoryPage,
-      allowsRichContent: allowsRichContent, defaultSkinTone: defaultSkinTone,
-      enabledSearchProviders: eligibleProviders,
-      groupSearchResultsByProvider: groupSearchResultsByProvider,
-      configuredSearchProviders: enabledSearchProviders,
-      providerResults: results(for: value),
-      canDownloadMultilingualModel: EmojiMultilingualModelFeedback.canDownload(
-        multilingualModel?.state),
-      canCancelMultilingualModel: canCancelMultilingualModel)
-    navigation.resetSelection(in: content.navigationLayout)
+    navigation.update(for: currentContent, newQuery: true, navigating: false)
   }
 
   private func handleSearchKey(_ event: NSEvent, editor: NSTextView) -> Bool {
@@ -360,16 +352,24 @@ struct EmojiMatchView: View {
   }
 
   private var currentContent: EmojiMatchContent {
-    EmojiMatchContent(
-      query: query, searchStore: searchStore, usageStore: usageStore, page: categoryPage,
-      allowsRichContent: allowsRichContent, defaultSkinTone: defaultSkinTone,
-      enabledSearchProviders: eligibleProviders,
-      groupSearchResultsByProvider: groupSearchResultsByProvider,
-      configuredSearchProviders: enabledSearchProviders,
-      providerResults: providerResults,
-      canDownloadMultilingualModel: EmojiMultilingualModelFeedback.canDownload(
-        multilingualModel?.state),
-      canCancelMultilingualModel: canCancelMultilingualModel)
+    let catalog = EmojiBrowserCatalog.shared
+    let key = EmojiMatchContent.Cache.Key(
+      query: query, page: categoryPage,
+      indexRevision: searchStore.revision, preparing: searchStore.isPreparing,
+      catalogRevision: catalog.revision, libraryRevision: usageStore.revision,
+      localeIdentifier: locale.identifier, providers: eligibleProviders, responses: providerResults,
+      canDownload: EmojiMultilingualModelFeedback.canDownload(multilingualModel?.state),
+      canCancel: canCancelMultilingualModel)
+    return contentCache.snapshot(for: key) {
+      EmojiMatchContent(
+        query: query, searchStore: searchStore, usageStore: usageStore, catalog: catalog,
+        page: categoryPage, allowsRichContent: allowsRichContent, defaultSkinTone: defaultSkinTone,
+        enabledSearchProviders: eligibleProviders,
+        groupSearchResultsByProvider: groupSearchResultsByProvider,
+        configuredSearchProviders: enabledSearchProviders,
+        providerResults: key.responses,
+        canDownloadMultilingualModel: key.canDownload, canCancelMultilingualModel: key.canCancel)
+    }
   }
 
   private var providerResults: [EmojiSearchProviderResult] {

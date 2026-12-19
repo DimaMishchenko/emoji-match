@@ -238,3 +238,11 @@ pack/fetch commands and the release boundary are documented in
 For search visual checks, `--verification-appearance light` or `--verification-appearance dark`
 can accompany the isolated Debug launch arguments. This overrides only the task-owned app's
 appearance; it does not change macOS appearance preferences and is absent from Release builds.
+
+For FIND-01–05, search for `👍🏽`, `👩🏿‍💻`, `☕️` and an emoji matching a saved title with
+a different default skin tone. Check the visible choice before and after the provider delay.
+With Names & Keywords enabled the literal keeps its tone without a model request. Search
+for `emoji for an "Architecture" section header`, wait, then repeat while moving with arrows.
+Confirm the highlight and Return agree and clearing the field reopens browsing. Check a glyph
+imported as a sticker and a missing original in isolated storage. Only the available sticker
+belongs in the picker. Missing originals remain repairable in Settings.

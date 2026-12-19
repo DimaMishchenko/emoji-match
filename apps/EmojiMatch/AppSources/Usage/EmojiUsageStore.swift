@@ -31,7 +31,11 @@ final class EmojiUsageStore {
   private let storageKey: String
   private let historyLimit: Int
   private let now: () -> Date
-  private var records: [Record]
+  private var historyRevision: UInt = 0
+  private var records: [Record] {
+    didSet { historyRevision &+= 1 }
+  }
+  var revision: UInt { historyRevision &+ library.revision }
   private let library: EmojiLibraryStorage
   private let historyWritable: Bool
 
@@ -67,8 +71,12 @@ final class EmojiUsageStore {
     library.importedSelections
   }
 
+  var availableImports: [EmojiSelection] {
+    library.importedSelections.filter(library.isAvailable)
+  }
+
   func isFavorite(_ selection: EmojiSelection) -> Bool {
-    favorites.contains(selection)
+    library.favorites.contains(selection) && library.isAvailable(selection)
   }
 
   @discardableResult
@@ -150,7 +158,7 @@ final class EmojiUsageStore {
     return true
   }
 
-  private func isAvailable(_ selection: EmojiSelection) -> Bool {
+  func isAvailable(_ selection: EmojiSelection) -> Bool {
     library.isAvailable(selection)
   }
 

@@ -28,6 +28,10 @@ import Testing
       let restored = EmojiMatchContent(
         query: "", searchStore: EmojiSearchStore(), usageStore: store)
       #expect(restored.navigationLayout.items.contains { $0.selection == rich })
+      #expect(
+        restored.sections.first(where: { $0.id == "imported" })?.items.first?.selection == rich)
+      #expect(!restored.sections.contains { $0.id == "genmoji" })
+      #expect(restored.categories.first(where: { $0.id == "genmoji" })?.firstItemID == nil)
     }
   }
 

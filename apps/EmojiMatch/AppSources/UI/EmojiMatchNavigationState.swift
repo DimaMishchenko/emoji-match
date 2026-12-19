@@ -9,6 +9,17 @@ enum EmojiMatchNavigationDirection {
 
 struct EmojiMatchNavigationState: Equatable, Sendable {
   private(set) var selectedItemID: String?
+  private var preservesTarget = false
+
+  mutating func update(for content: EmojiMatchContent, newQuery: Bool, navigating: Bool) {
+    let layout = content.navigationLayout
+    if !newQuery && (navigating || preservesTarget) {
+      clampSelection(in: layout)
+    } else {
+      resetSelection(in: layout)
+    }
+    preservesTarget = selectedItemID != nil && (navigating || content.hasLeadingMatch)
+  }
 
   mutating func selectItemID(_ selectedItemID: String?) {
     self.selectedItemID = selectedItemID
@@ -63,26 +74,28 @@ struct EmojiMatchNavigationState: Equatable, Sendable {
 struct EmojiMatchNavigationLayout: Equatable, Sendable {
   let rows: [[EmojiMatchItem]]
 
-  var items: [EmojiMatchItem] {
-    rows.flatMap { $0 }
-  }
+  let items: [EmojiMatchItem]
 
   init(rows: [[EmojiMatchItem]]) {
     self.rows = rows.filter { !$0.isEmpty }
+    items = self.rows.flatMap { $0 }
+  }
+
+  init(sections: [EmojiMatchContent.Section], columnCount: Int) {
+    self.init(rows: sections.flatMap { Self.rows(for: $0.items, columnCount: columnCount) })
   }
 
   init(items: [EmojiMatchItem], columnCount: Int) {
-    guard columnCount > 0 else {
-      self.init(rows: [])
-      return
-    }
+    self.rows = Self.rows(for: items, columnCount: columnCount)
+    self.items = columnCount > 0 ? items : []
+  }
 
-    self.init(
-      rows: stride(from: 0, to: items.count, by: columnCount)
-        .map { start in
-          Array(items[start..<min(start + columnCount, items.count)])
-        }
-    )
+  private static func rows(for items: [EmojiMatchItem], columnCount: Int) -> [[EmojiMatchItem]] {
+    guard columnCount > 0 else { return [] }
+    return stride(from: 0, to: items.count, by: columnCount)
+      .map { start in
+        Array(items[start..<min(start + columnCount, items.count)])
+      }
   }
 }
 

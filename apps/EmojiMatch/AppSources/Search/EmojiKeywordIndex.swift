@@ -8,6 +8,7 @@ nonisolated struct EmojiKeywordIndex: Sendable {
     var all: [EmojiSearchResult] = []
     var strong: [EmojiSearchResult] = []
     var exact: [EmojiSearchResult] = []
+    var literal: EmojiSearchResult?
   }
 
   private enum Field: Int {
@@ -94,6 +95,7 @@ nonisolated struct EmojiKeywordIndex: Sendable {
   private var results: [EmojiSearchResult] = []
   private var byID: [String: Int] = [:]
   private var tokens: [String: [Posting]] = [:]
+  private var authored: [String: Set<Int>] = [:]
   private var fuzzyByLength: [Int: [FuzzyCandidate]] = [:]
   // Scan contiguous fingerprints without loading any Strings for rejected aliases.
   private var masks: [UInt64] = []
@@ -169,7 +171,10 @@ nonisolated struct EmojiKeywordIndex: Sendable {
           add(words.joined(separator: "_"), .derivedShortcode)
         }
       }
-      for term in curatedAliases[id] ?? [] { add(term, .curatedAlias) }
+      for term in curatedAliases[id] ?? [] {
+        add(term, .curatedAlias)
+        authored[normalized(term), default: []].insert(row)
+      }
       for term in categoryAliasesByID[id] ?? [] { add(term, .category) }
       for term in keywordExtensions[id] ?? [] { add(term, .legacyExtension) }
       add(entry.value, .value)
@@ -223,11 +228,18 @@ nonisolated struct EmojiKeywordIndex: Sendable {
       coverage[row].apply(to: &scores[row], tokenCount: words.count)
       if scores[row].tier != .max { rows.append(row) }
     }
+    let preferred = authored[query]
     rows.sort { left, right in
       let a = scores[left], b = scores[right]
       if a.tier != b.tier { return a.tier < b.tier }
       if coverage[left].exactCount != coverage[right].exactCount {
         return coverage[left].exactCount > coverage[right].exactCount
+      }
+      // A deliberately maintained whole alias disambiguates keyword collisions,
+      // but never displaces a literal, a localized name or a shortcode.
+      if let preferred, a.tier == 0, !a.isDirect, !b.isDirect {
+        let l = preferred.contains(left), r = preferred.contains(right)
+        if l != r { return l }
       }
       if a.priority != b.priority { return a.priority < b.priority }
       return left < right
@@ -396,10 +408,27 @@ nonisolated enum EmojiSearchNormalization {
     }
 
     for prefix in framingPrefixes where normalized.hasPrefix(prefix) {
-      return String(normalized.dropFirst(prefix.count))
+      let subject = normalized.dropFirst(prefix.count)
         .trimmingCharacters(in: .whitespacesAndNewlines)
+      let pairs: [Character: Character] = ["\"": "\"", "“": "”", "'": "'", "‘": "’", "«": "»"]
+      if let first = subject.first, let closing = pairs[first],
+        let end = subject.dropFirst().firstIndex(of: closing)
+      {
+        let quoted = subject.dropFirst()[..<end].trimmingCharacters(in: .whitespacesAndNewlines)
+        if !quoted.isEmpty { return quoted }
+      }
+      return subject
     }
 
+    if let suffix = [" vibe", " vibes", " aesthetic", " mood"].first(where: normalized.hasSuffix) {
+      let subject = normalized.dropLast(suffix.count)
+      if let style = ["soft ", "cozy ", "cosy "].first(where: subject.hasPrefix),
+        subject.count > style.count
+      {
+        return String(subject.dropFirst(style.count))
+      }
+      return String(subject)
+    }
     return normalized
   }
 
