@@ -404,6 +404,92 @@ import Testing
     #expect(harness.session.restorationFailed)
   }
 
+  @Test func failedRestoreRetainsSnapshotAndRetriesOnlyWhileOwner() throws {
+    for competingCopy in [false, true] {
+      let harness = PasteHarness()
+      defer { harness.board.releaseGlobally() }
+      var status: [Bool] = []
+      harness.session.recoveryChanged = { status.append($0) }
+      #expect(harness.session.paste(emoji, to: try destination()))
+      harness.failNextWrite = true
+      harness.callbacks[0]()
+      #expect(harness.session.restorationFailed)
+      if competingCopy {
+        harness.board.clearContents()
+        #expect(harness.board.setString("other", forType: .string))
+      }
+      harness.callbacks.last?()
+      #expect(harness.board.string(forType: .string) == (competingCopy ? "other" : "original"))
+      #expect(!harness.session.restorationFailed)
+      #expect(status == [true, false])
+    }
+  }
+
+  @Test func rollbackFailureAlsoRetainsSnapshotAndQuitDrainsIt() throws {
+    let harness = PasteHarness()
+    defer { harness.board.releaseGlobally() }
+    harness.writeFailuresRemaining = 2
+    #expect(!harness.session.paste(emoji, to: try destination()))
+    #expect(harness.session.restorationFailed)
+    #expect(harness.session.restorePendingClipboard())
+    #expect(harness.board.string(forType: .string) == "original")
+    #expect(harness.session.paste(emoji, to: try destination()))
+    #expect(harness.session.restorePendingClipboard())
+    harness.board.clearContents()
+    #expect(harness.board.setString("later", forType: .string))
+    for action in harness.callbacks { action() }
+    #expect(harness.board.string(forType: .string) == "later")
+  }
+
+  @Test func expirationAndOlderRetryNeverOverwriteAnotherOperation() throws {
+    let harness = PasteHarness()
+    defer { harness.board.releaseGlobally() }
+    #expect(harness.session.paste(emoji, to: try destination()))
+    harness.writeFailuresRemaining = 100
+    harness.callbacks[0]()
+    #expect(harness.session.restorationFailed)
+    let expire = harness.callbacks[1]
+    let retry = harness.callbacks[2]
+    expire()
+    #expect(!harness.session.restorationFailed)
+    harness.writeFailuresRemaining = 0
+    #expect(harness.session.copy(emoji))
+    retry()
+    #expect(harness.board.string(forType: .string) == emoji.value)
+  }
+
+  @Test func oversizedOriginalIsUntouchedWithoutExplicitReplacement() throws {
+    let harness = PasteHarness()
+    defer { harness.board.releaseGlobally() }
+    harness.byteLimit = 3
+    let before = harness.board.changeCount
+    #expect(!harness.session.paste(emoji, to: try destination()))
+    #expect(harness.session.couldNotPreserveClipboard)
+    #expect(!harness.session.copy(emoji))
+    #expect(harness.board.changeCount == before)
+    #expect(harness.board.string(forType: .string) == "original")
+    harness.board.clearContents()
+    #expect(harness.board.setString("new owner", forType: .string))
+    #expect(!harness.session.replaceClipboard(emoji, data: nil, expectedChangeCount: before))
+    #expect(harness.board.string(forType: .string) == "new owner")
+    #expect(!harness.session.copy(emoji))
+    #expect(
+      harness.session.replaceClipboard(
+        emoji, data: nil, expectedChangeCount: harness.board.changeCount))
+    #expect(harness.board.string(forType: .string) == emoji.value)
+  }
+
+  @Test func releaseDoesNotStrandTemporaryPaste() throws {
+    let harness = PasteHarness()
+    defer { harness.board.releaseGlobally() }
+    var session: TextPasteController.Session? = harness.session
+    #expect(try session?.paste(emoji, to: destination()) == true)
+    harness.session = TextPasteController.Session(dependencies: .live)
+    session = nil
+    harness.callbacks[0]()
+    #expect(harness.board.string(forType: .string) == "original")
+  }
+
   @Test func deniedFocusDoesNotTouchClipboard() throws {
     let harness = PasteHarness()
     defer { harness.board.releaseGlobally() }
@@ -491,6 +577,8 @@ private final class PasteHarness {
   var callbacks: [@MainActor () -> Void] = []
   var events: [pid_t] = []
   var failNextWrite = false
+  var writeFailuresRemaining = 0
+  var byteLimit = 32 * 1_024 * 1_024
   var postSucceeds = true
   var restoreAllowed = true
   var failValidationOnCall: Int?
@@ -502,6 +590,7 @@ private final class PasteHarness {
     dependencies: .init(
       pasteboard: board,
       write: { [unowned self] board, items in
+        if writeFailuresRemaining > 0 { writeFailuresRemaining -= 1; return false }
         if failNextWrite {
           failNextWrite = false
           return false
@@ -522,7 +611,7 @@ private final class PasteHarness {
       postRichPaste: { [unowned self] pid, validate in
         richPasteCalls += 1
         return richPaste(pid, validate)
-      }
+      }, snapshotByteLimit: byteLimit
     )
   )
 

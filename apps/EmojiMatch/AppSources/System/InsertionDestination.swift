@@ -98,7 +98,9 @@ struct InsertionDestination {
     let range = dependencies.selectedRange(element)
     var text: String?
     if includeSelectedText, let range, range.location >= 0, range.length > 0, range.length <= 1024 {
-      if let selection = dependencies.selectedText(element, range), selection.utf16.count <= 1024 {
+      if let selection = dependencies.selectedText(element, range),
+        selection.utf16.count == range.length, EmojiSearchQuery.accepts(selection)
+      {
         text = selection
       }
     }
@@ -116,11 +118,11 @@ struct InsertionDestination {
       capturedWindow: window,
       dependencies: dependencies
     )
-    return destination.isValidForDelivery() ? destination : nil
+    return destination.validatesIdentity(checkText: false) ? destination : nil
   }
 
   func restoreFocus() -> Bool {
-    guard canActivateRecipient() else { return false }
+    guard initialSelectedRange != nil, canActivateRecipient() else { return false }
     if hasUnchangedControl() {
       return canActivateRecipient() && dependencies.activate(application)
     }
@@ -134,13 +136,19 @@ struct InsertionDestination {
   }
 
   func isValidForDelivery() -> Bool {
+    initialSelectedRange != nil && validatesIdentity(checkText: true)
+  }
+
+  private func validatesIdentity(checkText: Bool) -> Bool {
     guard dependencies.frontmostApplication()?.processIdentifier == application.processIdentifier,
-      hasUnchangedControl()
+      hasUnchangedControl(checkText: checkText)
     else { return false }
-    if let capturedWindow, !isInFocusedWindow(capturedWindow) { return false }
-    guard let focused = dependencies.focusedElement(application.processIdentifier),
-      CFEqual(focused, focusedElement)
-    else { return false }
+    if let capturedWindow {
+      guard isInFocusedWindow(capturedWindow),
+        let focused = dependencies.focusedElement(application.processIdentifier),
+        CFEqual(focused, focusedElement)
+      else { return false }
+    }
     return dependencies.frontmostApplication()?.processIdentifier == application.processIdentifier
   }
 
@@ -177,22 +185,30 @@ struct InsertionDestination {
     return canActivateRecipient()
   }
 
-  private func hasUnchangedControl() -> Bool {
+  private func hasUnchangedControl(checkText: Bool = true) -> Bool {
     guard dependencies.isAlive(application), dependencies.isEditable(focusedElement),
       let focused = dependencies.focusedElement(application.processIdentifier),
       CFEqual(focused, focusedElement)
     else { return false }
-    guard hasUnchangedRange(of: focused),
+    guard hasUnchangedRange(of: focused, checkText: checkText),
       let latestFocused = dependencies.focusedElement(application.processIdentifier)
     else { return false }
     return CFEqual(latestFocused, focusedElement)
   }
 
-  private func hasUnchangedRange(of element: AXUIElement) -> Bool {
+  private func hasUnchangedRange(of element: AXUIElement, checkText: Bool = true) -> Bool {
     switch (initialSelectedRange, dependencies.selectedRange(element)) {
     case (.none, .none): return true
     case (.some(let initial), .some(let current)):
-      return initial.location == current.location && initial.length == current.length
+      guard initial.location == current.location, initial.length == current.length else {
+        return false
+      }
+      guard checkText, let selectedText else { return true }
+      guard let latest = dependencies.selectedText(element, current),
+        latest.utf8.elementsEqual(selectedText.utf8),
+        let confirmed = dependencies.selectedRange(element)
+      else { return false }
+      return current.location == confirmed.location && current.length == confirmed.length
     default: return false
     }
   }

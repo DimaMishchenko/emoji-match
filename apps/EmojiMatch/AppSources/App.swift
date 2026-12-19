@@ -4,11 +4,15 @@ import SwiftUI
 
 @main
 struct App: SwiftUI.App {
+  @NSApplicationDelegateAdaptor(ClipboardLifecycle.self) private var clipboardLifecycle
+  @State private var needsClipboardRecovery = false
+  @State private var pendingCopy: EmojiSelection?
   @State private var settings: AppSettings
   @State private var panel: NSPanel?
   @State private var settingsWindow: NSWindow?
   @State private var settingsPage: EmojiMatchSettingsView.Page? = .general
   @State private var sessionID = UUID()
+  @State private var opening: Task<Void, Never>?
   @State private var genmojiCapture: GenmojiCaptureSession?
   private let searchStore = EmojiSearchStore()
   private let usageStore: EmojiUsageStore
@@ -104,61 +108,112 @@ struct App: SwiftUI.App {
   var body: some Scene {
     MenuBarExtra {
       Button(String(localized: .menuOpen)) { openEmojiMatch() }
+      if needsClipboardRecovery {
+        Button("Retry Clipboard Restore") {
+          if !TextPasteController.session.restorePendingClipboard() {
+            showError(
+              "Couldn’t Restore Clipboard",
+              detail: "Retry within one minute. Copying another item cancels recovery.")
+          }
+        }
+      }
+      if let pendingCopy {
+        Button("Copy Last Selection") {
+          copy(pendingCopy); self.pendingCopy = nil
+        }
+        Button("Discard Last Selection") { self.pendingCopy = nil }
+      }
+      if let error = settings.registrationError { Text(error) }
       Button("Settings…") { openSettings() }.keyboardShortcut(",")
       Button(String(localized: .menuQuit)) { NSApp.terminate(nil) }.keyboardShortcut("q")
     } label: {
-      Label(String(localized: .appName), systemImage: "face.smiling")
-        .task {
-          systemShortcutMonitor.onRegistrationChanged = { settings.registrationError = $0 }
-          systemShortcutMonitor.start { openEmojiMatch() }
-          #if DEBUG
-            if !didOpenVerificationWindow, let verificationLaunch {
-              if let verificationAppearance {
-                NSApp.appearance = NSAppearance(named: verificationAppearance)
-              }
-              didOpenVerificationWindow = true
-              switch verificationLaunch {
-              case .settings: openSettings()
-              case .picker(let query): openEmojiMatch(queryOverride: query)
-              }
+      Label(
+        String(localized: .appName),
+        systemImage: needsClipboardRecovery || pendingCopy != nil
+          || settings.registrationError != nil ? "exclamationmark.triangle" : "face.smiling"
+      )
+      .task {
+        TextPasteController.session.recoveryChanged = { needsClipboardRecovery = $0 }
+        systemShortcutMonitor.onRegistrationChanged = { settings.registrationError = $0 }
+        systemShortcutMonitor.shortcut = settings.openShortcut
+        systemShortcutMonitor.onShortcutRestored = { settings.openShortcut = $0 }
+        systemShortcutMonitor.start { openEmojiMatch() }
+        #if DEBUG
+          if !didOpenVerificationWindow, let verificationLaunch {
+            if let verificationAppearance {
+              NSApp.appearance = NSAppearance(named: verificationAppearance)
             }
-          #endif
-        }
-        .onChange(of: settings.miniLMSearchEnabled) { _, enabled in
-          if !enabled { Task { await searchServices.releaseEnglishResources() } }
-        }
-        .onChange(of: settings.multilingualSearchEnabled) { _, enabled in
-          if !enabled { Task { await searchServices.releaseMultilingualResources() } }
-        }
-        .onChange(of: settings.openShortcut, initial: true) { _, shortcut in
-          systemShortcutMonitor.shortcut = shortcut
-        }
+            didOpenVerificationWindow = true
+            switch verificationLaunch {
+            case .settings: openSettings()
+            case .picker(let query): openEmojiMatch(queryOverride: query)
+            }
+          }
+        #endif
+      }
+      .onChange(of: settings.miniLMSearchEnabled) { _, enabled in
+        if !enabled { Task { await searchServices.releaseEnglishResources() } }
+      }
+      .onChange(of: settings.multilingualSearchEnabled) { _, enabled in
+        if !enabled { Task { await searchServices.releaseMultilingualResources() } }
+      }
+      .onChange(of: settings.openShortcut, initial: true) { _, shortcut in
+        systemShortcutMonitor.shortcut = shortcut
+      }
     }
     .menuBarExtraStyle(.menu)
   }
 
   private func openEmojiMatch(queryOverride: String? = nil) {
-    usageStore.refreshLibrary()
-    let anchor = TextAnchorResolver.anchorRect()
-    let captured =
-      queryOverride == nil
-      ? InsertionDestination.capture(includeSelectedText: settings.prefillSelectedText) : nil
+    opening?.cancel()
     sessionID = UUID()
+    let request = sessionID
+    let initiatingApp = NSWorkspace.shared.frontmostApplication
+    pendingCopy = nil
     genmojiCapture?.cancel()
     genmojiCapture = nil
     panel?.close()
+    panel = nil
+    usageStore.refreshLibrary()
+    opening = Task {
+      guard !Task.isCancelled, request == sessionID,
+        queryOverride != nil || initiatingApp == NSWorkspace.shared.frontmostApplication
+      else { return }
+      let anchor = queryOverride == nil ? await TextAnchorResolver.anchorRect() : nil
+      guard !Task.isCancelled, request == sessionID,
+        queryOverride != nil || initiatingApp == NSWorkspace.shared.frontmostApplication
+      else { return }
+      let captured =
+        queryOverride == nil && initiatingApp != nil && AccessibilityPermission.isGranted
+        ? InsertionDestination.capture(includeSelectedText: settings.prefillSelectedText) : nil
+      guard !Task.isCancelled, request == sessionID,
+        queryOverride != nil || initiatingApp == NSWorkspace.shared.frontmostApplication,
+        captured == nil || captured?.application == initiatingApp
+      else { return }
+      presentPicker(
+        request: request, anchor: anchor, captured: captured, queryOverride: queryOverride)
+    }
+  }
+
+  private func presentPicker(
+    request: UUID, anchor: CGRect?, captured: InsertionDestination?, queryOverride: String?
+  ) {
     let size = CGSize(
       width: EmojiPickerMetrics.contentWidth, height: EmojiPickerMetrics.expandedHeight)
     let searchModels = searchServices.models(settings: settings)
-    let panel = EmojiMatchPanel(contentSize: size, onClose: { self.panel = nil }) { close in
+    let panel = EmojiMatchPanel(
+      contentSize: size, onClose: { if sessionID == request { self.panel = nil } }
+    ) { close in
       EmojiMatchView(
         contentWidth: size.width,
         searchStore: searchStore,
         usageStore: usageStore,
         onSubmit: { selection in
+          guard request == sessionID else { return }
           close(); deliver(selection, to: captured)
         },
         onSelectEmoji: { selection in
+          guard request == sessionID else { return }
           close(); deliver(selection, to: captured)
         },
         onCreateGenmoji: NativeGenmoji.isAvailable && captured?.allowsRichContent != false
@@ -233,51 +288,90 @@ struct App: SwiftUI.App {
 
   private func deliver(_ selection: EmojiSelection, to destination: InsertionDestination?) {
     let request = sessionID
+    guard let destination, destination.initialSelectedRange != nil else {
+      offerCopy(
+        selection,
+        detail: AccessibilityPermission.isGranted
+          ? "Emoji Match couldn’t verify an editable selection. Copy the item and paste it where you want it."
+          : "Automatic insertion requires Accessibility access. You can copy this item without granting access."
+      )
+      return
+    }
+    guard selection.asset == nil || destination.allowsRichContent else {
+      offerCopy(selection, detail: "This field accepts text only.")
+      return
+    }
     Task {
-      try? await Task.sleep(for: .milliseconds(75))
-      guard sessionID == request else { return }
-      guard let destination else {
-        NSSound.beep()
-        return
-      }
-      guard selection.asset == nil || destination.allowsRichContent else {
-        NSSound.beep()
-        return
-      }
+      // Reassert keyboard ownership even for a frontmost target after a nonactivating menu.
+      // Wait one focus turn, with bounded retries only if the recipient hasn't settled.
       for _ in 0..<25 {
         guard sessionID == request else { return }
-        guard destination.restoreFocus() else {
-          NSSound.beep()
-          return
-        }
-        try? await Task.sleep(for: .milliseconds(20))
+        guard destination.restoreFocus() else { break }
+        do { try await Task.sleep(for: .milliseconds(20)) } catch { return }
         guard sessionID == request else { return }
-        if destination.isValidForDelivery() {
-          if TextPasteController.paste(
-            selection, data: usageStore.data(for: selection), to: destination)
-          {
-            usageStore.record(selection)
-          } else {
-            showError(
-              "Couldn’t Insert Item",
-              detail: "Choose Copy from the item’s context menu, then paste it manually.")
-          }
+        guard destination.isValidForDelivery() else { continue }
+        let data = usageStore.data(for: selection)
+        if TextPasteController.session.paste(
+          selection, data: data, to: destination, focusRestored: true,
+          isCurrent: { sessionID == request })
+        {
+          usageStore.record(selection)
           return
         }
-        try? await Task.sleep(for: .milliseconds(20))
+        break
       }
       guard sessionID == request else { return }
-      NSSound.beep()
+      let foreground = NSWorkspace.shared.frontmostApplication?.processIdentifier
+      guard
+        foreground == destination.application.processIdentifier
+          || foreground == ProcessInfo.processInfo.processIdentifier
+      else {
+        // Never take focus back from a new recipient to display the fallback.
+        pendingCopy = selection
+        return
+      }
+      let detail =
+        TextPasteController.session.couldNotPreserveClipboard
+        ? "Your clipboard is too large or could not be saved safely. It was left unchanged."
+        : "The original selection may have changed, or this app couldn’t accept the item."
+      offerCopy(selection, detail: detail)
     }
+  }
+
+  private func offerCopy(_ selection: EmojiSelection, detail: String) {
+    let alert = NSAlert()
+    alert.messageText = "Couldn’t Insert Item"
+    alert.informativeText = detail
+    alert.addButton(withTitle: "Copy")
+    alert.addButton(withTitle: "Cancel")
+    NSApp.activate()
+    if alert.runModal() == .alertFirstButtonReturn { copy(selection) }
   }
 
   private func copy(_ selection: EmojiSelection) {
-    if !TextPasteController.copy(selection, data: usageStore.data(for: selection)) {
-      showError("Couldn’t Copy Item", detail: "Try importing the original image again in Settings.")
+    if !copyToClipboard(selection) {
+      showError("Couldn’t Copy Item", detail: "Check the original item and try again.")
     }
   }
 
+  private func copyToClipboard(_ selection: EmojiSelection) -> Bool {
+    let data = usageStore.data(for: selection)
+    if TextPasteController.copy(selection, data: data) { return true }
+    guard TextPasteController.session.couldNotPreserveClipboard else { return false }
+    let count = NSPasteboard.general.changeCount
+    let alert = NSAlert()
+    alert.messageText = "Replace Current Clipboard?"
+    alert.informativeText =
+      "Your clipboard is too large or couldn’t be read. Its contents cannot be restored if the copy fails."
+    alert.addButton(withTitle: "Cancel")
+    alert.addButton(withTitle: "Replace Clipboard").hasDestructiveAction = true
+    guard alert.runModal() == .alertSecondButtonReturn else { return true }
+    return TextPasteController.session.replaceClipboard(
+      selection, data: data, expectedChangeCount: count)
+  }
+
   private func openSettings(search: Bool = false) {
+    opening?.cancel()
     if search { settingsPage = .search }
     let initiatingApplication = NSWorkspace.shared.frontmostApplication
     sessionID = UUID()
@@ -304,14 +398,10 @@ struct App: SwiftUI.App {
           page: $settingsPage,
           library: StickerLibraryModel(
             store: usageStore,
-            copy: { selection in
-              TextPasteController.copy(selection, data: usageStore.data(for: selection))
-            }),
+            copy: copyToClipboard),
           genmojiLibrary: StickerLibraryModel(
             store: usageStore, collection: .genmoji,
-            copy: { selection in
-              TextPasteController.copy(selection, data: usageStore.data(for: selection))
-            }),
+            copy: copyToClipboard),
           onCreateGenmoji: NativeGenmoji.isAvailable
             ? { anchor in
               sessionID = UUID()
@@ -388,5 +478,22 @@ struct App: SwiftUI.App {
     alert.addButton(withTitle: "OK")
     NSApp.activate()
     alert.runModal()
+  }
+}
+
+private final class ClipboardLifecycle: NSObject, NSApplicationDelegate {
+  func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+    guard !TextPasteController.session.restorePendingClipboard() else { return .terminateNow }
+    let alert = NSAlert()
+    alert.messageText = "Couldn’t Restore Clipboard"
+    alert.informativeText =
+      "Cancel to retry from the menu bar. Quitting discards the saved clipboard."
+    alert.addButton(withTitle: "Cancel")
+    alert.addButton(withTitle: "Quit Anyway").hasDestructiveAction = true
+    return alert.runModal() == .alertSecondButtonReturn ? .terminateNow : .terminateCancel
+  }
+
+  func applicationWillTerminate(_ notification: Notification) {
+    TextPasteController.session.restorePendingClipboard()
   }
 }

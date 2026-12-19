@@ -3,7 +3,6 @@ import ApplicationServices
 
 protocol AccessibilityElementReading {
   func focusedElement() -> AXUIElement?
-  func refreshedFocusedElement(after element: AXUIElement?) -> AXUIElement?
   func ancestorElements(of element: AXUIElement, maxDepth: Int) -> [AXUIElement]
   func childElements(of element: AXUIElement) -> [AXUIElement]
   func completeChildElements(of element: AXUIElement) -> [AXUIElement]?
@@ -84,15 +83,6 @@ struct AccessibilityElementReader: AccessibilityElementReading {
     }
 
     return copyElementAttribute(kAXFocusedWindowAttribute as CFString, from: applicationElement)
-  }
-
-  func refreshedFocusedElement(after element: AXUIElement?) -> AXUIElement? {
-    guard element == nil || isWindowElement(element) else {
-      return element
-    }
-
-    CFRunLoopRunInMode(.defaultMode, 0.05, false)
-    return focusedElement() ?? element
   }
 
   func ancestorElements(of element: AXUIElement, maxDepth: Int) -> [AXUIElement] {

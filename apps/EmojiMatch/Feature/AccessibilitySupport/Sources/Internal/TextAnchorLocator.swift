@@ -3,53 +3,19 @@ import ApplicationServices
 
 struct TextAnchorLocator {
   private enum Constants {
-    static let manualAccessibilityWarmupDelay: CFTimeInterval = 0.15
     static let maximumDescendantDepth = 4
     static let maximumCandidateCount = 64
   }
 
   private let elements: any AccessibilityElementReading
-  private var manualAccessibilityWarmup = ManualAccessibilityWarmup()
 
   init(elements: any AccessibilityElementReading = AccessibilityElementReader()) {
     self.elements = elements
   }
 
-  mutating func anchorRect() -> CGRect? {
-    guard AXIsProcessTrusted() else {
-      return nil
-    }
-
-    let didWarmUpManualAccessibility = manualAccessibilityWarmup.prepareFrontmostApplication()
-    if didWarmUpManualAccessibility {
-      pauseForManualAccessibilityWarmup()
-    }
-
-    if let anchorRect = anchorRectForCurrentFocus() {
-      return anchorRect
-    }
-
-    guard didWarmUpManualAccessibility else {
-      return nil
-    }
-
-    pauseForManualAccessibilityWarmup()
-    return anchorRectForCurrentFocus()
-  }
-}
-
-private extension TextAnchorLocator {
-  func pauseForManualAccessibilityWarmup() {
-    CFRunLoopRunInMode(.defaultMode, Constants.manualAccessibilityWarmupDelay, false)
-  }
-
-  func anchorRectForCurrentFocus() -> CGRect? {
-    guard let focusedElement = elements.refreshedFocusedElement(after: elements.focusedElement())
-    else {
-      return nil
-    }
-
-    return anchorRect(startingFrom: focusedElement)
+  func anchorRect() -> CGRect? {
+    guard let focus = elements.focusedElement() else { return nil }
+    return anchorRect(startingFrom: focus)
   }
 }
 

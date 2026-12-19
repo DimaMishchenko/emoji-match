@@ -92,7 +92,7 @@ If the user has text selected when the shortcut is triggered, that text becomes 
 Expected behavior:
 
 - selected text is used only for the current lookup
-- if selected text cannot be accessed, the launcher opens with an empty field
+- if the selection is inaccessible, incomplete or larger than the query limit, the launcher opens empty
 - no automatic replacement occurs in v1
 
 If text is selected, the UI may also expose an explicit `Emojify` action that enriches the selected
@@ -339,7 +339,14 @@ result labels are not treated as input controls. Searches are bounded by depth a
 Unreadable child/ownership arrays cancel discovery; visible-only or other partial child collections
 cannot establish a complete subtree. Unsupported child attributes on a true leaf are distinct from
 failed reads of advertised attributes.
-The application and control/range are checked again after dismissal and before delivery. Unicode uses
+The original application is checked across suspensions. A ready anchor has no fixed wait.
+On a miss the resolver retries after 35 and 90 ms for a newly warmed process or after 25 ms
+for a known one. It never pumps the main run loop during lookup. A newer session cancels the old one.
+The application and control/range are checked again after dismissal and before delivery.
+Automatic insertion requires a concrete unchanged numeric range. When selected text supplied
+prefill, compare its UTF-8 bytes and recheck the range. Opt-out never reads selection text for prefill.
+A missing or changed recipient offers explicit Copy. If another app took focus, the menu holds Copy
+Last Selection until the next opening, copy or discard without activating Emoji Match. Unicode uses
 PID-targeted Cmd-V. Rich selections prefer the recipient's unique, enabled primary Cmd-V menu command
 through AXPress. Discovery is shallow, bounded and independent of localized menu titles. Focus,
 control/range and clipboard ownership are revalidated after discovery immediately before the action.
@@ -354,6 +361,13 @@ consumed the payload.
 Clipboard writes must succeed. Restoration runs after one second only while our transaction still
 owns the pasteboard change count; overlapping operations retain the original snapshot and stale
 callbacks cannot overwrite a newer copy. This delay is not a universal slow-reader guarantee.
+Snapshot capture rejects unreadable data, more than 512 items or 2,048 representations, and a
+cumulative payload over 32 MiB before clearing the board. An explicit Copy can replace an
+unsnapshotable board only after confirmation and a fresh ownership check. No saved data is written
+to disk. A restore failure retains the original, recreates the items on each retry and offers manual
+recovery in the menu. Retry after 100 ms, 500 ms and 2 s, and once at the one-minute expiry.
+Lose ownership on an external copy. Drain pending restoration during orderly quit and offer to cancel
+quit on failure. Forced termination or a continuously unavailable pasteboard cannot guarantee recovery.
 
 #### Flow 7: Dismiss without side effects
 
@@ -397,7 +411,9 @@ Exact fallback behavior remains open.
 3. Changes take effect immediately or with clearly defined behavior.
 
 Settings persist the opening shortcut and selected-text prefill preference. The shortcut recorder
-supports reset and reports registration conflicts. Our registered shortcut is suspended while
+supports reset and reports registration conflicts. A failed registration tries the last working
+binding and restores the saved shortcut on success. Listener setup and binding failures appear in
+the menu and Settings. Our registered shortcut is suspended while
 recording; ending recording or losing the Settings window restores registration with the current
 setting. Settings show Accessibility permission status,
 link to its system settings, and clear recents without deleting favorites or saved items. The
@@ -488,8 +504,8 @@ and oversized input require query changes. Retry is explicit and cooldowns do no
 Search input is capped at 256 extended grapheme clusters (Swift `Character` values), with
 additional bounds of 2,000 Unicode scalars and 8,000 UTF-8 bytes. All three limits apply to raw
 input before trimming, cache lookup, language routing, model loading or provider dispatch;
-cancellation takes precedence. Selected-text prefill and programmatic query updates use the same
-bounded whole-grapheme prefix. The app search boundary rejects oversized raw queries before
+cancellation takes precedence. Programmatic query updates use a bounded whole-grapheme prefix. Selected-text
+prefill requires the entire selection to fit, including a 1,024 UTF-16 unit capture ceiling. The app search boundary rejects oversized raw queries before
 provider dispatch; standalone model/tokenizer safety bounds remain unchanged.
 
 Native typing and paste apply the actual replacement range, preserving the untouched prefix and

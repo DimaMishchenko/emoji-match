@@ -20,7 +20,7 @@ Use the module through static helpers:
 import AccessibilitySupport
 
 AccessibilityPermission.requestIfNeeded()
-let anchorRect = TextAnchorResolver.anchorRect()
+let anchorRect = await TextAnchorResolver.anchorRect()
 ```
 
 ### `AccessibilityPermission`
@@ -34,7 +34,7 @@ future error handling can stay outside the resolver logic.
 
 ### `TextAnchorResolver`
 
-- `TextAnchorResolver.anchorRect()`
+- `TextAnchorResolver.anchorRect() async -> CGRect?`
 
 Returns a `CGRect` for the focused text caret or selection when reliable AX geometry is available.
 When caret geometry is unavailable, it can return an estimated caret or the focused input bounds.
@@ -80,6 +80,8 @@ elements. Visible children, rows or contents alone are partial and cannot establ
 Failed advertised child/ownership reads return `nil`; an element advertising no child collections
 is a leaf. Ordinary anchor geometry keeps its separate bounded best-effort descendant reads.
 There is no whole-window field guess and an unrelated field cannot become the destination.
+
+Existing geometry is queried immediately. Misses retry after cancellable waits (35 and 90 ms for a new app, 25 ms otherwise), with the original foreground process checked across suspensions. These intervals exclude AX call time.
 
 The warmup requests both `AXManualAccessibility` and `AXEnhancedUserInterface` once per recipient
 process. The latter enabled the observed Chromium search accessibility tree even though its setter

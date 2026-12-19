@@ -7,13 +7,6 @@ enum TextPasteController {
   static let session = Session()
 
   @discardableResult
-  static func paste(
-    _ selection: EmojiSelection, data: Data? = nil, to destination: InsertionDestination
-  ) -> Bool {
-    session.paste(selection, data: data, to: destination)
-  }
-
-  @discardableResult
   static func copy(_ selection: EmojiSelection, data: Data? = nil) -> Bool {
     session.copy(selection, data: data)
   }
@@ -29,6 +22,8 @@ enum TextPasteController {
       var postRichPaste: (pid_t, () -> Bool) -> RecipientPasteCommand.Result = { _, _ in
         .unavailable
       }
+
+      var snapshotByteLimit = 32 * 1_024 * 1_024
 
       static var live: Self {
         Self(
@@ -63,12 +58,16 @@ enum TextPasteController {
     private struct Transaction {
       let token: UUID
       let snapshot: PasteboardSnapshot
-      let changeCount: Int
+      var changeCount: Int
+      var failedAttempts = 0
     }
 
     private let dependencies: Dependencies
     private var transaction: Transaction?
+    private var mutatingBoard = false
     private(set) var restorationFailed = false
+    private(set) var couldNotPreserveClipboard = false
+    var recoveryChanged: ((Bool) -> Void)?
 
     init(dependencies: Dependencies = .live) {
       self.dependencies = dependencies
@@ -76,80 +75,158 @@ enum TextPasteController {
 
     @discardableResult
     func paste(
-      _ selection: EmojiSelection, data: Data? = nil, to destination: InsertionDestination
+      _ selection: EmojiSelection, data: Data? = nil, to destination: InsertionDestination,
+      focusRestored: Bool = false, isCurrent: () -> Bool = { true }
     ) -> Bool {
-      guard let item = Self.payload(selection, data: data),
-        dependencies.restoreFocus(destination), dependencies.validate(destination),
-        let operation = beginWrite(item)
+      couldNotPreserveClipboard = false
+      guard !mutatingBoard, let item = Self.payload(selection, data: data),
+        isCurrent(), focusRestored || dependencies.restoreFocus(destination),
+        dependencies.validate(destination), isCurrent(),
+        let token = beginWrite(item, isCurrent: isCurrent)
       else { return false }
-      let validate = {
-        self.dependencies.validate(destination)
-          && self.dependencies.pasteboard.changeCount == operation.changeCount
+      func validate() -> Bool {
+        isCurrent() && dependencies.validate(destination) && isCurrent() && owns(token)
       }
-      guard validate() else {
-        restore(operation)
-        return false
+      let pid = destination.application.processIdentifier
+      let result: RecipientPasteCommand.Result
+      if selection.asset != nil {
+        guard validate() else { restore(token); return false }
+        result = dependencies.postRichPaste(pid, validate)
+      } else {
+        result = .unavailable
       }
-      let result =
-        selection.asset == nil
-        ? RecipientPasteCommand.Result.unavailable
-        : dependencies.postRichPaste(destination.application.processIdentifier, validate)
       let performed: Bool
       switch result {
-      case .performed:
-        performed = true
-      case .failed:
-        performed = false
-      case .unavailable:
-        performed = validate() && dependencies.postPaste(destination.application.processIdentifier)
+      case .performed: performed = true
+      case .failed: performed = false
+      case .unavailable: performed = validate() && dependencies.postPaste(pid)
       }
       guard performed else {
-        restore(operation)
+        restore(token)
         return false
       }
-      dependencies.schedule(1) { [weak self] in self?.restore(operation) }
+      // Retain the owner until the callback, but never capture the snapshot in a stale closure.
+      dependencies.schedule(1) { [self] in restore(token) }
       return true
     }
 
     @discardableResult
     func copy(_ selection: EmojiSelection, data: Data? = nil) -> Bool {
-      guard let item = Self.payload(selection, data: data), beginWrite(item) != nil else {
-        return false
-      }
-      transaction = nil
+      couldNotPreserveClipboard = false
+      guard !mutatingBoard, let item = Self.payload(selection, data: data),
+        beginWrite(item) != nil
+      else { return false }
+      finish()
       return true
     }
 
-    private func beginWrite(_ item: NSPasteboardItem) -> Transaction? {
+    // Only the explicit, confirmed Copy action may replace an unsnapshotable clipboard.
+    func replaceClipboard(
+      _ selection: EmojiSelection, data: Data?, expectedChangeCount: Int
+    ) -> Bool {
       let board = dependencies.pasteboard
-      let snapshot: PasteboardSnapshot
-      if let transaction, board.changeCount == transaction.changeCount {
-        snapshot = transaction.snapshot
-      } else {
-        guard let captured = PasteboardSnapshot.capture(from: board) else { return nil }
-        snapshot = captured
-      }
-      transaction = nil
-      let token = UUID()
+      guard !mutatingBoard, couldNotPreserveClipboard, transaction == nil,
+        let item = Self.payload(selection, data: data), board.changeCount == expectedChangeCount
+      else { return false }
+      couldNotPreserveClipboard = false
+      mutatingBoard = true
+      defer { mutatingBoard = false }
       let cleared = board.clearContents()
-      guard dependencies.write(board, [item]) else {
-        if board.changeCount == cleared {
-          restorationFailed = !snapshot.restore(to: board, write: dependencies.write)
-        }
-        return nil
-      }
-      let operation = Transaction(token: token, snapshot: snapshot, changeCount: board.changeCount)
-      transaction = operation
-      return operation
+      return dependencies.write(board, [item]) && board.changeCount == cleared
     }
 
-    private func restore(_ operation: Transaction) {
-      guard transaction?.token == operation.token else { return }
+    private func owns(_ token: UUID) -> Bool {
+      guard let transaction, transaction.token == token else { return false }
+      return dependencies.pasteboard.changeCount == transaction.changeCount
+    }
+
+    private func finish() {
       transaction = nil
-      guard dependencies.pasteboard.changeCount == operation.changeCount else { return }
-      restorationFailed = !operation.snapshot.restore(
-        to: dependencies.pasteboard, write: dependencies.write
-      )
+      if restorationFailed {
+        restorationFailed = false
+        recoveryChanged?(false)
+      }
+    }
+
+    private func beginWrite(
+      _ item: NSPasteboardItem, isCurrent: () -> Bool = { true }
+    ) -> UUID? {
+      guard !mutatingBoard else { return nil }
+      mutatingBoard = true
+      defer { mutatingBoard = false }
+      let board = dependencies.pasteboard
+      let snapshot: PasteboardSnapshot
+      let originalCount = board.changeCount
+      if let transaction, originalCount == transaction.changeCount {
+        snapshot = transaction.snapshot
+      } else {
+        finish()
+        guard
+          let captured = PasteboardSnapshot.capture(
+            from: board, byteLimit: dependencies.snapshotByteLimit)
+        else {
+          couldNotPreserveClipboard = board.changeCount == originalCount
+          return nil
+        }
+        snapshot = captured
+      }
+      guard isCurrent(), board.changeCount == originalCount else { return nil }
+      finish()
+      let token = UUID()
+      let cleared = board.clearContents()
+      transaction = Transaction(token: token, snapshot: snapshot, changeCount: cleared)
+      guard dependencies.write(board, [item]) else {
+        restoreOwned(token)
+        return nil
+      }
+      guard owns(token) else { finish(); return nil }
+      return token
+    }
+
+    /// Synchronously drains an owned transaction for explicit recovery and orderly quit.
+    @discardableResult
+    func restorePendingClipboard() -> Bool {
+      guard !mutatingBoard else { return false }
+      if let token = transaction?.token { restore(token) }
+      return transaction == nil
+    }
+
+    private func restore(_ token: UUID) {
+      guard !mutatingBoard else { return }
+      mutatingBoard = true
+      defer { mutatingBoard = false }
+      restoreOwned(token)
+    }
+
+    private func restoreOwned(_ token: UUID) {
+      guard var current = transaction, current.token == token else { return }
+      guard owns(token) else { finish(); return }
+      let board = dependencies.pasteboard
+      // An unsuccessful write can consume its items. Recreate them for each retry.
+      if let items = current.snapshot.makeItems() {
+        guard owns(token) else { finish(); return }
+        let cleared = board.clearContents()
+        if items.isEmpty || dependencies.write(board, items) || board.changeCount != cleared {
+          finish()
+          return
+        }
+        current.changeCount = cleared
+      }
+      current.failedAttempts += 1
+      transaction = current
+      if !restorationFailed {
+        restorationFailed = true
+        recoveryChanged?(true)
+        dependencies.schedule(60) { [weak self] in
+          guard let self, self.transaction?.token == token else { return }
+          self.restore(token)
+          if self.transaction?.token == token { self.finish() }
+        }
+      }
+      let delays: [TimeInterval] = [0.1, 0.5, 2]
+      if current.failedAttempts <= delays.count {
+        dependencies.schedule(delays[current.failedAttempts - 1]) { [self] in restore(token) }
+      }
     }
 
     private static func payload(_ selection: EmojiSelection, data: Data?) -> NSPasteboardItem? {
@@ -237,28 +314,42 @@ enum TextPasteController {
 }
 
 private struct PasteboardSnapshot {
-  let items: [NSPasteboardItem]
+  private typealias Representation = (type: NSPasteboard.PasteboardType, data: Data)
+  private var items: [[Representation]] = []
 
-  static func capture(from pasteboard: NSPasteboard) -> Self? {
-    let changeCount = pasteboard.changeCount
-    var items: [NSPasteboardItem] = []
-    for item in pasteboard.pasteboardItems ?? [] {
-      let clone = NSPasteboardItem()
-      for type in item.types {
-        guard let data = item.data(forType: type), clone.setData(data, forType: type) else {
-          return nil
-        }
+  static func capture(from pasteboard: NSPasteboard, byteLimit: Int) -> Self? {
+    let count = pasteboard.changeCount
+    guard let originals = pasteboard.pasteboardItems, originals.count <= 512 else { return nil }
+    var remaining = byteLimit
+    var typesRemaining = 2_048
+    var snapshot = Self()
+    for item in originals {
+      let types = item.types
+      guard !types.isEmpty, types.count <= typesRemaining else { return nil }
+      typesRemaining -= types.count
+      var representations: [Representation] = []
+      for type in types {
+        guard let data = item.data(forType: type), data.count <= remaining,
+          pasteboard.changeCount == count
+        else { return nil }
+        remaining -= data.count
+        representations.append((type, data))
       }
-      items.append(clone)
+      snapshot.items.append(representations)
     }
-    guard pasteboard.changeCount == changeCount else { return nil }
-    return Self(items: items)
+    guard pasteboard.changeCount == count else { return nil }
+    return snapshot
   }
 
-  func restore(
-    to pasteboard: NSPasteboard, write: (NSPasteboard, [NSPasteboardItem]) -> Bool
-  ) -> Bool {
-    pasteboard.clearContents()
-    return items.isEmpty || write(pasteboard, items)
+  func makeItems() -> [NSPasteboardItem]? {
+    var copies: [NSPasteboardItem] = []
+    for representations in items {
+      let item = NSPasteboardItem()
+      for representation in representations {
+        guard item.setData(representation.data, forType: representation.type) else { return nil }
+      }
+      copies.append(item)
+    }
+    return copies
   }
 }

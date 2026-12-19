@@ -4,6 +4,25 @@ import Testing
 @testable import EmojiMatch
 
 struct AppSettingsTests {
+  @Test func shortcutConflictRollsBackOnlyToAnAvailablePreviousBinding() {
+    let candidate = AppSettings.Shortcut(keyCode: 0, carbonModifiers: 1, displayKey: "A")
+    let previous = AppSettings.Shortcut.defaultOpen
+    var attempts: [AppSettings.Shortcut] = []
+    let conflict = SystemShortcutMonitor.bind(candidate, restoring: previous) { key in
+      attempts.append(key)
+      return key == previous
+    }
+    #expect(conflict.registered == previous)
+    #expect(conflict.error != nil)
+    #expect(attempts == [candidate, previous])
+    let unavailable = SystemShortcutMonitor.bind(candidate, restoring: previous) { _ in false }
+    #expect(unavailable.registered == nil)
+    #expect(unavailable.error != nil)
+    let accepted = SystemShortcutMonitor.bind(candidate, restoring: previous) { _ in true }
+    #expect(accepted.registered == candidate)
+    #expect(accepted.error == nil)
+  }
+
   @Test func localSourcesDefaultOnAndOnlineSourcesDefaultOff() throws {
     try withDefaults { defaults in
       let settings = AppSettings(defaults: defaults, prefix: "settings")

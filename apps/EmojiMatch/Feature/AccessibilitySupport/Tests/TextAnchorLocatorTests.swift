@@ -5,6 +5,45 @@ import Testing
 @testable import AccessibilitySupport
 
 @Suite struct TextAnchorLocatorTests {
+  @Test func availableAnchorNeverPaysWarmupDelay() async {
+    let anchor = CGRect(x: 8, y: 8, width: 0, height: 16)
+    let result = await TextAnchorResolver.resolve(
+      fresh: true, isCurrent: { true }, read: { anchor },
+      pause: { _ in Issue.record("Unexpected wait") })
+    #expect(result == anchor)
+  }
+
+  @Test func retryStopsWhenRecipientChangesOrBudgetExpires() async {
+    var reads = 0
+    var delays: [Duration] = []
+    let changed = await TextAnchorResolver.resolve(
+      fresh: true, isCurrent: { delays.isEmpty },
+      read: {
+        reads += 1; return nil
+      }, pause: { delays.append($0) })
+    #expect(changed == nil)
+    #expect(reads == 1)
+    delays = []
+    reads = 0
+    let missing = await TextAnchorResolver.resolve(
+      fresh: false, isCurrent: { true },
+      read: {
+        reads += 1; return nil
+      }, pause: { delays.append($0) })
+    #expect(missing == nil)
+    #expect(reads == 2 && delays == [.milliseconds(25)])
+  }
+
+  @Test func treeAppearingDuringWarmupIsUsed() async {
+    var reads = 0
+    let rect = CGRect(x: 2, y: 2, width: 3, height: 20)
+    let result = await TextAnchorResolver.resolve(
+      fresh: true, isCurrent: { true },
+      read: {
+        reads += 1; return reads == 3 ? rect : nil
+      }, pause: { _ in })
+    #expect(result == rect)
+  }
   @Test func activeResultResolvesExplicitOwnerForAnchorAndInsertion() {
     for linked in [false, true] {
       let fixture = ownedInputFixture()
@@ -484,7 +523,6 @@ private final class AnchorReader: AccessibilityElementReading {
   }
 
   func focusedElement() -> AXUIElement? { nodes.first?.element }
-  func refreshedFocusedElement(after element: AXUIElement?) -> AXUIElement? { element }
   func ancestorElements(of element: AXUIElement, maxDepth: Int) -> [AXUIElement] {
     Array(node(element).ancestors.prefix(maxDepth))
   }

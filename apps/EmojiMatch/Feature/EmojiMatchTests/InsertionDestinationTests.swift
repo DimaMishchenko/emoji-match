@@ -17,6 +17,47 @@ import Testing
     #expect(fixture.textReads == 1)
   }
 
+  @Test func sameRangeDifferentContentAndUnreadableSelectionFailClosed() throws {
+    let fixture = DestinationFixture()
+    let destination = try #require(fixture.capture())
+    fixture.text = "edited"
+    #expect(!destination.restoreFocus())
+    #expect(!destination.isValidForDelivery())
+    fixture.text = nil
+    #expect(!destination.isValidForDelivery())
+    fixture.text = "chosen"
+    #expect(destination.isValidForDelivery())
+  }
+
+  @Test func selectionRecheckPreservesExactBytesAndConfirmsRange() throws {
+    let fixture = DestinationFixture()
+    fixture.text = "a\u{0301}\u{0323}"
+    fixture.range = CFRange(location: 0, length: 3)
+    let destination = try #require(fixture.capture())
+    fixture.text = "a\u{0323}\u{0301}"
+    #expect(!destination.isValidForDelivery())
+    fixture.text = destination.selectedText
+    fixture.onTextRead = { [unowned fixture] in fixture.range = CFRange(location: 1, length: 3) }
+    #expect(!destination.isValidForDelivery())
+  }
+
+  @Test func optOutAndOversizeDoNotLeakOrPrefillTruncatedSelections() throws {
+    let fixture = DestinationFixture()
+    let disabled = try #require(fixture.capture(includeSelectedText: false))
+    #expect(disabled.isValidForDelivery())
+    #expect(fixture.textReads == 0)
+    fixture.text = String(repeating: "x", count: 257)
+    fixture.range = CFRange(location: 0, length: 257)
+    let long = try #require(fixture.capture())
+    #expect(long.selectedText == nil)
+    fixture.text = "short"
+    #expect(fixture.capture()?.selectedText == nil)
+    fixture.range = nil
+    let unknown = try #require(fixture.capture())
+    #expect(!unknown.restoreFocus())
+    #expect(!unknown.isValidForDelivery())
+  }
+
   @Test func captureRejectsSecureOrUnsupportedControlWithoutReading() {
     let fixture = DestinationFixture()
     fixture.editable = false
@@ -358,6 +399,8 @@ private final class DestinationFixture {
   var writable = true
   var alive = true
   var textReads = 0
+  var text: String? = "chosen"
+  var onTextRead: (() -> Void)?
   var activations = 0
   var activationSucceeds = true
   var focusSucceeds = true
@@ -390,7 +433,8 @@ private final class DestinationFixture {
         },
         selectedText: { [unowned self] _, _ in
           textReads += 1
-          return "chosen"
+          onTextRead?()
+          return text
         },
         isEditable: { [unowned self] _ in editable }, isAlive: { [unowned self] _ in alive },
         activate: { [unowned self] _ in

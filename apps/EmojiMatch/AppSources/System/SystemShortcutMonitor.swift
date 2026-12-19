@@ -4,6 +4,8 @@ import Foundation
 
 final class SystemShortcutMonitor {
   var onRegistrationChanged: ((String?) -> Void)?
+  var onShortcutRestored: ((AppSettings.Shortcut) -> Void)?
+  private var lastWorking: AppSettings.Shortcut?
   var isSuspended = false {
     didSet {
       guard isSuspended != oldValue else { return }
@@ -14,11 +16,13 @@ final class SystemShortcutMonitor {
   private var hotKey: EventHotKeyRef?
   private var isStarted = false
   private var onKeyDown: (() -> Void)?
-  var shortcut = AppSettings.Shortcut.defaultOpen {
-    didSet {
-      guard shortcut != oldValue, isStarted else {
-        return
-      }
+  private var requested = AppSettings.Shortcut.defaultOpen
+  var shortcut: AppSettings.Shortcut {
+    get { requested }
+    set {
+      guard requested != newValue else { return }
+      requested = newValue
+      guard isStarted else { return }
 
       unregisterHotKey()
       registerHotKey()
@@ -31,7 +35,6 @@ final class SystemShortcutMonitor {
       return
     }
 
-    isStarted = true
     self.onKeyDown = onKeyDown
 
     var eventSpec = EventTypeSpec(
@@ -41,7 +44,7 @@ final class SystemShortcutMonitor {
 
     let userData = UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
 
-    InstallEventHandler(
+    let status = InstallEventHandler(
       GetApplicationEventTarget(),
       systemShortcutEventHandler,
       1,
@@ -50,6 +53,12 @@ final class SystemShortcutMonitor {
       &eventHandler
     )
 
+    guard status == noErr, eventHandler != nil else {
+      onRegistrationChanged?(
+        "Couldn’t listen for shortcuts (\(status)). Open Emoji Match from the menu bar.")
+      return
+    }
+    isStarted = true
     registerHotKey()
   }
 
@@ -59,22 +68,35 @@ final class SystemShortcutMonitor {
 
   private func registerHotKey() {
     guard isStarted, !isSuspended, hotKey == nil else { return }
-    let hotKeyID = EventHotKeyID(
-      signature: emojiMatchShortcutSignature,
-      id: systemShortcutIdentifier
-    )
+    let outcome = Self.bind(requested, restoring: lastWorking) { candidate in
+      var ref: EventHotKeyRef?
+      let status = RegisterEventHotKey(
+        candidate.keyCode, candidate.carbonModifiers,
+        EventHotKeyID(signature: emojiMatchShortcutSignature, id: systemShortcutIdentifier),
+        GetApplicationEventTarget(), 0, &ref)
+      guard status == noErr, let ref else { return false }
+      hotKey = ref
+      return true
+    }
+    if let registered = outcome.registered {
+      lastWorking = registered
+      if registered != requested {
+        requested = registered
+        onShortcutRestored?(registered)
+      }
+    }
+    onRegistrationChanged?(outcome.error)
+  }
 
-    let status = RegisterEventHotKey(
-      shortcut.keyCode,
-      shortcut.carbonModifiers,
-      hotKeyID,
-      GetApplicationEventTarget(),
-      0,
-      &hotKey
-    )
-    onRegistrationChanged?(
-      status == noErr
-        ? nil : "This shortcut could not be registered (\(status)). Choose another shortcut.")
+  static func bind(
+    _ requested: AppSettings.Shortcut, restoring previous: AppSettings.Shortcut?,
+    register: (AppSettings.Shortcut) -> Bool
+  ) -> (registered: AppSettings.Shortcut?, error: String?) {
+    if register(requested) { return (requested, nil) }
+    if let previous, previous != requested, register(previous) {
+      return (previous, "\(requested.label) is unavailable. Restored \(previous.label).")
+    }
+    return (nil, "Couldn’t register \(requested.label). Choose another shortcut in Settings.")
   }
 
   private func unregisterHotKey() {

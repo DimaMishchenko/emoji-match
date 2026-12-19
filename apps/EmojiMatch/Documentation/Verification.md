@@ -208,7 +208,11 @@ Focused input tests should cover exactly 256 extended grapheme clusters, rejecti
 limit, and the additional 2,000-scalar/8,000-UTF-8-byte bounds before trimming/cache/routing/model
 work, with cancellation taking precedence. Use combining marks, flags and ZWJ emoji to distinguish
 characters from scalars or UTF-16 units; a single pathological grapheme must still respect the
-scalar/byte bounds. Check selected-text prefill and programmatic queries use the same bounded prefix.
+scalar/byte bounds. Check that an oversized selected-text prefill is skipped entirely and that programmatic queries keep a bounded prefix.
+With owned fixtures, change selected text without moving the range and confirm Copy is offered.
+Test missing ranges, competing copies and quitting immediately after dispatch. Exercise restore
+write failures and recovery on a unique named board only. Verify a conflicting shortcut restores
+the previously working binding or reports failure if both are unavailable.
 
 In the native search field, type and paste at the end and middle of a full query, replace a selected
 range, and verify the untouched suffix survives and the caret follows the accepted insertion.
