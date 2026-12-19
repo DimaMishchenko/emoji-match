@@ -1,9 +1,10 @@
 #if canImport(CoreText)
   import CoreText
   import Foundation
+  import Synchronization
 
   internal protocol AppleEmojiSupportBackend: Sendable {
-    func supports(_ emoji: String) throws -> Bool
+    func makeCheck() -> (String) throws -> Bool
   }
 
   internal protocol AppleEmojiOSVersionProviding: Sendable {
@@ -11,18 +12,27 @@
   }
 
   internal struct ProcessAppleEmojiOSVersionProvider: AppleEmojiOSVersionProviding {
-    internal var cacheKey: String {
+    private static let current: String = {
       let version = ProcessInfo.processInfo.operatingSystemVersion
       return "\(version.majorVersion).\(version.minorVersion).\(version.patchVersion)"
-    }
+    }()
+
+    internal var cacheKey: String { Self.current }
   }
 
   internal struct CoreTextAppleEmojiSupportBackend: AppleEmojiSupportBackend {
-    internal func supports(_ emoji: String) throws -> Bool {
+    internal func makeCheck() -> (String) throws -> Bool {
+      // Keep the font and attribute dictionary local to one synchronous catalog walk.
       let font = CTFontCreateWithName("AppleColorEmoji" as CFString, 16, nil)
       let attributes: [NSAttributedString.Key: Any] = [
         kCTFontAttributeName as NSAttributedString.Key: font
       ]
+      return { emoji in try Self.supports(emoji, attributes: attributes) }
+    }
+
+    private static func supports(
+      _ emoji: String, attributes: [NSAttributedString.Key: Any]
+    ) throws -> Bool {
       let line = CTLineCreateWithAttributedString(
         NSAttributedString(string: emoji, attributes: attributes)
       )
@@ -57,14 +67,13 @@
   }
 
   /// Heuristic support filter used by `Filter.apple` on Apple platforms.
-  internal final class AppleEmojiSupportVerifier: @unchecked Sendable {
+  internal final class AppleEmojiSupportVerifier: Sendable {
     internal static let shared = AppleEmojiSupportVerifier()
 
     private let backend: any AppleEmojiSupportBackend
     private let osVersionProvider: any AppleEmojiOSVersionProviding
     private let cacheVersion = "1"
-    private var cache: [String: Bool] = [:]
-    private let lock = NSLock()
+    private let cache = Mutex<[String: Bool]>([:])
 
     internal init(
       backend: any AppleEmojiSupportBackend = CoreTextAppleEmojiSupportBackend(),
@@ -76,40 +85,20 @@
     }
 
     internal func filter(_ emojis: [Emoji], metadata: Metadata) throws -> [Emoji] {
-      var filtered: [Emoji] = []
-      filtered.reserveCapacity(emojis.count)
-
-      for emoji in emojis where try isSupported(emoji.value, metadata: metadata) {
-        filtered.append(emoji)
-      }
-
-      return filtered
-    }
-
-    internal func isSupported(_ emoji: String, metadata: Metadata) throws -> Bool {
-      let key = [
-        metadata.unicodeEmojiVersion,
-        metadata.cldrVersion,
-        osVersionProvider.cacheKey,
-        cacheVersion,
-        emoji
+      guard !emojis.isEmpty else { return [] }
+      let prefix = [
+        metadata.unicodeEmojiVersion, metadata.cldrVersion, osVersionProvider.cacheKey,
+        cacheVersion, ""
       ]
       .joined(separator: "|")
-
-      lock.lock()
-      if let cached = cache[key] {
-        lock.unlock()
-        return cached
+      lazy var check = backend.makeCheck()
+      return try emojis.filter { emoji in
+        let key = prefix + emoji.value
+        if let cached = cache.withLock({ $0[key] }) { return cached }
+        let supported = try check(emoji.value)
+        cache.withLock { $0[key] = supported }
+        return supported
       }
-      lock.unlock()
-
-      let supported = try backend.supports(emoji)
-
-      lock.lock()
-      cache[key] = supported
-      lock.unlock()
-
-      return supported
     }
   }
 #endif

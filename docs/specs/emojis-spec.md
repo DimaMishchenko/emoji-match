@@ -206,6 +206,9 @@ Current behavior:
 
 - on modern Apple runtimes it may filter nothing
 - on older Apple OS versions it does matter for newer emoji releases
+- each catalog walk reuses a single CoreText font and attribute dictionary, created on the first
+  cache miss. Cache successful and unsuccessful glyph checks by catalog versions, OS version,
+  verifier revision and emoji value. Failed checks that throw are retried on a later call.
 
 Known verified example:
 

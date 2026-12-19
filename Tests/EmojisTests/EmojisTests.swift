@@ -3,7 +3,37 @@ import Testing
 
 @testable import Emojis
 
+#if canImport(CoreText)
+  import Synchronization
+#endif
+
 @Suite struct EmojisTests {
+  #if canImport(CoreText)
+    @Test func appleFilterSharesItsFontWorkAndSkipsCachedEntries() throws {
+      final class CountingBackend: AppleEmojiSupportBackend {
+        let checks = Mutex<([String], Int)>(([], 0))
+        func makeCheck() -> (String) throws -> Bool {
+          checks.withLock { $0.1 += 1 }
+          return { emoji in
+            self.checks.withLock { $0.0.append(emoji) }
+            return emoji != "😀"
+          }
+        }
+      }
+      let backend = CountingBackend()
+      let verifier = AppleEmojiSupportVerifier(backend: backend)
+      let catalog = try testCatalog()
+      let metadata = try catalog.metadata()
+      let initial = try catalog.fetch(locale: Locale(identifier: "en"), filter: .none)
+      let expected = initial.filter { $0.value != "😀" }
+      #expect(!expected.isEmpty && expected.count < initial.count)
+      #expect(try verifier.filter(initial, metadata: metadata) == expected)
+      #expect(try verifier.filter(initial.reversed(), metadata: metadata) == expected.reversed())
+      #expect(backend.checks.withLock { $0.1 } == 1)
+      #expect(backend.checks.withLock { $0.0 } == initial.map(\.value))
+    }
+  #endif
+
   @Test func shippedSelectorSequencesHaveLocalizedNamesAndIntactIdentities() throws {
     let translations = [
       ("es-MX", "2764-FE0F", "❤️", "corazón rojo"),
