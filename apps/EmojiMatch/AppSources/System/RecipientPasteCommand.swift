@@ -63,8 +63,8 @@ enum RecipientPasteCommand {
         }
         remainingItems -= items.count
         for item in items {
-          guard dependencies.attribute(item, kAXRoleAttribute) as? String == kAXMenuItemRole,
-            dependencies.attribute(item, kAXMenuItemCmdCharAttribute) as? String == "v",
+          guard dependencies.attribute(item, kAXMenuItemCmdCharAttribute) as? String == "v",
+            dependencies.attribute(item, kAXRoleAttribute) as? String == kAXMenuItemRole,
             dependencies.attribute(item, kAXMenuItemCmdModifiersAttribute) as? Int == 0,
             dependencies.attribute(item, kAXEnabledAttribute) as? Bool == true,
             dependencies.supportsPress(item)

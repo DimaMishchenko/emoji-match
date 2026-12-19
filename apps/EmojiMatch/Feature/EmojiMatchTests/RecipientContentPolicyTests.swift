@@ -96,6 +96,39 @@ import Testing
       RecipientContentPolicy.assess(bundleIdentifier: "test.editor", input: input) == .unknown)
   }
 
+  @Test func textAreasAndCodeAvoidRemoteAncestorAndRelationshipReads() {
+    for role in [kAXTextAreaRole, kAXTextFieldRole] {
+      let field = PolicyElement(1, role: role)
+      if role == kAXTextFieldRole {
+        field.attributes["AXTextualContext"] = "AXTextualContextSourceCode" as CFString
+      }
+      var reads: [String] = []
+      let input = RecipientContentPolicy.inputTraits(for: field.element) { _, name in
+        reads.append(name)
+        return field.attributes[name]
+      }
+      #expect(reads == [kAXRoleAttribute, "AXTextualContext"])
+      #expect(input.role == role)
+    }
+  }
+
+  @Test func nativeFieldsReadEachRoleOnceAndSkipWebRelationships() {
+    let field = PolicyElement(1, role: kAXTextFieldRole)
+    let parent = PolicyElement(2, role: kAXGroupRole)
+    field.attributes[kAXParentAttribute] = parent.element
+    let read = reader([field, parent])
+    var reads: [String] = []
+    let input = RecipientContentPolicy.inputTraits(for: field.element) { element, name in
+      reads.append(name)
+      return read(element, name)
+    }
+    #expect(!input.isWebContent)
+    #expect(reads.filter { $0 == kAXRoleAttribute }.count == 2)
+    #expect(!reads.contains(kAXSubroleAttribute))
+    #expect(!reads.contains("AXOwns"))
+    #expect(!reads.contains("AXLinkedUIElements"))
+  }
+
   @Test func dialogOwnerRequiresListWithinSameNearestDialog() {
     let field = PolicyElement(1, role: kAXComboBoxRole)
     let dialog = PolicyElement(2, role: kAXGroupRole)

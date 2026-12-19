@@ -395,6 +395,15 @@ final class EmojiLibraryStorage {
     return file.data()
   }
 
+  func containsOriginal(_ selection: EmojiSelection) -> Bool {
+    guard selection.asset != nil else { return true }
+    return manifest.assets.contains {
+      let item = $0.selection
+      return item.id == selection.id && item.asset == selection.asset
+        && item.value.utf8.elementsEqual(selection.value.utf8)
+    }
+  }
+
   func dataForDelivery(_ selection: EmojiSelection) async -> Data? {
     guard let file = files[selection.id], file.reference == selection.asset else { return nil }
     let bytes = await file.readForDelivery()

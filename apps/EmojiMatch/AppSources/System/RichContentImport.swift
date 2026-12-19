@@ -144,14 +144,18 @@ enum RichContentImport {
     return [.png, .jpeg, .gif, .tiff, .heic, .webP, .bmp].contains { type.conforms(to: $0) }
   }
 
-  static func isValidImage(_ data: Data, typeIdentifier: String) -> Bool {
+  nonisolated static func isValidImage(_ data: Data, typeIdentifier: String) -> Bool {
+    validatedSource(data, typeIdentifier: typeIdentifier) != nil
+  }
+
+  nonisolated static func validatedSource(_ data: Data, typeIdentifier: String) -> CGImageSource? {
     guard isSupportedImageType(typeIdentifier), let expected = UTType(typeIdentifier),
       let source = CGImageSourceCreateWithData(data as CFData, nil),
       let identifier = CGImageSourceGetType(source), let actual = UTType(identifier as String),
       actual.conforms(to: expected), CGImageSourceGetCount(source) > 0,
       CGImageSourceCreateImageAtIndex(source, 0, nil) != nil
-    else { return false }
-    return true
+    else { return nil }
+    return source
   }
 
   private struct Identity: Hashable {

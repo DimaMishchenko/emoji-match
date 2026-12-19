@@ -318,28 +318,37 @@ struct App: SwiftUI.App {
       offerCopy(selection, detail: "This field accepts text only.")
       return
     }
+    let session = TextPasteController.session
+    let write = session.beginRequest()
     Task {
-      // Reassert keyboard ownership even for a frontmost target after a nonactivating menu.
-      // Wait one focus turn, with bounded retries only if the recipient hasn't settled.
-      for _ in 0..<25 {
-        guard sessionID == request else { return }
-        guard destination.restoreFocus() else { break }
-        do { try await Task.sleep(for: .milliseconds(20)) } catch { return }
-        guard sessionID == request else { return }
-        guard destination.isValidForDelivery() else { continue }
-        guard let delivery = await usageStore.delivery(for: selection), sessionID == request else {
-          break
-        }
-        if TextPasteController.session.paste(
-          selection, data: delivery.data, to: destination, focusRestored: true,
-          isCurrent: { sessionID == request })
+      // Let the recipient regain keyboard ownership while preparing the original.
+      // No temporary clipboard data is exposed during image conversion.
+      if sessionID == request, session.isPending(write), destination.restoreFocus() {
+        let firstFocusTurn = ContinuousClock.now.advanced(by: .milliseconds(20))
+        if let delivery = await usageStore.delivery(for: selection),
+          sessionID == request, session.isPending(write),
+          let payload = await TextPasteController.Payload.prepare(selection, data: delivery.data)
         {
-          usageStore.record(delivery)
-          return
+          var deadline = firstFocusTurn
+          for _ in 0..<25 {
+            do { try await Task.sleep(until: deadline, clock: .continuous) } catch { return }
+            guard sessionID == request else { return }
+            guard session.isPending(write), usageStore.contains(delivery) else { break }
+            let result = session.paste(
+              payload, to: destination, request: write, focusRestored: true,
+              isCurrent: { sessionID == request && usageStore.contains(delivery) })
+            if result == .dispatched {
+              usageStore.record(delivery)
+              return
+            }
+            guard result == .awaitingFocus, session.isPending(write),
+              sessionID == request, destination.restoreFocus()
+            else { break }
+            deadline = .now.advanced(by: .milliseconds(20))
+          }
         }
-        break
       }
-      guard sessionID == request else { return }
+      guard sessionID == request, session.isLatest(write) else { return }
       let foreground = NSWorkspace.shared.frontmostApplication?.processIdentifier
       guard
         foreground == destination.application.processIdentifier
@@ -368,16 +377,36 @@ struct App: SwiftUI.App {
   }
 
   private func copy(_ selection: EmojiSelection) {
-    if !copyToClipboard(selection) {
-      showError("Couldn’t Copy Item", detail: "Check the original item and try again.")
+    let request = TextPasteController.session.beginRequest()
+    Task {
+      if !(await copyToClipboard(selection, request: request)),
+        TextPasteController.session.isLatest(request)
+      {
+        showError(
+          "Couldn’t Copy Item",
+          detail: "The clipboard or original item changed. Check the original and try again.")
+      }
     }
   }
 
-  private func copyToClipboard(_ selection: EmojiSelection) -> Bool {
-    let data = usageStore.data(for: selection)
-    if TextPasteController.copy(selection, data: data) { return true }
-    guard TextPasteController.session.couldNotPreserveClipboard else { return false }
-    let count = NSPasteboard.general.changeCount
+  private func copyToClipboard(_ selection: EmojiSelection) async -> Bool {
+    let session = TextPasteController.session
+    let request = session.beginRequest()
+    let copied = await copyToClipboard(selection, request: request)
+    return copied || !session.isLatest(request)
+  }
+
+  private func copyToClipboard(
+    _ selection: EmojiSelection, request: TextPasteController.Session.Request
+  ) async -> Bool {
+    let session = TextPasteController.session
+    guard session.isPending(request), let delivery = await usageStore.delivery(for: selection),
+      session.isPending(request),
+      let payload = await TextPasteController.Payload.prepare(selection, data: delivery.data),
+      usageStore.contains(delivery), session.isPending(request)
+    else { return false }
+    if session.copy(payload, request: request) { return true }
+    guard session.couldNotPreserveClipboard, session.isPending(request) else { return false }
     let alert = NSAlert()
     alert.messageText = "Replace Current Clipboard?"
     alert.informativeText =
@@ -385,8 +414,7 @@ struct App: SwiftUI.App {
     alert.addButton(withTitle: "Cancel")
     alert.addButton(withTitle: "Replace Clipboard").hasDestructiveAction = true
     guard alert.runModal() == .alertSecondButtonReturn else { return true }
-    return TextPasteController.session.replaceClipboard(
-      selection, data: data, expectedChangeCount: count)
+    return usageStore.contains(delivery) && session.replaceClipboard(payload, request: request)
   }
 
   private func openSettings(search: Bool = false) {

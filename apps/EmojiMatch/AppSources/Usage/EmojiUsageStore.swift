@@ -233,6 +233,11 @@ final class EmojiUsageStore {
     return Delivery(selection, data: bytes)
   }
 
+  /// Asset preparation can outlive a rename, deletion or reset in another window.
+  func contains(_ delivery: Delivery) -> Bool {
+    library.containsOriginal(delivery.selection)
+  }
+
   func record(_ selection: EmojiSelection, at date: Date? = nil) {
     let bytes = selection.asset == nil ? nil : library.data(for: selection)
     guard selection.asset == nil || bytes != nil else { return }

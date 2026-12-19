@@ -3,7 +3,10 @@ import CryptoKit
 import ImageIO
 import UniformTypeIdentifiers
 
-enum InlineStickerImage {
+nonisolated struct InlineStickerImage {
+  let glyph: NSAdaptiveImageGlyph
+  let canvas: CGImage
+
   enum ConversionError: Error {
     case invalidImage
     case encodingFailed
@@ -11,24 +14,15 @@ enum InlineStickerImage {
   }
 
   static func stableIdentifier(for data: Data) -> String {
-    let hex = SHA256.hash(data: data).prefix(16).map { String(format: "%02X", $0) }.joined()
-    let lengths = [8, 4, 4, 4, 12]
-    var cursor = hex.startIndex
-    return
-      lengths.map { length in
-        let end = hex.index(cursor, offsetBy: length)
-        defer { cursor = end }
-        return String(hex[cursor..<end])
+    SHA256.hash(data: data)
+      .withUnsafeBytes { digest in
+        UUID(uuid: digest.loadUnaligned(as: uuid_t.self)).uuidString
       }
-      .joined(separator: "-")
   }
 
   static func convert(
-    _ data: Data, identifier: String, description: String
-  ) throws -> NSAdaptiveImageGlyph? {
-    guard let source = CGImageSourceCreateWithData(data as CFData, nil) else {
-      throw ConversionError.invalidImage
-    }
+    _ source: CGImageSource, identifier: String, description: String
+  ) throws -> Self? {
     let frameCount = CGImageSourceGetCount(source)
     guard frameCount > 0 else { throw ConversionError.invalidImage }
     guard frameCount == 1,
@@ -80,6 +74,6 @@ enum InlineStickerImage {
     guard glyph.contentIdentifier == identifier, glyph.contentDescription == description,
       glyph.imageContent == imageContent
     else { throw ConversionError.invalidGlyph }
-    return glyph
+    return Self(glyph: glyph, canvas: image)
   }
 }

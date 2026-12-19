@@ -235,9 +235,12 @@ work, with cancellation taking precedence. Use combining marks, flags and ZWJ em
 characters from scalars or UTF-16 units; a single pathological grapheme must still respect the
 scalar/byte bounds. Check that an oversized selected-text prefill is skipped entirely and that programmatic queries keep a bounded prefix.
 With owned fixtures, change selected text without moving the range and confirm Copy is offered.
-Test missing ranges, competing copies and quitting immediately after dispatch. Exercise restore
-write failures and recovery on a unique named board only. Verify a conflicting shortcut restores
-the previously working binding or reports failure if both are unavailable.
+Test missing ranges, competing copies and quitting immediately after dispatch. Start an image
+conversion, then select another item, copy outside the app or rename/delete the original. Check
+that an older conversion cannot replace a newer copy. Inspect the oriented image and transparent
+padding for both PNG and rich paste. Compare total conversion time separately from AppKit stalls.
+Exercise restore write failures and recovery on a unique named board only. Verify a conflicting
+shortcut restores the previously working binding or reports failure if both are unavailable.
 
 Open an empty picker and type directly, without clicking the search field. Check the focused
 search value, caret and vertical alignment. Use Down and Space to open variants, dismiss with

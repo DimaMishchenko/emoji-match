@@ -362,10 +362,15 @@ Unavailable discovery falls back to PID-targeted Cmd-V after another validation;
 validation cancels without a second paste.
 A changed or destroyed destination cancels automatic delivery. Focus restoration explicitly activates
 the validated recipient even when it appears frontmost, because a nonactivating native menu can
-retain keyboard focus. Delivery waits one 20 ms suspension and revalidates. Application and focused
-control identity are reread after AX range queries before posting. The last selection remains available
+retain keyboard focus. Start the 20 ms focus turn while preparing the original in parallel. Retry
+unsettled focus in 20 ms steps (25 attempts at most) only before touching the board. Application
+and focused control identity are reread after AX range queries before posting. The last selection remains available
 through explicit Copy; posting an event or completing AXPress does not acknowledge that the recipient
 consumed the payload.
+Capture the board change count and a new request identity before the first asynchronous read for
+Copy or automatic insertion. Recheck both before mutation. A newer request wins even when an older
+image finishes last. Only a verified restoration by the previous paste can advance a pending
+request’s change count. Renaming or deleting an original during preparation invalidates that delivery.
 Clipboard writes must succeed. Restoration runs after one second only while our transaction still
 owns the pasteboard change count; overlapping operations retain the original snapshot and stale
 callbacks cannot overwrite a newer copy. This delay is not a universal slow-reader guarantee.
@@ -934,7 +939,9 @@ matching the inline behavior of native photo stickers. The conversion decodes th
 preserves orientation/aspect ratio on a transparent square canvas (maximum 512 px), and writes
 HEIC with stable content identity and description metadata. The original asset remains unchanged
 in local storage. Rich paste receives RTFD/glyph data; image-only recipients can negotiate the
-high-resolution PNG/HTML fallback from the same clipboard item. Conversion occurs before clipboard mutation.
+high-resolution PNG/HTML fallback from the same clipboard item. Use the same oriented and padded
+canvas for PNG and HEIC to avoid a second lossy decode. Validate and convert images away from the
+main actor, leaving AppKit RTFD serialization and the actual pasteboard write on the main actor.
 GIF and multi-frame images retain their original image transport and animation; unavailable HEIC
 conversion also falls back to the validated original image instead of discarding the selection.
 

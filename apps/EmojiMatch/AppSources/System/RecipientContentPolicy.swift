@@ -25,8 +25,7 @@ struct RecipientContentPolicy {
     if bundleIdentifier == "com.apple.Terminal", input.role == kAXTextAreaRole {
       return .terminal
     }
-    guard input.isWebContent, !input.hasMultilineEditableAncestor,
-      [kAXTextFieldRole, kAXComboBoxRole, "AXSearchField"].contains(input.role)
+    guard input.isWebContent, !input.hasMultilineEditableAncestor, isSingleLine(input.role)
     else { return .unknown }
     if input.subrole == "AXSearchField" || input.role == "AXSearchField"
       || input.isInSearchLandmark || input.ownsDialogResultList
@@ -40,39 +39,59 @@ struct RecipientContentPolicy {
     for element: AXUIElement,
     attribute: (AXUIElement, String) -> CFTypeRef? = readAttribute
   ) -> InputTraits {
-    let lineage = ancestors(including: element, attribute: attribute)
-    let dialog = lineage.first { isDialog($0, attribute: attribute) }
-    let relationships = ["AXOwns", "AXLinkedUIElements"]
-      .flatMap { name -> [AXUIElement] in
-        guard let values = attribute(element, name) as? [AXUIElement], values.count <= 128 else {
-          return []
-        }
-        return values
-      }
-    let ownsDialogResultList =
-      dialog.map { dialog in
-        relationships.contains { related in
-          attribute(related, kAXRoleAttribute) as? String == kAXListRole
-            && ancestors(including: related, attribute: attribute)
-              .first(where: { isDialog($0, attribute: attribute) })
-              .map { CFEqual($0, dialog) } == true
-        }
-      } ?? false
-    return InputTraits(
+    var input = InputTraits(
       role: attribute(element, kAXRoleAttribute) as? String,
-      subrole: attribute(element, kAXSubroleAttribute) as? String,
-      textualContext: attribute(element, "AXTextualContext") as? String,
-      isWebContent: attribute(element, "AXDOMClassList") as? [String] != nil
-        || attribute(element, "AXDOMIdentifier") as? String != nil
-        || lineage.contains { attribute($0, kAXRoleAttribute) as? String == "AXWebArea" },
-      isInSearchLandmark: lineage.contains {
-        attribute($0, kAXSubroleAttribute) as? String == "AXLandmarkSearch"
-      },
-      ownsDialogResultList: ownsDialogResultList,
-      hasMultilineEditableAncestor: lineage.dropFirst()
-        .contains {
-          attribute($0, kAXRoleAttribute) as? String == kAXTextAreaRole
-        })
+      textualContext: attribute(element, "AXTextualContext") as? String)
+    // Only single-line web fields depend on the enclosing document. Each AX
+    // attribute can require a synchronous round trip to the recipient process.
+    guard input.textualContext != "AXTextualContextSourceCode", isSingleLine(input.role) else {
+      return input
+    }
+    let lineage = ancestors(including: element, attribute: attribute)
+    var roles = [input.role]
+    for parent in lineage.dropFirst() {
+      let role = attribute(parent, kAXRoleAttribute) as? String
+      roles.append(role)
+      if role == kAXTextAreaRole {
+        input.hasMultilineEditableAncestor = true
+        return input
+      }
+    }
+    input.isWebContent =
+      roles.contains("AXWebArea")
+      || attribute(element, "AXDOMClassList") as? [String] != nil
+      || attribute(element, "AXDOMIdentifier") as? String != nil
+    guard input.isWebContent else { return input }
+
+    var dialog: AXUIElement?
+    for (node, role) in zip(lineage, roles) {
+      let subrole = attribute(node, kAXSubroleAttribute) as? String
+      if CFEqual(node, element) { input.subrole = subrole }
+      if subrole == "AXLandmarkSearch" { input.isInSearchLandmark = true }
+      if dialog == nil && isDialog(role: role, subrole: subrole) { dialog = node }
+    }
+    guard let dialog else { return input }
+    input.ownsDialogResultList = ["AXOwns", "AXLinkedUIElements"]
+      .contains { name in
+        guard let values = attribute(element, name) as? [AXUIElement], values.count <= 128 else {
+          return false
+        }
+        return values.contains { related in
+          guard attribute(related, kAXRoleAttribute) as? String == kAXListRole else { return false }
+          let container = ancestors(including: related, attribute: attribute)
+            .first { node in
+              isDialog(
+                role: attribute(node, kAXRoleAttribute) as? String,
+                subrole: attribute(node, kAXSubroleAttribute) as? String)
+            }
+          return container.map { CFEqual($0, dialog) } == true
+        }
+      }
+    return input
+  }
+
+  private static func isSingleLine(_ role: String?) -> Bool {
+    role == kAXTextFieldRole || role == kAXComboBoxRole || role == "AXSearchField"
   }
 
   private static func ancestors(
@@ -92,13 +111,8 @@ struct RecipientContentPolicy {
     return result
   }
 
-  private static func isDialog(
-    _ element: AXUIElement, attribute: (AXUIElement, String) -> CFTypeRef?
-  ) -> Bool {
-    attribute(element, kAXRoleAttribute) as? String == "AXDialog"
-      || ["AXApplicationDialog", "AXDialog"]
-        .contains(
-          attribute(element, kAXSubroleAttribute) as? String)
+  private static func isDialog(role: String?, subrole: String?) -> Bool {
+    role == "AXDialog" || subrole == "AXApplicationDialog" || subrole == "AXDialog"
   }
 
   nonisolated private static func readAttribute(

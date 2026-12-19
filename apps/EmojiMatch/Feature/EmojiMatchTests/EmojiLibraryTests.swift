@@ -225,6 +225,22 @@ import Testing
     #expect(store.suggestions().first?.count == 1)
   }
 
+  @Test func preparedDeliveryRequiresTheSameOriginalAndName() async throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let item = try store.importImage(
+      data: imageBytes(), typeIdentifier: "public.png", description: "Tile")
+    let delivery = try #require(await store.delivery(for: item))
+    #expect(store.contains(delivery))
+    let renamed = try store.renameImported(item, to: "Another name")
+    #expect(!store.contains(delivery))
+    let replacement = try #require(await store.delivery(for: renamed))
+    #expect(store.contains(replacement))
+    #expect(store.deleteImported(renamed))
+    #expect(!store.contains(replacement))
+  }
+
   @Test func previewsAndDeliveryRefuseSymlinksEvenWhenTheBytesMatch() async throws {
     let context = try LibraryContext()
     defer { context.cleanUp() }

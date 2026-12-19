@@ -24,13 +24,13 @@ final class StickerLibraryModel {
   var errorMessage: String?
 
   private let store: EmojiUsageStore
-  private let copySelection: (EmojiSelection) -> Bool
+  private let copySelection: (EmojiSelection) async -> Bool
   private let readClipboard: () throws -> RichContentImport.ReadReport
 
   init(
     store: EmojiUsageStore,
     collection: Collection = .stickers,
-    copy: @escaping (EmojiSelection) -> Bool,
+    copy: @escaping (EmojiSelection) async -> Bool,
     readClipboard: @escaping () throws -> RichContentImport.ReadReport = {
       try RichContentImport.readReport()
     }
@@ -157,11 +157,11 @@ final class StickerLibraryModel {
     }
   }
 
-  func copy(_ selection: EmojiSelection) {
+  func copy(_ selection: EmojiSelection) async {
     clearError()
-    if !copySelection(selection) {
+    if !(await copySelection(selection)) {
       errorMessage =
-        "Could not copy this item. Check that the original image is available, refresh, and try again."
+        "Could not copy this item. Check that the clipboard has not changed and the original is available, then try again."
     }
   }
 

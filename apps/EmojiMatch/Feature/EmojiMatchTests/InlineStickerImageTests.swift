@@ -15,7 +15,11 @@ import UniformTypeIdentifiers
       let identifier = InlineStickerImage.stableIdentifier(for: data)
       let description = "Rectangle sticker 🟠 \(width)×\(height)"
       let glyph = try #require(
-        try InlineStickerImage.convert(data, identifier: identifier, description: description))
+        try InlineStickerImage.convert(
+          try imageSource(data), identifier: identifier,
+          description: description)
+      )
+      .glyph
       #expect(glyph.contentIdentifier == identifier)
       #expect(glyph.contentDescription == description)
       #expect(glyph.imageContent != data)
@@ -52,8 +56,10 @@ import UniformTypeIdentifiers
     let data = try encodedImage(width: 160, height: 80, transparentCenter: true)
     let glyph = try #require(
       try InlineStickerImage.convert(
-        data, identifier: "transparent", description: "Transparent center")
+        try imageSource(data), identifier: "transparent",
+        description: "Transparent center")
     )
+    .glyph
     let image = try decodedImage(glyph.imageContent)
     let pixels = try rgbaPixels(image)
     for y in stride(from: 64, to: 96, by: 8) {
@@ -69,7 +75,11 @@ import UniformTypeIdentifiers
     for (width, height) in [(2048, 1024), (1024, 2048)] {
       let data = try encodedImage(width: width, height: height)
       let glyph = try #require(
-        try InlineStickerImage.convert(data, identifier: "large", description: "Large rectangle"))
+        try InlineStickerImage.convert(
+          try imageSource(data), identifier: "large",
+          description: "Large rectangle")
+      )
+      .glyph
       let image = try decodedImage(glyph.imageContent)
       #expect(image.width == 512)
       #expect(image.height == 512)
@@ -91,6 +101,9 @@ import UniformTypeIdentifiers
     #expect(InlineStickerImage.stableIdentifier(for: Data(first)) == identifier)
     #expect(InlineStickerImage.stableIdentifier(for: second) != identifier)
     #expect(UUID(uuidString: identifier) != nil)
+    #expect(
+      InlineStickerImage.stableIdentifier(for: Data("abc".utf8))
+        == "BA7816BF-8F01-CFEA-4141-40DE5DAE2223")
   }
 
   @Test func exifRotationTurnsAWideJPEGIntoTallContentWithoutStretching() throws {
@@ -101,7 +114,11 @@ import UniformTypeIdentifiers
       CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as NSDictionary?)
     #expect((properties[kCGImagePropertyOrientation] as? NSNumber)?.intValue == 6)
     let glyph = try #require(
-      try InlineStickerImage.convert(data, identifier: "rotated", description: "Rotated rectangle"))
+      try InlineStickerImage.convert(
+        source, identifier: "rotated",
+        description: "Rotated rectangle")
+    )
+    .glyph
     let image = try decodedImage(glyph.imageContent)
     #expect(image.width == 160)
     #expect(image.height == 160)
@@ -117,8 +134,11 @@ import UniformTypeIdentifiers
   @Test func partialAlphaSurvivesHEICAlongsideTransparentPadding() throws {
     let data = try encodedImage(width: 160, height: 80, alpha: 0.5)
     let glyph = try #require(
-      try InlineStickerImage.convert(data, identifier: "partial-alpha", description: "Half opacity")
+      try InlineStickerImage.convert(
+        try imageSource(data), identifier: "partial-alpha",
+        description: "Half opacity")
     )
+    .glyph
     let image = try decodedImage(glyph.imageContent)
     let pixels = try rgbaPixels(image)
     for y in [64, 80, 96] {
@@ -135,8 +155,11 @@ import UniformTypeIdentifiers
     let data = try encodedImage(width: 144, height: 72)
     let glyph = try #require(
       try InlineStickerImage.convert(
-        data, identifier: InlineStickerImage.stableIdentifier(for: data),
-        description: "Generated sticker 🟠"))
+        try imageSource(data),
+        identifier: InlineStickerImage.stableIdentifier(for: data),
+        description: "Generated sticker 🟠")
+    )
+    .glyph
     let attributed = NSAttributedString(adaptiveImageGlyph: glyph, attributes: [:])
     let rtfd = try attributed.data(
       from: NSRange(location: 0, length: attributed.length),
@@ -165,7 +188,9 @@ import UniformTypeIdentifiers
     let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
     #expect(CGImageSourceGetCount(source) == frameCount)
     #expect(
-      try InlineStickerImage.convert(data, identifier: "gif", description: "Original GIF") == nil)
+      try InlineStickerImage.convert(
+        source, identifier: "gif",
+        description: "Original GIF") == nil)
     #expect(data == original)
     let restored = try #require(CGImageSourceCreateWithData(original as CFData, nil))
     #expect(CGImageSourceGetType(restored) as String? == UTType.gif.identifier)
@@ -183,16 +208,20 @@ import UniformTypeIdentifiers
     let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
     #expect(CGImageSourceGetCount(source) == 2)
     #expect(
-      try InlineStickerImage.convert(data, identifier: "tiff", description: "Multiple frames")
+      try InlineStickerImage.convert(
+        source, identifier: "tiff",
+        description: "Multiple frames")
         == nil)
   }
 
-  @Test func invalidImageDataThrowsInsteadOfReturningAnAnimationFallback() {
+  @Test func invalidImageDataIsRejectedBeforeFrameConversion() {
     for data in [Data(), Data([0, 1, 2, 3]), Data("not an image".utf8)] {
-      #expect(throws: InlineStickerImage.ConversionError.invalidImage) {
-        try InlineStickerImage.convert(data, identifier: "invalid", description: "Invalid image")
-      }
+      #expect(RichContentImport.validatedSource(data, typeIdentifier: "public.png") == nil)
     }
+  }
+
+  private func imageSource(_ data: Data) throws -> CGImageSource {
+    try #require(CGImageSourceCreateWithData(data as CFData, nil))
   }
 
   private func encodedImage(

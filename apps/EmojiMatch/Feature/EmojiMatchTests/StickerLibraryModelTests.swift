@@ -439,7 +439,7 @@ import Testing
     #expect(model.errorMessage?.contains("Missing") == true)
   }
 
-  @Test func copyCallsInjectedOperationOnceAndDoesNotRecordUsage() throws {
+  @Test func copyCallsInjectedOperationOnceAndDoesNotRecordUsage() async throws {
     let context = try StickerContext()
     defer { context.cleanUp() }
     let store = context.store()
@@ -452,11 +452,11 @@ import Testing
       copy: {
         copied.append($0); return succeeds
       }, readClipboard: { .init(contents: [], failures: []) })
-    model.copy(item)
+    await model.copy(item)
     #expect(copied == [item])
     #expect(model.errorMessage != nil)
     succeeds = true
-    model.copy(item)
+    await model.copy(item)
     #expect(copied == [item, item])
     #expect(model.errorMessage == nil)
     #expect(store.suggestions().isEmpty)

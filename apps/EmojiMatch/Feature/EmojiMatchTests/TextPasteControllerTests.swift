@@ -109,6 +109,7 @@ import Testing
     let (selection, bytes) = try richSelection()
     #expect(harness.session.paste(selection, data: bytes, to: try destination()))
     #expect(menu.presses == 0)
+    #expect(menu.itemRoleReads == 0)
     #expect(harness.events == [NSRunningApplication.current.processIdentifier])
     #expect(harness.richPasteCalls == 1)
     #expect(harness.callbacks.count == 1)
@@ -328,6 +329,49 @@ import Testing
     }
   }
 
+  @Test func preparingAnImageCannotDisplaceANewerRequestOrAnOutsideCopy() async throws {
+    let harness = PasteHarness()
+    defer { harness.board.releaseGlobally() }
+    let (selection, bytes) = try richSelection()
+    let older = harness.session.beginRequest()
+    let latest = harness.session.beginRequest()
+    let payload = try #require(await TextPasteController.Payload.prepare(selection, data: bytes))
+    #expect(!harness.session.isLatest(older))
+    #expect(harness.session.isLatest(latest))
+    #expect(!harness.session.copy(payload, request: older))
+    #expect(harness.session.paste(payload, to: try destination(), request: older) == .failed)
+    #expect(harness.board.string(forType: .string) == "original")
+    #expect(harness.session.copy(payload, request: latest))
+    #expect(
+      harness.board.data(
+        forType:
+          NSPasteboard.PasteboardType(NSAdaptiveImageGlyph.contentType.identifier)) == bytes)
+    let request = harness.session.beginRequest()
+    harness.board.clearContents()
+    #expect(harness.board.setString("other", forType: .string))
+    #expect(harness.session.isLatest(request))
+    #expect(!harness.session.isPending(request))
+    #expect(!harness.session.copy(payload, request: request))
+    #expect(harness.session.paste(payload, to: try destination(), request: request) == .failed)
+    #expect(harness.events.isEmpty)
+    #expect(harness.board.string(forType: .string) == "other")
+  }
+
+  @Test func unsettledRecipientCanRetryBeforeWritingOnly() throws {
+    let harness = PasteHarness()
+    defer { harness.board.releaseGlobally() }
+    let payload = try #require(TextPasteController.Payload(emoji, data: nil))
+    let request = harness.session.beginRequest()
+    harness.failValidationOnCall = 1
+    let recipient = try destination()
+    #expect(harness.session.paste(payload, to: recipient, request: request) == .awaitingFocus)
+    #expect(harness.board.string(forType: .string) == "original")
+    #expect(harness.session.paste(payload, to: recipient, request: request) == .dispatched)
+    #expect(harness.session.paste(payload, to: recipient, request: request) == .failed)
+    #expect(harness.events.count == 1)
+    #expect(harness.session.restorePendingClipboard())
+  }
+
   @Test func interveningCopySurvivesDelayedRestore() throws {
     let harness = PasteHarness()
     defer { harness.board.releaseGlobally() }
@@ -349,6 +393,28 @@ import Testing
     #expect(harness.board.string(forType: .string) == "original")
     #expect(harness.events.count == 2)
     #expect(harness.events.allSatisfy { $0 == NSRunningApplication.current.processIdentifier })
+  }
+
+  @Test func newRequestSurvivesOnlyOurOwnPreviousRestoration() throws {
+    for outsideCopy in [false, true] {
+      let harness = PasteHarness()
+      defer { harness.board.releaseGlobally() }
+      let payload = try #require(TextPasteController.Payload(emoji, data: nil))
+      let first = harness.session.beginRequest()
+      #expect(harness.session.paste(payload, to: try destination(), request: first) == .dispatched)
+      let second = harness.session.beginRequest()
+      harness.callbacks[0]()
+      #expect(harness.board.string(forType: .string) == "original")
+      #expect(!harness.session.isPending(first))
+      #expect(harness.session.isPending(second))
+      if outsideCopy {
+        harness.board.clearContents()
+        #expect(harness.board.setString("external", forType: .string))
+      }
+      #expect(harness.session.copy(payload, request: second) == !outsideCopy)
+      #expect(harness.board.string(forType: .string) == (outsideCopy ? "external" : emoji.value))
+      #expect(!harness.session.copy(payload, request: second))
+    }
   }
 
   @Test func deliberateCopyCancelsPasteRestoration() throws {
@@ -465,17 +531,20 @@ import Testing
     let before = harness.board.changeCount
     #expect(!harness.session.paste(emoji, to: try destination()))
     #expect(harness.session.couldNotPreserveClipboard)
-    #expect(!harness.session.copy(emoji))
+    let first = harness.session.beginRequest()
+    #expect(
+      !harness.session.copy(
+        try #require(TextPasteController.Payload(emoji, data: nil)), request: first))
     #expect(harness.board.changeCount == before)
     #expect(harness.board.string(forType: .string) == "original")
     harness.board.clearContents()
     #expect(harness.board.setString("new owner", forType: .string))
-    #expect(!harness.session.replaceClipboard(emoji, data: nil, expectedChangeCount: before))
+    let payload = try #require(TextPasteController.Payload(emoji, data: nil))
+    #expect(!harness.session.replaceClipboard(payload, request: first))
     #expect(harness.board.string(forType: .string) == "new owner")
-    #expect(!harness.session.copy(emoji))
-    #expect(
-      harness.session.replaceClipboard(
-        emoji, data: nil, expectedChangeCount: harness.board.changeCount))
+    let latest = harness.session.beginRequest()
+    #expect(!harness.session.copy(payload, request: latest))
+    #expect(harness.session.replaceClipboard(payload, request: latest))
     #expect(harness.board.string(forType: .string) == emoji.value)
   }
 
@@ -541,6 +610,24 @@ import Testing
     #expect(harness.board.setString("later", forType: .string))
     harness.callbacks[0]()
     #expect(harness.board.string(forType: .string) == "later")
+  }
+}
+
+extension TextPasteController.Session {
+  /// Direct fixture construction uses the same content validation and transaction
+  /// as async delivery, without involving a file-backed library in board-only tests.
+  func paste(
+    _ selection: EmojiSelection, data: Data? = nil, to target: InsertionDestination
+  ) -> Bool {
+    let request = beginRequest()
+    guard let payload = TextPasteController.Payload(selection, data: data) else { return false }
+    return paste(payload, to: target, request: request) == .dispatched
+  }
+
+  func copy(_ selection: EmojiSelection, data: Data? = nil) -> Bool {
+    let request = beginRequest()
+    guard let payload = TextPasteController.Payload(selection, data: data) else { return false }
+    return copy(payload, request: request)
   }
 }
 
@@ -646,6 +733,7 @@ private final class PasteMenuFixture {
   var enabled = true
   var hasPress = true
   var itemRole = kAXMenuItemRole
+  var itemRoleReads = 0
   var duplicate = false
   var oversized = false
   var pressSucceeds = true
@@ -660,6 +748,7 @@ private final class PasteMenuFixture {
         let id = identifier(element)
         if id == 1 && name == kAXMenuBarAttribute { return AXUIElementCreateApplication(2) }
         if name == kAXRoleAttribute {
+          if id != 4 { itemRoleReads += 1 }
           return (id == 4 ? kAXMenuRole : itemRole) as CFString
         }
         if name == kAXMenuItemCmdCharAttribute { return command as CFString }

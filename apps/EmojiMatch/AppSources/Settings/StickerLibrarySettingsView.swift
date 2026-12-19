@@ -246,7 +246,7 @@ struct StickerLibrarySettingsView: View {
           guard galleryFocused, key.modifiers.subtracting([.capsLock, .numericPad]) == .command,
             selectedItems.count == 1, let selected = selectedItems.first
           else { return .ignored }
-          model.copy(selected)
+          Task { await model.copy(selected) }
           return .handled
         }
         .onChange(of: focusedID) { _, id in
@@ -302,7 +302,7 @@ struct StickerLibrarySettingsView: View {
       "Use the context menu to copy, rename, favorite, or delete. Use arrow keys to move between items."
     )
     .contextMenu {
-      Button("Copy") { model.copy(item) }
+      Button("Copy") { Task { await model.copy(item) } }
       Button("Rename…") { requestRename(item) }
       Button(model.isFavorite(item) ? "Remove from Favorites" : "Add to Favorites") {
         model.toggleFavorite(item)
