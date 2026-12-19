@@ -17,7 +17,6 @@ nonisolated struct EmojiKeywordIndex: Sendable {
     case keyword = 3
     case curatedAlias = 6
     case category = 7
-    case legacyExtension = 8
     case value = -1
   }
 
@@ -106,7 +105,7 @@ nonisolated struct EmojiKeywordIndex: Sendable {
 
   init(
     searchIndex: SearchIndex, displayNamesByID: [String: String] = [:],
-    categoryAliasesByID: [String: [String]] = [:], keywordExtensions: [String: [String]] = [:],
+    categoryAliasesByID: [String: [String]] = [:],
     curatedAliases: [String: [String]] = [:], supportedEmojiIDs: Set<String>? = nil,
     preferredLocaleIdentifier: String = Locale.current.identifier
   ) {
@@ -176,7 +175,6 @@ nonisolated struct EmojiKeywordIndex: Sendable {
         authored[normalized(term), default: []].insert(row)
       }
       for term in categoryAliasesByID[id] ?? [] { add(term, .category) }
-      for term in keywordExtensions[id] ?? [] { add(term, .legacyExtension) }
       add(entry.value, .value)
 
       var tokenPriorities: [String: Int] = [:]

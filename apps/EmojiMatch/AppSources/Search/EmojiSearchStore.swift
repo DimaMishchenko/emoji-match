@@ -30,7 +30,6 @@ final class EmojiSearchStore {
     searchIndex: SearchIndex,
     displayNamesByID: [String: String] = [:],
     categoryAliasesByID: [String: [String]] = [:],
-    keywordExtensions: [String: [String]] = [:],
     curatedAliases: [String: [String]] = [:],
     supportedEmojiIDs: Set<String>? = nil,
     preferredLocaleIdentifier: String = Locale.current.identifier
@@ -38,7 +37,7 @@ final class EmojiSearchStore {
     loader = {
       EmojiKeywordIndex(
         searchIndex: searchIndex, displayNamesByID: displayNamesByID,
-        categoryAliasesByID: categoryAliasesByID, keywordExtensions: keywordExtensions,
+        categoryAliasesByID: categoryAliasesByID,
         curatedAliases: curatedAliases, supportedEmojiIDs: supportedEmojiIDs,
         preferredLocaleIdentifier: preferredLocaleIdentifier)
     }
@@ -139,8 +138,7 @@ final class EmojiSearchStore {
   }
 
   nonisolated private static func loadIndex() throws -> EmojiKeywordIndex {
-    let keywordExtensions = try BundleEmojiKeywordExtensionsLoader().load()
-    let curatedAliases = try BundleEmojiKeywordExtensionsLoader().loadCuratedAliases()
+    let curatedAliases = try EmojiAliasLoader().load()
     let displayEmojis = try EmojiCatalogMapping.appleEmojis()
     let displayNamesByID = Dictionary(
       uniqueKeysWithValues: displayEmojis.map { emoji in
@@ -162,14 +160,13 @@ final class EmojiSearchStore {
       searchIndex: searchIndex,
       displayNamesByID: displayNamesByID,
       categoryAliasesByID: categoryAliasesByID,
-      keywordExtensions: keywordExtensions,
       curatedAliases: curatedAliases,
       supportedEmojiIDs: supportedEmojiIDs
     )
   }
 }
 
-nonisolated private final class BundleEmojiKeywordExtensionsLoader {
+nonisolated private final class EmojiAliasLoader {
   private let bundle: Bundle
 
   init(bundle: Bundle = Bundle(for: EmojiSearchBundleToken.self)) {
@@ -181,31 +178,13 @@ nonisolated private final class BundleEmojiKeywordExtensionsLoader {
     let aliases: [String: [String]]
   }
 
-  func loadCuratedAliases() throws -> [String: [String]] {
+  func load() throws -> [String: [String]] {
     guard let url = bundle.url(forResource: "emoji-search-aliases", withExtension: "json") else {
       throw CocoaError(.fileNoSuchFile)
     }
     let decoded = try JSONDecoder().decode(CuratedAliases.self, from: Data(contentsOf: url))
     guard !decoded.provenance.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
     return decoded.aliases
-  }
-
-  func load() throws -> [String: [String]] {
-    guard
-      let url = bundle.url(
-        forResource: "emoji-keyword-extensions",
-        withExtension: "json"
-      )
-    else {
-      throw CocoaError(.fileNoSuchFile)
-    }
-
-    let data = try Data(contentsOf: url)
-    guard let decoded = try? JSONDecoder().decode([String: [String]].self, from: data) else {
-      throw CocoaError(.fileReadCorruptFile)
-    }
-
-    return decoded
   }
 }
 

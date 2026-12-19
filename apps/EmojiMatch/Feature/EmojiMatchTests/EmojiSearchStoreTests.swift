@@ -31,9 +31,9 @@ import Testing
         entry(
           id: "whole", value: "🦆", localizations: [localization("en", name: "ad", tokens: ["a"])]),
         entry(
-          id: "legacy", value: "🦉", localizations: [localization("en", name: "owl", tokens: [])])
-      ], keywordExtensions: ["legacy": ["ad"]])
-    #expect(store.results(for: "ＡＤ").map(\.id) == ["whole", "start", "middle", "legacy"])
+          id: "category", value: "🦉", localizations: [localization("en", name: "owl", tokens: [])])
+      ], categoryAliasesByID: ["category": ["ad"]])
+    #expect(store.results(for: "ＡＤ").map(\.id) == ["whole", "start", "middle", "category"])
     #expect(store.strongResults(for: "ad").map(\.id) == ["whole", "start"])
     #expect(store.exactResults(for: "ad").map(\.id) == ["whole"])
     #expect(store.results(for: "a a").first?.id == "echo")
@@ -49,10 +49,12 @@ import Testing
       entry(
         id: "partial", value: "🦴", localizations: [localization("en", name: "bone", tokens: [])])
     ]
-    for extensions in [[String: [String]](), ["meat": ["meal"]]] {
+    for extra in [[], ["meal"]] {
       let store = makeStore(
-        entries: entries, categoryAliasesByID: ["category": ["meal bone", "meal bone unknown"]],
-        keywordExtensions: extensions)
+        entries: entries,
+        categoryAliasesByID: [
+          "category": ["meal bone", "meal bone unknown"], "meat": extra
+        ])
       #expect(store.results(for: "meal bone").map(\.id) == ["meat", "category", "partial"])
       #expect(store.results(for: "meal bone unknown").first?.id == "category")
     }
@@ -69,7 +71,7 @@ import Testing
     #expect(store.results(for: "red haert").map(\.id) == ["heart", "red-fruit"])
   }
 
-  @Test func multiwordCoverageKeepsFieldProvenanceAndWeakExtensionsStayBelowNames() {
+  @Test func multiwordCoverageKeepsFieldProvenanceAndCategoriesStayBelowNames() {
     let store = makeStore(
       entries: [
         entry(
@@ -80,11 +82,11 @@ import Testing
         entry(
           id: "prefix", value: "💗",
           localizations: [localization("en", name: "red heart growing", tokens: [])])
-      ], keywordExtensions: ["broad": ["red", "heart", "red heart"]])
+      ], categoryAliasesByID: ["broad": ["red", "heart", "red heart"]])
     #expect(store.results(for: "red heart").map(\.id) == ["prefix", "name", "broad"])
   }
 
-  @Test func namesBeatKeywordsCategoriesAndBroadExtensions() {
+  @Test func namesBeatKeywordsAndCategories() {
     let entries = [
       entry(
         id: "keyword", value: "😃",
@@ -94,12 +96,11 @@ import Testing
       entry(
         id: "category", value: "🍵", localizations: [localization("en", name: "tea", tokens: [])]),
       entry(
-        id: "extension", value: "🔥", localizations: [localization("en", name: "fire", tokens: [])])
+        id: "prefix", value: "🔥", localizations: [localization("en", name: "fire", tokens: [])])
     ]
     let store = makeStore(
-      entries: entries, categoryAliasesByID: ["category": ["coffee"]],
-      keywordExtensions: ["extension": ["coffee"]])
-    #expect(store.results(for: "coffee").map(\.id) == ["name", "keyword", "category", "extension"])
+      entries: entries, categoryAliasesByID: ["category": ["coffee"], "prefix": ["coffee shop"]])
+    #expect(store.results(for: "coffee").map(\.id) == ["name", "keyword", "category", "prefix"])
   }
 
   @Test func preferredLanguageWinsTiesWithoutHidingOtherLocales() {
@@ -134,7 +135,7 @@ import Testing
     #expect(store.results(for: String(repeating: "q", count: 100)).isEmpty)
   }
 
-  @Test func fuzzyMatchesFollowAllLexicalMatchesAndIgnoreBroadExtensions() {
+  @Test func fuzzyMatchesFollowExactLexicalMatchesAndIgnoreCategories() {
     let store = makeStore(
       entries: [
         entry(
@@ -143,7 +144,7 @@ import Testing
           id: "literal", value: "😀", localizations: [localization("en", name: "cofee", tokens: [])]),
         entry(
           id: "broad", value: "🔥", localizations: [localization("en", name: "fire", tokens: [])])
-      ], keywordExtensions: ["broad": ["coffee"]])
+      ], categoryAliasesByID: ["broad": ["coffee"]])
     #expect(store.results(for: "cofee").map(\.id) == ["literal", "typo"])
   }
 
@@ -306,7 +307,7 @@ import Testing
     #expect(results.map(\.id) == ["1F600"])
   }
 
-  @Test func bundledKeywordExtensionsParticipateInSearch() {
+  @Test func maintainedAliasesParticipateInSearch() {
     let store = makeStore(
       entries: [
         entry(
@@ -317,7 +318,7 @@ import Testing
           ]
         )
       ],
-      keywordExtensions: [
+      curatedAliases: [
         "1F4A9": ["poop"]
       ]
     )
@@ -327,10 +328,14 @@ import Testing
     #expect(results.first?.id == "1F4A9")
   }
 
-  @Test func productionStoreLoadsBundledKeywordExtensions() {
+  @Test func productionStoreLoadsOnlyReviewedAliases() {
     let results = EmojiSearchStore().results(for: "anime")
 
     #expect(results.contains { $0.id == "2728" })
+    #expect(results.contains { $0.id == "1F338" })
+    let search = EmojiSearchStore()
+    #expect(!search.results(for: "cheers").contains { $0.value == "🫚" })
+    #expect(!search.results(for: "celebration").contains { $0.value == "🍠" })
   }
 
   @Test func exactMatchesRankAheadOfPrefixAndContainsMatches() {
@@ -499,7 +504,7 @@ import Testing
 private func makeStore(
   entries: [SearchIndex.Entry],
   categoryAliasesByID: [String: [String]] = [:],
-  keywordExtensions: [String: [String]] = [:],
+  curatedAliases: [String: [String]] = [:],
   supportedEmojiIDs: Set<String>? = nil
 ) -> EmojiSearchStore {
   EmojiSearchStore(
@@ -513,7 +518,7 @@ private func makeStore(
         return (entry.id.rawValue, displayName)
       }),
     categoryAliasesByID: categoryAliasesByID,
-    keywordExtensions: keywordExtensions,
+    curatedAliases: curatedAliases,
     supportedEmojiIDs: supportedEmojiIDs
   )
 }

@@ -14,14 +14,12 @@ No external shortcode dataset or additional license dependency was added.
 Its provenance identifies maintainer-authored synonyms. Review each addition against its canonical
 ID and add a focused regression for surprising behavior. Keep product words out of generated CLDR.
 
-`emoji-keyword-extensions.json` is a legacy 1,906-entry broad expansion file with unverified
-provenance and no reproducible upstream generator in this repository. It is neither authoritative
-Unicode data nor a reviewed curated dictionary. Preserve it as weak retrieval evidence while
-incrementally reviewing it. This change corrects coffee's burning/danger/intense/trending/power/passion
-aliases only; it does not claim to clean the whole file. Audited examples still include cheers →
-ginger root and celebration → roasted sweet potato. All category/legacy extension evidence is
-systematically below complete authoritative/curated matches, rather than special-casing these queries.
-New product synonyms belong in the maintained file.
+The former bulk keyword expansion had no verified source or reproducible generator. It is
+excluded from the app. Avoid reintroducing broad, unaudited associations, including ginger root
+for “cheers” and roasted sweet potato for “celebration”. Keep category evidence below complete
+authoritative and maintained matches. Check search changes against literal, typo, multilingual,
+intent and no-answer examples. Review first-place results separately from useful suggestions
+in the first six.
 
 ## Reproduce the bundled snapshot
 

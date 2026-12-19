@@ -65,7 +65,7 @@ The app supports:
 - category and group search
 - multilingual search across all bundled locales
 - deterministic ranking of exact, prefix, and contains matches
-- local keyword extensions bundled with the app
+- maintainer-authored aliases bundled with the app
 
 Examples:
 
@@ -83,7 +83,7 @@ Concrete search behavior:
   update the pending query on completion and expose retry on failure. Keep the last query's rankings
   only for the open session. Reuse them for normal, strong and exact results.
 - search against every bundled locale loaded through `Emojis.searchIndex(locales: .all)`
-- include the app-bundled `emoji-keyword-extensions.json` keywords in the same search index
+- include the reviewed aliases from `emoji-search-aliases.json` in the same search index
 - rank exact matches ahead of prefix matches, prefix matches ahead of contains matches, and use
   stable sort-order ties after that
 - ignore unsupported Apple-only emoji in the same way the app’s browser already does
@@ -549,7 +549,7 @@ available custom selections by their saved collection, including adaptive glyphs
 
 Exact names, shortcodes and emoji values remain first. When no direct hit exists, protect the first
 strong lexical hit in a mixed list. Hide missing-E5 suggestions for such hits while keeping Settings
-and grouped recovery available. Only complete authoritative exact, prefix, full-token and bounded-typo lexical matches participate in fusion. Partial, substring-only, category and legacy-extension matches remain selectable after fused candidates. Remaining candidates use source-aware
+and grouped recovery available. Only complete authoritative exact, prefix, full-token and bounded-typo lexical matches participate in fusion. Partial, substring-only and category matches remain selectable after fused candidates. Remaining candidates use source-aware
 rank agreement across lexical, MiniLM, E5 and Luna lists. Support from two lists
 precedes singleton evidence; within each group, reciprocal-rank fusion sums `1/(60+rank)`.
 Stable ties use lexical, MiniLM, E5, Luna positions then ID. Duplicate rows never add votes. This
@@ -658,14 +658,13 @@ Use the bundled emoji dataset for:
 - localized keyword matching
 - English-name-derived shortcodes, with optional surrounding colons (`:broken_heart:`)
 - maintained product aliases with provenance in `emoji-search-aliases.json`
-- legacy app-bundled keyword extensions as weak evidence
 - exact, prefix, complete-token, substring, bounded typo and partial-token ranking
 
 Ranking retains field and locale evidence. Preferred-language names precede English and other-language
 names on equal match quality. A whole maintained alias follows preferred-language names,
 English names and shortcodes. It resolves conflicts with names from other languages and keywords.
-Other matches use CLDR keywords ahead of maintained aliases. Group/subgroup and
-legacy extension evidence ranks below complete name/keyword/curated matches, including complete typo
+Other matches use CLDR keywords ahead of maintained aliases. Group and subgroup
+evidence ranks below complete name/keyword/curated matches, including complete typo
 matches. Multi-token completeness uses the weakest contributing field priority; a partial exact word
 does not suppress complete typo-aware retrieval. Weak exact tokens also do not suppress stronger
 authoritative corrections; ranking considers the best complete evidence from either path. Equal evidence falls back to Unicode order, value and ID.
@@ -674,7 +673,7 @@ only when requested. Existing Apple support filtering remains at production load
 
 Typo retrieval accepts one insertion, deletion, substitution or adjacent transposition per word, only
 for normalized Latin words of 4–32 ASCII letters in preferred-language/English names and CLDR keywords.
-Queries have at most four words for this path, and every word must match. Category/legacy/product aliases
+Queries have at most four words for this path, and every word must match. Category and product aliases
 are not fuzzed. Eligible fuzzy tokens are indexed once with entry postings and length buckets, and
 corrections are resolved once per query. The store memoizes the last normalized query’s complete
 results without observation notifications, applies requested limits afterward, and invalidates the
@@ -708,7 +707,7 @@ This gives:
 - multilingual keywords
 - group and subgroup metadata
 - deterministic local search behavior
-- app-side keyword extensions for extra aliases
+- app-maintained product aliases
 
 ### Semantic and online search
 
