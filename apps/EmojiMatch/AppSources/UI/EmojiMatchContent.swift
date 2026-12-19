@@ -102,13 +102,12 @@ final class EmojiMatchContent {
       let imported: [EmojiMatchItem]
       if lexicalEnabled && allowsRichContent {
         let term = EmojiSearchNormalization.normalize(query)
-        imported = usageStore.availableImports.compactMap { selection in
-          guard EmojiSearchNormalization.normalize(selection.value).contains(term) else {
-            return nil
+        imported = usageStore.matchingImports(term)
+          .map { selection in
+            EmojiMatchItem(
+              id: "search:\(selection.id)", selection: selection,
+              accessibilityLabel: selection.value)
           }
-          return EmojiMatchItem(
-            id: "search:\(selection.id)", selection: selection, accessibilityLabel: selection.value)
-        }
       } else {
         imported = []
       }

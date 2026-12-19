@@ -7,6 +7,14 @@ import Testing
 
 @MainActor
 @Suite struct StickerLibraryModelTests {
+  @Test func librarySearchSharesPickerBoundsWithoutSplittingEmoji() throws {
+    let context = try StickerContext()
+    defer { context.cleanUp() }
+    let model = StickerLibraryModel(store: context.store(), copy: { _ in false })
+    model.query = String(repeating: "👩🏿‍💻", count: 300)
+    #expect(model.query == String(repeating: "👩🏿‍💻", count: 256))
+  }
+
   @Test func liveClipboardDecoderReportsMalformedItemsAlongsideSuccesses() throws {
     let context = try StickerContext()
     defer { context.cleanUp() }

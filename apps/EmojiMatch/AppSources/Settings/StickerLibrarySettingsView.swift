@@ -61,6 +61,11 @@ struct StickerLibrarySettingsView: View {
       .padding(.horizontal, CGFloat.ds.spacing.lg)
       .padding(.top, CGFloat.ds.spacing.lg)
       .padding(.bottom, CGFloat.ds.spacing.sm)
+      if model.isRefreshing {
+        ProgressView("Checking saved items…")
+          .controlSize(.small)
+          .padding(.bottom, .ds.spacing.sm)
+      }
       if model.items.isEmpty {
         ContentUnavailableView {
           Label(

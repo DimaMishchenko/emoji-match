@@ -1,9 +1,6 @@
 import AppKit
-import CryptoKit
 import Foundation
-import ImageIO
 import Observation
-import UniformTypeIdentifiers
 
 @MainActor
 @Observable
@@ -81,12 +78,18 @@ final class EmojiLibraryStorage {
     didSet { revision &+= 1 }
   }
   private var writable = true
-  private var availableIDs: Set<String> = [] {
-    didSet { if availableIDs != oldValue { revision &+= 1 } }
-  }
+  private let preparesInBackground: Bool
+  private(set) var isRefreshing = false
   private var thumbnails: [String: NSImage] = [:]
+  @ObservationIgnored private var files: [String: EmojiAssetFile] = [:]
+  @ObservationIgnored private var titles: [String: String] = [:]
+  @ObservationIgnored private var stamps: [String: EmojiAssetFile.Identity] = [:]
+  @ObservationIgnored private var pending: [String: EmojiAssetFile.Identity] = [:]
+  @ObservationIgnored private var preparation: Task<Void, Never>?
+  @ObservationIgnored private var generation: UInt = 0
 
-  init(directory: URL, countLimit: Int, byteLimit: Int) {
+  init(directory: URL, countLimit: Int, byteLimit: Int, preparesInBackground: Bool) {
+    self.preparesInBackground = preparesInBackground
     self.directory = directory
     self.countLimit = max(0, countLimit)
     self.byteLimit = max(0, byteLimit)
@@ -106,13 +109,14 @@ final class EmojiLibraryStorage {
         writable = false
       }
     }
+    indexAssets()
     refresh()
   }
 
   static func defaultDirectory(storageKey: String) -> URL {
     FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
       .appendingPathComponent("com.dimasike.EmojiMatch/Library", isDirectory: true)
-      .appendingPathComponent(digest(Data(storageKey.utf8)), isDirectory: true)
+      .appendingPathComponent(EmojiAssetFile.digest(Data(storageKey.utf8)), isDirectory: true)
   }
 
   var favorites: [EmojiSelection] { manifest.favorites }
@@ -149,13 +153,9 @@ final class EmojiLibraryStorage {
     guard !data.isEmpty, data.count <= byteLimit,
       !description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
       !description.contains("\u{FFFC}"),
-      let type = UTType(typeIdentifier), type.conforms(to: .image),
-      let source = CGImageSourceCreateWithData(data as CFData, nil),
-      let sourceType = CGImageSourceGetType(source),
-      UTType(sourceType as String)?.conforms(to: type) == true,
-      CGImageSourceCreateImageAtIndex(source, 0, nil) != nil
+      let preview = EmojiAssetFile.Preview(data, type: typeIdentifier, kind: kind)
     else { throw LibraryError.invalidContent }
-    let hash = Self.digest(data)
+    let hash = EmojiAssetFile.digest(data)
     if let existing = manifest.assets.first(where: {
       $0.digest == hash && $0.selection.asset?.kind == kind
     }) {
@@ -168,7 +168,7 @@ final class EmojiLibraryStorage {
         next.genmojiIDs.insert(existing.selection.id)
         try save(next)
       }
-      updatePreview(for: existing.selection, data: data)
+      updatePreview(for: existing.selection, preview: preview)
       return existing.selection
     }
     guard manifest.assets.count < countLimit,
@@ -194,63 +194,161 @@ final class EmojiLibraryStorage {
       if !existed { try? FileManager.default.removeItem(at: url) }
       throw error
     }
-    updatePreview(for: selection, data: data)
+    files[selection.id] = EmojiAssetFile(
+      directory: directory, digest: hash, byteCount: data.count,
+      byteLimit: byteLimit, selection: selection)
+    titles[selection.id] = EmojiSearchNormalization.normalize(selection.value)
+    updatePreview(for: selection, preview: preview)
     return selection
   }
 
   func isAvailable(_ selection: EmojiSelection) -> Bool {
-    selection.asset == nil || availableIDs.contains(selection.id)
+    guard let reference = selection.asset else { return true }
+    return thumbnails[selection.id] != nil && files[selection.id]?.reference == reference
   }
 
   func image(for selection: EmojiSelection) -> NSImage? {
     thumbnails[selection.id]
   }
 
-  func refresh() {
-    availableIDs.removeAll()
-    thumbnails.removeAll()
-    for asset in manifest.assets {
-      if let bytes = data(for: asset.selection) {
-        updatePreview(for: asset.selection, data: bytes)
-      }
+  func matchingImports(_ term: String) -> [EmojiSelection] {
+    guard !term.isEmpty else { return [] }
+    return manifest.assets.compactMap { asset in
+      let item = asset.selection
+      guard thumbnails[item.id] != nil, titles[item.id]?.contains(term) == true else { return nil }
+      return item
     }
   }
 
-  private func updatePreview(for selection: EmojiSelection, data: Data) {
-    availableIDs.insert(selection.id)
-    guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return }
-    if CGImageSourceGetCount(source) > 1, selection.asset?.kind == .image,
-      let representation = NSBitmapImageRep(data: data)
-    {
-      let image = NSImage(size: representation.size)
-      image.addRepresentation(representation)
-      thumbnails[selection.id] = image
+  private func indexAssets() {
+    var files: [String: EmojiAssetFile] = [:]
+    var titles: [String: String] = [:]
+    for asset in manifest.assets {
+      let selection = asset.selection
+      guard
+        let file = EmojiAssetFile(
+          directory: directory, digest: asset.digest, byteCount: asset.byteCount,
+          byteLimit: byteLimit, selection: selection)
+      else { continue }
+      files[selection.id] = file
+      titles[selection.id] = EmojiSearchNormalization.normalize(selection.value)
+    }
+    self.files = files
+    self.titles = titles
+  }
+
+  /// Invalidate changed entries before the next picker can select them. Unchanged
+  /// files need one metadata read each, with no decoding, hashing or UI publication.
+  func refresh() {
+    var jobs: [PreviewJob] = []
+    var removed = false
+    for (id, file) in files {
+      let identity = file.identity
+      if stamps[id] == identity { continue }
+      stamps[id] = nil
+      if thumbnails.removeValue(forKey: id) != nil { removed = true }
+      if let identity {
+        jobs.append(PreviewJob(id: id, file: file, identity: identity))
+      }
+    }
+    if removed { revision &+= 1 }
+    guard !jobs.isEmpty || !pending.isEmpty else { return }
+    let changes = Dictionary(uniqueKeysWithValues: jobs.map { ($0.id, $0.identity) })
+    guard pending != changes else { return }
+    preparation?.cancel()
+    pending = changes
+    generation &+= 1
+    let token = generation
+    guard !jobs.isEmpty else {
+      preparation = nil
+      isRefreshing = false
       return
     }
-    if let image = CGImageSourceCreateThumbnailAtIndex(
-      source, 0,
-      [
-        kCGImageSourceCreateThumbnailFromImageAlways: true,
-        kCGImageSourceCreateThumbnailWithTransform: true,
-        kCGImageSourceThumbnailMaxPixelSize: 256
-      ] as CFDictionary)
-    {
-      thumbnails[selection.id] = NSImage(cgImage: image, size: .zero)
+    if preparesInBackground {
+      isRefreshing = true
+      preparation = Task { [weak self] in
+        let results = await Self.prepare(jobs)
+        guard !Task.isCancelled, let self, self.generation == token else { return }
+        self.publish(results)
+      }
+    } else {
+      publish(Self.load(jobs))
     }
+  }
+
+  func waitForRefresh() async {
+    while let preparation { await preparation.value }
+  }
+
+  private nonisolated struct PreviewJob: Sendable {
+    let id: String
+    let file: EmojiAssetFile
+    let identity: EmojiAssetFile.Identity
+  }
+
+  private nonisolated struct Result: Sendable {
+    let job: PreviewJob
+    let preview: EmojiAssetFile.Preview?
+  }
+
+  @concurrent private static func prepare(_ jobs: [PreviewJob]) async -> [Result] {
+    load(jobs)
+  }
+
+  private nonisolated static func load(_ jobs: [PreviewJob]) -> [Result] {
+    var results: [Result] = []
+    results.reserveCapacity(jobs.count)
+    for job in jobs {
+      if Task.isCancelled { break }
+      let preview = autoreleasepool {
+        job.file.data(matching: job.identity)
+          .flatMap {
+            EmojiAssetFile.Preview(
+              $0, type: job.file.reference.typeIdentifier, kind: job.file.reference.kind)
+          }
+      }
+      results.append(Result(job: job, preview: preview))
+    }
+    return results
+  }
+
+  private func publish(_ results: [Result]) {
+    defer {
+      pending.removeAll()
+      preparation = nil
+      isRefreshing = false
+    }
+    var additions: [String: NSImage] = [:]
+    for result in results {
+      let job = result.job
+      guard files[job.id]?.reference == job.file.reference,
+        job.file.identity == job.identity
+      else { continue }
+      stamps[job.id] = job.identity
+      additions[job.id] = result.preview?.image()
+    }
+    if !additions.isEmpty {
+      thumbnails.merge(additions) { _, latest in latest }
+      revision &+= 1
+    }
+  }
+
+  private func updatePreview(for selection: EmojiSelection, preview: EmojiAssetFile.Preview) {
+    guard let current = files[selection.id]?.identity else { return }
+    stamps[selection.id] = current
+    thumbnails[selection.id] = preview.image()
+    revision &+= 1
   }
 
   func data(for selection: EmojiSelection) -> Data? {
-    guard
-      let asset = manifest.assets.first(where: {
-        $0.selection == selection && $0.selection.asset == selection.asset
-      }), isSafeDigest(asset.digest),
-      asset.byteCount > 0, asset.byteCount <= byteLimit,
-      let attributes = try? FileManager.default.attributesOfItem(
-        atPath: assetURL(asset.digest).path),
-      (attributes[.size] as? NSNumber)?.intValue == asset.byteCount,
-      let bytes = try? Data(contentsOf: assetURL(asset.digest)),
-      bytes.count == asset.byteCount, Self.digest(bytes) == asset.digest
-    else { return nil }
+    guard let file = files[selection.id], file.reference == selection.asset else { return nil }
+    return file.data()
+  }
+
+  func dataForDelivery(_ selection: EmojiSelection) async -> Data? {
+    guard let file = files[selection.id], file.reference == selection.asset else { return nil }
+    let bytes = await file.readForDelivery()
+    guard !Task.isCancelled, files[selection.id]?.reference == file.reference else { return nil }
     return bytes
   }
 
@@ -269,6 +367,7 @@ final class EmojiLibraryStorage {
     next.favorites = next.favorites.map { $0 == selection ? renamed : $0 }
     next.preferences = next.preferences.mapValues { $0 == selection ? renamed : $0 }
     try save(next)
+    titles[renamed.id] = EmojiSearchNormalization.normalize(renamed.value)
     return renamed
   }
 
@@ -282,9 +381,13 @@ final class EmojiLibraryStorage {
     next.preferences = next.preferences.filter { $0.value != selection }
     next.genmojiIDs.remove(selection.id)
     do { try save(next) } catch { return false }
-    availableIDs.remove(selection.id)
+    files[selection.id] = nil
+    titles[selection.id] = nil
+    stamps[selection.id] = nil
     thumbnails.removeValue(forKey: selection.id)
-    if !next.assets.contains(where: { $0.digest == asset.digest }), isSafeDigest(asset.digest) {
+    if !next.assets.contains(where: { $0.digest == asset.digest }),
+      EmojiAssetFile.isDigest(asset.digest)
+    {
       try? FileManager.default.removeItem(at: assetURL(asset.digest))
     }
     return true
@@ -302,14 +405,5 @@ final class EmojiLibraryStorage {
 
   private func assetURL(_ digest: String) -> URL {
     directory.appendingPathComponent(digest + ".asset")
-  }
-
-  private func isSafeDigest(_ digest: String) -> Bool {
-    digest.count == 64
-      && digest.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
-  }
-
-  private static func digest(_ data: Data) -> String {
-    SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
   }
 }

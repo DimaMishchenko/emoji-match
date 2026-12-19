@@ -9,7 +9,12 @@ final class StickerLibraryModel {
     case genmoji
   }
 
-  var query = ""
+  private var searchText = ""
+  var query: String {
+    get { searchText }
+    set { searchText = EmojiSearchQuery.limited(newValue) }
+  }
+  var isRefreshing: Bool { store.isRefreshing }
   let collection: Collection
   var errorMessage: String?
 

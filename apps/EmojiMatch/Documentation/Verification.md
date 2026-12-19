@@ -91,7 +91,12 @@ Choose flows from the changed IDs and their dependencies, for example:
 - Picker/header changes: OPEN-01–03 and FIND-02–03, including anchored and no-anchor opening,
   drag detachment, native-close/header inset behavior, typing and dismissal.
 - Library changes: affected LIB IDs, then FIND-01–02 and SEND-02–03 for saved content; include
-  restart when persistence changes, and confirm source files remain intact.
+  restart when persistence changes, and confirm source files remain intact. Check a full 256-item
+  library with a cold start and repeated openings. Compare a same-size in-place change with the
+  original modification date restored, atomic replacement, removal, repair and a symlink. A missing
+  or damaged item must leave picker results and remain manageable in Settings. Copy and paste must
+  verify the bytes independently of cached previews. Confirm large animation previews are still
+  while their delivered file retains the original frames.
 - Genmoji changes: GEN-01–02 plus affected library/delivery flows. Move/resize Settings before
   clicking Create Genmoji to check its fresh, horizontally centered button anchor; observe capture,
   cancellation and visibility.

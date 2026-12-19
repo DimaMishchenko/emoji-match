@@ -809,14 +809,20 @@ This is a secondary feature and should not complicate the main insertion flow.
 
 ### Library rendering snapshot
 
-Storage owns a validated availability set and bounded 256-pixel static thumbnail previews for Retina galleries.
-Animated image previews retain original frame/timing representations in memory so Reduce Motion
-can control playback without flattening them. Original assets remain bounded by library quotas. Rendering,
-filtering favorites/recents and typing queries read this snapshot without reading or hashing asset
-files. The snapshot is refreshed at library initialization and picker presentation and updated on
-import, repair and deletion. External file changes appear at the next explicit refresh. Delivery
-and Copy always reread original bytes and verify their digest; previews never authorize insertion.
-The initial/explicit refresh remains synchronous and may affect opening latency for large libraries.
+Storage indexes validated asset identities and normalized titles. At launch and on presentation,
+check regular-file type, device, inode, byte count and nanosecond modification and change times.
+Reuse unchanged previews without rereading bytes or publishing a new revision. Changed or missing
+files lose their preview and eligibility immediately. Prepare new previews off the main actor and
+publish them together only if both the job and file identity remain current. A failed digest does
+not authorize a preview. Neither symlinks nor non-regular files qualify. Imports, repairs and
+deletions update this snapshot. Drawing, favorites, recents and typed searches never read files.
+
+Static thumbnails use at most 256 pixels per side. Animated image previews preserve frame timing
+and respect Reduce Motion within a limit of 256 frames, 16 MiB encoded and 16,777,216 frame pixels
+combined, estimated from the first frame. Larger animations show a still preview. Original bytes
+remain unchanged for delivery. Copy and paste reopen and verify the exact original on every action.
+For automatic paste this read happens off the main actor. Record a successful dispatch using that
+verified payload without a second file read.
 
 Fallback variant menus support arrow navigation by six-column rows, Return/Space submission of the
 exact selected sequence, and Escape dismissal through the owning session. Modified keys retain
@@ -839,7 +845,8 @@ Accessibility shows permission status and the system-settings link; it has no st
 Settings → Stickers is a thumbnail gallery for saved images and photo stickers. Settings → Genmoji
 is a separate gallery for items saved through Create Genmoji or explicitly imported there as adaptive
 glyphs. Both use compact, frameless item galleries with 72-point artwork, centered titles, no type subtitles,
-and selection-only highlighting. A compact header contains flexible search, Add Images or Create Genmoji,
+and selection-only highlighting. A compact header contains flexible search with the same 256-character and raw-input bounds
+as the picker, Add Images or Create Genmoji,
 and an icon-only clipboard import control. Add Images has no ellipsis. The galleries have no footer.
 Copy, Rename, Favorite and confirmed Delete are available from item context menus. Delete on a selected
 tile uses the multiselection; on an unselected tile it targets only that item.

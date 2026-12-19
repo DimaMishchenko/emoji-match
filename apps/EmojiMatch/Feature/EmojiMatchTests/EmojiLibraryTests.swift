@@ -149,6 +149,99 @@ import Testing
     #expect(store.importedSelections == [item])
   }
 
+  @Test func unchangedRefreshReusesObjectsAndInPlaceOrAtomicDamageNeverAuthorizesDelivery()
+    async throws
+  {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let bytes = try imageBytes()
+    let item = try store.importImage(data: bytes, typeIdentifier: "public.png", description: "Tile")
+    let other = try store.importImage(
+      data: imageBytes(color: .red), typeIdentifier: "public.png", description: "Other")
+    let last = try #require(store.image(for: other))
+    let url = context.directory.appending(path: EmojiAssetFile.digest(bytes) + ".asset")
+    for atomic in [false, true] {
+      let preview = try #require(store.image(for: item))
+      let revision = store.revision
+      store.refreshLibrary()
+      #expect(store.revision == revision)
+      #expect(store.image(for: item) === preview)
+      let date = try #require(
+        FileManager.default.attributesOfItem(atPath: url.path)[.modificationDate] as? Date)
+      var damaged = bytes
+      damaged[damaged.count / 2] ^= 0x7f
+      if atomic {
+        try damaged.write(to: url, options: .atomic)
+      } else {
+        let handle = try FileHandle(forWritingTo: url)
+        try handle.write(contentsOf: damaged)
+        try handle.close()
+      }
+      try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
+      #expect(await store.delivery(for: item) == nil)
+      store.refreshLibrary()
+      #expect(!store.isAvailable(item))
+      #expect(store.matchingImports("tile").isEmpty)
+      #expect(store.image(for: other) === last)
+      try bytes.write(to: url, options: .atomic)
+      store.refreshLibrary()
+      #expect(store.isAvailable(item))
+      #expect(await store.delivery(for: item)?.data == bytes)
+      #expect(store.matchingImports("tile") == [item])
+      #expect(store.image(for: other) === last)
+    }
+  }
+
+  @Test func backgroundRefreshCannotResurrectDeletedOrChangedAssets() async throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let initial = context.store()
+    let bytes = try imageBytes()
+    let item = try initial.importImage(
+      data: bytes, typeIdentifier: "public.png", description: "Tile")
+    let other = try initial.importImage(
+      data: imageBytes(color: .red), typeIdentifier: "public.png", description: "Other")
+    let store = EmojiUsageStore(
+      defaults: context.defaults, storageKey: "usage", libraryDirectory: context.directory,
+      preparesInBackground: true)
+    #expect(store.isRefreshing)
+    #expect(store.availableImports.isEmpty)
+    #expect(store.deleteImported(other))
+    let url = context.directory.appending(path: EmojiAssetFile.digest(bytes) + ".asset")
+    try FileManager.default.removeItem(at: url)
+    store.refreshLibrary()
+    await store.waitForRefresh()
+    #expect(store.availableImports.isEmpty)
+    #expect(store.importedSelections == [item])
+    try bytes.write(to: url, options: .atomic)
+    store.refreshLibrary()
+    store.refreshLibrary()
+    await store.waitForRefresh()
+    #expect(store.availableImports == [item])
+    #expect(!store.isRefreshing)
+    let delivery = try #require(await store.delivery(for: item))
+    store.record(delivery)
+    #expect(store.suggestions().first?.count == 1)
+  }
+
+  @Test func previewsAndDeliveryRefuseSymlinksEvenWhenTheBytesMatch() async throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let bytes = try imageBytes()
+    let item = try store.importImage(data: bytes, typeIdentifier: "public.png", description: "Tile")
+    let asset = context.directory.appending(path: EmojiAssetFile.digest(bytes) + ".asset")
+    let copy = context.directory.appending(path: "external")
+    try FileManager.default.moveItem(at: asset, to: copy)
+    try FileManager.default.createSymbolicLink(at: asset, withDestinationURL: copy)
+    store.refreshLibrary()
+    #expect(!store.isAvailable(item))
+    #expect(store.data(for: item) == nil)
+    #expect(await store.delivery(for: item) == nil)
+    #expect(try Data(contentsOf: copy) == bytes)
+  }
+
   @Test func animatedPreviewSnapshotPreservesFramesAndTiming() throws {
     let context = try LibraryContext()
     defer { context.cleanUp() }

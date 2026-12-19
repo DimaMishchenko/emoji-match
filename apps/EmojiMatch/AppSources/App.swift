@@ -70,7 +70,8 @@ struct App: SwiftUI.App {
                 + directory.lastPathComponent + ".search"))
           usageStore = EmojiUsageStore(
             defaults: defaults, storageKey: "verification.history",
-            libraryDirectory: directory.appendingPathComponent("library"))
+            libraryDirectory: directory.appendingPathComponent("library"),
+            preparesInBackground: true)
           let model = try? EmojiMultilingualModelStore.live(
             applicationSupportRoot: directory.appending(path: "models"))
           multilingualModel = model
@@ -80,7 +81,7 @@ struct App: SwiftUI.App {
       }
     #endif
     _settings = State(initialValue: AppSettings())
-    usageStore = EmojiUsageStore()
+    usageStore = EmojiUsageStore(preparesInBackground: true)
     let support =
       FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
       ?? URL.homeDirectory.appending(path: "Library/Application Support")
@@ -323,12 +324,14 @@ struct App: SwiftUI.App {
         do { try await Task.sleep(for: .milliseconds(20)) } catch { return }
         guard sessionID == request else { return }
         guard destination.isValidForDelivery() else { continue }
-        let data = usageStore.data(for: selection)
+        guard let delivery = await usageStore.delivery(for: selection), sessionID == request else {
+          break
+        }
         if TextPasteController.session.paste(
-          selection, data: data, to: destination, focusRestored: true,
+          selection, data: delivery.data, to: destination, focusRestored: true,
           isCurrent: { sessionID == request })
         {
-          usageStore.record(selection)
+          usageStore.record(delivery)
           return
         }
         break

@@ -46,12 +46,13 @@ final class EmojiUsageStore {
     now: @escaping () -> Date = Date.init,
     libraryDirectory: URL? = nil,
     assetCountLimit: Int = 256,
-    assetByteLimit: Int = 100 * 1024 * 1024
+    assetByteLimit: Int = 100 * 1024 * 1024,
+    preparesInBackground: Bool = false
   ) {
     self.library = EmojiLibraryStorage(
       directory: libraryDirectory ?? EmojiLibraryStorage.defaultDirectory(storageKey: storageKey),
       countLimit: assetCountLimit,
-      byteLimit: assetByteLimit
+      byteLimit: assetByteLimit, preparesInBackground: preparesInBackground
     )
     self.defaults = defaults
     self.storageKey = storageKey
@@ -73,6 +74,10 @@ final class EmojiUsageStore {
 
   var availableImports: [EmojiSelection] {
     library.importedSelections.filter(library.isAvailable)
+  }
+
+  func matchingImports(_ term: String) -> [EmojiSelection] {
+    library.matchingImports(term)
   }
 
   func isFavorite(_ selection: EmojiSelection) -> Bool {
@@ -133,6 +138,12 @@ final class EmojiUsageStore {
     library.data(for: selection)
   }
 
+  var isRefreshing: Bool { library.isRefreshing }
+
+  func waitForRefresh() async {
+    await library.waitForRefresh()
+  }
+
   func refreshLibrary() {
     library.refresh()
   }
@@ -162,12 +173,31 @@ final class EmojiUsageStore {
     library.isAvailable(selection)
   }
 
-  func record(_ selection: EmojiSelection, at date: Date? = nil) {
-    guard Self.isValid(selection), selection.asset == nil || library.data(for: selection) != nil
-    else {
-      return
-    }
+  struct Delivery {
+    let selection: EmojiSelection
+    let data: Data?
 
+    fileprivate init(_ selection: EmojiSelection, data: Data?) {
+      self.selection = selection
+      self.data = data
+    }
+  }
+
+  func delivery(for selection: EmojiSelection) async -> Delivery? {
+    guard selection.asset != nil else { return Delivery(selection, data: nil) }
+    guard let bytes = await library.dataForDelivery(selection) else { return nil }
+    return Delivery(selection, data: bytes)
+  }
+
+  func record(_ selection: EmojiSelection, at date: Date? = nil) {
+    let bytes = selection.asset == nil ? nil : library.data(for: selection)
+    guard selection.asset == nil || bytes != nil else { return }
+    record(Delivery(selection, data: bytes), at: date)
+  }
+
+  func record(_ delivery: Delivery, at date: Date? = nil) {
+    let selection = delivery.selection
+    guard Self.isValid(selection) else { return }
     let date = min(date ?? now(), now())
 
     if let index = records.firstIndex(where: { $0.selection == selection }) {
