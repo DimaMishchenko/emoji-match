@@ -50,12 +50,7 @@ actor EmojiMiniLMSearchProvider {
   }
 
   static func rankedIndices(for scores: [Float]) -> [Int] {
-    Array(
-      scores.indices
-        .sorted {
-          scores[$0] == scores[$1] ? $0 < $1 : scores[$0] > scores[$1]
-        }
-        .prefix(6))
+    EmojiModelInference.topSix(scores)
   }
 
   func rankedIDs(for query: String, candidateIDs: [String]) async throws -> [String] {
@@ -115,24 +110,16 @@ actor EmojiMiniLMSearchProvider {
     }
     let resources = try loadResources()
     let ids = try resources.tokenizer.tokenIDs(for: query)
-    let input = try MLMultiArray(shape: [1, 256], dataType: .int32)
-    let mask = try MLMultiArray(shape: [1, 256], dataType: .int32)
-    for index in 0..<256 {
-      input[index] = NSNumber(value: index < ids.count ? ids[index] : 0)
-      mask[index] = NSNumber(value: index < ids.count ? 1 : 0)
-    }
+    let features = try EmojiModelInference.features(ids: ids, length: 256, padding: 0)
     try Task.checkCancellation()
-    let prediction = try resources.model.prediction(
-      from: MLDictionaryFeatureProvider(dictionary: [
-        "input_ids": input, "attention_mask": mask
-      ]))
+    let prediction = try resources.model.prediction(from: features)
     try Task.checkCancellation()
     guard let output = prediction.featureValue(for: "embedding")?.multiArrayValue,
       output.count == 384
     else {
       throw Failure.invalidEmbedding
     }
-    let vector = (0..<384).map { output[$0].floatValue }
+    let vector = EmojiModelInference.vector(output)
     guard vector.allSatisfy(\.isFinite) else { throw Failure.invalidEmbedding }
     try Task.checkCancellation()
     lastEmbedding = (query, vector)
@@ -161,16 +148,12 @@ actor EmojiMiniLMSearchProvider {
     guard catalog.count == 1932, Set(catalog.map(\.id)).count == 1932,
       data.count == catalog.count * 384 * MemoryLayout<Float>.size
     else { throw Failure.invalidResources }
-    let matrix = try data.withUnsafeBytes { bytes in
-      try stride(from: 0, to: data.count, by: 4)
-        .map { offset in
-          if offset.isMultiple(of: 384 * 4) { try Task.checkCancellation() }
-          return Float(
-            bitPattern: UInt32(
-              littleEndian: bytes.loadUnaligned(fromByteOffset: offset, as: UInt32.self)))
-        }
+    let matrix: [Float]
+    do {
+      matrix = try EmojiModelInference.matrix(data, rows: catalog.count)
+    } catch EmojiModelResourceValidation.Failure.invalidResources {
+      throw Failure.invalidResources
     }
-    guard matrix.allSatisfy(\.isFinite) else { throw Failure.invalidResources }
     let configuration = MLModelConfiguration()
     configuration.computeUnits = .cpuAndGPU
     let compiled = resourceDirectory.appending(path: "MiniLM.mlmodelc")

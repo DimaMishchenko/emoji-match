@@ -49,7 +49,25 @@ nonisolated enum EmojiModelResourceValidation {
     private enum CodingKeys: String, CodingKey { case sha256, bytes }
   }
 
-  static func validate(directory: URL, profile: Profile) throws {
+  struct Digest: Sendable {
+    let sha256: String
+    let bytes: Int64
+  }
+
+  /// Verified inventory digests may be reused within the same validation pass.
+  /// Generated Core ML weights are checked separately against the packaged weight.
+  static func validate(
+    directory: URL, profile: Profile, inventory: [String: Digest] = [:]
+  ) throws {
+    func check(_ name: String, _ identity: FileIdentity) throws {
+      let actual =
+        try inventory[name]
+        ?? digest(
+          directory.appending(path: name), maximumBytes: identity.bytes.map(Int64.init))
+      guard actual.sha256 == identity.sha256, identity.bytes.map({ $0 == actual.bytes }) ?? true
+      else { throw Failure.invalidResources }
+    }
+
     try Task.checkCancellation()
     let manifest = try JSONDecoder()
       .decode(
@@ -59,7 +77,7 @@ nonisolated enum EmojiModelResourceValidation {
     else { throw Failure.invalidResources }
     for name in profile.dataFiles {
       guard let identity = manifest.files[name] else { throw Failure.invalidResources }
-      try validateFile(directory.appending(path: name), identity: identity)
+      try check(name, identity)
     }
     let package = profile.model + ".mlpackage/"
     let compiled = directory.appending(path: profile.model + ".mlmodelc")
@@ -68,32 +86,36 @@ nonisolated enum EmojiModelResourceValidation {
       else {
         throw Failure.invalidResources
       }
-      try validateFile(compiled.appending(path: "weights/weight.bin"), identity: identity)
+      try check(profile.model + ".mlmodelc/weights/weight.bin", identity)
     } else {
       for name in [
         "Manifest.json", "Data/com.apple.CoreML/model.mlmodel",
         "Data/com.apple.CoreML/weights/weight.bin"
       ] {
         guard let identity = manifest.files[package + name] else { throw Failure.invalidResources }
-        try validateFile(directory.appending(path: package + name), identity: identity)
+        try check(package + name, identity)
       }
     }
     try Task.checkCancellation()
   }
 
-  private static func validateFile(_ url: URL, identity: FileIdentity) throws {
+  static func digest(_ url: URL, maximumBytes: Int64?) throws -> Digest {
+    try Task.checkCancellation()
     let file = try FileHandle(forReadingFrom: url)
     defer { try? file.close() }
     var digest = SHA256()
-    var count = 0
-    while let chunk = try file.read(upToCount: 1_048_576), !chunk.isEmpty {
+    var count: Int64 = 0
+    // FileHandle bridges autoreleased Foundation data. Drain each chunk, including
+    // the digest update, so memory is bounded even when validating a large model.
+    while try autoreleasepool(invoking: {
       try Task.checkCancellation()
+      guard let chunk = try file.read(upToCount: 1_048_576), !chunk.isEmpty else { return false }
+      count += Int64(chunk.count)
+      if let maximumBytes, count > maximumBytes { throw Failure.invalidResources }
       digest.update(data: chunk)
-      count += chunk.count
-    }
-    let actual = digest.finalize().map { String(format: "%02x", $0) }.joined()
-    guard actual == identity.sha256, identity.bytes.map({ $0 == count }) ?? true else {
-      throw Failure.invalidResources
-    }
+      return true
+    }) {}
+    return Digest(
+      sha256: digest.finalize().map { String(format: "%02x", $0) }.joined(), bytes: count)
   }
 }

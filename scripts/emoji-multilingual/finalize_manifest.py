@@ -20,6 +20,7 @@ def implementation_files():
         ROOT / 'scripts/emoji-multilingual/requirements.txt',
         ROOT / 'apps/EmojiMatch/AppSources/Search/EmojiSearchInput.swift',
         ROOT / 'apps/EmojiMatch/AppSources/Search/EmojiModelResourceValidation.swift',
+        ROOT / 'apps/EmojiMatch/AppSources/Search/EmojiModelInference.swift',
     ]
     return {path.relative_to(ROOT).as_posix(): digest(path) for path in sorted(paths)}
 

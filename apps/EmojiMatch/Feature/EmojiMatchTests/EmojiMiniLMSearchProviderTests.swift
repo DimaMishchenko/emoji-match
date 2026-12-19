@@ -4,6 +4,14 @@ import Testing
 @testable import EmojiMatch
 
 @Suite struct EmojiMiniLMSearchProviderTests {
+  @Test func boundedRankingMatchesStableCatalogOrder() {
+    for size in [0, 1, 5, 6, 12, 1932] {
+      let scores = (0..<size).map { Float(($0 * 13 + 19) % 97 - 50) }
+      let expected = scores.indices.sorted { scores[$0] > scores[$1] }
+      #expect(EmojiModelInference.topSix(scores) == Array(expected.prefix(6)))
+    }
+  }
+
   private var resourceDirectory: URL {
     URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
       .deletingLastPathComponent().appending(path: "Resources/MiniLM")

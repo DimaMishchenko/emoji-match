@@ -198,6 +198,11 @@ search. Remove must release the model and retain usable MiniLM/lexical results. 
 after source/grouping changes. Treat real download/compilation, cancellation and offline-after-install
 as runtime checks; small injected fixtures establish only validation and state-machine behavior.
 Do not alter the pinned descriptor or use the production model directory for destructive probes.
+In a disposable profile only, interrupt a transfer, then relaunch and verify the abandoned transfer
+is reclaimed and a valid previous model still works. With a second lease held, cleanup must skip the
+active directory. Inject short, oversized and out-of-space writes, and verify an existing archive
+cannot be overwritten. For large files, record peak footprint during validation separately from the
+first prediction. Compare ranking and vector parity against the pinned model fixtures.
 
 For Luna, verify app-owned request spacing and rejected-key/cooldown state across close/reopen; a rejected key
 requires credential recovery, and reopening cannot evade a rate limit. Inspect typed Settings,

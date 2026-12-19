@@ -49,12 +49,7 @@ actor EmojiMultilingualSearchProvider {
   }
 
   static func rankedIndices(for scores: [Float]) -> [Int] {
-    Array(
-      scores.indices
-        .sorted {
-          scores[$0] == scores[$1] ? $0 < $1 : scores[$0] > scores[$1]
-        }
-        .prefix(6))
+    EmojiModelInference.topSix(scores)
   }
 
   func embedding(for query: String) throws -> [Float] {
@@ -66,24 +61,16 @@ actor EmojiMultilingualSearchProvider {
     }
     let resources = try loadResources()
     let ids = try resources.tokenizer.tokenIDs(for: "query: " + query)
-    let input = try MLMultiArray(shape: [1, 512], dataType: .int32)
-    let mask = try MLMultiArray(shape: [1, 512], dataType: .int32)
-    for index in 0..<512 {
-      input[index] = NSNumber(value: index < ids.count ? ids[index] : 1)
-      mask[index] = NSNumber(value: index < ids.count ? 1 : 0)
-    }
+    let features = try EmojiModelInference.features(ids: ids, length: 512, padding: 1)
     try Task.checkCancellation()
-    let prediction = try resources.model.prediction(
-      from: MLDictionaryFeatureProvider(dictionary: [
-        "input_ids": input, "attention_mask": mask
-      ]))
+    let prediction = try resources.model.prediction(from: features)
     try Task.checkCancellation()
     guard let output = prediction.featureValue(for: "embedding")?.multiArrayValue,
       output.count == 384
     else {
       throw Failure.invalidEmbedding
     }
-    var vector = (0..<384).map { output[$0].floatValue }
+    var vector = EmojiModelInference.vector(output)
     guard vector.allSatisfy(\.isFinite) else { throw Failure.invalidEmbedding }
     let norm = sqrt(vector.reduce(Float(0)) { $0 + $1 * $1 })
     guard norm.isFinite, norm > 0 else { throw Failure.invalidEmbedding }
@@ -117,15 +104,12 @@ actor EmojiMultilingualSearchProvider {
     guard catalog.count == 1932, Set(catalog.map(\.id)).count == 1932,
       data.count == catalog.count * 384 * MemoryLayout<Float>.size
     else { throw Failure.invalidResources }
-    let matrix = data.withUnsafeBytes { bytes in
-      stride(from: 0, to: data.count, by: 4)
-        .map { offset in
-          Float(
-            bitPattern: UInt32(
-              littleEndian: bytes.loadUnaligned(fromByteOffset: offset, as: UInt32.self)))
-        }
+    let matrix: [Float]
+    do {
+      matrix = try EmojiModelInference.matrix(data, rows: catalog.count)
+    } catch EmojiModelResourceValidation.Failure.invalidResources {
+      throw Failure.invalidResources
     }
-    guard matrix.allSatisfy(\.isFinite) else { throw Failure.invalidResources }
     let configuration = MLModelConfiguration()
     configuration.computeUnits = .cpuOnly
     let compiled = resourceDirectory.appending(path: "Multilingual.mlmodelc")

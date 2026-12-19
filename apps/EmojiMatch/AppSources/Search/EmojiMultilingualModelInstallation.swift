@@ -1,6 +1,6 @@
 import CoreML
-import CryptoKit
 import Foundation
+import Synchronization
 
 nonisolated enum EmojiMultilingualModelInstallation {
   private typealias Failure = EmojiMultilingualModelStore.Failure
@@ -9,55 +9,152 @@ nonisolated enum EmojiMultilingualModelInstallation {
     descriptor: EmojiMultilingualDownloadDescriptor, destination: URL,
     progress: @escaping @Sendable (Double) -> Void
   ) async throws {
+    try Task.checkCancellation()
     try descriptor.validate()
-    let delegate = RedirectPolicy()
+    let writer = try ArchiveWriter(
+      descriptor: descriptor, destination: destination, progress: progress)
     let configuration = URLSessionConfiguration.ephemeral
     configuration.urlCache = nil
     configuration.httpCookieStorage = nil
     configuration.urlCredentialStorage = nil
     configuration.timeoutIntervalForRequest = 60
     configuration.timeoutIntervalForResource = 1800
-    let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
-    defer { session.invalidateAndCancel() }
     var request = URLRequest(url: descriptor.url)
     request.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
-    let (bytes, response) = try await session.bytes(for: request)
-    try validateResponse(response, descriptor: descriptor)
-    try await write(bytes, descriptor: descriptor, destination: destination, progress: progress)
-  }
-
-  @concurrent static func write<Bytes: AsyncSequence & Sendable>(
-    _ bytes: Bytes, descriptor: EmojiMultilingualDownloadDescriptor, destination: URL,
-    progress: @escaping @Sendable (Double) -> Void
-  ) async throws where Bytes.Element == UInt8 {
-    guard FileManager.default.createFile(atPath: destination.path, contents: nil) else {
-      throw Failure.downloadFailed
-    }
-    let file = try FileHandle(forWritingTo: destination)
-    defer { try? file.close() }
-    var chunk = Data()
-    chunk.reserveCapacity(65_536)
-    var count: Int64 = 0
-    var lastPercent = -1
-    for try await byte in bytes {
-      try Task.checkCancellation()
-      guard count < descriptor.bytes else { throw Failure.invalidDownload }
-      chunk.append(byte)
-      count += 1
-      if chunk.count == 65_536 {
-        try file.write(contentsOf: chunk)
-        chunk.removeAll(keepingCapacity: true)
-        let percent = Int(Double(count) / Double(descriptor.bytes) * 100)
-        if percent != lastPercent {
-          lastPercent = percent
-          progress(Double(count) / Double(descriptor.bytes))
+    let active = Mutex<URLSessionDataTask?>(nil)
+    do {
+      try await withTaskCancellationHandler {
+        try await withCheckedThrowingContinuation {
+          (completion: CheckedContinuation<Void, Error>) in
+          let delegate = Download(descriptor: descriptor, writer: writer, completion: completion)
+          let session = URLSession(
+            configuration: configuration, delegate: delegate, delegateQueue: nil)
+          let task = session.dataTask(with: request)
+          active.withLock { $0 = task }
+          // Cancellation may have arrived before the task was registered.
+          if Task.isCancelled { task.cancel() } else { task.resume() }
         }
+      } onCancel: {
+        active.withLock { $0 }?.cancel()
       }
+    } catch {
+      try Task.checkCancellation()
+      throw error
     }
     try Task.checkCancellation()
-    try file.write(contentsOf: chunk)
-    guard count == descriptor.bytes else { throw Failure.invalidDownload }
-    progress(1)
+  }
+
+  /// File writes use the serial URLSession delegate queue. Never enqueue unbounded
+  /// work on a second queue or cross an async boundary for each byte in the ZIP.
+  struct ArchiveWriter {
+    private let file: FileHandle
+    private let expected: Int64
+    private let progress: @Sendable (Double) -> Void
+    private var count: Int64 = 0
+    private var lastPercent = 0
+
+    init(
+      descriptor: EmojiMultilingualDownloadDescriptor, destination: URL,
+      progress: @escaping @Sendable (Double) -> Void
+    ) throws {
+      try Task.checkCancellation()
+      try Data().write(to: destination, options: .withoutOverwriting)
+      file = try FileHandle(forWritingTo: destination)
+      expected = descriptor.bytes
+      self.progress = progress
+    }
+
+    mutating func append(_ chunk: Data) throws {
+      try Task.checkCancellation()
+      guard Int64(chunk.count) <= expected - count else { throw Failure.invalidDownload }
+      try file.write(contentsOf: chunk)
+      count += Int64(chunk.count)
+      let percent = count * 100 / expected
+      if percent > lastPercent, count < expected {
+        lastPercent = Int(percent)
+        progress(Double(count) / Double(expected))
+      }
+    }
+
+    func close() throws { try file.close() }
+
+    func finish() throws {
+      try close()
+      try Task.checkCancellation()
+      guard count == expected else { throw Failure.invalidDownload }
+      progress(1)
+    }
+  }
+
+  private final class Download: NSObject, URLSessionDataDelegate, Sendable {
+    private struct Transfer {
+      var writer: ArchiveWriter
+      var failure: Error?
+    }
+
+    private let descriptor: EmojiMultilingualDownloadDescriptor
+    private let transfer: Mutex<Transfer>
+    private let completion: CheckedContinuation<Void, Error>
+
+    init(
+      descriptor: EmojiMultilingualDownloadDescriptor, writer: ArchiveWriter,
+      completion: CheckedContinuation<Void, Error>
+    ) {
+      self.descriptor = descriptor
+      self.transfer = Mutex(Transfer(writer: writer))
+      self.completion = completion
+    }
+
+    func urlSession(
+      _ session: URLSession, task: URLSessionTask,
+      willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
+      completionHandler: @escaping @Sendable (URLRequest?) -> Void
+    ) {
+      completionHandler(
+        request.url.map(EmojiMultilingualDownloadDescriptor.acceptsDownloadURL) == true
+          ? request : nil)
+    }
+
+    func urlSession(
+      _ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse,
+      completionHandler: @escaping @Sendable (URLSession.ResponseDisposition) -> Void
+    ) {
+      do {
+        try validateResponse(response, descriptor: descriptor)
+        completionHandler(.allow)
+      } catch {
+        transfer.withLock { $0.failure = error }
+        completionHandler(.cancel)
+      }
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+      let failed = transfer.withLock { state in
+        guard state.failure == nil else { return true }
+        do {
+          try state.writer.append(data)
+          return false
+        } catch {
+          state.failure = error
+          return true
+        }
+      }
+      if failed { dataTask.cancel() }
+    }
+
+    func urlSession(
+      _ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?
+    ) {
+      session.finishTasksAndInvalidate()
+      let result: Result<Void, Error> = transfer.withLock { state in
+        if let failure = state.failure ?? error {
+          try? state.writer.close()
+          return .failure(failure)
+        }
+        return Result { try state.writer.finish() }
+      }
+      completion.resume(with: result)
+    }
   }
 
   static func validateResponse(
@@ -74,7 +171,7 @@ nonisolated enum EmojiMultilingualModelInstallation {
 
   static func verifyArchive(_ archive: URL, descriptor: EmojiMultilingualDownloadDescriptor) throws
   {
-    try verifyFile(archive, identity: .init(sha256: descriptor.sha256, bytes: descriptor.bytes))
+    _ = try verifyFile(archive, identity: .init(sha256: descriptor.sha256, bytes: descriptor.bytes))
   }
 
   @concurrent static func install(
@@ -89,8 +186,10 @@ nonisolated enum EmojiMultilingualModelInstallation {
     process.standardError = FileHandle.nullDevice
     try await runExtraction(process)
     try Task.checkCancellation()
-    try validateInventory(destination, descriptor: descriptor, compiledAllowed: false)
-    try EmojiModelResourceValidation.validate(directory: destination, profile: .multilingual)
+    let verified = try validateInventory(
+      destination, descriptor: descriptor, compiledAllowed: false)
+    try EmojiModelResourceValidation.validate(
+      directory: destination, profile: .multilingual, inventory: verified)
     let compiled = try await MLModel.compileModel(
       at: destination.appending(path: "Multilingual.mlpackage"))
     defer { try? FileManager.default.removeItem(at: compiled) }
@@ -143,20 +242,22 @@ nonisolated enum EmojiMultilingualModelInstallation {
     _ directory: URL, descriptor: EmojiMultilingualDownloadDescriptor
   ) async throws {
     try descriptor.validate()
-    try validateInventory(directory, descriptor: descriptor, compiledAllowed: true)
-    try EmojiModelResourceValidation.validate(directory: directory, profile: .multilingual)
+    let verified = try validateInventory(directory, descriptor: descriptor, compiledAllowed: true)
+    try EmojiModelResourceValidation.validate(
+      directory: directory, profile: .multilingual, inventory: verified)
   }
 
+  @discardableResult
   static func validateInventory(
     _ directory: URL, descriptor: EmojiMultilingualDownloadDescriptor, compiledAllowed: Bool
-  ) throws {
+  ) throws -> [String: EmojiModelResourceValidation.Digest] {
     let manager = FileManager.default
     let keys: Set<URLResourceKey> = [.isSymbolicLinkKey, .isRegularFileKey, .isDirectoryKey]
     let rootValues = try directory.resourceValues(forKeys: keys)
     guard rootValues.isDirectory == true, rootValues.isSymbolicLink != true,
       let enumerator = manager.enumerator(atPath: directory.path)
     else { throw Failure.invalidInstallation }
-    var seen = Set<String>()
+    var verified: [String: EmojiModelResourceValidation.Digest] = [:]
     let expectedDirectories = Set(
       descriptor.files.keys.flatMap { path in
         let parts = path.split(separator: "/")
@@ -178,45 +279,32 @@ nonisolated enum EmojiMultilingualModelInstallation {
         guard values.isRegularFile == true else { throw Failure.invalidInstallation }
         if generated { continue }
         guard let identity = descriptor.files[path] else { throw Failure.invalidInstallation }
-        try verifyFile(file, identity: identity)
-        seen.insert(path)
+        verified[path] = try verifyFile(file, identity: identity)
       }
     }
-    guard seen == Set(descriptor.files.keys) else { throw Failure.invalidInstallation }
+    guard Set(verified.keys) == Set(descriptor.files.keys) else {
+      throw Failure.invalidInstallation
+    }
+    return verified
   }
 
   private static func verifyFile(
     _ url: URL, identity: EmojiMultilingualDownloadDescriptor.FileIdentity
-  ) throws {
+  ) throws -> EmojiModelResourceValidation.Digest {
     let size = try url.resourceValues(forKeys: [.fileSizeKey, .isRegularFileKey, .isSymbolicLinkKey]
     )
     guard size.isRegularFile == true, size.isSymbolicLink != true,
       size.fileSize.map(Int64.init) == identity.bytes
     else { throw Failure.invalidDownload }
-    let file = try FileHandle(forReadingFrom: url)
-    defer { try? file.close() }
-    var hash = SHA256()
-    var count: Int64 = 0
-    while let chunk = try file.read(upToCount: 1_048_576), !chunk.isEmpty {
-      try Task.checkCancellation()
-      count += Int64(chunk.count)
-      guard count <= identity.bytes else { throw Failure.invalidDownload }
-      hash.update(data: chunk)
+    let actual: EmojiModelResourceValidation.Digest
+    do {
+      actual = try EmojiModelResourceValidation.digest(url, maximumBytes: identity.bytes)
+    } catch EmojiModelResourceValidation.Failure.invalidResources {
+      throw Failure.invalidDownload
     }
-    guard count == identity.bytes,
-      hash.finalize().map({ String(format: "%02x", $0) }).joined() == identity.sha256
-    else { throw Failure.invalidDownload }
-  }
-
-  private final class RedirectPolicy: NSObject, URLSessionTaskDelegate, Sendable {
-    func urlSession(
-      _ session: URLSession, task: URLSessionTask,
-      willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
-      completionHandler: @escaping @Sendable (URLRequest?) -> Void
-    ) {
-      completionHandler(
-        request.url.map(EmojiMultilingualDownloadDescriptor.acceptsDownloadURL) == true
-          ? request : nil)
+    guard actual.bytes == identity.bytes, actual.sha256 == identity.sha256 else {
+      throw Failure.invalidDownload
     }
+    return actual
   }
 }

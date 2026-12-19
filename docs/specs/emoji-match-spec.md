@@ -470,12 +470,22 @@ work offline afterward. Downloading sends no query. Progress, Cancel, Remove and
 are available. Missing E5 offers an explicit download action while other enabled sources remain usable. Active downloads expose cancellation in the picker and Settings.
 `Resources/multilingual-download.json` pins the revision, archive bytes/SHA256 and exact extracted
 file inventory with per-file sizes/digests. Installation validates those identities, rejects unsafe
-or unexpected entries, compiles Core ML and validates before promotion; cancellation/failure does
-not promote partial resources. Maintenance sources live in `ModelResources/Multilingual`, excluded
+or unexpected entries, compiles Core ML and validates before promotion. Before the transfer, check
+available capacity against the archive, expanded source, compiled weights and 64 MiB of headroom.
+Write incoming chunks to a new file only, rejecting excess bytes before writing. Verify the total
+and digest before extraction. Hash large files in bounded chunks and reuse verified source digests
+only in the same validation pass. Validate the compiled weights separately. Cancellation or failure
+preserves a previous installation and cleans up staging. A lease protects a live staging directory.
+On launch and before download, reclaim abandoned marked installs, leaving active, linked or
+unrecognized directories alone. Unmarked legacy transfers require a known layout at least two days
+old. Cache missing installations until a Settings recheck or an explicit installation attempt.
+Maintenance sources live in `ModelResources/Multilingual`, excluded
 from the bundle; model `.mlpackage` directories are ignored by Git. The E5 NOTICE links the model
 card; licenses and NOTICE accompany the download. No Python or model server is needed at runtime. Each encoder loads lazily on its own actor and
 stays available across picker presentations. Tokenization checks cancellation during normalization
-and segmentation; synchronous Core ML prediction checks cancellation before and after inference.
+and segmentation. Synchronous Core ML prediction checks cancellation before and after inference.
+Both providers read contiguous Float32 matrices, validate finite values and select the best six
+scores in a single pass, with ties in catalog order.
 Similarities are not calibrated probabilities and do not impose a universal relevance threshold.
 
 Language routing trims surrounding whitespace/newlines identically to provider dispatch, then

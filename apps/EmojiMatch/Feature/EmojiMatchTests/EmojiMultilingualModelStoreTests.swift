@@ -135,6 +135,84 @@ import Testing
     #expect(store.state == .notInstalled)
   }
 
+  @Test func negativeLookupIsRecheckedOnlyWhenRequested() async throws {
+    let fixture = Fixture()
+    defer { fixture.clean() }
+    let store = try EmojiMultilingualModelStore(
+      descriptor: fixture.descriptor, applicationSupportRoot: fixture.root,
+      operations: fixture.operations)
+    await #expect(throws: EmojiMultilingualModelStore.Failure.notInstalled) {
+      _ = try await store.availableResourceDirectory()
+    }
+    try fixture.writeResources(to: fixture.installed)
+    await #expect(throws: EmojiMultilingualModelStore.Failure.notInstalled) {
+      _ = try await store.availableResourceDirectory()
+    }
+    #expect(
+      try await store.availableResourceDirectory(recheck: true).path == fixture.installed.path)
+  }
+
+  @Test func stagingRecoverySkipsActiveUnknownAndLinkedDirectories() throws {
+    let fixture = Fixture()
+    defer { fixture.clean() }
+    let fileManager = FileManager.default
+    let root = fixture.root
+    try fixture.writeResources(to: fixture.installed)
+    let active = try EmojiMultilingualStaging.create(in: root)
+    let abandoned = try EmojiMultilingualStaging.create(in: root)
+    try fixture.archive.write(to: abandoned.directory.appending(path: "model.zip"))
+    abandoned.close()
+    let unknown = root.appending(path: ".install-" + UUID().uuidString)
+    let legacy = root.appending(path: ".install-" + UUID().uuidString)
+    let link = root.appending(path: ".install-" + UUID().uuidString)
+    for folder in [unknown, legacy] {
+      try fileManager.createDirectory(at: folder, withIntermediateDirectories: false)
+      try fixture.archive.write(to: folder.appending(path: "model.zip"))
+    }
+    try Data("keep".utf8).write(to: unknown.appending(path: "notes"))
+    try fileManager.createSymbolicLink(at: link, withDestinationURL: fixture.installed)
+    EmojiMultilingualStaging.reclaim(in: root)
+    #expect(!fileManager.fileExists(atPath: abandoned.directory.path))
+    #expect(fileManager.fileExists(atPath: legacy.path))
+    EmojiMultilingualStaging.reclaim(in: root, now: Date().addingTimeInterval(3 * 86_400))
+    #expect(!fileManager.fileExists(atPath: legacy.path))
+    for url in [active.directory, unknown, link, fixture.installed] {
+      #expect(fileManager.fileExists(atPath: url.path))
+    }
+    active.close()
+    EmojiMultilingualStaging.reclaim(in: root)
+    #expect(!fileManager.fileExists(atPath: active.directory.path))
+  }
+
+  @Test(arguments: [true, false])
+  func insufficientSpacePreservesUsableInstallation(beforeDownload: Bool) async throws {
+    let fixture = Fixture()
+    defer { fixture.clean() }
+    try fixture.writeResources(to: fixture.installed)
+    var operations = fixture.operations
+    if beforeDownload {
+      operations.capacity = { _ in 1 }
+      operations.download = { _, _, _ in Issue.record("Download started without room for staging") }
+    } else {
+      operations.install = { _, destination, _ in
+        try fixture.writeResources(to: destination)
+        throw CocoaError(.fileWriteOutOfSpace)
+      }
+    }
+    let store = try EmojiMultilingualModelStore(
+      descriptor: fixture.descriptor, applicationSupportRoot: fixture.root, operations: operations)
+    _ = try await store.availableResourceDirectory()
+    store.startDownload()
+    try await waitForCompletion(store)
+    #expect(
+      store.state
+        == .failed(EmojiMultilingualModelStore.Failure.insufficientSpace.localizedDescription))
+    #expect(try await store.availableResourceDirectory().path == fixture.installed.path)
+    #expect(try fixture.temporaryItems().isEmpty)
+    try EmojiMultilingualModelInstallation.validateInventory(
+      fixture.installed, descriptor: fixture.descriptor, compiledAllowed: false)
+  }
+
   @Test func explicitDownloadInstallsOfflineAndCleansTemporaryFiles() async throws {
     let fixture = Fixture()
     defer { fixture.clean() }
@@ -434,29 +512,33 @@ import Testing
     }
   }
 
-  @Test func streamingWriterRejectsOverflowAndTruncationWithoutWritingBeyondPin() async throws {
+  @Test func streamingWriterRejectsOverflowAndTruncationWithoutWritingBeyondPin() throws {
     let fixture = Fixture()
     defer { fixture.clean() }
     try FileManager.default.createDirectory(at: fixture.root, withIntermediateDirectories: true)
-    let destination = fixture.root.appending(path: "stream")
     for count in [fixture.archive.count - 1, fixture.archive.count + 1] {
-      let stream = AsyncStream<UInt8> { continuation in
-        for _ in 0..<count { continuation.yield(120) }
-        continuation.finish()
-      }
-      await #expect(throws: EmojiMultilingualModelStore.Failure.invalidDownload) {
-        try await EmojiMultilingualModelInstallation.write(
-          stream, descriptor: fixture.descriptor, destination: destination, progress: { _ in })
+      let destination = fixture.root.appending(path: "stream-\(count)")
+      var writer = try EmojiMultilingualModelInstallation.ArchiveWriter(
+        descriptor: fixture.descriptor, destination: destination, progress: { _ in })
+      defer { try? writer.close() }
+      try writer.append(Data([120]))
+      #expect(throws: EmojiMultilingualModelStore.Failure.invalidDownload) {
+        try writer.append(Data(repeating: 120, count: count - 1))
+        try writer.finish()
       }
       let size = try destination.resourceValues(forKeys: [.fileSizeKey]).fileSize
       #expect(try #require(size) <= fixture.archive.count)
     }
-    let stream = AsyncStream<UInt8> { continuation in
-      for byte in fixture.archive { continuation.yield(byte) }
-      continuation.finish()
+    let destination = fixture.root.appending(path: "complete")
+    var writer = try EmojiMultilingualModelInstallation.ArchiveWriter(
+      descriptor: fixture.descriptor, destination: destination, progress: { _ in })
+    try writer.append(fixture.archive.prefix(3))
+    try writer.append(fixture.archive.dropFirst(3))
+    try writer.finish()
+    #expect(throws: CocoaError.self) {
+      _ = try EmojiMultilingualModelInstallation.ArchiveWriter(
+        descriptor: fixture.descriptor, destination: destination, progress: { _ in })
     }
-    try await EmojiMultilingualModelInstallation.write(
-      stream, descriptor: fixture.descriptor, destination: destination, progress: { _ in })
     try EmojiMultilingualModelInstallation.verifyArchive(
       destination, descriptor: fixture.descriptor)
   }
@@ -465,17 +547,30 @@ import Testing
     let fixture = Fixture()
     defer { fixture.clean() }
     try FileManager.default.createDirectory(at: fixture.root, withIntermediateDirectories: true)
-    let stream = AsyncStream<UInt8> { continuation in
-      continuation.yield(120)
-      continuation.finish()
-    }
     let task = Task {
-      withUnsafeCurrentTask { $0?.cancel() }
-      try await EmojiMultilingualModelInstallation.write(
-        stream, descriptor: fixture.descriptor, destination: fixture.root.appending(path: "stream"),
+      var writer = try EmojiMultilingualModelInstallation.ArchiveWriter(
+        descriptor: fixture.descriptor, destination: fixture.root.appending(path: "stream"),
         progress: { _ in })
+      defer { try? writer.close() }
+      withUnsafeCurrentTask { $0?.cancel() }
+      try writer.append(fixture.archive)
     }
     await #expect(throws: CancellationError.self) { try await task.value }
+  }
+
+  @Test func streamedDigestChecksEveryChunkAndTheByteLimit() throws {
+    let fixture = Fixture()
+    defer { fixture.clean() }
+    try FileManager.default.createDirectory(at: fixture.root, withIntermediateDirectories: true)
+    let file = fixture.root.appending(path: "large")
+    let data = Data(repeating: 0x41, count: 2 * 1_048_576) + Data([0x42])
+    try data.write(to: file)
+    let digest = try EmojiModelResourceValidation.digest(file, maximumBytes: Int64(data.count))
+    #expect(digest.sha256 == Fixture.hash(data))
+    #expect(digest.bytes == data.count)
+    #expect(throws: EmojiModelResourceValidation.Failure.invalidResources) {
+      try EmojiModelResourceValidation.digest(file, maximumBytes: Int64(data.count - 1))
+    }
   }
 
   @Test func rawTransportFailureUsesOwnedMessageAndCleansFiles() async throws {

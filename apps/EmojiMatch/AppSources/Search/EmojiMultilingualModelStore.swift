@@ -93,6 +93,10 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
         async throws -> Void
     var install: @Sendable (URL, URL, EmojiMultilingualDownloadDescriptor) async throws -> Void
     var validate: @Sendable (URL, EmojiMultilingualDownloadDescriptor) async throws -> Void
+    var capacity: @Sendable (URL) throws -> Int64? = {
+      try $0.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
+        .volumeAvailableCapacityForImportantUsage
+    }
 
     static var live: Self {
       Self(
@@ -118,6 +122,7 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
   @ObservationIgnored private var generation = UUID()
   @ObservationIgnored private var removing = false
   @ObservationIgnored private var readyDirectory: URL?
+  @ObservationIgnored private var confirmedAbsent = false
 
   init(
     descriptor: EmojiMultilingualDownloadDescriptor, applicationSupportRoot: URL,
@@ -163,7 +168,9 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
       )
       .appending(path: bundle.bundleIdentifier ?? "EmojiMatch", directoryHint: .isDirectory)
       .appending(path: "Models", directoryHint: .isDirectory)
-    return try Self(descriptorURL: descriptorURL, applicationSupportRoot: root)
+    let store = try Self(descriptorURL: descriptorURL, applicationSupportRoot: root)
+    Task.detached(priority: .utility) { EmojiMultilingualStaging.reclaim(in: root) }
+    return store
   }
 
   var downloadBytes: Int64 { descriptor.bytes }
@@ -174,9 +181,11 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
         ?? 0)
   }
 
-  func availableResourceDirectory() async throws -> URL {
+  func availableResourceDirectory(recheck: Bool = false) async throws -> URL {
+    try Task.checkCancellation()
     guard !removing else { throw Failure.notInstalled }
     if let readyDirectory { return readyDirectory }
+    if confirmedAbsent && !recheck { throw Failure.notInstalled }
     if case .checking = state, let operation { return try await operation.value }
     guard operation == nil else { throw Failure.notInstalled }
     let token = UUID()
@@ -198,12 +207,14 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
         try Task.checkCancellation()
         guard generation == token else { throw CancellationError() }
         readyDirectory = directory
+        confirmedAbsent = false
         state = .ready
         operation = nil
         return directory
       } catch {
         if generation == token {
           operation = nil
+          confirmedAbsent = error as? Failure == .notInstalled
           state =
             error as? Failure == .notInstalled
             ? .notInstalled : .failed(Failure.invalidInstallation.localizedDescription)
@@ -220,6 +231,7 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
     guard operation == nil, !removing else { return }
     let token = UUID()
     generation = token
+    confirmedAbsent = false
     state = .downloading(progress: 0)
     let descriptor = descriptor
     let root = root
@@ -253,7 +265,7 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
           if error is CancellationError {
             state = readyDirectory == nil ? .notInstalled : .ready
           } else {
-            let failure = error as? Failure ?? .downloadFailed
+            let failure = Self.installFailure(for: error)
             state = .failed(failure.localizedDescription)
           }
         }
@@ -288,11 +300,24 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
         }
       }
       .value
+      confirmedAbsent = true
       state = .notInstalled
     } catch {
       state = .failed(Failure.removalFailed.localizedDescription)
       throw Failure.removalFailed
     }
+  }
+
+  private nonisolated static func installFailure(for error: Error) -> Failure {
+    if let failure = error as? Failure { return failure }
+    let cause = error as NSError
+    for problem in [cause, cause.userInfo[NSUnderlyingErrorKey] as? NSError].compactMap({ $0 })
+    where (problem.domain == NSCocoaErrorDomain && problem.code == NSFileWriteOutOfSpaceError)
+      || (problem.domain == NSPOSIXErrorDomain && problem.code == Int(ENOSPC))
+    {
+      return .insufficientSpace
+    }
+    return .downloadFailed
   }
 
   private var installationDirectory: URL {
@@ -312,18 +337,20 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
         descriptor.files["Multilingual.mlpackage/Data/com.apple.CoreML/weights/weight.bin"]?.bytes
         ?? 0
       let requiredBytes = descriptor.bytes + sourceBytes + compiledBytes + 67_108_864
-      let capacity =
-        try root.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-        .volumeAvailableCapacityForImportantUsage
+      try Task.checkCancellation()
+      EmojiMultilingualStaging.reclaim(in: root)
+      let capacity = try operations.capacity(root)
       if let capacity, capacity < requiredBytes { throw Failure.insufficientSpace }
       var excludedRoot = root
       var values = URLResourceValues()
       values.isExcludedFromBackup = true
       try excludedRoot.setResourceValues(values)
-      let temporary = root.appending(
-        path: ".install-" + UUID().uuidString, directoryHint: .isDirectory)
-      try manager.createDirectory(at: temporary, withIntermediateDirectories: false)
-      defer { try? manager.removeItem(at: temporary) }
+      let lease = try EmojiMultilingualStaging.create(in: root)
+      let temporary = lease.directory
+      defer {
+        try? manager.removeItem(at: temporary)
+        lease.close()
+      }
       let archive = temporary.appending(path: "model.zip")
       let staged = temporary.appending(path: "resources", directoryHint: .isDirectory)
       try await operations.download(descriptor, archive, progress)

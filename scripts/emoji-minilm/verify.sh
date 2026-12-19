@@ -6,7 +6,7 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/module-cache"
 frameworks="$(xcrun --show-sdk-platform-path)/Developer/Library/Frameworks"
 flags=(-parse-as-library -default-isolation MainActor -enable-upcoming-feature NonisolatedNonsendingByDefault -module-cache-path "$work/module-cache")
-sources=(apps/EmojiMatch/AppSources/Search/EmojiMiniLM*.swift apps/EmojiMatch/AppSources/Search/EmojiSearchMatch.swift apps/EmojiMatch/AppSources/Search/EmojiSearchInput.swift apps/EmojiMatch/AppSources/Search/EmojiModelResourceValidation.swift)
+sources=(apps/EmojiMatch/AppSources/Search/EmojiMiniLM*.swift apps/EmojiMatch/AppSources/Search/EmojiSearchMatch.swift apps/EmojiMatch/AppSources/Search/EmojiSearchInput.swift apps/EmojiMatch/AppSources/Search/EmojiModelResourceValidation.swift apps/EmojiMatch/AppSources/Search/EmojiModelInference.swift)
 swiftc "${flags[@]}" "${sources[@]}" scripts/emoji-minilm/NativeCheck.swift -o "$work/native-check"
 "$work/native-check" "$PWD/apps/EmojiMatch/Resources/MiniLM" > "$work/native-source-parity.json"
 "$work/native-check" "$PWD/apps/EmojiMatch/Resources/MiniLM" "$work/flat-app-resources"

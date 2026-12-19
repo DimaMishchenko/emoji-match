@@ -54,7 +54,9 @@ struct EmojiMultilingualModelSettings: View {
         }
       }
       .task {
-        if model.state == .notInstalled { _ = try? await model.availableResourceDirectory() }
+        if model.state == .notInstalled {
+          _ = try? await model.availableResourceDirectory(recheck: true)
+        }
       }
     } else {
       Text(EmojiMultilingualModelFeedback.unavailableMessage)
