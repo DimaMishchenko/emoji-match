@@ -53,6 +53,7 @@ struct EmojiMatchView: View {
     multilingualModel: EmojiMultilingualModelStore? = nil,
     onOpenSearchSettings: (() -> Void)? = nil
   ) {
+    let initialQuery = EmojiSearchQuery.limited(initialQuery)
     self.defaultSkinTone = defaultSkinTone
     self.allowsRichContent = allowsRichContent
     self.contentWidth = contentWidth
@@ -192,6 +193,15 @@ struct EmojiMatchView: View {
       .frame(maxWidth: .infinity)
       .frame(height: EmojiPickerMetrics.searchHeight)
       .glassEffect(.regular.tint(.black.opacity(0.075)), in: Capsule())
+      if query.count >= 224 {
+        Text("\(query.count)/\(EmojiSearchQuery.maximumCharacters)")
+          .font(.ds.caption)
+          .monospacedDigit()
+          .foregroundStyle(Color.ds.textSecondary)
+          .fixedSize()
+          .accessibilityLabel(
+            "\(query.count) of \(EmojiSearchQuery.maximumCharacters) characters")
+      }
       if providerResults.contains(where: \.isLoading) {
         ProgressView().controlSize(.mini).accessibilityLabel("Searching for emoji")
       }
@@ -280,6 +290,7 @@ struct EmojiMatchView: View {
   }
 
   private func updateQuery(_ value: String) {
+    let value = EmojiSearchQuery.limited(value)
     guard query != value else { return }
     cancelSearches()
     eligibleProviders = EmojiSemanticLanguageRouter.activeProviders(
@@ -385,7 +396,7 @@ struct EmojiMatchView: View {
       .map {
         let result = $0.model.result(
           for: query, localeIdentifier: locale.identifier, provider: $0.provider)
-        guard EmojiSearchInput.normalized(query)?.isEmpty == false else { return result }
+        guard EmojiSearchQuery.normalized(query)?.isEmpty == false else { return result }
         return EmojiMultilingualModelFeedback.result(result, state: multilingualModel?.state)
       }
   }
@@ -394,7 +405,7 @@ struct EmojiMatchView: View {
     previous: EmojiMultilingualModelStore.State?, current: EmojiMultilingualModelStore.State?
   ) {
     guard eligibleProviders.contains(.multilingual),
-      EmojiSearchInput.normalized(query)?.isEmpty == false,
+      EmojiSearchQuery.normalized(query)?.isEmpty == false,
       let source = searchModels.first(where: { $0.provider == .multilingual })
     else { return }
     let query = query

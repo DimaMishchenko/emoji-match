@@ -3,25 +3,17 @@ import Foundation
 
 final class EmojiSearchServices {
   typealias Search = @Sendable (String, String) async throws -> [EmojiSearchMatch]
-  typealias CandidateRanking = @Sendable (String, [String]) async throws -> [String]
 
   private let catalog = SearchCatalog()
   private let localSearch: SemanticProviderCache
-  private let injectedWebTransport: DuckDuckGoEmojiSearchProvider.Transport?
-  private let candidateRanking: CandidateRanking
   private let injectedLunaSearch: Search?
-  private let persistentWebData: Bool
   private let lunaTransport: EmojiLunaSearchProvider.Transport
   private let lunaCredential: @MainActor @Sendable (String) throws -> String?
   private let lunaGate: EmojiLunaDispatchGate
   private let now: @Sendable () -> Date
-  private var webBrowser: EmojiWebSearchBrowser?
 
   init(
     bundle: Bundle = .main,
-    webTransport: DuckDuckGoEmojiSearchProvider.Transport? = nil,
-    candidateRanking: CandidateRanking? = nil,
-    persistentWebData: Bool = true,
     lunaSearch: Search? = nil,
     lunaTransport: @escaping EmojiLunaSearchProvider.Transport = {
       try await EmojiLunaSearchProvider.liveTransport($0)
@@ -38,12 +30,6 @@ final class EmojiSearchServices {
       multilingualResourceDirectory: multilingualResourceDirectory
         ?? { throw EmojiSearchIssue(.modelNotInstalled) })
     self.localSearch = localSearch
-    self.injectedWebTransport = webTransport
-    self.candidateRanking =
-      candidateRanking ?? { query, ids in
-        try await localSearch.rankedEnglishIDs(for: query, candidateIDs: ids)
-      }
-    self.persistentWebData = persistentWebData
     self.injectedLunaSearch = lunaSearch
     self.lunaTransport = lunaTransport
     self.lunaCredential = lunaCredential
@@ -86,8 +72,6 @@ final class EmojiSearchServices {
             }
           }, debounce: .milliseconds(50),
           failureMessage: "Model unavailable.")
-      case .duckDuckGo:
-        model = webModel(usesMiniLM: settings.miniLMSearchEnabled)
       case .luna:
         if let injectedLunaSearch {
           model = EmojiAsyncSearchModel(search: injectedLunaSearch)
@@ -97,37 +81,6 @@ final class EmojiSearchServices {
       }
       return EmojiSearchProviderModel(provider: provider, model: model)
     }
-  }
-
-  private func webModel(usesMiniLM: Bool) -> EmojiAsyncSearchModel {
-    let transport = webTransport()
-    let web = DuckDuckGoEmojiSearchProvider { request in try await transport(request) }
-    let candidateRanking = candidateRanking
-    let catalog = catalog
-    return EmojiAsyncSearchModel(
-      search: { query, locale in
-        let ranking = EmojiWebSearchRanking(mapper: try await catalog.mapping())
-        try Task.checkCancellation()
-        let documents = try await web.documents(for: query, localeIdentifier: locale)
-        let candidates = ranking.matches(in: documents, limit: 1932, query: query)
-        guard usesMiniLM, candidates.count > 1,
-          EmojiWebSearchReranking.usesSemanticOrdering(for: query)
-        else { return Array(candidates.prefix(6)) }
-        do {
-          let semanticIDs = try await candidateRanking(query, candidates.map(\.id))
-          try Task.checkCancellation()
-          return EmojiWebSearchReranking.matches(web: candidates, semanticIDs: semanticIDs)
-        } catch {
-          try Task.checkCancellation()
-          if error is CancellationError || (error as? URLError)?.code == .cancelled {
-            throw CancellationError()
-          }
-          return Array(candidates.prefix(6))
-        }
-      },
-      failureMessage:
-        "Search temporarily unavailable. Try again later."
-    )
   }
 
   private func lunaModel(settings: AppSettings) -> EmojiAsyncSearchModel {
@@ -166,21 +119,6 @@ final class EmojiSearchServices {
     })
   }
 
-  private func webTransport() -> DuckDuckGoEmojiSearchProvider.Transport {
-    if let injectedWebTransport {
-      return { request in try await injectedWebTransport(request) }
-    }
-    let browser: EmojiWebSearchBrowser
-    if let webBrowser {
-      browser = webBrowser
-    } else {
-      browser =
-        persistentWebData
-        ? EmojiWebSearchBrowser() : EmojiWebSearchBrowser(profileIdentifier: nil)
-      webBrowser = browser
-    }
-    return { request in try await browser.data(for: request) }
-  }
 }
 
 private actor SemanticProviderCache {
@@ -230,16 +168,6 @@ private actor SemanticProviderCache {
     }
     guard let provider else { throw ModelError.missingResources }
     return try await provider.matches(for: query, localeIdentifier: localeIdentifier)
-  }
-
-  func rankedEnglishIDs(for query: String, candidateIDs: [String]) async throws -> [String] {
-    try Task.checkCancellation()
-    if provider == nil {
-      guard let resourceDirectory else { throw ModelError.missingResources }
-      provider = try EmojiMiniLMSearchProvider(resourceDirectory: resourceDirectory)
-    }
-    guard let provider else { throw ModelError.missingResources }
-    return try await provider.rankedIDs(for: query, candidateIDs: candidateIDs)
   }
 
   private enum ModelError: Error {

@@ -79,9 +79,6 @@ final class AppSettings {
   var lunaSearchEnabled: Bool {
     didSet { defaults.set(lunaSearchEnabled, forKey: prefix + ".lunaSearchEnabled") }
   }
-  var duckDuckGoSearchEnabled: Bool {
-    didSet { defaults.set(duckDuckGoSearchEnabled, forKey: prefix + ".duckDuckGoSearchEnabled") }
-  }
   var groupSearchResultsByProvider: Bool {
     didSet {
       defaults.set(groupSearchResultsByProvider, forKey: prefix + ".groupSearchResultsByProvider")
@@ -94,7 +91,6 @@ final class AppSettings {
     if miniLMSearchEnabled { providers.insert(.miniLM) }
     if multilingualSearchEnabled { providers.insert(.multilingual) }
     if lunaSearchEnabled { providers.insert(.luna) }
-    if duckDuckGoSearchEnabled { providers.insert(.duckDuckGo) }
     return providers
   }
 
@@ -124,8 +120,6 @@ final class AppSettings {
       defaults.object(forKey: prefix + ".multilingualSearchEnabled") as? Bool ?? true
     lunaSearchEnabled =
       defaults.object(forKey: prefix + ".lunaSearchEnabled") as? Bool ?? false
-    duckDuckGoSearchEnabled =
-      defaults.object(forKey: prefix + ".duckDuckGoSearchEnabled") as? Bool ?? false
     groupSearchResultsByProvider =
       defaults.object(forKey: prefix + ".groupSearchResultsByProvider") as? Bool ?? false
   }

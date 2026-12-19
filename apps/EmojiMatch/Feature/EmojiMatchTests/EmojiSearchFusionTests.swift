@@ -15,50 +15,15 @@ import Testing
     #expect(result == [id, "local"])
   }
 
-  @Test func semanticCorroborationPrecedesUnsupportedOnlineSingleton() {
+  @Test func semanticCorroborationPrecedesUnsupportedSingleton() {
     let result = EmojiSearchFusion.rankedIDs(
       exactIDs: [], lexicalIDs: ["weak", "supported", "tail"],
       providers: [
         .init(provider: .miniLM, matches: [match("supported", score: -10), match("semantic-only")]),
-        .init(provider: .duckDuckGo, matches: [match("distraction", score: 1_000_000)])
+        .init(provider: .multilingual, matches: [match("distraction", score: 1_000_000)])
       ])
     #expect(result.first == "supported")
     #expect(Set(result) == ["weak", "supported", "tail", "semantic-only", "distraction"])
-  }
-
-  @Test func independentWebEvidenceCanLeadConflictingLocalGuesses() throws {
-    let slang = match(
-      "online-only", urls: try [url("https://one.example/a"), url("https://two.example/b")])
-    let result = EmojiSearchFusion.rankedIDs(
-      exactIDs: [], lexicalIDs: ["lexical-guess"],
-      providers: [
-        .init(provider: .miniLM, matches: [match("semantic-guess")]),
-        .init(provider: .duckDuckGo, matches: [slang])
-      ])
-    #expect(result == ["online-only", "lexical-guess", "semantic-guess"])
-  }
-
-  @Test func onlineSourceAgreementDoesNotRequireLocalPresence() {
-    let result = EmojiSearchFusion.rankedIDs(
-      exactIDs: [], lexicalIDs: ["guess"],
-      providers: [
-        .init(provider: .luna, matches: [match("slang")]),
-        .init(provider: .duckDuckGo, matches: [match("slang")])
-      ])
-    #expect(result == ["slang", "guess"])
-  }
-
-  @Test func repeatedAndAliasedHostsAreNotIndependentEvidence() throws {
-    let singleton = match(
-      "web",
-      urls: try [
-        url("https://www.example.com/a"), url("https://m.example.com/b"),
-        url("https://EXAMPLE.com./c"), url("file:///example")
-      ])
-    let result = EmojiSearchFusion.rankedIDs(
-      exactIDs: [], lexicalIDs: ["local"],
-      providers: [.init(provider: .duckDuckGo, matches: [singleton, singleton])])
-    #expect(result == ["local", "web"])
   }
 
   @Test func duplicatesCannotCreateConsensusOrConsumeRanks() {
@@ -66,8 +31,8 @@ import Testing
       exactIDs: [], lexicalIDs: ["a", "a", "b"],
       providers: [
         .init(provider: .miniLM, matches: [match("c")]),
-        .init(provider: .duckDuckGo, matches: [match("d"), match("d")]),
-        .init(provider: .duckDuckGo, matches: [match("d")])
+        .init(provider: .multilingual, matches: [match("d"), match("d")]),
+        .init(provider: .multilingual, matches: [match("d")])
       ])
     #expect(result == ["a", "c", "d", "b"])
   }
@@ -107,7 +72,9 @@ import Testing
     #expect(
       EmojiSearchFusion.rankedIDs(
         exactIDs: [], lexicalIDs: ["a", "b"],
-        providers: [.init(provider: .duckDuckGo, matches: []), .init(provider: .luna, matches: [])])
+        providers: [
+          .init(provider: .multilingual, matches: []), .init(provider: .luna, matches: [])
+        ])
         == ["a", "b"]
     )
     #expect(
@@ -138,12 +105,12 @@ import Testing
 
   @Test func sourceGroupOrderDoesNotChangeRanking() {
     let luna = EmojiSearchProviderResult(provider: .luna, matches: [match("a"), match("b")])
-    let web = EmojiSearchProviderResult(provider: .duckDuckGo, matches: [match("b"), match("a")])
+    let e5 = EmojiSearchProviderResult(provider: .multilingual, matches: [match("b"), match("a")])
     #expect(
       EmojiSearchFusion.rankedIDs(
-        exactIDs: [], lexicalIDs: [], providers: [luna, web])
+        exactIDs: [], lexicalIDs: [], providers: [luna, e5])
         == EmojiSearchFusion.rankedIDs(
-          exactIDs: [], lexicalIDs: [], providers: [web, luna]))
+          exactIDs: [], lexicalIDs: [], providers: [e5, luna]))
   }
 }
 
@@ -151,8 +118,4 @@ nonisolated private func match(
   _ id: String, score: Double = 1, urls: [URL] = []
 ) -> EmojiSearchMatch {
   EmojiSearchMatch(id: id, value: id, score: score, sourceURLs: urls)
-}
-
-nonisolated private func url(_ value: String) throws -> URL {
-  try #require(URL(string: value))
 }

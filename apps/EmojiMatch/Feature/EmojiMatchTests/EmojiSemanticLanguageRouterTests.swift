@@ -22,8 +22,8 @@ struct EmojiSemanticLanguageRouterTests {
     let enabled = Set(EmojiSearchProvider.allCases)
     let english = EmojiSemanticLanguageRouter.activeProviders(in: enabled, for: "good morning")
     let ukrainian = EmojiSemanticLanguageRouter.activeProviders(in: enabled, for: "Ранкова кава")
-    #expect(english == [.lexical, .miniLM, .luna, .duckDuckGo])
-    #expect(ukrainian == [.lexical, .multilingual, .luna, .duckDuckGo])
+    #expect(english == [.lexical, .miniLM, .luna])
+    #expect(ukrainian == [.lexical, .multilingual, .luna])
     #expect(EmojiSemanticLanguageRouter.activeProviders(in: [.miniLM], for: "Ранкова кава").isEmpty)
     #expect(
       EmojiSemanticLanguageRouter.activeProviders(in: [.multilingual], for: "good morning").isEmpty)

@@ -62,28 +62,17 @@ controlled fixture copies; restore only while still owning the value, preserving
 
 ## Observe the affected outcomes
 
-For FIND-05/SET-05, Settings → Search independently controls Names & Keywords, MiniLM, E5, Luna and Web Search (DuckDuckGo). With
-both online switches off and E5 already installed, verify each local model and automatic selection with both enabled without network, and direct name/shortcode/glyph matches staying
+For FIND-05/SET-05, Settings → Search independently controls Names & Keywords, MiniLM, E5 and Luna. With
+Luna off and E5 already installed, verify each local model and automatic selection with both enabled without network, and direct name/shortcode/glyph matches staying
 ahead of suggestions. Verify cold model loading, repeated searches, typing during inference, clearing,
-dismissal and preserved keyboard selection. Luna requires a saved Keychain key; DuckDuckGo must work without requesting one;
-never paste real keys into logs or fixtures. Verify Save/Remove using a task-owned credential namespace,
+dismissal and preserved keyboard selection. Luna requires a saved Keychain key; never paste real keys into logs or fixtures. Verify Save/Remove using a task-owned credential namespace,
 and observe local fallback after an injected/unavailable provider without treating it as live success.
 Verify the online opt-in explains that selected-text prefill also becomes a transmitted query,
 including a picker opened without further typing. Changes apply on reopening the picker.
 
-Use Settings → Search in the isolated app to enable Web Search without a key or configure Luna with its Keychain key. DuckDuckGo should reuse its offscreen WebKit session across picker presentations,
-read up to ten organic rows, and use native-language wording for recognizable non-English queries.
-With MiniLM enabled, ordinary English web candidates combine web and existing MiniLM ranks;
-inspect rizz/birthday ordering, source-family uniqueness, superseding requests and clear/dismiss.
-Explicit status/negation and first-person requests retain web order; do not interpret these guards as
-general semantic correctness. Turning MiniLM off must avoid model-based web reranking.
-Verify challenge/throttling handling preserves local results and suppresses new dispatches during
-the cooldown, honoring an explicit Retry-After even beyond five minutes, without automatic retries or solving challenges. Verify images, media and fonts are blocked. Browser subresources mean one search
-navigation is not necessarily one HTTP request. Isolated debug launches use nonpersistent website
-storage; production keeps an app-specific profile, independently of Safari.
+Use Settings → Search in the isolated app to configure Luna with its Keychain key.
 Request secrets through the secure secret tool. Provider transport unit tests use injected responses;
-they do not establish live-provider behavior. No recorded-web playback, key-file override or
-search-result recording path is maintained. The five-minute caches are scoped to one picker
+they do not establish live-provider behavior. No key-file override or search-result recording path is maintained. The five-minute caches are scoped to one picker
 presentation. Native tokenizer/vector parity and logic tests support, but do not prove, visible
 result order or live-provider quality.
 
@@ -176,11 +165,11 @@ typing/cancellation and navigation, but cannot establish insertion. For SEND-01 
 menu/shortcut entry from a task-owned recipient. Both overrides are absent in Release.
 
 For independent source controls, check Luna key entry/save appears only while enabled and a saved key remains removable when disabled;
-reopen the picker after changing settings. Disable all five and
+reopen the picker after changing settings. Disable all four and
 verify a nonempty query yields no source results while empty-query browsing still works. Enable
 Names & Keywords alone and verify imported-title, emoji and symbol matching. Enable each model
 alone, then both; ensure disabled sources do not dispatch and only the language-appropriate model
-runs. A disabled selected model must not fall back to the other encoder. Enable both online sources in an isolated
+runs. A disabled selected model must not fall back to the other encoder. Enable Luna in an isolated
 profile without a Luna key: Luna should report its own missing-key message while other sources
 remain usable. Never use a real key for this check.
 
@@ -191,19 +180,11 @@ mixed results deduplicate while keeping exact lexical protection. Clearing resto
 cancels every operation; editing query/locale hides stale statuses as well as old matches. Grouping
 alone must not alter requests or enabled source membership.
 
-For DDG-only relevance checks, disable MiniLM, E5 and Luna and enable grouped results. Use authored
-queries such as iphone, birthday, rizz and camera off; inspect the Web Search section and DuckDuckGo attribution rather than the
-mixed list. Generic platform snippets with a handshake copy/paste slogan must not be treated as
-phone evidence. A query-associated phone occurrence should outrank a loose timer title sample.
-Also check that birthday lists following an introductory sentence and complete Unicode families
-remain eligible. Live search responses vary; injected document fixtures isolate ranking changes in focused logic tests, without a runtime playback mode.
-
 For semantic language routing, use an isolated profile with E5 installed, both models enabled, grouping on and
-online sources off. Search “good morning” and verify MiniLM alone appears; replace it with
+Luna off. Search “good morning” and verify MiniLM alone appears; replace it with
 “Ранкова кава”, “bonjour” or Japanese text and verify E5 alone appears with no stale MiniLM rows
 or status. Repeat English text in a non-English interface and non-English text in an English
-interface. Ambiguous short terms can use E5. Clear/dismiss must cancel the active model. MiniLM
-web-candidate reranking uses the same eligibility rule and never handles a non-English-routed query.
+interface. Ambiguous short terms can use E5. Clear/dismiss must cancel the active model.
 
 ## Optional model installation and owned recovery
 
@@ -218,17 +199,24 @@ after source/grouping changes. Treat real download/compilation, cancellation and
 as runtime checks; small injected fixtures establish only validation and state-machine behavior.
 Do not alter the pinned descriptor or use the production model directory for destructive probes.
 
-For Web Search, confirm the feature label and DuckDuckGo attribution, a dedicated persisted WebKit
-profile across picker presentations, and separation from Safari. Isolated Debug uses nonpersistent
-storage. Challenges remain a visible wait state; there is no automated challenge bypass. For Luna,
-verify app-owned request spacing and rejected-key/cooldown state across close/reopen; a rejected key
+For Luna, verify app-owned request spacing and rejected-key/cooldown state across close/reopen; a rejected key
 requires credential recovery, and reopening cannot evade a rate limit. Inspect typed Settings,
 Retry, wait and query-edit recovery without logging credentials or raw responses. Missing/failed
 sources must preserve all other enabled sources, grouping and navigation.
 
-Focused input tests should cover exactly 2,000 scalars/8,000 UTF-8 bytes and rejection beyond either
-bound before trimming/cache/model work, with cancellation taking precedence. These are provider
-logic checks, not evidence of native text-field behavior.
+Focused input tests should cover exactly 256 extended grapheme clusters, rejection beyond that
+limit, and the additional 2,000-scalar/8,000-UTF-8-byte bounds before trimming/cache/routing/model
+work, with cancellation taking precedence. Use combining marks, flags and ZWJ emoji to distinguish
+characters from scalars or UTF-16 units; a single pathological grapheme must still respect the
+scalar/byte bounds. Check selected-text prefill and programmatic queries use the same bounded prefix.
+
+In the native search field, type and paste at the end and middle of a full query, replace a selected
+range, and verify the untouched suffix survives and the caret follows the accepted insertion.
+Exercise an explicit replacement range different from the selection. Check whole-grapheme clipping
+when only part of a pasted string fits. During IME composition, marked text must not dispatch;
+committing it must apply all limits before search receives the query, replacing the marked range
+and leaving the caret after the accepted insertion. Logic tests alone do not establish native
+text-field or IME behavior; record an unavailable hardware IME check as unverified.
 
 Offline release-helper checks (no model download):
 

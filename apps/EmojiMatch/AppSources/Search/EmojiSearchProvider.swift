@@ -1,7 +1,7 @@
 import Foundation
 
 nonisolated enum EmojiSearchProvider: String, CaseIterable, Identifiable, Sendable {
-  case lexical, miniLM, multilingual, luna, duckDuckGo
+  case lexical, miniLM, multilingual, luna
 
   var id: Self { self }
 
@@ -11,7 +11,6 @@ nonisolated enum EmojiSearchProvider: String, CaseIterable, Identifiable, Sendab
     case .miniLM: "MiniLM (English)"
     case .multilingual: "E5 (Multilingual)"
     case .luna: "Luna (OpenAI)"
-    case .duckDuckGo: "Web Search"
     }
   }
 }

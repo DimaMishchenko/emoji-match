@@ -70,7 +70,7 @@ struct App: SwiftUI.App {
           let model = try? EmojiMultilingualModelStore.live(
             applicationSupportRoot: directory.appending(path: "models"))
           multilingualModel = model
-          searchServices = Self.makeSearchServices(model: model, persistentWebData: false)
+          searchServices = Self.makeSearchServices(model: model)
           return
         }
       }
@@ -84,14 +84,13 @@ struct App: SwiftUI.App {
       applicationSupportRoot:
         support.appending(path: "com.dimasike.EmojiMatch/Models"))
     multilingualModel = model
-    searchServices = Self.makeSearchServices(model: model, persistentWebData: true)
+    searchServices = Self.makeSearchServices(model: model)
   }
 
   private static func makeSearchServices(
-    model: EmojiMultilingualModelStore?, persistentWebData: Bool
+    model: EmojiMultilingualModelStore?
   ) -> EmojiSearchServices {
     EmojiSearchServices(
-      persistentWebData: persistentWebData,
       multilingualResourceDirectory: {
         guard let model else { throw EmojiSearchIssue(.modelUnavailable) }
         do {

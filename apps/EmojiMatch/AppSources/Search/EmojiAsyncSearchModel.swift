@@ -53,7 +53,7 @@ final class EmojiAsyncSearchModel {
   func request(query: String, localeIdentifier: String) async {
     guard !Task.isCancelled else { return }
     cancel()
-    guard EmojiSearchInput.accepts(query) else {
+    guard EmojiSearchQuery.accepts(query) else {
       issue = EmojiSearchIssue(.inputTooLong)
       failure = issue?.message
       return
@@ -104,7 +104,7 @@ final class EmojiAsyncSearchModel {
   }
 
   func matches(for query: String, localeIdentifier: String) -> [EmojiSearchMatch] {
-    guard EmojiSearchInput.accepts(query) else { return [] }
+    guard EmojiSearchQuery.accepts(query) else { return [] }
     let key = Key(query: query, localeIdentifier: localeIdentifier)
     guard !key.query.isEmpty, visibleKey == key else { return [] }
     return visibleMatches
@@ -113,7 +113,7 @@ final class EmojiAsyncSearchModel {
   func result(
     for query: String, localeIdentifier: String, provider: EmojiSearchProvider
   ) -> EmojiSearchProviderResult {
-    guard EmojiSearchInput.accepts(query) else {
+    guard EmojiSearchQuery.accepts(query) else {
       return EmojiSearchProviderResult(provider: provider, matches: [])
     }
     let key = Key(query: query, localeIdentifier: localeIdentifier)

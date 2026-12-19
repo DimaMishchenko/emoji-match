@@ -11,7 +11,6 @@ struct EmojiSearchCredentialTests {
     #expect(!model.save("mock", provider: .lexical))
     #expect(!model.save("mock", provider: .miniLM))
     #expect(!model.save("mock", provider: .multilingual))
-    #expect(!model.save("mock", provider: .duckDuckGo))
     #expect(fixture.values.isEmpty)
     #expect(model.save(" mock-luna \n", provider: .luna))
     #expect(fixture.values[.luna] == "mock-luna")
@@ -19,7 +18,7 @@ struct EmojiSearchCredentialTests {
     #expect(fixture.values.isEmpty)
   }
 
-  @Test(arguments: [EmojiSearchProvider.lexical, .miniLM, .multilingual, .duckDuckGo])
+  @Test(arguments: [EmojiSearchProvider.lexical, .miniLM, .multilingual])
   func nonLunaSourcesNeverAccessCredentialStore(provider: EmojiSearchProvider) {
     let fixture = CredentialsFixture()
     let model = EmojiSearchCredentialModel(credentials: fixture.store)

@@ -31,7 +31,7 @@ struct EmojiSearchServicesTests {
     defer { defaults.removePersistentDomain(forName: suite) }
     let settings = AppSettings(defaults: defaults, prefix: "settings")
     let models = EmojiSearchServices().models(settings: settings)
-    #expect(!models.contains { $0.provider == .luna || $0.provider == .duckDuckGo })
+    #expect(!models.contains { $0.provider == .luna })
     let local = try #require(models.first { $0.provider == .miniLM }?.model)
     await local.request(query: "A paper kite, in a breeze!", localeIdentifier: "en")
     #expect(local.failure == nil)
@@ -46,20 +46,6 @@ struct EmojiSearchServicesTests {
     #expect(local.matches(for: "A paper kite, in a breeze!", localeIdentifier: "en").isEmpty)
   }
 
-  @Test func duckDuckGoNeedsNoSavedCredential() throws {
-    let suite = "EmojiMatch.KeylessSearch.\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
-    defer { defaults.removePersistentDomain(forName: suite) }
-    let settings = AppSettings(defaults: defaults, prefix: "settings")
-    settings.miniLMSearchEnabled = false
-    settings.multilingualSearchEnabled = false
-    settings.duckDuckGoSearchEnabled = true
-    let models = EmojiSearchServices().models(settings: settings)
-    #expect(models.first { $0.provider == .miniLM }?.model == nil)
-    #expect(models.map(\.provider) == [.duckDuckGo])
-    #expect(try EmojiSearchCredentials.keychain(service: suite).read(.duckDuckGo) == nil)
-  }
-
   @Test func disablingSemanticAndOnlineRequiresNoModelResources() throws {
     let suite = "EmojiMatch.SearchDisabledTests.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
@@ -69,149 +55,7 @@ struct EmojiSearchServicesTests {
     settings.multilingualSearchEnabled = false
     let models = EmojiSearchServices().models(settings: settings)
     #expect(models.first { $0.provider == .miniLM }?.model == nil)
-    #expect(!models.contains { $0.provider == .luna || $0.provider == .duckDuckGo })
-  }
-
-  @Test func webRerankingReceivesAllTenResultCandidatesAndOriginalQuery() async throws {
-    try await withWebSettings { settings in
-      let calls = CandidateCalls()
-      let services = EmojiSearchServices(
-        webTransport: Self.webResponse,
-        candidateRanking: { query, ids in
-          await calls.record(query, ids: ids)
-          return Array(ids.reversed())
-        })
-      let online = try #require(
-        services.models(settings: settings).first { $0.provider == .duckDuckGo }?.model)
-      await online.request(query: "birthday", localeIdentifier: "en")
-      #expect(online.failure == nil)
-      let requests = await calls.requests
-      #expect(requests.count == 1)
-      #expect(requests.first?.0 == "birthday")
-      #expect(requests.first?.1.count == 10)
-      let result = online.matches(for: "birthday", localeIdentifier: "en")
-      #expect(result.count == 6)
-      #expect(result.allSatisfy { !$0.sourceURLs.isEmpty })
-      #expect(Set(result.map(\.id)).count == 6)
-    }
-  }
-
-  @Test func protectedQueriesAndDisabledMeaningSearchDoNotInvokeReranking() async throws {
-    try await withWebSettings { settings in
-      let calls = CandidateCalls()
-      let services = EmojiSearchServices(
-        webTransport: Self.webResponse,
-        candidateRanking: { query, ids in
-          await calls.record(query, ids: ids)
-          return Array(ids.reversed())
-        })
-      for query in ["camera off", "train delayed", "I need some space"] {
-        let online = try #require(
-          services.models(settings: settings).first { $0.provider == .duckDuckGo }?.model)
-        await online.request(query: query, localeIdentifier: "en")
-        #expect(online.failure == nil)
-        #expect(online.matches(for: query, localeIdentifier: "en").first?.id == "1F61C")
-      }
-      settings.miniLMSearchEnabled = false
-      settings.multilingualSearchEnabled = false
-      let online = try #require(
-        services.models(settings: settings).first { $0.provider == .duckDuckGo }?.model)
-      await online.request(query: "birthday", localeIdentifier: "en")
-      #expect(online.failure == nil)
-      #expect(online.matches(for: "birthday", localeIdentifier: "en").first?.id == "1F61C")
-      #expect(await calls.requests.isEmpty)
-    }
-  }
-
-  @Test func rankingFailurePreservesWebResultsAndCancellationStaysCancelled() async throws {
-    try await withWebSettings { settings in
-      let services = EmojiSearchServices(
-        webTransport: Self.webResponse,
-        candidateRanking: { _, _ in throw URLError(.cannotDecodeContentData) })
-      let online = try #require(
-        services.models(settings: settings).first { $0.provider == .duckDuckGo }?.model)
-      await online.request(query: "birthday", localeIdentifier: "en")
-      #expect(online.failure == nil)
-      #expect(online.matches(for: "birthday", localeIdentifier: "en").count == 6)
-      let cancelled = EmojiSearchServices(
-        webTransport: Self.webResponse, candidateRanking: { _, _ in throw CancellationError() })
-      let cancelledModel = try #require(
-        cancelled.models(settings: settings).first { $0.provider == .duckDuckGo }?.model)
-      await cancelledModel.request(query: "birthday", localeIdentifier: "en")
-      #expect(cancelledModel.matches(for: "birthday", localeIdentifier: "en").isEmpty)
-      #expect(cancelledModel.failure == nil)
-    }
-  }
-
-  @Test func enabledProvidersAreIndependentAndOnlineFailureDoesNotSuppressWeb() async throws {
-    try await withWebSettings { settings in
-      settings.lunaSearchEnabled = true
-      let calls = CandidateCalls()
-      let services = EmojiSearchServices(
-        webTransport: Self.webResponse, candidateRanking: { _, ids in ids },
-        lunaSearch: { query, _ in
-          await calls.record(query, ids: [])
-          throw URLError(.userAuthenticationRequired)
-        })
-      let models = services.models(settings: settings)
-      #expect(models.map(\.provider) == [.miniLM, .multilingual, .luna, .duckDuckGo])
-      let online = models.filter { $0.provider == .luna || $0.provider == .duckDuckGo }
-      await withTaskGroup(of: Void.self) { group in
-        for model in online.map(\.model) {
-          group.addTask {
-            await model.request(query: "birthday", localeIdentifier: "en")
-          }
-        }
-      }
-      let luna = try #require(online.first { $0.provider == .luna }?.model)
-      let web = try #require(online.first { $0.provider == .duckDuckGo }?.model)
-      #expect(luna.failure != nil)
-      #expect(web.failure == nil)
-      #expect(web.matches(for: "birthday", localeIdentifier: "en").count == 6)
-      #expect(await calls.requests.count == 1)
-      settings.lunaSearchEnabled = false
-      settings.duckDuckGoSearchEnabled = false
-      settings.miniLMSearchEnabled = false
-      settings.multilingualSearchEnabled = false
-      settings.lexicalSearchEnabled = false
-      #expect(services.models(settings: settings).isEmpty)
-      #expect(await calls.requests.count == 1)
-    }
-  }
-
-  @Test func ddgAloneRejectsSlogansAndRanksDirectPhoneEvidenceFirst() async throws {
-    try await withWebSettings { settings in
-      settings.miniLMSearchEnabled = false
-      settings.multilingualSearchEnabled = false
-      let calls = CandidateCalls()
-      let services = EmojiSearchServices(
-        webTransport: { request in
-          let url = try #require(request.url)
-          let response = try #require(
-            HTTPURLResponse(
-              url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
-          let html = """
-            <html><body>
-            <div class="result"><a class="result__a" href="https://one.example/apple">Apple iPhone Emoji List</a>
-            <div class="result__snippet">Apple Emoji is a set for iOS. 🤝 Copy, paste, communicate!</div></div>
-            <div class="result"><a class="result__a" href="https://two.example/iphone">iPhone Emojis | ⏲ | Copy</a>
-            <div class="result__snippet">iPhone emojis 📱 📠</div></div>
-            </body></html>
-            """
-          return (Data(html.utf8), response)
-        },
-        candidateRanking: { query, ids in
-          await calls.record(query, ids: ids)
-          return ids
-        })
-      let model = try #require(
-        services.models(settings: settings).first { $0.provider == .duckDuckGo }?.model)
-      await model.request(query: "iphone", localeIdentifier: "en-US")
-      #expect(model.failure == nil)
-      #expect(
-        model.matches(for: "iphone", localeIdentifier: "en-US").map(\.value) == ["📱", "📠", "⏲️"])
-      #expect(await calls.requests.isEmpty)
-    }
+    #expect(!models.contains { $0.provider == .luna })
   }
 
   @Test func bothEnabledModelsOnlyAnswerTheirOwnQueryLanguage() async throws {
@@ -238,7 +82,7 @@ struct EmojiSearchServicesTests {
   }
 
   @Test func credentialReadFailuresRemainDistinctAndNeverDispatch() async throws {
-    try await withWebSettings { settings in
+    try await withSettings { settings in
       settings.lunaSearchEnabled = true
       for unreadable in [false, true] {
         let services = EmojiSearchServices(
@@ -261,7 +105,7 @@ struct EmojiSearchServicesTests {
 
   @Test(arguments: [401, 403])
   func rejectedCredentialBlocksOtherPickersUntilActualKeyChange(status: Int) async throws {
-    try await withWebSettings { settings in
+    try await withSettings { settings in
       settings.lunaSearchEnabled = true
       let credential = LunaCredentialFixture()
       let requests = CandidateCalls()
@@ -298,7 +142,7 @@ struct EmojiSearchServicesTests {
   }
 
   @Test func serviceRateLimitBlocksNewPickerAndPreservesRetryDate() async throws {
-    try await withWebSettings { settings in
+    try await withSettings { settings in
       settings.lunaSearchEnabled = true
       let requests = CandidateCalls()
       let instant = Date(timeIntervalSince1970: 1000)
@@ -356,32 +200,12 @@ struct EmojiSearchServicesTests {
     func record(_ query: String, ids: [String]) { requests.append((query, ids)) }
   }
 
-  private func withWebSettings(_ operation: (AppSettings) async throws -> Void) async throws {
-    let suite = "EmojiMatch.WebComposition.\(UUID().uuidString)"
+  private func withSettings(_ operation: (AppSettings) async throws -> Void) async throws {
+    let suite = "EmojiMatch.ModelComposition.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     let settings = AppSettings(defaults: defaults, prefix: "settings")
-    settings.duckDuckGoSearchEnabled = true
     try await operation(settings)
   }
 
-  nonisolated private static func webResponse(
-    _ request: URLRequest
-  ) async throws -> (
-    Data, HTTPURLResponse
-  ) {
-    let glyphs = ["😜", "🎈", "🎉", "🥳", "😛", "👯", "🎂", "🎁", "❤️", "🕯️"]
-    let results = glyphs.enumerated()
-      .map { index, glyph in
-        """
-        <div class="result"><a class="result__a" href="https://example\(index).com/topic">\(glyph)</a>
-        <div class="result__snippet">Birthday suggestions \(glyph)</div></div>
-        """
-      }
-      .joined()
-    let url = try #require(request.url)
-    let response = try #require(
-      HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
-    return (Data("<html><body>\(results)</body></html>".utf8), response)
-  }
 }

@@ -5,7 +5,7 @@ import Testing
 
 @Suite struct EmojiAsyncSearchModelTests {
   @Test func initialPrefillAndLaterEditsAreBothSearchQueries() async {
-    let recorder = WebSearchRecorder(result: [Self.cat])
+    let recorder = SearchRecorder(result: [Self.cat])
     let model = EmojiAsyncSearchModel(
       search: { await recorder.search($0, $1) }, debounce: .zero)
     await model.request(query: " selected phrase ", localeIdentifier: "en-GB")
@@ -20,7 +20,7 @@ import Testing
   }
 
   @Test func debounceAndWhitespacePreventDispatch() async throws {
-    let provider = WebSearchProviderFixture()
+    let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
       search: { try await provider.search($0, $1) }, debounce: .milliseconds(40))
     let pending = Task { await model.request(query: "first", localeIdentifier: "en") }
@@ -41,7 +41,7 @@ import Testing
   }
 
   @Test func noncooperativeOldSuccessCannotReplaceNewResultsOrPopulateCache() async throws {
-    let provider = WebSearchProviderFixture()
+    let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
       search: { try await provider.search($0, $1) }, debounce: .zero)
     let old = Task { await model.request(query: "old", localeIdentifier: "en") }
@@ -63,14 +63,14 @@ import Testing
   }
 
   @Test func obsoleteFailureDoesNotStopCurrentLoadingOrPublishAnError() async throws {
-    let provider = WebSearchProviderFixture()
+    let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
       search: { try await provider.search($0, $1) }, debounce: .zero)
     let old = Task { await model.request(query: "old", localeIdentifier: "en") }
     try await provider.waitForCalls(1)
     let current = Task { await model.request(query: "current", localeIdentifier: "en") }
     try await provider.waitForCalls(2)
-    await provider.complete(0, with: .failure(WebSearchFixtureError.privateServerBody))
+    await provider.complete(0, with: .failure(SearchFixtureError.privateServerBody))
     await old.value
     #expect(model.isLoading)
     #expect(model.failure == nil)
@@ -80,14 +80,14 @@ import Testing
   }
 
   @Test func currentFailureUsesOwnedMessageAndOldFailureCannotOverwriteIt() async throws {
-    let provider = WebSearchProviderFixture()
+    let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
       search: { try await provider.search($0, $1) }, debounce: .zero)
     let old = Task { await model.request(query: "old", localeIdentifier: "en") }
     try await provider.waitForCalls(1)
     let current = Task { await model.request(query: "current", localeIdentifier: "en") }
     try await provider.waitForCalls(2)
-    await provider.complete(1, with: .failure(WebSearchFixtureError.privateServerBody))
+    await provider.complete(1, with: .failure(SearchFixtureError.privateServerBody))
     await current.value
     #expect(model.failure == "Online search is unavailable. Local results are still available.")
     #expect(!model.isLoading)
@@ -100,7 +100,7 @@ import Testing
   }
 
   @Test func cachePreservesFullPhraseLocaleAndUsesBoundedLeastRecentEntries() async {
-    let recorder = WebSearchRecorder(result: [Self.cat])
+    let recorder = SearchRecorder(result: [Self.cat])
     let model = EmojiAsyncSearchModel(
       search: { await recorder.search($0, $1) }, debounce: .zero, cacheCapacity: 2)
     await model.request(query: "  cat with a hat \n", localeIdentifier: "en")
@@ -121,8 +121,8 @@ import Testing
   }
 
   @Test func cacheExpiresAtTTLAndCanBeDisabled() async {
-    let clock = WebSearchClockFixture()
-    let recorder = WebSearchRecorder(result: [])
+    let clock = SearchClockFixture()
+    let recorder = SearchRecorder(result: [])
     let model = EmojiAsyncSearchModel(
       search: { await recorder.search($0, $1) }, debounce: .zero,
       cacheTTL: .seconds(10), now: { clock.instant })
@@ -152,30 +152,30 @@ import Testing
   }
 
   @Test func providerSnapshotsHideStaleLoadingAndFailureAsWellAsMatches() async throws {
-    let provider = WebSearchProviderFixture()
+    let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
       search: { try await provider.search($0, $1) }, debounce: .zero,
       failureMessage: "Provider failed")
     let pending = Task { await model.request(query: "cat", localeIdentifier: "en") }
     try await provider.waitForCalls(1)
-    #expect(model.result(for: "cat", localeIdentifier: "en", provider: .miniLM).isLoading)
+    #expect(model.result(for: "cat", localeIdentifier: "en", provider: .luna).isLoading)
     for (query, locale) in [("dog", "en"), ("cat", "fr"), ("", "en")] {
       #expect(
-        model.result(for: query, localeIdentifier: locale, provider: .miniLM)
-          == EmojiSearchProviderResult(provider: .miniLM, matches: [], isPending: !query.isEmpty))
+        model.result(for: query, localeIdentifier: locale, provider: .luna)
+          == EmojiSearchProviderResult(provider: .luna, matches: [], isPending: !query.isEmpty))
     }
-    await provider.complete(0, with: .failure(WebSearchFixtureError.privateServerBody))
+    await provider.complete(0, with: .failure(SearchFixtureError.privateServerBody))
     await pending.value
     #expect(
-      model.result(for: "cat", localeIdentifier: "en", provider: .miniLM).failure
+      model.result(for: "cat", localeIdentifier: "en", provider: .luna).failure
         == "Provider failed")
-    #expect(model.result(for: "dog", localeIdentifier: "en", provider: .miniLM).failure == nil)
+    #expect(model.result(for: "dog", localeIdentifier: "en", provider: .luna).failure == nil)
     model.cancel()
-    #expect(model.result(for: "cat", localeIdentifier: "en", provider: .miniLM).failure == nil)
+    #expect(model.result(for: "cat", localeIdentifier: "en", provider: .luna).failure == nil)
   }
 
   @Test func dismissRejectsPendingResultsAndRetainsUsefulCache() async throws {
-    let provider = WebSearchProviderFixture()
+    let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
       search: { try await provider.search($0, $1) }, debounce: .zero)
     let cached = Task { await model.request(query: "cached", localeIdentifier: "en") }
@@ -197,21 +197,21 @@ import Testing
   }
 
   @Test func callerCancellationInvalidatesANoncooperativeOperation() async throws {
-    let provider = WebSearchProviderFixture()
+    let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
       search: { try await provider.search($0, $1) }, debounce: .zero)
     let pending = Task { await model.request(query: "cat", localeIdentifier: "en") }
     try await provider.waitForCalls(1)
     pending.cancel()
     try await waitUntil { !model.isLoading }
-    await provider.complete(0, with: .failure(WebSearchFixtureError.privateServerBody))
+    await provider.complete(0, with: .failure(SearchFixtureError.privateServerBody))
     await pending.value
     #expect(model.failure == nil)
     #expect(model.matches(for: "cat", localeIdentifier: "en").isEmpty)
   }
 
   @Test func oversizedRawInputIsRejectedBeforeNormalizationCachingOrDispatch() async {
-    let recorder = WebSearchRecorder(result: [Self.cat])
+    let recorder = SearchRecorder(result: [Self.cat])
     let model = EmojiAsyncSearchModel(
       search: { await recorder.search($0, $1) }, debounce: .zero)
     await model.request(query: "cat", localeIdentifier: "en")
@@ -228,7 +228,7 @@ import Testing
   }
 
   @Test func typedIssueSurvivesNoncooperativeStaleFailureAndClearsOnCancel() async throws {
-    let provider = WebSearchProviderFixture()
+    let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
       search: { try await provider.search($0, $1) }, debounce: .zero)
     let old = Task { await model.request(query: "old", localeIdentifier: "en") }
@@ -260,7 +260,6 @@ import Testing
       (EmojiLunaSearchError.offline, .offline),
       (EmojiLunaSearchError.refusal, .refusal),
       (EmojiLunaSearchError.malformedResponse, .malformedResponse),
-      (DuckDuckGoEmojiSearchError.challenge, .challenge),
       (URLError(.notConnectedToInternet), .offline)
     ]
     for (error, kind) in cases {
@@ -270,7 +269,7 @@ import Testing
       #expect(model.failure == EmojiSearchIssue(kind).message)
     }
     let model = EmojiAsyncSearchModel(
-      search: { _, _ in throw WebSearchFixtureError.privateServerBody }, debounce: .zero,
+      search: { _, _ in throw SearchFixtureError.privateServerBody }, debounce: .zero,
       failureMessage: "Owned fallback")
     await model.request(query: "cat", localeIdentifier: "en")
     #expect(model.issue?.message == "Owned fallback")
@@ -282,28 +281,28 @@ import Testing
   private func waitUntil(_ condition: () -> Bool) async throws {
     let deadline = ContinuousClock.now + .seconds(2)
     while !condition() {
-      guard ContinuousClock.now < deadline else { throw WebSearchFixtureError.timeout }
+      guard ContinuousClock.now < deadline else { throw SearchFixtureError.timeout }
       try await Task.sleep(for: .milliseconds(1))
     }
   }
 }
 
-private struct WebSearchCall: Equatable, Sendable {
+private struct SearchCall: Equatable, Sendable {
   let query: String
   let locale: String
 }
 
-private enum WebSearchFixtureError: Error {
+private enum SearchFixtureError: Error {
   case privateServerBody
   case timeout
 }
 
-private final class WebSearchClockFixture {
+private final class SearchClockFixture {
   var instant = ContinuousClock.now
 }
 
-private actor WebSearchRecorder {
-  private(set) var calls: [WebSearchCall] = []
+private actor SearchRecorder {
+  private(set) var calls: [SearchCall] = []
   private let result: [EmojiSearchMatch]
 
   init(result: [EmojiSearchMatch]) {
@@ -311,18 +310,18 @@ private actor WebSearchRecorder {
   }
 
   func search(_ query: String, _ locale: String) -> [EmojiSearchMatch] {
-    calls.append(WebSearchCall(query: query, locale: locale))
+    calls.append(SearchCall(query: query, locale: locale))
     return result
   }
 }
 
-private actor WebSearchProviderFixture {
-  private(set) var calls: [WebSearchCall] = []
+private actor SearchProviderFixture {
+  private(set) var calls: [SearchCall] = []
   private var continuations: [Int: CheckedContinuation<[EmojiSearchMatch], Error>] = [:]
 
   func search(_ query: String, _ locale: String) async throws -> [EmojiSearchMatch] {
     let index = calls.count
-    calls.append(WebSearchCall(query: query, locale: locale))
+    calls.append(SearchCall(query: query, locale: locale))
     return try await withCheckedThrowingContinuation { continuations[index] = $0 }
   }
 
@@ -333,7 +332,7 @@ private actor WebSearchProviderFixture {
   func waitForCalls(_ count: Int) async throws {
     let deadline = ContinuousClock.now + .seconds(2)
     while calls.count < count {
-      guard ContinuousClock.now < deadline else { throw WebSearchFixtureError.timeout }
+      guard ContinuousClock.now < deadline else { throw SearchFixtureError.timeout }
       try await Task.sleep(for: .milliseconds(1))
     }
   }

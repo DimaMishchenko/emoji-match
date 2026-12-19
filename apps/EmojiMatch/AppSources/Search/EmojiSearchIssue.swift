@@ -6,7 +6,6 @@ nonisolated struct EmojiSearchIssue: Error, Sendable, Equatable {
     case unreadableCredential
     case rejectedCredential
     case rateLimited
-    case challenge
     case offline
     case timedOut
     case inputTooLong
@@ -44,9 +43,6 @@ nonisolated struct EmojiSearchIssue: Error, Sendable, Equatable {
       recovery = .settings
     case .rateLimited:
       message = "Search is rate limited. Try again after the cooldown."
-      recovery = .wait
-    case .challenge:
-      message = "Web search requested a verification challenge. Try again after the cooldown."
       recovery = .wait
     case .offline:
       message = "You appear to be offline. Check your connection and try again."
@@ -96,15 +92,6 @@ nonisolated struct EmojiSearchIssue: Error, Sendable, Equatable {
       case .refusal: return Self(.refusal)
       case .malformedResponse, .incompleteResponse, .noValidMatches, .responseTooLarge:
         return Self(.malformedResponse)
-      default: return Self(.unavailable)
-      }
-    }
-    if let error = error as? DuckDuckGoEmojiSearchError {
-      switch error {
-      case .queryTooLong: return Self(.inputTooLong)
-      case .challenge, .httpStatus(202), .httpStatus(403): return Self(.challenge)
-      case .httpStatus(429): return Self(.rateLimited)
-      case .malformedResponse, .responseTooLarge: return Self(.malformedResponse)
       default: return Self(.unavailable)
       }
     }

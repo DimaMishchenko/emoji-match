@@ -14,7 +14,7 @@ import Testing
         enabledSearchProviders: Set(EmojiSearchProvider.allCases),
         groupSearchResultsByProvider: true,
         providerResults: [
-          result(.duckDuckGo, ["1F375", "2615"]), result(.luna, ["2615", "1F375"]),
+          result(.luna, ["2615", "1F375"]),
           result(.multilingual, ["1FA81", "1F375"]),
           result(.miniLM, ["1F375", "2615", "1F375"])
         ])
@@ -25,7 +25,6 @@ import Testing
       #expect(content.sections[1].items.map(\.selection.id) == ["1F375", "2615"])
       #expect(content.sections[2].items.map(\.selection.id) == ["1FA81", "1F375"])
       #expect(content.sections[3].items.map(\.selection.id) == ["2615", "1F375"])
-      #expect(content.sections[4].items.map(\.selection.id) == ["1F375", "2615"])
       #expect(content.sections[0].items.first?.selection.id == "2615")
       #expect(content.navigationLayout.items == content.sections.flatMap(\.items))
       #expect(
@@ -40,7 +39,10 @@ import Testing
         catalog: catalog(), enabledSearchProviders: [.miniLM, .multilingual, .luna],
         providerResults: [
           result(.miniLM, ["1F375", "2615"]), result(.multilingual, ["2615"]),
-          result(.luna, ["1FA81"]), result(.duckDuckGo, ["1FA81"])
+          result(.luna, ["1FA81"]),
+          .init(
+            provider: .lexical, matches: result(.lexical, ["1FA81"]).matches,
+            failure: "Disabled failure")
         ])
       let ids = content.navigationLayout.items.map(\.selection.id)
       #expect(ids.first == "2615")
@@ -48,6 +50,7 @@ import Testing
       #expect(ids.count == 3)
       #expect(content.sections.count == 1)
       #expect(content.sections.first?.id == "search")
+      #expect(content.sections.allSatisfy { $0.status != "Disabled failure" })
     }
   }
 
@@ -165,8 +168,7 @@ import Testing
         providerResults: [
           .init(provider: .miniLM, matches: [], isLoading: true),
           .init(provider: .multilingual, matches: [], failure: "Unavailable"),
-          result(.luna, ["2615"]),
-          .init(provider: .duckDuckGo, matches: [], failure: "Disabled failure")
+          result(.luna, ["2615"])
         ])
       #expect(content.sections.count == 4)
       #expect(content.sections[0].status == "No results")

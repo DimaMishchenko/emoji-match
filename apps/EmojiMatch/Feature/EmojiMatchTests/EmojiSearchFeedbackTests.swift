@@ -8,8 +8,8 @@ struct EmojiSearchFeedbackTests {
     try withStore { store in
       for grouped in [false, true] {
         for result in [
-          EmojiSearchProviderResult(provider: .duckDuckGo, matches: [], isPending: true),
-          EmojiSearchProviderResult(provider: .duckDuckGo, matches: [], isLoading: true)
+          EmojiSearchProviderResult(provider: .luna, matches: [], isPending: true),
+          EmojiSearchProviderResult(provider: .luna, matches: [], isLoading: true)
         ] {
           let content = content(store: store, grouped: grouped, results: [result])
           #expect(content.sections.first?.status == "Searching…")
@@ -19,7 +19,7 @@ struct EmojiSearchFeedbackTests {
       let completed = content(
         store: store, grouped: false,
         results: [
-          .init(provider: .duckDuckGo, matches: [])
+          .init(provider: .luna, matches: [])
         ])
       #expect(completed.sections.first?.status == nil)
     }
@@ -54,14 +54,14 @@ struct EmojiSearchFeedbackTests {
       #expect(failed.sections.first?.status?.contains("API key") == true)
       #expect(failed.sections.first?.opensSettings == true)
       let offline = EmojiSearchIssue(.offline)
-      let web = content(
+      let online = content(
         store: store, grouped: true,
         results: [
-          .init(provider: .duckDuckGo, matches: [], failure: offline.message, issue: offline)
+          .init(provider: .luna, matches: [], failure: offline.message, issue: offline)
         ])
-      #expect(web.sections.first?.title == "Web Search")
-      #expect(web.sections.first?.status == offline.message)
-      #expect(web.sections.first?.opensSettings == false)
+      #expect(online.sections.first?.title == EmojiSearchProvider.luna.title)
+      #expect(online.sections.first?.status == offline.message)
+      #expect(online.sections.first?.opensSettings == false)
     }
   }
 
@@ -85,10 +85,10 @@ struct EmojiSearchFeedbackTests {
       let result = EmojiSearchMatch(id: "2615", value: "☕", score: 1, sourceURLs: [])
       let content = EmojiMatchContent(
         query: "zzzzzz", searchStore: EmojiSearchStore(), usageStore: store,
-        enabledSearchProviders: [.miniLM, .duckDuckGo],
+        enabledSearchProviders: [.miniLM, .luna],
         providerResults: [
           .init(provider: .miniLM, matches: [result]),
-          .init(provider: .duckDuckGo, matches: [], failure: "Offline")
+          .init(provider: .luna, matches: [], failure: "Offline")
         ])
       #expect(content.navigationLayout.items.map(\.selection.id) == ["2615"])
       #expect(content.sections.first?.status == nil)
@@ -109,12 +109,12 @@ struct EmojiSearchFeedbackTests {
   }
 
   @Test func rawInputLimitsCoverWordsWhitespaceAndCombiningSequences() {
-    #expect(EmojiSearchInput.accepts(String(repeating: "a", count: 2_000)))
-    #expect(EmojiSearchInput.accepts(String(repeating: "😀", count: 2_000)))
-    #expect(!EmojiSearchInput.accepts(String(repeating: "a", count: 2_001)))
-    #expect(!EmojiSearchInput.accepts(String(repeating: " ", count: 100_000)))
-    #expect(!EmojiSearchInput.accepts(String(repeating: "e\u{301}", count: 1_001)))
-    #expect(EmojiSearchInput.normalized("  coffee \n") == "coffee")
+    #expect(EmojiSearchQuery.accepts(String(repeating: "a", count: 256)))
+    #expect(EmojiSearchQuery.accepts(String(repeating: "😀", count: 256)))
+    #expect(!EmojiSearchQuery.accepts(String(repeating: "a", count: 257)))
+    #expect(!EmojiSearchQuery.accepts(String(repeating: " ", count: 100_000)))
+    #expect(!EmojiSearchQuery.accepts(String(repeating: "e\u{301}", count: 1_001)))
+    #expect(EmojiSearchQuery.normalized("  coffee \n") == "coffee")
   }
 
   @Test func multilingualInstallationStatesKeepProgressVisible() throws {
@@ -204,8 +204,9 @@ struct EmojiSearchFeedbackTests {
     #expect(unavailable.failure == EmojiMultilingualModelFeedback.unavailableMessage)
     #expect(!EmojiMultilingualModelFeedback.canDownload(nil))
     #expect(unavailable.issue == nil)
-    let web = EmojiSearchProviderResult(provider: .duckDuckGo, matches: [], failure: "Offline")
-    #expect(EmojiMultilingualModelFeedback.result(web, state: .downloading(progress: 0.5)) == web)
+    let online = EmojiSearchProviderResult(provider: .luna, matches: [], failure: "Offline")
+    #expect(
+      EmojiMultilingualModelFeedback.result(online, state: .downloading(progress: 0.5)) == online)
     #expect(EmojiMultilingualModelFeedback.result(result, state: .ready) == result)
   }
 
@@ -230,7 +231,7 @@ struct EmojiSearchFeedbackTests {
         !EmojiMultilingualModelFeedback.shouldRefresh(
           previous: .cancelling, current: .ready, result: result))
     }
-    for provider in [EmojiSearchProvider.miniLM, .luna, .duckDuckGo] {
+    for provider in [EmojiSearchProvider.lexical, .miniLM, .luna] {
       #expect(
         !EmojiMultilingualModelFeedback.shouldRefresh(
           previous: .installing, current: .ready,
@@ -245,7 +246,7 @@ struct EmojiSearchFeedbackTests {
   {
     EmojiMatchContent(
       query: "zzzzzz", searchStore: EmojiSearchStore(), usageStore: store,
-      enabledSearchProviders: [.duckDuckGo], groupSearchResultsByProvider: grouped,
+      enabledSearchProviders: [.luna], groupSearchResultsByProvider: grouped,
       providerResults: results)
   }
 

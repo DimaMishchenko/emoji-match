@@ -44,7 +44,7 @@ struct EmojiMatchContent {
   ) {
     categories = Self.categories(
       catalog: catalog, usageStore: usageStore, page: page, allowsRichContent: allowsRichContent)
-    guard let query = EmojiSearchInput.normalized(query) else {
+    guard let query = EmojiSearchQuery.normalized(query) else {
       sections = [
         Section(
           id: "search", title: "", symbolName: "magnifyingglass", items: [],

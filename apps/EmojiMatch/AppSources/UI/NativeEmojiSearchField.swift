@@ -12,12 +12,14 @@ struct NativeEmojiSearchField: NSViewRepresentable {
 
   func makeNSView(context: Context) -> NSSearchField {
     let field = NSSearchField()
+    field.cell = EmojiSearchFieldCell(textCell: "")
     field.font = .systemFont(ofSize: EmojiPickerMetrics.searchFontSize)
     field.controlSize = .large
     field.drawsBackground = false
     field.backgroundColor = .clear
     field.placeholderString = String(localized: .emSearchPlaceholder)
     field.setAccessibilityLabel(String(localized: .emSearchPlaceholder))
+    field.toolTip = "Search up to \(EmojiSearchQuery.maximumCharacters) characters."
     field.maximumRecents = 0
     field.sendsSearchStringImmediately = true
     field.sendsWholeSearchString = false
@@ -100,12 +102,61 @@ struct NativeEmojiSearchField: NSViewRepresentable {
 
     @objc func searchChanged(_ field: NSSearchField) {
       guard (field.currentEditor() as? NSTextView)?.hasMarkedText() != true else { return }
-      parent.text = field.stringValue
+      let value = EmojiSearchQuery.limited(field.stringValue)
+      if value != field.stringValue { field.stringValue = value }
+      parent.text = value
     }
 
     func stop() {
       if let monitor { NSEvent.removeMonitor(monitor) }
       monitor = nil
     }
+  }
+}
+
+private final class EmojiSearchFieldCell: NSSearchFieldCell {
+  private let editor = EmojiSearchFieldEditor()
+
+  override func fieldEditor(for controlView: NSView) -> NSTextView? {
+    editor.isFieldEditor = true
+    editor.isRichText = false
+    return editor
+  }
+}
+
+private final class EmojiSearchFieldEditor: NSTextView {
+  override func insertText(_ insertString: Any, replacementRange: NSRange) {
+    let replacement: String
+    if let value = insertString as? NSAttributedString {
+      replacement = value.string
+    } else if let value = insertString as? String {
+      replacement = value
+    } else {
+      return
+    }
+    let range: NSRange
+    if replacementRange.location != NSNotFound {
+      range = replacementRange
+    } else {
+      range = hasMarkedText() ? markedRange() : selectedRange()
+    }
+    guard let selected = EmojiSearchQuery.editableRange(range, in: string) else {
+      return
+    }
+    let prefix = String(string[..<selected.lowerBound])
+    let suffix = String(string[selected.upperBound...])
+    let edit = EmojiSearchQuery.edit(previous: string, range: range, replacement: replacement)
+    if EmojiSearchQuery.accepts(prefix + suffix) {
+      let insertedEnd = edit.text.utf16.count - suffix.utf16.count
+      let acceptedRange = NSRange(
+        location: prefix.utf16.count, length: max(0, insertedEnd - prefix.utf16.count))
+      let accepted = (edit.text as NSString).substring(with: acceptedRange)
+      super.insertText(accepted, replacementRange: range)
+    } else {
+      super
+        .insertText(
+          edit.text, replacementRange: NSRange(location: 0, length: string.utf16.count))
+    }
+    setSelectedRange(edit.selection)
   }
 }

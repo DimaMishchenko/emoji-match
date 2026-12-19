@@ -54,7 +54,6 @@ struct EmojiSearchSettingsView: View {
       }
       Section {
         Toggle(EmojiSearchProvider.luna.title, isOn: $settings.lunaSearchEnabled)
-        Toggle(EmojiSearchProvider.duckDuckGo.title, isOn: $settings.duckDuckGoSearchEnabled)
         if settings.lunaSearchEnabled || credentials.hasSavedKey {
           if settings.lunaSearchEnabled {
             SecureField(credentials.hasSavedKey ? "Replace API key" : "API key", text: $key)
@@ -84,7 +83,7 @@ struct EmojiSearchSettingsView: View {
         Text("Online")
       } footer: {
         explanation(
-          "Online sources receive your search and language preferences, including selected-text prefill. Luna uses your key and may incur charges. Web Search uses DuckDuckGo without a key; site data stays on this Mac and throttling can pause searches."
+          "Luna receives your search and language preferences, including selected-text prefill. Luna uses your API key and may incur charges."
         )
       }
       Section {

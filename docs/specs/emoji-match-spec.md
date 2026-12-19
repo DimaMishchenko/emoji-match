@@ -431,8 +431,8 @@ Finder direct input and generic plain/rich recipient capability detection remain
 ## Search Model
 
 Settings → Search has independent switches for Names & Keywords, MiniLM (English), E5
-(Multilingual), Luna (OpenAI) and Web Search (DuckDuckGo). Names & Keywords and both local models default on;
-both online sources default off. The compact native form uses one switch per source and short
+(Multilingual) and Luna (OpenAI). Names & Keywords and both local models default on;
+Luna defaults off. The compact native form uses one switch per source and short
 section footers; Luna entry/save controls appear while Luna is enabled. A saved key remains removable when Luna is off. For each nonempty query, on-device language detection selects MiniLM for English and E5
 for other or uncertain languages. Both switches are eligibility controls: a disabled model never
 runs, and the other model is not substituted for it. Disabled sources do not
@@ -466,9 +466,9 @@ probabilities. Short ambiguous terms may choose E5. Changing query language canc
 model operation and immediately hides its results/status. Only the applicable enabled model gets a
 section in grouped view; browsing and other providers remain unchanged.
 
-Each enabled online source independently makes one lookup per uncached settled query after a
-300 ms debounce, without automatic retry, with a ten-second timeout. Enabling both sends searches to both.
-Only Luna uses a Keychain generic-password item; preferences store flags, never credentials.
+When enabled, Luna makes one lookup per uncached settled query after a
+300 ms debounce, without automatic retry, with a ten-second timeout.
+Luna uses a Keychain generic-password item; preferences store flags, never credentials.
 Search text and locale-based preferences are the only user input sent online. This includes selected
 recipient text used as the initial query when selected-text prefill is enabled; opening that picker
 can dispatch without typing. Settings discloses this alongside online opt-in. Clipboard contents,
@@ -485,68 +485,37 @@ deadlines, including durations beyond five minutes. Missing/unreadable/rejected 
 Settings; offline/timeout/malformed/unavailable failures offer Retry; rate limits offer wait; refusal
 and oversized input require query changes. Retry is explicit and cooldowns do not trigger automatic requests.
 
-Web Search is labeled independently from its DuckDuckGo attribution and uses one keyless navigation to its non-JavaScript HTML search endpoint through a lazy,
-offscreen WKWebView owned by the application search services. The same browser and dedicated persistent
-website-data profile are reused across picker presentations; Safari's profile is not used. Browser
-cookies and caches remain on this Mac and ordinary browser headers/cookies may accompany requests.
-Page JavaScript is disabled; an isolated app script observes DOM readiness and serializes only the
-first ten organic result rows. Their titles/snippets and validated URLs feed catalog-family mapping
-and domain-capped ranking. Remaining page loading stops when extraction completes;
-non-media subresources may already have loaded. Content rules block images, media and fonts. No destination pages, alternate providers or query fan-out are used.
-English keeps `emoji for {query} copy and paste`; recognized other languages use a native emoji suffix
-and matching regional preference. Short ambiguous Latin queries use the locale rather than a weak
-language guess. Query text, including qualifiers and Unicode, is preserved without translation.
-Raw provider input is limited to 2,000 Unicode scalars/8,000 UTF-8 bytes before trimming,
-cache lookup or resource loading; cancellation takes precedence. The serialized result DOM is limited to 1 MiB; the latter
-is not a total network-traffic limit. Cancellation, nonce/navigation identity and timeout guards
-reject superseded callbacks. Challenges/HTTP 202, 403 and 429 pause dispatch for 60 seconds, extended
-by an explicit Retry-After deadline without a five-minute cap, without automatic retries or challenge bypass. Local results remain available.
-Public HTML lookup is not an unlimited API guarantee. Luna alone requires a saved Keychain key.
+Search input is capped at 256 extended grapheme clusters (Swift `Character` values), with
+additional bounds of 2,000 Unicode scalars and 8,000 UTF-8 bytes. All three limits apply to raw
+input before trimming, cache lookup, language routing, model loading or provider dispatch;
+cancellation takes precedence. Selected-text prefill and programmatic query updates use the same
+bounded whole-grapheme prefix. The app search boundary rejects oversized raw queries before
+provider dispatch; standalone model/tokenizer safety bounds remain unchanged.
 
-With MiniLM enabled and the same language router selecting English, ordinary web queries reuse the same MiniLM actor and index as
-local search. Only the original query is embedded; only families actually retrieved from the ten
-result rows are reranked. Complete web and semantic candidate ranks combine with equal
-`1/(60+rank)` contributions and stable web-order ties, then return up to six suggestions with their
-source URLs. The actor retains one reusable query embedding. Disabling MiniLM, a model
-failure or incomplete candidate ranking preserves web order; cancellation still cancels the lookup.
-Explicit English negation/status markers and first-person requests keep web order to avoid observed
-semantic-reordering regressions. This is a conservative web-ranking guard, not general negation or
-idiom understanding. Other languages retain web order; E5 continues to supply local multilingual
-results independently. No new model or provider is introduced.
+Native typing and paste apply the actual replacement range, preserving the untouched prefix and
+suffix while accepting only the longest whole-grapheme insertion that fits all three limits. The
+caret stays immediately after the accepted insertion, including middle-of-query edits and selection
+replacement. An explicit replacement range takes precedence; otherwise a marked range is replaced
+before falling back to the selected range. IME marked text may temporarily exceed the cap during
+composition, but is not dispatched. Committing composition applies the cap before the committed
+query reaches search. Limits never split a grapheme to use remaining scalar or byte capacity.
 
 Exact names, shortcodes and emoji values remain first. Only complete authoritative exact, prefix, full-token and bounded-typo lexical matches participate in fusion. Partial, substring-only, category and legacy-extension matches remain selectable after fused candidates. Remaining candidates use source-aware
-rank agreement across lexical, MiniLM, E5, Luna and web lists. Support from two lists or two canonical
-web hosts precedes singleton evidence; within each group, reciprocal-rank fusion sums `1/(60+rank)`.
-Stable ties use lexical, MiniLM, E5, Luna, web positions then ID. Duplicate rows never add votes. This
-is an ordering policy, not calibrated confidence: weak sources can agree incorrectly and two hosts
-do not imply independent authorship or semantic truth. All retained source candidates remain
+rank agreement across lexical, MiniLM, E5 and Luna lists. Support from two lists
+precedes singleton evidence; within each group, reciprocal-rank fusion sums `1/(60+rank)`.
+Stable ties use lexical, MiniLM, E5, Luna positions then ID. Duplicate rows never add votes. This
+is an ordering policy, not calibrated confidence: weak sources can agree incorrectly; agreement
+does not imply semantic truth. All retained source candidates remain
 selectable; filtering does not force a no-match. Supported tone preferences apply after merging.
 
 “Group results by provider” defaults off. Mixed view deduplicates candidates across sources using
 the fusion policy above. Grouped view bypasses fusion and displays enabled sources in fixed order:
-Names & Keywords, MiniLM, E5, Luna, Web Search (with DuckDuckGo attribution). Only the applicable enabled local model appears. Each section preserves source order and deduplicates
+Names & Keywords, MiniLM, E5, Luna. Only the applicable enabled local model appears. Each section preserves source order and deduplicates
 families internally; the same emoji may appear under multiple sources. Section and item identities
 are provider-prefixed after tone preference, while submitted selections and variant families keep
 their original identities. Each section exposes its own loading, failure or no-results state.
 Grouping changes presentation only, not dispatch or transmitted input. Empty input remains the
 ordinary browser, with no provider sections or searches.
-
-DDG's own ranking receives the original query, independently of MiniLM and mixed-provider fusion.
-It distinguishes direct query-associated title segments or snippet sentences, contextual emoji lists,
-and loose title samples separated by a pipe. Direct evidence precedes contextual lists, which precede
-title samples; domain-capped reciprocal-position votes break ties within a tier. A candidate keeps
-only its strongest evidence tier and that tier's supporting URLs, so weaker sightings do not invent
-corroboration. Unrelated prose snippets cannot borrow relevance from a topic-related page title.
-Glyph-only snippets under a related title and list-shaped multi-emoji examples immediately following a related
-sentence remain eligible, except unanchored English promotional calls to action. Matching folds case, accents and width and ignores common English function
-words when meaningful query terms remain. These are lexical context heuristics, not semantic
-understanding; useful paraphrases can be missed and unrelated emoji can still share query terms.
-No query-specific emoji blacklist, extra request, destination fetch or local model is required.
-
-Web extraction removes explicit nav/header/footer HTML regions, recognizable navigation breadcrumb
-prefixes and dangling joiner/gender fragments. Whole genuine symbols outside furniture remain
-eligible. Common www/mobile/amp hostname aliases share a vote; arbitrary subdomains remain separate
-without a public-suffix registry. The filtering rules are structural, not a maintained slang pack.
 
 Local and online work run independently, with separate 64-key/five-minute per-picker memory caches.
 Query-and-locale identity, cancellation and generation checks reject stale results, including providers
@@ -556,11 +525,10 @@ a surviving selected item. Loading and owned failure messages stay accessible wi
 or raw server errors.
 
 Provider switches, grouping and credentials come only from Settings and its Keychain namespace in
-both Debug and Release. Historical key-file overrides, recorded web playback and search-result
-recording are not supported. Unit tests inject provider transports directly.
+both Debug and Release. Key-file overrides and search-result recording are not supported. Unit tests inject provider transports directly.
 
 A valid task-owned Debug `--verification-directory` isolates settings/history/library and credential
-namespace, and uses nonpersistent web storage separate from the production profile. Isolated startup can open Settings with `--verification-open-settings` or open an authored
+namespace. Isolated startup can open Settings with `--verification-open-settings` or open an authored
 picker query with `--verification-query`. These flags are honored only with a valid isolated
 verification directory. The query override never captures or delivers into an existing recipient,
 so it does not establish recipient insertion.
@@ -611,7 +579,7 @@ runtime contracts use the accessible app-owned grid fallback.
 Search displays every ranked keyword match by default and searches imported descriptions. Visible
 items and keyboard navigation share one content model with separate occurrence IDs. Catalog/index
 failures show unavailable/retry states. The local baseline is deterministic multilingual keyword
-matching; bundled English MiniLM, optionally installed E5 and independent opt-in Luna/Web Search augment it asynchronously. Custom, Favorites and Recent
+matching; bundled English MiniLM, optionally installed E5 and independent opt-in Luna augment it asynchronously. Custom, Favorites and Recent
 sections augment the existing native-size grid.
 
 ### Baseline search
@@ -677,7 +645,7 @@ This gives:
 
 The Search Model contract above is authoritative. Names and keywords remain available locally;
 MiniLM handles detected English queries, and the optional E5 model handles other or uncertain
-languages after installation. Luna and Web Search are independent explicit online choices.
+languages after installation. Luna is an explicit online choice.
 Provider failures preserve other enabled sources and expose owned recovery
 messages instead of raw service responses.
 
