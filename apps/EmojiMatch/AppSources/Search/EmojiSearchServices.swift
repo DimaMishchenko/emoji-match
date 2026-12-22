@@ -1,26 +1,23 @@
 import Foundation
 
 final class EmojiSearchServices {
-  typealias Search = @Sendable (String, String) async throws -> [EmojiSearchMatch]
+  typealias ReadKey = @MainActor @Sendable (String, EmojiSearchProvider) async throws -> String?
 
   private let localSearch: SemanticProviderCache
-  private let injectedLunaSearch: Search?
-  private let lunaTransport: EmojiLunaSearchProvider.Transport
-  private let lunaCredential: @MainActor @Sendable (String) async throws -> String?
+  private let transport: EmojiOnlineHTTP.Transport
+  private let readKey: ReadKey
   private var idleRelease: Task<Void, Never>?
-  private let lunaGate: EmojiLunaDispatchGate
+  private let openAIGate: EmojiOnlineDispatchGate
+  private let anthropicGate = EmojiOnlineDispatchGate()
   private let now: @Sendable () -> Date
 
   init(
     bundle: Bundle = .main,
-    lunaSearch: Search? = nil,
-    lunaTransport: @escaping EmojiLunaSearchProvider.Transport = {
-      try await EmojiLunaSearchProvider.liveTransport($0)
+    transport: @escaping EmojiOnlineHTTP.Transport = { try await EmojiOnlineHTTP.load($0) },
+    readKey: @escaping ReadKey = {
+      try await EmojiSearchCredentials.keychain(service: $0).read($1)
     },
-    lunaCredential: @escaping @MainActor @Sendable (String) async throws -> String? = {
-      try await EmojiSearchCredentials.keychain(service: $0).read(.luna)
-    },
-    lunaGate: EmojiLunaDispatchGate = EmojiLunaDispatchGate(),
+    openAIGate: EmojiOnlineDispatchGate = EmojiOnlineDispatchGate(),
     now: @escaping @Sendable () -> Date = { Date() },
     multilingualResourceDirectory: (@Sendable () async throws -> URL)? = nil
   ) {
@@ -29,15 +26,15 @@ final class EmojiSearchServices {
       multilingualResourceDirectory: multilingualResourceDirectory
         ?? { throw EmojiSearchIssue(.modelNotInstalled) })
     self.localSearch = localSearch
-    self.injectedLunaSearch = lunaSearch
-    self.lunaTransport = lunaTransport
-    self.lunaCredential = lunaCredential
-    self.lunaGate = lunaGate
+    self.transport = transport
+    self.readKey = readKey
+    self.openAIGate = openAIGate
     self.now = now
   }
 
-  func credentialsDidChange() async {
-    await lunaGate.credentialsDidChange()
+  func credentialsDidChange(_ provider: EmojiSearchProvider) async {
+    guard provider.usesAPIKey else { return }
+    await (provider == .luna ? openAIGate : anthropicGate).credentialsDidChange()
   }
 
   func releaseEnglishResources() async {
@@ -66,6 +63,7 @@ final class EmojiSearchServices {
     idleRelease?.cancel()
     idleRelease = nil
     let enabled = settings.searchProviders(prefilled: prefilled)
+    let cloudDelay: Duration = settings.fastCloudSearch ? .milliseconds(120) : .milliseconds(300)
     return EmojiSearchProvider.allCases.compactMap { provider in
       guard enabled.contains(provider), provider != .lexical else {
         return nil
@@ -87,57 +85,84 @@ final class EmojiSearchServices {
               if let issue = error as? EmojiSearchIssue { throw issue }
               throw EmojiSearchIssue(.modelUnavailable)
             }
-          }, debounce: .milliseconds(50), encoder: provider,
+          }, debounce: .milliseconds(50), provider: provider,
           failureMessage: "Model unavailable.")
-      case .luna:
-        if let injectedLunaSearch {
-          model = EmojiAsyncSearchModel(search: injectedLunaSearch)
-        } else {
-          model = lunaModel(settings: settings)
-        }
+      case .chatGPT:
+        let plan = settings.chatGPT
+        let accountID = settings.chatGPTAccountID
+        let slug = settings.chatGPTModel
+        model = EmojiAsyncSearchModel(
+          search: { query, locale in
+            guard let accountID else { throw EmojiSearchIssue(.signIn) }
+            return try await plan.matches(
+              query: query, locale: locale, accountID: accountID, model: slug)
+          }, debounce: cloudDelay, provider: provider)
+      case .luna, .anthropic:
+        model = apiKeyModel(
+          settings: settings, provider: provider, prefilled: prefilled, debounce: cloudDelay)
+      }
+      if provider.isOnline {
+        settings.bindOnlineSearch(provider) { [weak model] in model?.invalidate() }
       }
       return EmojiSearchProviderModel(provider: provider, model: model)
     }
   }
 
-  private func lunaModel(settings: AppSettings) -> EmojiAsyncSearchModel {
-    let service = settings.searchCredentialService
-    let readCredential = lunaCredential
-    let transport = lunaTransport
-    let gate = lunaGate
+  private func apiKeyModel(
+    settings: AppSettings, provider: EmojiSearchProvider, prefilled: Bool, debounce: Duration
+  ) -> EmojiAsyncSearchModel {
+    let readCredential = readKey
+    let transport = self.transport
+    let gate = provider == .luna ? openAIGate : anthropicGate
     let currentTime: @Sendable () -> Date = self.now
-    return EmojiAsyncSearchModel(search: { query, locale in
-      let savedKey: String?
-      do {
-        savedKey = try await readCredential(service)
-        try Task.checkCancellation()
-      } catch is CancellationError {
-        throw CancellationError()
-      } catch {
-        throw EmojiSearchIssue(.unreadableCredential)
-      }
-      guard let savedKey, !savedKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-        throw EmojiSearchIssue(.missingCredential)
-      }
-      let mapper: EmojiCatalogMapping
-      do {
-        mapper = try EmojiCatalogMapping.apple.get()
-      } catch {
-        throw EmojiSearchIssue(.modelUnavailable)
-      }
-      let luna = EmojiLunaSearchProvider(
-        apiKey: savedKey, mapper: mapper,
-        transport: { request in
-          let admission = try await gate.waitToDispatch(credential: savedKey)
-          try Task.checkCancellation()
-          let result = try await transport(request)
-          await gate.record(result.1, admission: admission)
-          return result
-        }, now: currentTime)
-      return try await luna.matches(for: query, localeIdentifier: locale)
-    })
+    return EmojiAsyncSearchModel(
+      search: { query, locale in
+        let savedKey = try await Self.apiKey(
+          settings: settings, provider: provider, prefilled: prefilled, read: readCredential)
+        let mapper: EmojiCatalogMapping
+        do {
+          mapper = try EmojiCatalogMapping.apple.get()
+        } catch {
+          throw EmojiSearchIssue(.modelUnavailable)
+        }
+        let api = EmojiAPIKeySearchProvider(
+          api: provider == .luna ? .openAI : .anthropic, apiKey: savedKey, mapper: mapper,
+          transport: { request in
+            let admission = try await gate.waitToDispatch(credential: savedKey)
+            try Task.checkCancellation()
+            let result = try await transport(request)
+            await gate.record(result.1, admission: admission)
+            return result
+          }, now: currentTime)
+        return try await api.matches(for: query, localeIdentifier: locale)
+      }, debounce: debounce, provider: provider)
   }
 
+  private static func apiKey(
+    settings: AppSettings, provider: EmojiSearchProvider, prefilled: Bool, read: ReadKey
+  ) async throws -> String {
+    let key: String?
+    do {
+      key = try await read(settings.searchCredentialService, provider)
+    } catch is CancellationError {
+      throw CancellationError()
+    } catch {
+      try Task.checkCancellation()
+      settings.revokePrefill(for: provider)
+      throw EmojiSearchIssue(.unreadableCredential)
+    }
+    try Task.checkCancellation()
+    if prefilled || settings.sharesPrefill(with: provider) {
+      let connection = key.flatMap { EmojiSearchConnection(apiKey: $0, provider: provider) }
+      guard settings.verifyPrefill(for: provider, connection: connection) else {
+        throw CancellationError()
+      }
+    }
+    guard let key, !key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+      throw EmojiSearchIssue(.missingCredential)
+    }
+    return key
+  }
 }
 
 private actor SemanticProviderCache {

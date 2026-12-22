@@ -19,7 +19,7 @@ nonisolated enum EmojiSearchFusion {
     exactIDs: [String], lexicalIDs: [String], providers: [EmojiSearchProviderResult]
   ) -> [String] {
     var lists = [unique(lexicalIDs)]
-    for provider in EmojiSearchProvider.allCases where provider != .lexical {
+    for provider in EmojiSearchProvider.local where provider != .lexical {
       let ids = providers.filter { $0.provider == provider }.flatMap { $0.matches.map(\.id) }
       if !ids.isEmpty { lists.append(unique(ids)) }
     }
@@ -44,6 +44,10 @@ nonisolated enum EmojiSearchFusion {
           return lhs.key < rhs.key
         }
       for (id, _) in consensus where seen.insert(id).inserted { result.append(id) }
+    }
+    if !exactIDs.isEmpty {
+      result.append(contentsOf: lexicalIDs.filter { seen.insert($0).inserted })
+      return result
     }
     for rank in 0..<(lists.map(\.count).max() ?? 0) {
       for list in lists where rank < list.count {

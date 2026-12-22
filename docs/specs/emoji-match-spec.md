@@ -248,7 +248,8 @@ These are states within the main search flow, not separate top-level flows.
 - `AI loading`
   - direct results may already be visible
   - AI results are still loading
-  - launcher may show a lightweight placeholder for the AI section
+  - each eligible cloud provider reserves one row above local matches as soon as the query is nonempty
+  - skeleton cells stay still during the typing delay and pulse during search unless Reduce Motion is on
 
 - `Scrollable results`
   - the full-size picker displays the result grid immediately
@@ -270,18 +271,24 @@ These are states within the main search flow, not separate top-level flows.
 Exact keyboard shortcuts are:
 
 - `Control-Command-Space`: open Emoji Match in place of the native emoji picker while the app is running
-- `Down` at the end of an unmarked search enters the grid; grid arrows move by row/cell.
+- `Down` at the end of an unmarked search enters the first ready row.
 - `Space` on a variant-bearing grid item opens its supplied variants.
-- `Up` and `Down`: move the visible selection by one grid row, clamped at the top and bottom
-- `Left` and `Right`: move the visible selection by one cell, clamped at the row edges
+- `Up` and `Down` move one selectable row, skipping loading, empty and error states. Preserve
+  the visible column, clamping at the end of a partial row. Skip collapsed matches. Keep the
+  selected cloud provider’s heading in view during keyboard navigation.
+- `Left` and `Right` move one cell in the interface direction. Moving forward from the sixth
+  cloud result reveals any further matches below it and selects the seventh. Moving back
+  from the seventh selects the sixth and leaves both rows visible. Stop at the first and
+  last results of that provider. Local horizontal navigation stops at row edges.
 - `Return`: paste the currently selected emoji
 - `Escape`: clear a non-empty query first, then close the launcher when the query is already empty
 - `Tab`: keeps the platform focus chain and is not used as the primary emoji navigation key
 
 Empty browsing starts without a highlight. A nonempty search shows its Return target even while
-the field retains typing focus. Each edit establishes a new target. With an authoritative match,
-provider result or explicit grid choice, late responses keep that item selected if it survives.
-Weak partial hits may yield to the first relevant provider list. The highlight is a
+the field retains typing focus. Each edit establishes a new target. Prefer an immediate local
+result. With no selectable item, the first available answer can become the target. An incoming
+cloud response never displaces a selection. Weak partial hits may yield to stronger local
+suggestions until the user navigates. The highlight is a
 56 × 42-point gray capsule with no colored outline. A changed nonempty query scrolls to the top;
 clicking a category clears search and scrolls to that category. Only explicit grid movement
 animates scrolling to the selected cell. The picker requests focus as soon as the AppKit search
@@ -299,7 +306,8 @@ remain unchanged. There is no compact or expansion state.
 The measured layout uses a 49.5-point header, 28-point search field, six emoji columns with a
 44-point row pitch, 32-point emoji artwork with a measured one-point baseline adjustment,
 and a 44-point category bar. Catalog section gaps are 14 points. Nonempty browse sections, including Recents and saved items,
-have visible, accessible headings. Mixed results with strong local matches have no heading.
+have visible, accessible headings. Mixed results with strong local matches use the On This Mac
+heading when cloud rows are present and omit it in a local-only search.
 Static symbol glyphs use
 the adaptive text color rather than label color. The scroll content continues behind the material footer, with bottom
 content padding so final items can scroll fully clear of the controls.
@@ -449,8 +457,8 @@ recording; ending recording or losing the Settings window restores registration 
 setting. Settings show Accessibility permission status,
 link to its system settings, and clear recents without deleting favorites or saved items. The
 system picker remains available after Emoji Match quits and releases its shortcut. When creation
-is unavailable, importing copied Genmoji remains available. Launch-at-login and AI preferences are
-outside this pass.
+is unavailable, importing copied Genmoji remains available. Search settings control individual
+local and cloud sources, grouping, cloud timing and selected-text sharing.
 
 #### Flow 9: First run
 
@@ -477,21 +485,22 @@ Finder direct input and generic plain/rich recipient capability detection remain
 
 ## Search Model
 
-Settings → Search has independent switches for Names & Keywords, MiniLM (English), E5
-(Multilingual) and Luna (OpenAI). Names & Keywords and both local models default on;
-Luna defaults off. The compact native form uses one switch per source and short
-section footers; Luna entry/save controls appear while Luna is enabled. A saved key remains removable when Luna is off. For each nonempty query, on-device language detection selects MiniLM for English and E5
-for other or uncertain languages. Both switches are eligibility controls: a disabled model never
-runs, and the other model is not substituted for it. Disabled sources do not
-create search models, dispatch requests or contribute results. Disabling Names & Keywords also
-removes imported-title and symbol query matches; empty-query browsing remains unchanged.
+Settings → Search separates Local Models from Cloud Providers. Names & Keywords, MiniLM
+(English) and E5 (Multilingual) default on with independent switches. E5 needs a separate
+installation. Every cloud switch, selected-text sharing, Fast mode and local grouping default
+off. Any combination of ChatGPT plan, OpenAI API key and Anthropic API key can run, including
+with all local sources disabled. Settings shows the model or plan and billing path. Each
+connection has its own setup, sharing and removal controls. Saved connections remain removable
+while inactive. Disabled providers do no search work. Disabling Names & Keywords removes
+imported-title and symbol search. Empty-query browsing is independent of the switches.
 
-Names, keywords, shortcodes and typo corrections appear synchronously when enabled. Resolve
-language on a worker after this initial lookup. While detection is pending, keep lexical results
-usable and show “Searching…” when an enabled local model is the only possible source. A cancelled
-or different request cannot enable a local encoder, even if its language would be the same. Reuse
-the decision during debounce. The selected encoder starts after a 50 ms pause, except E5 waits
-225 ms if initial results are visible. After a confirmed missing installation, skip the E5 task
+After the keyword index is ready, names, keywords, shortcodes and corrections appear
+synchronously. The trimmed query determines eligibility. With Names & Keywords enabled,
+a supported literal emoji or repetitions of it use only that source and retain the original
+tone or joined sequence. Otherwise, each enabled local encoder can answer the same input,
+regardless of language hypotheses or interface locale. MiniLM starts after 50 ms without an
+edit. E5 also waits 50 ms, or 150 ms when local results are already visible.
+After a confirmed missing installation, skip the E5 task
 until recheck or installation and keep the explicit download action available. The pinned `all-MiniLM-L6-v2` Core ML encoder and
 `multilingual-e5-small` with native SentencePiece/Unigram tokenization, `query: `/`passage: ` prefixes
 and normalized vectors each score all 1,932 canonical families. MiniLM and its licenses ship with
@@ -515,45 +524,55 @@ from the bundle; model `.mlpackage` directories are ignored by Git. The E5 NOTIC
 card; licenses and NOTICE accompany the download. No Python or model server is needed at runtime. Each encoder loads lazily on its own actor and
 stays available across picker presentations. Tokenization checks cancellation during normalization
 and segmentation. Synchronous Core ML prediction checks cancellation before and after inference.
-Both providers read contiguous Float32 matrices, validate finite values and select the best six
-scores in a single pass, with ties in catalog order.
-Similarities are not calibrated probabilities and do not impose a universal relevance threshold.
+Both encoders score the contiguous Float32 matrices in catalog order. Raw nearest-neighbor
+parity is a separate maintenance operation. Picker suggestions use the distribution for the
+current query, including the distance of the best score above the mean, score spread and
+gaps between candidates. Cap each at 18 families, preserve catalog ties and never pad. Empty,
+unsupported or poorly tokenized input can yield no suggestions. English MiniLM skips text
+without a usable Latin or numeric token. E5 subtracts 75 percent of each positive deviation
+from the average score of its empty query prefix. Compute that correction once per loaded
+model to reduce the tendency to repeat unrelated high-scoring symbols. Scores from different
+encoders are never compared as probabilities.
 
-Language routing trims surrounding whitespace/newlines identically to provider dispatch, then
-samples at most 512 Unicode scalars, sends no text online, and ignores interface
-locale. Non-Latin alphabetic samples use E5. Latin samples use MiniLM only when English leads
-Apple's language hypotheses with at least 0.3 weight and a 0.15 margin; uncertain, numeric or
-glyph-only queries use E5. These are routing heuristics, not language guarantees or relevance
-probabilities. Short ambiguous terms may choose E5. Changing query language cancels the previous
-model operation and immediately hides its results/status. Only the applicable enabled model gets a
-section in grouped view; browsing and other providers remain unchanged.
+Each enabled, permitted cloud provider waits 300 ms after the last edit and can make one
+inference request per uncached settled query. Fast mode shortens that delay to 120 ms for
+each provider. More pauses can trigger requests for partial input and increase costs. The
+setting keeps the same models, effort, transport, limits and billing. Provider requests run
+independently. Never retry inference automatically or switch the provider, account, model
+or billing path on failure. The [online search contract](../../apps/EmojiMatch/Documentation/OnlineSearch.md)
+defines sign-in, model selection, Keychain storage, transport and recovery. A ChatGPT registration
+uses its own plan allowance or permitted credits. An OpenAI key uses GPT-6 Luna with separate
+API billing. An Anthropic key uses Claude Haiku 5.5 with Anthropic API billing.
 
-When enabled, Luna makes one lookup per uncached settled query after a
-300 ms debounce, without automatic retry, with a ten-second timeout.
-Luna is experimental. Serialized Keychain access runs off the main actor. Preferences store flags,
-never credentials. Search text and locale-based preferences are the only user input sent online.
-Sending prefilled searches requires an independent, default-off opt-in as well as enabling Luna.
-Without this consent, a picker opened with selected text never creates a Luna model and keeps
-searches local for that entire presentation, including edits, clearing and Undo. A lock marks this
-scope. With both switches on, a cloud marks the prefilled picker and opening alone can send the
-selection and incur charges. Settings explains this before opt-in. Clipboard contents, other
-recipient context, history and the emoji catalog are not sent. Changes apply on reopening.
+Only the trimmed query and locale are inference input. Selected text requires a second,
+default-off opt-in for each enabled connection. An unapproved provider gets no model for the
+entire prefilled picker, including edits, clearing, retyping and Undo. The On Mac button
+explains this when no destination is permitted. With permission, opening alone can send the
+selection and consume usage. The Cloud button discloses each permitted destination, billing
+and status, links to its results and identifies excluded providers on a partial opt-in.
+Never send surrounding text, clipboard contents, history, the catalog or other recipient
+context. Disabling a provider, changing credentials or switching the ChatGPT account or
+model clears that provider’s sharing grant and invalidates its outstanding work and cache.
+Other providers keep their permission and results. Bind each grant to the selected ChatGPT
+registration or a fingerprint of the exact API key. Verify an API grant against the credential
+used for dispatch. A key changed outside Settings also needs fresh consent. Missing, invalid
+or older single-provider configuration leaves cloud search off. A newly authorized connection
+requires a new picker. Closing prevents late work from restarting.
 
-Luna uses `gpt-6-luna` through OpenAI Responses with `store:false` and strict structured output: one
-to six open-ended Unicode emoji, without candidate lists. Complete known graphemes are mapped locally
-to catalog families; tone variants collapse to their base, while ZWJ/gender/flag structure is
-preserved. Unknown/composite strings are filtered, duplicate families collapse, and all-invalid,
-refused, incomplete or failed responses preserve other enabled results. An app-owned dispatch gate
-survives picker presentations, spaces requests at least one second apart and blocks a rejected
-credential until credentials change. Rate limits preserve explicit Retry-After seconds or HTTP-date
-deadlines, including durations beyond five minutes. Missing/unreadable/rejected credentials lead to
-Settings; offline/timeout/malformed/unavailable failures offer Retry; rate limits offer wait; refusal
-and oversized input require query changes. Retry is explicit and cooldowns do not trigger automatic requests.
+Expect zero to twelve Unicode emoji sequences. An empty array is a valid no-match answer.
+A nonempty array without any recognizable sequence fails. Map known sequences to local families.
+Collapse tones to the base and preserve ZWJ, gender and flag structure. Reject unknown or composite
+strings and deduplicate by family. Refusals, incomplete streams, invalid output and provider errors
+preserve other enabled results. Each API provider and each ChatGPT connection has its own admission
+state. Space inference starts at least one second apart across pickers and honor Retry-After
+seconds and HTTP dates, including waits beyond five minutes. Only an explicit retry or another
+user search can cause a new request. A ChatGPT usage limit pauses that connection and offers
+Manage usage and explicit resumption.
 
 Search input is capped at 256 extended grapheme clusters (Swift `Character` values), with
 additional bounds of 2,000 Unicode scalars and 8,000 UTF-8 bytes. All three limits apply to raw
-input before trimming, cache lookup, language routing, model loading or provider dispatch;
-cancellation takes precedence. Programmatic query updates use a bounded whole-grapheme prefix. Selected-text
+input before trimming, cache lookup, source selection, model loading or provider dispatch.
+Cancellation takes precedence. Programmatic query updates use a bounded whole-grapheme prefix. Selected-text
 prefill requires the entire selection to fit, including a 1,024 UTF-16 unit capture ceiling. The app search boundary rejects oversized raw queries before
 provider dispatch; standalone model/tokenizer safety bounds remain unchanged.
 
@@ -576,31 +595,46 @@ containing a direct match follow it. Skip unavailable originals throughout the p
 available custom selections by their saved collection, including adaptive glyphs in Stickers.
 
 Keep direct names, shortcodes and emoji values in the leading group. Preserve the first three
-whole-alias matches in lexical order, or the first strong lexical hit if no whole alias matches. Hide missing-E5 suggestions for such hits while keeping Settings
-and grouped recovery available. Only authoritative exact, prefix, full-token, bounded-typo and whole product phrase matches participate in fusion. Partial, substring-only and category matches remain selectable after fused candidates. Remaining candidates use source-aware
-rank agreement across lexical, MiniLM, E5 and Luna lists. Support from two lists
-precedes singleton evidence; within each group, reciprocal-rank fusion sums `1/(60+rank)`.
-Stable ties use lexical, MiniLM, E5, Luna positions then ID. Duplicate rows never add votes. This
-is an ordering policy, not calibrated confidence: weak sources can agree incorrectly; agreement
-does not imply semantic truth. All retained source candidates remain
-selectable; filtering does not force a no-match. When no strong local match or saved title leads,
-mixed results containing model predictions carry the Suggestions heading. No probability threshold
-is implied. Supported tone preferences apply after merging.
+whole-alias matches in lexical order, or the first strong lexical hit if no whole alias matches.
+Hide missing-E5 suggestions for such hits while keeping Settings and grouped recovery available.
+Strong lexical evidence, MiniLM and E5 each contribute one vote per family. If there are no
+strong lexical hits, partial matches can support candidates already proposed by a model.
+Rank agreement from multiple local sources by the sum of `1/(60+rank)`, breaking ties by lexical, MiniLM
+and E5 positions and then ID. With a protected lexical lead, admit additional model-only
+families only on agreement between the encoders. Otherwise interleave remaining suggestions
+by source rank. Append remaining lexical candidates. Without a strong keyword or custom
+title, label mixed model results Suggestions. Apply tone preferences after merging.
+For a strong English word or phrase, include a saved title only when its whole words match.
+An exact saved title keeps unrelated model guesses out of the mixed list. When the final
+clause starts with “no” or “not” after a comma, as in “coffee, no tea”, use the positive
+subject for local retrieval. Keep clauses beginning with “no longer” or “not only”.
+Preserve the full query for display, editing and any permitted cloud requests.
 
-“Group results by provider” defaults off. Mixed view deduplicates candidates across sources using
-the fusion policy above. Grouped view bypasses fusion and displays enabled sources in fixed order:
-Names & Keywords, MiniLM, E5, Luna. Only the applicable enabled local model appears. Each section preserves source order and deduplicates
-families internally; the same emoji may appear under multiple sources. Section and item identities
-are provider-prefixed after tone preference, while submitted selections and variant families keep
-their original identities. Each section exposes its own loading, failure or no-results state.
-Grouping changes presentation only, not dispatch or transmitted input. Empty input remains the
-ordinary browser, with no provider sections or searches.
+“Group local results by source” shows Names & Keywords, MiniLM and E5 separately in that
+order when enabled. In either layout, put eligible cloud providers above local results in
+ChatGPT, OpenAI API and Anthropic API order. Cloud answers never vote in the local ranking.
+Each provider starts with a fixed-height heading and one six-cell row. During the typing delay,
+show static, noninteractive skeletons. Once search starts, show Searching and pulse the row
+unless Reduce Motion is on. Replace that row in place with matches, an empty message or
+recovery actions. Preserve the field, pointer targets, local order, highlight and scroll position
+when other providers finish. Deduplicate families within each section. The same family can
+recur across sections with distinct navigation identities and the same underlying selection.
+
+Omit numeric result counts from provider headings and the Cloud popover. For seven through
+twelve matches, show More in the heading. Activating More reveals the remaining matches
+directly below the first six and keeps the selected item. Less collapses that provider.
+If the selected item is being hidden, select the same column in the first row. Expanding
+and collapsing leave other providers alone and never start a search. Reset disclosures on
+query change and dismissal. A Cloud link selects the first result of that provider without
+changing its expansion. Return does nothing while the requested section has no items.
+A new search or explicit navigation cancels a pending jump. Grouping changes neither dispatch
+nor transmitted input. Empty input shows the ordinary browser without provider sections.
 
 Local and online work run independently, with separate 64-key/five-minute per-picker memory caches.
 Query-and-locale identity, cancellation and generation checks reject stale results, including providers
 that ignore cancellation. Empty input returns to browsing without dispatch. Clear/dismiss cancels
 all provider operations, drops cached answers and lexical keys, and clears both encoders’ last
-query and vector. The Luna dispatch gate keeps its cooldowns. Loaded local models are shared
+query and vector. Online dispatch gates retain their cooldowns. Loaded local models are shared
 between pickers and released after five minutes without a picker. A single per-picker content snapshot supplies the visible highlight,
 arrow-key navigation and Return. Invalidate it on changes to the query, data, page, locale or
 source responses. Loading and owned failure messages stay accessible without exposing keys
@@ -677,7 +711,7 @@ runtime contracts use the accessible app-owned grid fallback.
 Search displays every ranked keyword match by default and searches imported descriptions. Visible
 items and keyboard navigation share one content model with separate occurrence IDs. Catalog/index
 failures show unavailable/retry states. The local baseline is deterministic multilingual keyword
-matching; bundled English MiniLM, optionally installed E5 and independent opt-in Luna augment it asynchronously. Custom, Favorites and Recent
+matching; bundled English MiniLM, optionally installed E5 and any enabled cloud providers augment it asynchronously. Custom, Favorites and Recent
 sections augment the existing native-size grid.
 
 ### Baseline search
@@ -705,8 +739,11 @@ name token. Include that spelling in the cache key. Prefer meaningful words over
 English function words for incomplete matches. In requests of 3–12 words, a whole, consecutive
 2–4 word maintained phrase may lead partial results, below complete names and corrections.
 Skip this phrase rule for explicit English negation. Equal evidence falls back to catalog order.
-All bundled locales and every matching logical emoji remain visible by default; explicit limits apply
-only when requested. Keep the zero-width joiner inside a token so a pasted sequence stays intact
+Search all bundled locales. A complete term or reviewed phrase suppresses unrelated
+substring, partial and typo expansions. Corrected phrases outrank incomplete matches.
+Use whole terms for ideographs when available and word starts for short Latin prefixes.
+Alongside a strong name match require full symbol terms. Otherwise allow symbol word prefixes.
+There is no arbitrary count cap on qualifying lexical results. Keep the zero-width joiner inside a token so a pasted sequence stays intact
 beside words. Short Latin lookups use precomputed scores for whole characters. Fast substring
 filters can reject impossible matches, but must verify surviving names, aliases and symbols with
 their original text and preserve canonical equivalence. Existing Apple support filtering remains
@@ -725,8 +762,8 @@ cache on every reload, including failed loads. This is lexical retrieval, not se
 Lexical search and local encoders extract the subject of requests framed with “emoji for”,
 including immediately quoted phrases and section titles or headings, or introductory phrases
 such as “I need a” and “time for a”. Bare aesthetic requests ending in “vibe”, “vibes”, “mood”
-or “aesthetic” search for the subject. Local model input keeps its case and accents. Language
-routing, request identity and the opt-in Luna provider use the original trimmed query.
+or “aesthetic” search for the subject. Local model input keeps its case and accents. Request
+identity and every eligible cloud provider use the original trimmed query.
 
 ## Technical Notes
 
@@ -754,11 +791,9 @@ This gives:
 
 ### Semantic and online search
 
-The Search Model contract above is authoritative. Names and keywords remain available locally;
-MiniLM handles detected English queries, and the optional E5 model handles other or uncertain
-languages after installation. Luna is an explicit online choice.
-Provider failures preserve other enabled sources and expose owned recovery
-messages instead of raw service responses.
+The Search Model contract above is authoritative. Names and keywords remain available locally.
+MiniLM and installed E5 can both answer the same query. Each cloud provider needs an explicit
+opt-in. Provider failures preserve other enabled sources and offer a recovery action.
 
 ### Selected text
 
@@ -789,6 +824,18 @@ missing raw focus or another semantic field is insufficient. Foreground/window o
 rechecked across AX reads and activation. Delivery still requires the original field and selection
 to regain full validity before the clipboard is changed. Recovery never retargets another window
 or treats uncertain native focus as permission to paste.
+
+Some applications, including the T3 Code composer, report AX no-value for the focused control
+while the native Genmoji receiver owns input. Only on return from the creator, Emoji Match
+may reactivate the captured application when Emoji Match is still frontmost, the exact original
+window remains focused in that application, the original field remains live, editable and writable,
+and the range and any prefilled bytes still match. Check window and missing-focus identity
+again immediately before activation. A failed AX read or a different control is insufficient.
+Wait briefly while the system character palette returns the foreground. After activation,
+allow up to 25 checks at 20 ms intervals for the editor to report the original control.
+Never write focus or repeat activation in this branch. Recheck full identity, writability
+and selection before preparing the paste, after capturing the clipboard snapshot and before
+dispatch. An application switch, changed target or newer request vetoes stale delivery.
 
 ### Destination rich-content capability
 

@@ -4,38 +4,48 @@ import Testing
 @testable import EmojiMatch
 
 struct EmojiSearchServicesTests {
-  @Test func prefilledPickerHasNoOnlineModelWithoutConsentEvenWhenLocalSourcesAreOff()
+  @Test(arguments: EmojiSearchProvider.online)
+  func prefilledPickerHasNoOnlineModelWithoutConsentEvenWhenLocalSourcesAreOff(
+    online: EmojiSearchProvider
+  )
     async throws
   {
     try await withSettings { settings in
-      settings.lunaSearchEnabled = true
+      settings.onlineProviders = [online]
       settings.lexicalSearchEnabled = false
       settings.miniLMSearchEnabled = false
       settings.multilingualSearchEnabled = false
-      let services = EmojiSearchServices(lunaCredential: { _ in
+      let services = EmojiSearchServices(readKey: { _, _ in
         Issue.record("Prefill must never read a credential before consent")
         return nil
       })
       #expect(services.models(settings: settings, prefilled: true).isEmpty)
-      #expect(services.models(settings: settings).map(\.provider) == [.luna])
-      settings.sharePrefilledSearchesWithLuna = true
-      #expect(services.models(settings: settings, prefilled: true).map(\.provider) == [.luna])
-      settings.lunaSearchEnabled = false
+      #expect(services.models(settings: settings).map(\.provider) == [online])
+      let id = UUID()
+      if online == .chatGPT { settings.selectChatGPTAccount(id) }
+      let connection = try #require(
+        online == .chatGPT
+          ? EmojiSearchConnection(chatGPTAccount: id)
+          : EmojiSearchConnection(apiKey: "fixture-key", provider: online))
+      settings.grantPrefill(to: connection)
+      #expect(services.models(settings: settings, prefilled: true).map(\.provider) == [online])
+      settings.onlineProviders = []
       #expect(services.models(settings: settings, prefilled: true).isEmpty)
     }
   }
 
-  @Test func longerDebounceIsLimitedToE5WhenResultsAreVisible() async throws {
+  @Test(arguments: EmojiSearchProvider.online)
+  func longerDebounceIsLimitedToE5WhenResultsAreVisible(online: EmojiSearchProvider) async throws {
     try await withSettings { settings in
-      settings.lunaSearchEnabled = true
+      settings.onlineProviders = [online]
       let sources = EmojiSearchServices().models(settings: settings)
       #expect(sources.count == 3)
       for source in sources {
-        let delay = source.provider == .luna ? Duration.milliseconds(300) : .milliseconds(50)
+        let delay = source.provider == online ? Duration.milliseconds(300) : .milliseconds(50)
         #expect(source.model.delay(hasLocalResults: false) == delay)
         #expect(
           source.model.delay(hasLocalResults: true)
-            == (source.provider == .multilingual ? .milliseconds(225) : delay))
+            == (source.provider == .multilingual ? .milliseconds(150) : delay))
       }
     }
   }
@@ -58,7 +68,7 @@ struct EmojiSearchServicesTests {
       resourceDirectory: Self.multilingualResources)
     let expected = try await direct.matches(for: query, localeIdentifier: "uk")
     #expect(matches == expected)
-    #expect(matches.count == 6)
+    #expect(!matches.isEmpty)
   }
 
   @Test func packagedModelWorksThroughApplicationCompositionWithoutAnOnlineKey() async throws {
@@ -67,15 +77,15 @@ struct EmojiSearchServicesTests {
     defer { defaults.removePersistentDomain(forName: suite) }
     let settings = AppSettings(defaults: defaults, prefix: "settings")
     let models = EmojiSearchServices().models(settings: settings)
-    #expect(!models.contains { $0.provider == .luna })
+    #expect(!models.contains { $0.provider.isOnline })
     let local = try #require(models.first { $0.provider == .miniLM }?.model)
     await local.request(query: "A paper kite, in a breeze!", localeIdentifier: "en")
     #expect(local.failure == nil)
     let matches = local.matches(for: "A paper kite, in a breeze!", localeIdentifier: "en")
-    #expect(matches.count == 6)
+    #expect(!matches.isEmpty)
     #expect(matches.first?.id == "1FA81")
     #expect(matches.allSatisfy { $0.score.isFinite && $0.sourceURLs.isEmpty })
-    #expect(Set(matches.map(\.id)).count == 6)
+    #expect(Set(matches.map(\.id)).count == matches.count)
     await local.request(query: "A paper kite, in a breeze!", localeIdentifier: "en")
     #expect(local.matches(for: "A paper kite, in a breeze!", localeIdentifier: "en") == matches)
     await local.request(query: "", localeIdentifier: "en")
@@ -91,42 +101,65 @@ struct EmojiSearchServicesTests {
     settings.multilingualSearchEnabled = false
     let models = EmojiSearchServices().models(settings: settings)
     #expect(models.first { $0.provider == .miniLM }?.model == nil)
-    #expect(!models.contains { $0.provider == .luna })
+    #expect(!models.contains { $0.provider.isOnline })
   }
 
-  @Test func bothEnabledModelsOnlyAnswerTheirOwnQueryLanguage() async throws {
-    let suite = "EmojiMatch.LanguageRouting.\(UUID().uuidString)"
-    let defaults = try #require(UserDefaults(suiteName: suite))
-    defer { defaults.removePersistentDomain(forName: suite) }
-    let settings = AppSettings(defaults: defaults, prefix: "settings")
-    let models = EmojiSearchServices(multilingualResourceDirectory: { Self.multilingualResources })
-      .models(settings: settings)
-    let miniLM = try #require(models.first { $0.provider == .miniLM }?.model)
-    let e5 = try #require(models.first { $0.provider == .multilingual }?.model)
-    await miniLM.request(query: "Ранкова кава", localeIdentifier: "en-US")
-    #expect(miniLM.failure == nil)
-    #expect(miniLM.matches(for: "Ранкова кава", localeIdentifier: "en-US").isEmpty)
-    await e5.request(query: "good morning", localeIdentifier: "uk-UA")
-    #expect(e5.failure == nil)
-    #expect(e5.matches(for: "good morning", localeIdentifier: "uk-UA").isEmpty)
-    await miniLM.request(query: "good morning", localeIdentifier: "uk-UA")
-    #expect(miniLM.failure == nil)
-    #expect(miniLM.matches(for: "good morning", localeIdentifier: "uk-UA").count == 6)
-    await e5.request(query: "Ранкова кава", localeIdentifier: "en-US")
-    #expect(e5.failure == nil)
-    #expect(e5.matches(for: "Ранкова кава", localeIdentifier: "en-US").count == 6)
+  @Test func bothInstalledModelsAnswerSimpleQueriesRegardlessOfInterfaceLanguage() async throws {
+    try await withSettings { settings in
+      let services = EmojiSearchServices(multilingualResourceDirectory: {
+        Self.multilingualResources
+      })
+      let models = services.models(settings: settings)
+      let miniLM = try #require(models.first { $0.provider == .miniLM }?.model)
+      let e5 = try #require(models.first { $0.provider == .multilingual }?.model)
+      for query in ["cat", "dog", "heart", "good morning"] {
+        let route = EmojiSearchRoute(enabled: settings.enabledSearchProviders, query: query)
+        async let english: Void = miniLM.request(
+          query: query, localeIdentifier: "uk-UA", route: route)
+        async let multilingual: Void = e5.request(
+          query: query, localeIdentifier: "uk-UA", route: route)
+        _ = await (english, multilingual)
+        for model in [miniLM, e5] {
+          #expect(model.failure == nil)
+          #expect(!model.matches(for: query, localeIdentifier: "uk-UA").isEmpty)
+        }
+      }
+      await e5.request(query: "Ранкова кава", localeIdentifier: "en-US")
+      #expect(e5.failure == nil)
+      #expect(
+        e5.matches(for: "Ранкова кава", localeIdentifier: "en-US").contains { $0.value == "☕" })
+    }
+  }
+
+  @Test func fastModeShortensOnlyTheCloudDelay() async throws {
+    try await withSettings { settings in
+      settings.onlineProviders = Set(EmojiSearchProvider.online)
+      let services = EmojiSearchServices()
+      for fast in [false, true] {
+        settings.fastCloudSearch = fast
+        let sources = services.models(settings: settings)
+        #expect(sources.count == 5)
+        for source in sources {
+          if source.provider.isOnline {
+            #expect(source.model.delay(hasLocalResults: true) == .milliseconds(fast ? 120 : 300))
+          } else {
+            #expect(source.model.delay(hasLocalResults: false) == .milliseconds(50))
+          }
+        }
+      }
+    }
   }
 
   @Test func credentialReadFailuresRemainDistinctAndNeverDispatch() async throws {
     try await withSettings { settings in
-      settings.lunaSearchEnabled = true
+      settings.onlineProviders = [.luna]
       for unreadable in [false, true] {
         let services = EmojiSearchServices(
-          lunaTransport: { _ in
+          transport: { _ in
             Issue.record("Unexpected credentialless dispatch")
             throw CancellationError()
           },
-          lunaCredential: { _ in
+          readKey: { _, _ in
             if unreadable { throw URLError(.noPermissionsToReadFile) }
             return nil
           })
@@ -139,14 +172,80 @@ struct EmojiSearchServicesTests {
     }
   }
 
+  @Test(arguments: [EmojiSearchProvider.luna, .anthropic])
+  func replacedMissingOrUnreadableKeyRevokesOnlyItsOwnPrefillGrant(
+    provider: EmojiSearchProvider
+  )
+    async throws
+  {
+    try await withSettings { settings in
+      let other: EmojiSearchProvider = provider == .luna ? .anthropic : .luna
+      let approved = try #require(EmojiSearchConnection(apiKey: "approved-key", provider: provider))
+      let unrelated = try #require(EmojiSearchConnection(apiKey: "unrelated-key", provider: other))
+      settings.onlineProviders = [provider, other]
+      settings.fastCloudSearch = true
+      settings.grantPrefill(to: unrelated)
+      for key in ["replacement-key", "", nil, "invalid header"] {
+        settings.grantPrefill(to: approved)
+        let services = EmojiSearchServices(
+          transport: { _ in
+            Issue.record("An unverified key received selected text")
+            throw CancellationError()
+          },
+          readKey: { _, source in
+            #expect(source == provider)
+            if key == "" { throw URLError(.noPermissionsToReadFile) }
+            return key
+          })
+        let models = services.models(settings: settings, prefilled: true)
+        let model = try #require(models.first { $0.provider == provider }?.model)
+        let unaffected = try #require(models.first { $0.provider == other }?.model)
+        await model.request(query: "fixture selection", localeIdentifier: "en")
+        #expect(model.invalidated)
+        #expect(!unaffected.invalidated)
+        #expect(!settings.sharesPrefill(with: provider))
+        #expect(settings.verifyPrefill(for: other, connection: unrelated))
+        #expect(settings.onlineProviders == [provider, other])
+        model.clear()
+        await model.request(query: "fixture edit", localeIdentifier: "en")
+        await model.request(query: "fixture selection", localeIdentifier: "en")
+        #expect(!settings.searchProviders(prefilled: true).contains(provider))
+      }
+    }
+  }
+
+  @Test func cancelledKeyReadCannotRevokeANewerGrant() async throws {
+    try await withSettings { settings in
+      let old = try #require(EmojiSearchConnection(apiKey: "old-key", provider: .luna))
+      let new = try #require(EmojiSearchConnection(apiKey: "new-key", provider: .luna))
+      settings.onlineProviders = [.luna]
+      settings.grantPrefill(to: old)
+      let services = EmojiSearchServices(
+        transport: { _ in
+          Issue.record("Cancelled search reached transport")
+          throw CancellationError()
+        },
+        readKey: { _, _ in
+          settings.credentialsWillChange(for: .luna)
+          settings.grantPrefill(to: new)
+          throw URLError(.noPermissionsToReadFile)
+        })
+      let model = try #require(
+        services.models(settings: settings, prefilled: true).first { $0.provider == .luna }?.model)
+      await model.request(query: "fixture selection", localeIdentifier: "en")
+      #expect(model.invalidated)
+      #expect(settings.verifyPrefill(for: .luna, connection: new))
+    }
+  }
+
   @Test(arguments: [401, 403])
   func rejectedCredentialBlocksOtherPickersUntilActualKeyChange(status: Int) async throws {
     try await withSettings { settings in
-      settings.lunaSearchEnabled = true
+      settings.onlineProviders = [.luna]
       let credential = LunaCredentialFixture()
       let requests = CandidateCalls()
       let services = EmojiSearchServices(
-        lunaTransport: { request in
+        transport: { request in
           await requests.record(request.value(forHTTPHeaderField: "Authorization") ?? "", ids: [])
           let url = try #require(request.url)
           let response = try #require(
@@ -154,8 +253,8 @@ struct EmojiSearchServicesTests {
               url: url, statusCode: status, httpVersion: nil, headerFields: nil))
           return (Data("private server message".utf8), response)
         },
-        lunaCredential: { _ in credential.key },
-        lunaGate: EmojiLunaDispatchGate(minimumSpacing: 0))
+        readKey: { _, _ in credential.key },
+        openAIGate: EmojiOnlineDispatchGate(minimumSpacing: 0))
       for query in ["cat", "dog", "bird"] {
         let model = try #require(
           services.models(settings: settings).first { $0.provider == .luna }?.model)
@@ -163,7 +262,7 @@ struct EmojiSearchServicesTests {
         #expect(model.issue?.kind == .rejectedCredential)
       }
       #expect(await requests.requests.count == 1)
-      await services.credentialsDidChange()
+      await services.credentialsDidChange(.luna)
       let resetModel = try #require(
         services.models(settings: settings).first { $0.provider == .luna }?.model)
       await resetModel.request(query: "after explicit save", localeIdentifier: "en")
@@ -179,11 +278,11 @@ struct EmojiSearchServicesTests {
 
   @Test func serviceRateLimitBlocksNewPickerAndPreservesRetryDate() async throws {
     try await withSettings { settings in
-      settings.lunaSearchEnabled = true
+      settings.onlineProviders = [.luna]
       let requests = CandidateCalls()
       let instant = Date(timeIntervalSince1970: 1000)
       let services = EmojiSearchServices(
-        lunaTransport: { request in
+        transport: { request in
           await requests.record("dispatch", ids: [])
           let url = try #require(request.url)
           let response = try #require(
@@ -192,10 +291,10 @@ struct EmojiSearchServicesTests {
               headerFields: ["Retry-After": "3600"]))
           return (Data(), response)
         },
-        lunaCredential: { _ in "synthetic-test-key" },
-        lunaGate: EmojiLunaDispatchGate(now: { instant }), now: { instant })
+        readKey: { _, _ in "synthetic-test-key" },
+        openAIGate: EmojiOnlineDispatchGate(now: { instant }), now: { instant })
       for query in ["cat", "dog"] {
-        if query == "dog" { await services.credentialsDidChange() }
+        if query == "dog" { await services.credentialsDidChange(.luna) }
         let model = try #require(
           services.models(settings: settings).first { $0.provider == .luna }?.model)
         await model.request(query: query, localeIdentifier: "en")

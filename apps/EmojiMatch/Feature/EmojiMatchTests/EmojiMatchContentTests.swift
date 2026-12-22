@@ -98,6 +98,36 @@ import Testing
     }
   }
 
+  @Test func symbolNamesMatchWordsAndPhrasesWithoutIncidentalSubstrings() {
+    let catalog = EmojiBrowserCatalog(
+      loadEmojis: { [] }, loadNativeCategories: { [] },
+      loadSymbols: {
+        [
+          NativeSymbolCategory(
+            id: "symbols", title: "Symbols", image: nil,
+            entries: [
+              .init(id: "times", value: "×"), .init(id: "star", value: "☆"),
+              .init(id: "command", value: "⌘")
+            ],
+            descriptionsByID: [
+              "times": "MULTIPLICATION SIGN", "star": "WHITE STAR",
+              "command": "PLACE OF INTEREST SIGN"
+            ])
+        ]
+      })
+    func results(_ query: String, hasStrongKeywords: Bool = true) -> [String] {
+      catalog.symbols(matching: query, hasStrongKeywords: hasStrongKeywords)
+        .map(\.selection.value)
+    }
+    #expect(results("cat").isEmpty)
+    #expect(results("hi", hasStrongKeywords: false).isEmpty)
+    #expect(results("star") == ["☆"])
+    #expect(results("of interest") == ["⌘"])
+    #expect(results("mult", hasStrongKeywords: false) == ["×"])
+    #expect(results("mult").isEmpty)
+    #expect(results("×") == ["×"])
+  }
+
   @Test func variantsPreserveSuppliedIdentityAndUnequalTones() throws {
     let catalog = EmojiBrowserCatalog.shared
     let supplied = try #require(Emojis.fetch(filter: .apple).first { $0.id.rawValue == "1F91D" })

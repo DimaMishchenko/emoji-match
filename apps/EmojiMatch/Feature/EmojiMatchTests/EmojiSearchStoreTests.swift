@@ -19,7 +19,7 @@ import Testing
     #expect(store.results(for: "COFFEE") == results)
   }
 
-  @Test func shortAliasesKeepDistinctTiersAndStableCoverage() {
+  @Test func completeShortWordsExcludeIncidentalPrefixesAndSubstrings() {
     let store = makeStore(
       entries: [
         entry(
@@ -33,9 +33,10 @@ import Testing
         entry(
           id: "category", value: "🦉", localizations: [localization("en", name: "owl", tokens: [])])
       ], categoryAliasesByID: ["category": ["ad"]])
-    #expect(store.results(for: "ＡＤ").map(\.id) == ["whole", "start", "middle", "category"])
-    #expect(store.strongResults(for: "ad").map(\.id) == ["whole", "start"])
+    #expect(store.results(for: "ＡＤ").map(\.id) == ["whole", "category"])
+    #expect(store.strongResults(for: "ad").map(\.id) == ["whole"])
     #expect(store.exactResults(for: "ad").map(\.id) == ["whole"])
+    #expect(store.results(for: "ado").map(\.id) == ["start"])
     #expect(store.results(for: "a a").first?.id == "echo")
     #expect(store.strongResults(for: "a a").map(\.id) == ["echo", "whole"])
   }
@@ -55,12 +56,12 @@ import Testing
         categoryAliasesByID: [
           "category": ["meal bone", "meal bone unknown"], "meat": extra
         ])
-      #expect(store.results(for: "meal bone").map(\.id) == ["meat", "category", "partial"])
+      #expect(store.results(for: "meal bone").map(\.id) == ["meat", "category"])
       #expect(store.results(for: "meal bone unknown").first?.id == "category")
     }
   }
 
-  @Test func completeMultiwordTypoBeatsUnrelatedPartialMatches() {
+  @Test func completeMultiwordTypoExcludesUnrelatedPartialMatches() {
     let store = makeStore(entries: [
       entry(
         id: "red-fruit", value: "🍎",
@@ -68,7 +69,9 @@ import Testing
       entry(
         id: "heart", value: "❤️", localizations: [localization("en", name: "red heart", tokens: [])])
     ])
-    #expect(store.results(for: "red haert").map(\.id) == ["heart", "red-fruit"])
+    #expect(store.results(for: "red haert").map(\.id) == ["heart"])
+    #expect(store.results(for: "red heart").map(\.id) == ["heart"])
+    #expect(store.results(for: "red").map(\.id) == ["red-fruit", "heart"])
   }
 
   @Test func multiwordCoverageKeepsFieldProvenanceAndCategoriesStayBelowNames() {
@@ -135,7 +138,7 @@ import Testing
     #expect(store.results(for: String(repeating: "q", count: 100)).isEmpty)
   }
 
-  @Test func fuzzyMatchesFollowExactLexicalMatchesAndIgnoreCategories() {
+  @Test func fuzzyMatchingOnlyFillsMissingWordsAndIgnoresCategories() {
     let store = makeStore(
       entries: [
         entry(
@@ -145,7 +148,142 @@ import Testing
         entry(
           id: "broad", value: "🔥", localizations: [localization("en", name: "fire", tokens: [])])
       ], categoryAliasesByID: ["broad": ["coffee"]])
-    #expect(store.results(for: "cofee").map(\.id) == ["literal", "typo"])
+    #expect(store.results(for: "cofee").map(\.id) == ["literal"])
+    #expect(store.results(for: "cofffe").map(\.id) == ["typo"])
+  }
+
+  @Test func spellingCorrectionsReflectReviewedKeywordRankingWithoutFuzzingAliases() {
+    let store = makeStore(
+      entries: [
+        entry(
+          id: "cat", value: "😼",
+          localizations: [localization("en", name: "cat with wry smile", tokens: [])]),
+        entry(
+          id: "face", value: "😊",
+          localizations: [localization("en", name: "happy face", tokens: ["smile"])])
+      ], curatedAliases: ["face": ["smile", "cheerful"]])
+    #expect(store.results(for: "smiel").map(\.id) == ["face", "cat"])
+    #expect(store.results(for: "cheerfl").isEmpty)
+    #expect(store.results(for: "cheerful").first?.id == "face")
+  }
+
+  @Test func explicitSpellingDistinguishesVietnameseSandFromEnglishCats() {
+    let store = makeStore(entries: [
+      entry(id: "cat", value: "🐈", localizations: [localization("en", name: "cat", tokens: [])]),
+      entry(
+        id: "sand", value: "⌛",
+        localizations: [localization("vi", name: "đồng hồ cát", tokens: ["cát"])]),
+      entry(
+        id: "cut", value: "✂️",
+        localizations: [localization("vi", name: "kéo", tokens: ["cắt"])]),
+      entry(
+        id: "book", value: "📕",
+        localizations: [localization("en", name: "catalog", tokens: [])])
+    ])
+    #expect(store.results(for: "cat").map(\.id) == ["cat"])
+    #expect(store.results(for: "cát").first?.id == "sand")
+    #expect(store.results(for: "cắt").first?.id == "cut")
+    #expect(store.results(for: "cat").map(\.id) == ["cat"])
+    #expect(store.results(for: "cata").first?.id == "book")
+  }
+
+  @Test func completeForeignNameKeepsRelatedTermsInThatLanguage() {
+    let store = makeStore(entries: [
+      entry(id: "cat", value: "🐈", localizations: [localization("fr", name: "chat", tokens: [])]),
+      entry(
+        id: "black", value: "🐈‍⬛",
+        localizations: [localization("fr", name: "chat noir", tokens: [])]),
+      entry(
+        id: "axe", value: "🪓",
+        localizations: [localization("vi", name: "rìu", tokens: ["chặt"])])
+    ])
+    #expect(store.results(for: "chat").map(\.id) == ["cat", "black"])
+    #expect(store.results(for: "chặt").first?.id == "axe")
+  }
+
+  @Test func aNameInMultipleLanguagesKeepsItsUnaccentedSpelling() {
+    let store = makeStore(entries: [
+      entry(
+        id: "flag", value: "🇸🇹",
+        localizations: [localization("en", name: "flag: São Tomé & Príncipe", tokens: [])]),
+      entry(
+        id: "prince", value: "🤴",
+        localizations: [
+          localization("es-MX", name: "príncipe", tokens: []),
+          localization("it", name: "principe", tokens: [])
+        ])
+    ])
+    #expect(store.results(for: "principe").first?.id == "prince")
+    #expect(store.results(for: "príncipe").first?.id == "prince")
+  }
+
+  @Test func typingANameDoesNotIncludeEntireCategoriesWithTheSamePrefix() {
+    let store = makeStore(
+      entries: [
+        entry(
+          id: "smile", value: "😊",
+          localizations: [localization("en", name: "smiling face", tokens: [])]),
+        entry(
+          id: "sad", value: "😢",
+          localizations: [localization("en", name: "crying face", tokens: [])])
+      ], categoryAliasesByID: ["smile": ["Smileys & Emotion"], "sad": ["Smileys & Emotion"]])
+    #expect(store.results(for: "smi").map(\.id) == ["smile"])
+    #expect(store.results(for: "smil").map(\.id) == ["smile"])
+    #expect(store.results(for: "smileys").map(\.id) == ["smile", "sad"])
+  }
+
+  @Test func commonQueriesKeepUsefulBreadthWithoutUnrelatedFamilies() {
+    let store = EmojiSearchStore()
+    let cats = store.results(for: "cat").map(\.value)
+    #expect(cats.prefix(3) == ["🐈", "🐱", "🐈‍⬛"])
+    #expect(Set(cats).isSuperset(of: ["😺", "😸", "😹", "😻", "😼", "😽", "🙀", "😿", "😾"]))
+    #expect(Set(cats).isDisjoint(with: ["⌛", "⏳", "✂️", "💇", "🪚", "💅"]))
+    #expect(store.results(for: "black cat").map(\.value) == ["🐈‍⬛"])
+    #expect(store.results(for: "cat face").first?.value == "🐱")
+    #expect(store.results(for: "black dog").first?.value == "🐕")
+    #expect(store.results(for: "hi").map(\.value) == ["👋"])
+    #expect(store.results(for: "-1").map(\.value) == ["👎"])
+    #expect(!store.results(for: "cake").contains { ["🦯", "☕", "🧑‍🦯"].contains($0.value) })
+    #expect(!store.results(for: "apple").contains { $0.value == "🍍" })
+    #expect(!store.results(for: "light").contains { $0.value == "🏻" })
+    #expect(store.results(for: "zzzxxqqww").isEmpty)
+  }
+
+  @Test func ideographsUseWholeTermsAcrossLocalesBeforeCompounds() {
+    let store = EmojiSearchStore()
+    let cats = Set(store.results(for: "猫").map(\.value))
+    #expect(cats.isSuperset(of: ["🐈", "🐱", "🐈‍⬛", "😸"]))
+    #expect(cats.isDisjoint(with: ["🐼", "🦉"]))
+    #expect(store.results(for: "猫头鹰").first?.value == "🦉")
+    #expect(store.results(for: "熊猫").first?.value == "🐼")
+    #expect(store.results(for: "ねこ").first?.value == "🐈")
+    #expect(store.results(for: "犬").first?.value == "🐕")
+    #expect(store.results(for: "いぬ").first?.value == "🐕")
+    #expect(store.results(for: "茶").first?.value == "🍵")
+  }
+
+  @Test func conversationalAliasesAndAmbiguousNamesHaveUsefulFirstChoices() {
+    let store = EmojiSearchStore()
+    for (query, expected) in [
+      ("bonjour", "👋"), ("привіт", "👋"), ("hola", "👋"), ("こんにちは", "👋"),
+      ("merci", "🙏"), ("дякую", "🙏"), ("thank you", "🙏"),
+      ("yes", "👍"), ("yep", "👍"), ("так", "👍"), ("nope", "👎"), ("wow", "🤩"),
+      ("car", "🚗"), ("moon", "🌙"), ("puppy", "🐶"), ("кава", "☕"),
+      ("rain", "🌧️"), ("snowing", "🌨️"), ("bike", "🚲"), ("us flag", "🇺🇸"),
+      ("work", "💼"), ("smiel", "😊"), ("haert", "❤️")
+    ] {
+      #expect(store.strongResults(for: query).first?.value == expected, "\(query)")
+    }
+  }
+
+  @Test func completeMorningGreetingsExcludeIncidentalKeywords() {
+    let store = EmojiSearchStore()
+    for query in [
+      "good morning", "buenos días", "buenos dias", "Guten Morgen", "доброе утро",
+      "おはよう", "早上好", "صباح الخير"
+    ] {
+      #expect(store.results(for: query).map(\.value) == ["🌅"], "\(query)")
+    }
   }
 
   @Test func translatedNamesSurvivePresentationSelectorAndRegionalFallbacks() {
@@ -165,6 +303,8 @@ import Testing
       ("emoji for the “red heart” heading", ["❤️"]),
       ("heart", ["❤️"]), ("anime", ["🌸", "🍥"]), ("soft spring vibe", ["🌸"]),
       ("winter aesthetic", ["❄️"]), ("rizz", ["😉", "😏"]),
+      ("approved", ["✅"]), ("pending", ["⏳"]), ("under review", ["⏳"]),
+      ("lmao", ["😂"]), ("crying laughing", ["😂"]), ("laughing with tears", ["😂"]),
       ("subtle celebration", ["✨"])
     ]
     for (query, accepted) in subjects {
@@ -181,12 +321,24 @@ import Testing
       ("emoji for a section header", "section header"),
       ("I need an  espresso", "espresso"), ("time for a Lunch Break", "Lunch Break"),
       ("SOFT Frühling vibe", "Frühling"), ("What a Mood!", "What a Mood!"),
+      ("Piano, not a keyboard", "Piano"), ("espresso, NO milk", "espresso"),
+      ("emoji for a Red Fox, not a dog", "Red Fox"),
+      ("not a fox", "not a fox"), ("coffee, now", "coffee, now"),
+      ("coffee, not only tea", "coffee, not only tea"),
+      ("paid, no longer due", "paid, no longer due"),
+      ("ice, snow and rain", "ice, snow and rain"),
       ("A cat's  favorite meal", "A cat's  favorite meal")
     ] {
       #expect(EmojiSearchNormalization.localModelInput(query) == expected)
       #expect(
         EmojiSearchNormalization.searchQuery(query) == EmojiSearchNormalization.normalize(expected))
     }
+  }
+
+  @Test func excludedSubjectDoesNotNominateAnUnrelatedKeyword() {
+    let store = EmojiSearchStore()
+    #expect(store.results(for: "cat, not a dog") == store.results(for: "cat"))
+    #expect(store.results(for: "coffee, no tea") == store.results(for: "coffee"))
   }
 
   @Test func completeNamesResolveUnrelatedPrefixesAndKeywordTies() {
@@ -624,7 +776,8 @@ private func makeStore(
       }),
     categoryAliasesByID: categoryAliasesByID,
     curatedAliases: curatedAliases,
-    supportedEmojiIDs: supportedEmojiIDs
+    supportedEmojiIDs: supportedEmojiIDs,
+    preferredLocaleIdentifier: "en_US"
   )
 }
 

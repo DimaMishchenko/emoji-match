@@ -8,7 +8,10 @@ import Testing
     for size in [0, 1, 5, 6, 12, 1932] {
       let scores = (0..<size).map { Float(($0 * 13 + 19) % 97 - 50) }
       let expected = scores.indices.sorted { scores[$0] > scores[$1] }
-      #expect(EmojiModelInference.topSix(scores) == Array(expected.prefix(6)))
+      for limit in [0, 1, 6, 18, 30] {
+        #expect(
+          EmojiModelInference.topIndices(scores, limit: limit) == Array(expected.prefix(limit)))
+      }
     }
   }
 
@@ -47,23 +50,50 @@ import Testing
       let vector = try await provider.embedding(for: probe.query)
       #expect(vector.count == 384)
       #expect(zip(vector, probe.vector).allSatisfy { abs($0 - $1) < 0.0001 })
-      let matches = try await provider.matches(for: probe.query, localeIdentifier: "en")
+      let matches = try await provider.matches(
+        for: probe.query, localeIdentifier: "en", ranking: .nearest(limit: 6))
       if probe.query.isEmpty {
         #expect(matches.isEmpty)
       } else {
         #expect(matches.map(\.id) == probe.topIDs)
         #expect(zip(matches, probe.scores).allSatisfy { abs($0.score - $1) < 0.0001 })
         #expect(matches.allSatisfy { !$0.value.isEmpty && $0.sourceURLs.isEmpty })
-        let repeated = try await provider.matches(for: probe.query, localeIdentifier: "ja")
+        let repeated = try await provider.matches(
+          for: probe.query, localeIdentifier: "ja", ranking: .nearest(limit: 6))
         #expect(repeated == matches)
       }
     }
   }
 
-  @Test func equalScoresKeepCanonicalCatalogOrder() {
+  @Test func broadSuggestionsKeepStableTiesWithoutIncludingTheTail() {
+    let scores = [Float](repeating: 0.8, count: 25) + [Float](repeating: 0.4, count: 1907)
+    let embedding = EmojiModelInference.Embedding(query: "fruit", vector: [], tokenCount: 1)
+    let ranking = EmojiModelInference.Ranking.suggestions
     #expect(
-      EmojiMiniLMSearchProvider.rankedIndices(for: [0.4, 0.8, 0.8, -0.1, 0.4, 0.8, 0.4, 0.4])
-        == [1, 2, 5, 0, 4, 6])
+      ranking.indices(for: scores, embedding: embedding, profile: .miniLM) == Array(0..<18))
+    #expect(
+      ranking.indices(for: [0.5, 0.5, 0.5], embedding: embedding, profile: .miniLM).isEmpty)
+  }
+
+  @Test func shortAndBroadQueriesReturnOnlyCompetitiveMatches() async throws {
+    let provider = try EmojiMiniLMSearchProvider(resourceDirectory: resourceDirectory)
+    let cats = try await provider.matches(for: "cat", localeIdentifier: "uk-UA")
+    #expect(cats.first?.value == "🐈")
+    #expect(cats.contains { $0.value == "🐱" })
+    #expect(cats.allSatisfy { "🐈🐈‍⬛🐱😾🙀😺😸😹😻😼😽😿".contains($0.value) })
+    let fruits = try await provider.matches(for: "fruit", localeIdentifier: "en")
+    #expect((7...18).contains(fruits.count))
+    #expect(fruits.contains { $0.value == "🍐" })
+    #expect(fruits.contains { $0.value == "🍌" })
+    let fox = try await provider.matches(for: "fox", localeIdentifier: "en")
+    #expect(fox.map(\.value) == ["🦊"])
+    let ok = try await provider.matches(for: "ok", localeIdentifier: "en")
+    #expect(ok.first?.value == "🆗")
+    let espresso = try await provider.matches(for: "espresso", localeIdentifier: "en")
+    #expect(espresso.map(\.value) == ["☕"])
+    for query in ["qzmxvbp", "[UNK]", String(repeating: "a", count: 101)] {
+      #expect(try await provider.matches(for: query, localeIdentifier: "en").isEmpty)
+    }
   }
 
   @Test func candidateRanksMatchBundledVectorsAndIncludeTheEntireCatalog() async throws {
@@ -214,10 +244,12 @@ import Testing
     }
   }
 
-  @Test func emptyQueryNeedsNoResources() async throws {
+  @Test func emptyAndUnsupportedQueriesNeedNoResources() async throws {
     let provider = try EmojiMiniLMSearchProvider(
       resourceDirectory: URL(fileURLWithPath: "/missing-minilm-resources"))
-    #expect(try await provider.matches(for: " \n\t", localeIdentifier: "en").isEmpty)
+    for query in [" \n\t", "猫", "Ранкова кава", "고양이", "🐈", "!!!"] {
+      #expect(try await provider.matches(for: query, localeIdentifier: "en").isEmpty)
+    }
   }
 
   @Test func cancellationPrecedesLoading() async throws {

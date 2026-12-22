@@ -2,6 +2,8 @@ import Emojis
 import Foundation
 
 nonisolated struct EmojiCatalogMapping: Sendable {
+  static let maximumOnlineMatches = 12
+
   private struct Entry: Equatable, Sendable {
     let family: EmojiSelection
     let literal: EmojiSearchResult
@@ -67,7 +69,9 @@ nonisolated struct EmojiCatalogMapping: Sendable {
     return exact[String(first)]?.literal
   }
 
-  func matches(for sequences: [String], limit: Int = 6) -> [EmojiSearchMatch] {
+  func matches(
+    for sequences: [String], limit: Int = EmojiCatalogMapping.maximumOnlineMatches
+  ) -> [EmojiSearchMatch] {
     guard limit > 0 else { return [] }
     var seen: Set<String> = []
     var result: [EmojiSearchMatch] = []

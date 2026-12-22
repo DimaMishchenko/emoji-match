@@ -4,23 +4,23 @@ import Testing
 @testable import EmojiMatch
 
 struct EmojiSearchFeedbackTests {
-  @Test func detectingLanguageWaitsForEligibilityWithoutDisablingLocalSearch() throws {
+  @Test func localModelsDoNotDelayKeywordResults() throws {
     try withStore { store in
       let search = EmojiSearchStore()
       for grouped in [false, true] {
+        let pending = EmojiSearchProviderResult(provider: .miniLM, matches: [], isPending: true)
         let localOnly = EmojiMatchContent(
-          query: "coffee", searchStore: search, usageStore: store, enabledSearchProviders: [],
-          groupSearchResultsByProvider: grouped, configuredSearchProviders: [.miniLM],
-          detectingLanguage: true)
-        #expect(localOnly.sections.first?.status == "Searching…")
+          query: "coffee", searchStore: search, usageStore: store,
+          enabledSearchProviders: [.miniLM],
+          groupSearchResultsByProvider: grouped, providerResults: [pending])
+        #expect(localOnly.sections.first?.isLoading == true)
         #expect(localOnly.sections.first?.opensSettings == false)
         let immediate = EmojiMatchContent(
           query: "coffee", searchStore: search, usageStore: store,
-          enabledSearchProviders: [.lexical],
-          groupSearchResultsByProvider: grouped, configuredSearchProviders: [.lexical, .miniLM],
-          detectingLanguage: true)
+          enabledSearchProviders: [.lexical, .miniLM],
+          groupSearchResultsByProvider: grouped, providerResults: [pending])
         #expect(immediate.navigationLayout.items.first?.selection.value == "☕")
-        #expect(immediate.sections.count == 1)
+        #expect(immediate.sections.count == (grouped ? 2 : 1))
       }
     }
   }
@@ -33,7 +33,9 @@ struct EmojiSearchFeedbackTests {
           EmojiSearchProviderResult(provider: .luna, matches: [], isLoading: true)
         ] {
           let content = content(store: store, grouped: grouped, results: [result])
-          #expect(content.sections.first?.status == "Searching…")
+          #expect(content.sections.first?.isLoading == true)
+          #expect(content.sections.first?.isPending == result.isPending)
+          #expect(content.sections.first?.status == nil)
           #expect(content.navigationLayout.items.isEmpty)
         }
       }
@@ -42,7 +44,20 @@ struct EmojiSearchFeedbackTests {
         results: [
           .init(provider: .luna, matches: [])
         ])
-      #expect(completed.sections.first?.status == nil)
+      #expect(completed.sections.first?.status == "No results")
+      #expect(completed.sections.first?.isLoading == false)
+    }
+  }
+
+  @Test func protectedSelectionExplainsWhenNoLocalSourcesAreEnabled() throws {
+    try withStore { store in
+      let content = EmojiMatchContent(
+        query: "coffee", searchStore: EmojiSearchStore(), usageStore: store,
+        enabledSearchProviders: [], protectsSelectedText: true)
+      let section = try #require(content.sections.first)
+      #expect(section.status?.contains("without a selection") == true)
+      #expect(section.opensSettings)
+      #expect(section.items.isEmpty)
     }
   }
 
@@ -71,7 +86,7 @@ struct EmojiSearchFeedbackTests {
       let failed = EmojiMatchContent(
         query: "zzzzzz", searchStore: EmojiSearchStore(), usageStore: store,
         enabledSearchProviders: [.luna], providerResults: [result])
-      #expect(failed.sections.first?.status?.contains("Luna") == true)
+      #expect(failed.sections.first?.title.contains("Luna") == true)
       #expect(failed.sections.first?.status?.contains("API key") == true)
       #expect(failed.sections.first?.opensSettings == true)
       let offline = EmojiSearchIssue(.offline)
@@ -93,11 +108,7 @@ struct EmojiSearchFeedbackTests {
         enabledSearchProviders: [])
       #expect(off.sections.first?.status == "Search sources are turned off.")
       #expect(off.sections.first?.opensSettings == true)
-      let inapplicable = EmojiMatchContent(
-        query: "Ранкова кава", searchStore: EmojiSearchStore(),
-        usageStore: store, enabledSearchProviders: [], configuredSearchProviders: [.miniLM])
-      #expect(inapplicable.sections.first?.status?.contains("language model") == true)
-      #expect(inapplicable.sections.first?.opensSettings == true)
+
     }
   }
 
@@ -112,7 +123,8 @@ struct EmojiSearchFeedbackTests {
           .init(provider: .luna, matches: [], failure: "Offline")
         ])
       #expect(content.navigationLayout.items.map(\.selection.id) == ["2615"])
-      #expect(content.sections.first?.status == nil)
+      #expect(content.sections.first?.status == "Offline")
+      #expect(content.sections.last?.status == nil)
     }
   }
 

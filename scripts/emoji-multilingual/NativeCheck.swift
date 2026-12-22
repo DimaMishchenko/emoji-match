@@ -58,7 +58,8 @@ nonisolated struct Probe: Decodable {
       let vector = try await provider.embedding(for: probe.query)
       let error = zip(vector, probe.vector).map { abs($0 - $1) }.max() ?? .infinity
       guard error < 0.0001 else { fatalError("Vector mismatch: \(error)") }
-      let matches = try await provider.matches(for: probe.query, localeIdentifier: probe.locale)
+      let matches = try await provider.matches(
+        for: probe.query, localeIdentifier: probe.locale, ranking: .nearest(limit: 6))
       let empty = probe.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       guard matches.map(\.id) == (empty ? [] : probe.topIDs) else {
         fatalError("Ranking mismatch: \(probe.query.debugDescription) \(matches)")

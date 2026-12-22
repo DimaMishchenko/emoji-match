@@ -54,3 +54,6 @@ exact token/ranking and vector/score tolerance checks. Cancellation takes preced
 validation. `releaseResources()` clears the loaded resources and one-query embedding cache on the
 provider actor; the next accepted nonempty operation reloads and revalidates resources. No automatic
 eviction policy is imposed. These rules cover FIND-05's local model paths.
+
+Raw parity checks exercise the six nearest catalog rows before picker filtering. The app uses a
+separate adaptive shortlist of up to 18 suggestions with no required minimum.

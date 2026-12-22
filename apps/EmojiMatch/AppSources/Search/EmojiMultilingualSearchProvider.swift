@@ -17,30 +17,46 @@ actor EmojiMultilingualSearchProvider {
   private struct Resources {
     let model: MLModel
     let tokenizer: EmojiMultilingualTokenizer
+    let prefixTokenCount: Int
     let catalog: [Entry]
     let matrix: [Float]
   }
 
+  private static let queryPrefix = "query:"
   private let resourceDirectory: URL
   private var resources: Resources?
-  private var lastEmbedding: (query: String, vector: [Float])?
+  private var lastEmbedding: EmojiModelInference.Embedding?
+  private var prefixBias: [Float]?
 
   init(resourceDirectory: URL) throws {
     self.resourceDirectory = resourceDirectory
   }
 
-  func matches(for query: String, localeIdentifier: String) async throws -> [EmojiSearchMatch] {
+  func matches(
+    for query: String, localeIdentifier: String,
+    ranking: EmojiModelInference.Ranking = .suggestions
+  ) async throws -> [EmojiSearchMatch] {
     try Task.checkCancellation()
     guard EmojiSearchInput.accepts(query) else { throw Failure.invalidInput }
     guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return [] }
-    let vector = try embedding(for: query)
+    if ranking == .suggestions {
+      guard query.contains(where: { $0.isLetter || $0.isNumber }) else { return [] }
+      if prefixBias == nil {
+        let prefix = try embedding(for: "")
+        guard let resources else { throw Failure.invalidResources }
+        let baseline = EmojiModelInference.scores(matrix: resources.matrix, vector: prefix)
+        let mean = vDSP.mean(baseline)
+        prefixBias = baseline.map { max(0, $0 - mean) * 0.75 }
+      }
+    }
+    let embedding = try prediction(for: query)
     guard let resources else { throw Failure.invalidResources }
-    var scores = [Float](repeating: 0, count: resources.catalog.count)
-    vDSP_mmul(
-      resources.matrix, 1, vector, 1, &scores, 1,
-      vDSP_Length(resources.catalog.count), 1, 384)
+    var scores = EmojiModelInference.scores(matrix: resources.matrix, vector: embedding.vector)
+    if ranking == .suggestions, let prefixBias {
+      vDSP.subtract(scores, prefixBias, result: &scores)
+    }
     try Task.checkCancellation()
-    return Self.rankedIndices(for: scores)
+    return ranking.indices(for: scores, embedding: embedding, profile: .multilingual)
       .map { index in
         let entry = resources.catalog[index]
         return EmojiSearchMatch(
@@ -48,19 +64,19 @@ actor EmojiMultilingualSearchProvider {
       }
   }
 
-  static func rankedIndices(for scores: [Float]) -> [Int] {
-    EmojiModelInference.topSix(scores)
+  func embedding(for query: String) throws -> [Float] {
+    try prediction(for: query).vector
   }
 
-  func embedding(for query: String) throws -> [Float] {
+  private func prediction(for query: String) throws -> EmojiModelInference.Embedding {
     try Task.checkCancellation()
     guard EmojiSearchInput.accepts(query) else { throw Failure.invalidInput }
     if let lastEmbedding, lastEmbedding.query == query {
       try Task.checkCancellation()
-      return lastEmbedding.vector
+      return lastEmbedding
     }
     let resources = try loadResources()
-    let ids = try resources.tokenizer.tokenIDs(for: "query: " + query)
+    let ids = try resources.tokenizer.tokenIDs(for: Self.queryPrefix + " " + query)
     let features = try EmojiModelInference.features(ids: ids, length: 512, padding: 1)
     try Task.checkCancellation()
     let prediction = try resources.model.prediction(from: features)
@@ -76,8 +92,12 @@ actor EmojiMultilingualSearchProvider {
     guard norm.isFinite, norm > 0 else { throw Failure.invalidEmbedding }
     for index in vector.indices { vector[index] /= norm }
     try Task.checkCancellation()
-    lastEmbedding = (query, vector)
-    return vector
+    let tokens = ids.dropFirst(resources.prefixTokenCount).dropLast()
+    let embedding = EmojiModelInference.Embedding(
+      query: query, vector: vector,
+      tokenCount: tokens.contains { $0 != 6 && (4..<250001).contains($0) } ? tokens.count : 0)
+    lastEmbedding = embedding
+    return embedding
   }
 
   func clearQuery() {
@@ -86,6 +106,7 @@ actor EmojiMultilingualSearchProvider {
 
   func releaseResources() {
     resources = nil
+    prefixBias = nil
     clearQuery()
   }
 
@@ -130,7 +151,10 @@ actor EmojiMultilingualSearchProvider {
       metadata["revision"] == EmojiModelResourceValidation.Profile.multilingual.revision
     else { throw Failure.invalidResources }
     try Task.checkCancellation()
-    let loaded = Resources(model: model, tokenizer: tokenizer, catalog: catalog, matrix: matrix)
+    let loaded = Resources(
+      model: model, tokenizer: tokenizer,
+      prefixTokenCount: try tokenizer.tokenIDs(for: Self.queryPrefix).count - 1,
+      catalog: catalog, matrix: matrix)
     resources = loaded
     return loaded
   }

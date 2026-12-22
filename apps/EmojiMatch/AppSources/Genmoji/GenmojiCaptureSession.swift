@@ -223,6 +223,10 @@ final class GenmojiCaptureSession: NSObject, NSTextViewDelegate {
 
   private static let paletteIdentifier = "com.apple.CharacterPaletteIM"
 
+  static var paletteIsFrontmost: Bool {
+    NSWorkspace.shared.frontmostApplication?.bundleIdentifier == paletteIdentifier
+  }
+
   private var ownsCapture: Bool {
     guard let foreground = NSWorkspace.shared.frontmostApplication else { return false }
     return foreground.processIdentifier == ProcessInfo.processInfo.processIdentifier

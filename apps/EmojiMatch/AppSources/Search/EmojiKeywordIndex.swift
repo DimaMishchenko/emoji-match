@@ -26,6 +26,24 @@ nonisolated struct EmojiKeywordIndex: Sendable {
     let priority: Int
   }
 
+  private struct WordPosting: Sendable {
+    let row: Int
+    let priority: Int
+    let secondaryLocale: String?
+    let isUnaccentedName: Bool
+
+    var isPreferred: Bool {
+      secondaryLocale == nil && priority < Field.curatedAlias.rawValue
+    }
+
+    func precedes(_ previous: Self?) -> Bool {
+      guard let previous else { return true }
+      if isPreferred != previous.isPreferred { return isPreferred }
+      if priority != previous.priority { return priority < previous.priority }
+      return isUnaccentedName && !previous.isUnaccentedName
+    }
+  }
+
   private struct Alias: Sendable {
     let text: String
     let posting: Posting
@@ -42,6 +60,7 @@ nonisolated struct EmojiKeywordIndex: Sendable {
     var tier: UInt8 = .max
     var priority: Int8 = .max
 
+    var isPreferredPrefix: Bool { tier == 1 && priority <= 1 }
     var isDirect: Bool { tier == 0 && priority < Field.keyword.rawValue }
     var isStrong: Bool {
       priority < Field.category.rawValue && (tier <= 2 || tier == 4)
@@ -64,12 +83,17 @@ nonisolated struct EmojiKeywordIndex: Sendable {
     var best = Int.max
     var worst = Int.min
     var meaningfulCount = 0
+    var hasCompleteName = false
     var correctedCount = 0
     var correctedWorst = Int.min
 
-    mutating func match(_ priority: Int, correction: Int?, meaningful: Bool) {
+    mutating func match(_ post: WordPosting, correction: Int?, meaningful: Bool) {
+      let priority = post.priority
       exactCount += 1
-      if meaningful { meaningfulCount += 1 }
+      if meaningful {
+        meaningfulCount += 1
+        if post.isUnaccentedName { hasCompleteName = true }
+      }
       best = min(best, priority)
       worst = max(worst, priority)
       correct(min(priority, correction ?? .max))
@@ -84,8 +108,8 @@ nonisolated struct EmojiKeywordIndex: Sendable {
       if exactCount > 0 {
         if exactCount == tokenCount {
           score.consider(worst >= Field.category.rawValue ? 7 : 2, worst)
-        } else {
-          score.consider(meaningfulCount > 0 ? 9 : 10, best)
+        } else if meaningfulCount > 0 {
+          score.consider(9, best)
         }
       }
       if tokenCount > 0, tokenCount <= 4, correctedCount == tokenCount {
@@ -96,15 +120,14 @@ nonisolated struct EmojiKeywordIndex: Sendable {
 
   // Apostrophes are token separators. A trailing “t” covers English contractions.
   private static let negations: Set<String> = ["no", "not", "never", "without", "t"]
-  // Common English framing words contribute to complete matches, but on their own
-  // are weak evidence for multiword queries (e.g. "it" in "it is freezing outside").
   private static let framingWords: Set<String> = [
     "a", "an", "the", "of", "in", "on", "and", "for", "to", "my", "your", "this",
-    "it", "is", "am", "i", "me", "we", "you", "us", "let", "s", "please"
+    "it", "is", "am", "i", "me", "we", "you", "us", "let", "s", "please", "m", "re", "ll", "d"
   ]
   private var results: [EmojiSearchResult] = []
   private var byID: [String: Int] = [:]
-  private var tokens: [String: [Posting]] = [:]
+  private var tokens: [String: [WordPosting]] = [:]
+  private var aliasRanges: [Range<Int>] = []
   private var authored: [String: Set<Int>] = [:]
   private var originalSpellings: [[String]] = []
   private var fuzzyByLength: [Int: [FuzzyCandidate]] = [:]
@@ -152,6 +175,7 @@ nonisolated struct EmojiKeywordIndex: Sendable {
       if byID[id] == nil { byID[id] = row }
       var priorities = [String: Int](minimumCapacity: entry.localizations.count * 5)
       var distinctSpellings: [String] = []
+      var rowTokens = [String: WordPosting](minimumCapacity: entry.localizations.count * 5)
       var fuzzy: [String: Int] = [:]
       func normalized(_ raw: String) -> String {
         if let text = normalizations[raw] { return text }
@@ -159,22 +183,28 @@ nonisolated struct EmojiKeywordIndex: Sendable {
         normalizations[raw] = text
         return text
       }
-      func add(_ raw: String, _ field: Field, locale: Int = 0, correctable: Bool = false) {
+      func add(_ raw: String, _ field: Field, locale: Int = 0, secondaryLocale: String? = nil) {
         let text = normalized(raw)
         guard !text.isEmpty else { return }
         // A small bounded list per row suffices for ties such as German “Käse”
         // versus Turkish “kase”. Compare only when folding lost that distinction.
-        if (field == .name || field == .keyword), !raw.utf8.allSatisfy({ $0 < 128 }),
+        if (field == .name || field == .keyword || field == .curatedAlias),
+          !raw.utf8.allSatisfy({ $0 < 128 }),
           text.utf8.allSatisfy({ $0 < 128 })
         {
           distinctSpellings.append(raw.lowercased())
         }
         let priority = field.rawValue + locale
         if priority < priorities[text, default: .max] { priorities[text] = priority }
-        if correctable {
-          for token in EmojiSearchNormalization.tokens(inNormalized: text)
-          where Self.allowsTypo(token) {
-            if priority < fuzzy[token, default: .max] { fuzzy[token] = priority }
+        for token in EmojiSearchNormalization.tokens(inNormalized: text) {
+          let posting = WordPosting(
+            row: row, priority: priority, secondaryLocale: secondaryLocale,
+            isUnaccentedName: field == .name && text == token && raw.lowercased() == text)
+          if posting.precedes(rowTokens[token]) { rowTokens[token] = posting }
+          if locale < 2, field == .name || field == .keyword, Self.allowsTypo(token),
+            priority < fuzzy[token, default: .max]
+          {
+            fuzzy[token] = priority
           }
         }
       }
@@ -188,9 +218,10 @@ nonisolated struct EmojiKeywordIndex: Sendable {
           locale = key == language ? 0 : (key == "en" ? 1 : 2)
           locales[code] = locale
         }
-        add(localization.name, .name, locale: locale, correctable: locale < 2)
+        let secondaryLocale = locale == 2 ? code : nil
+        add(localization.name, .name, locale: locale, secondaryLocale: secondaryLocale)
         for keyword in localization.searchTokens where keyword != localization.name {
-          add(keyword, .keyword, locale: locale, correctable: locale < 2)
+          add(keyword, .keyword, locale: locale, secondaryLocale: secondaryLocale)
         }
         if code == "en" {
           let words = EmojiSearchNormalization.tokens(inNormalized: normalized(localization.name))
@@ -205,21 +236,18 @@ nonisolated struct EmojiKeywordIndex: Sendable {
       add(entry.value, .value)
       originalSpellings.append(distinctSpellings)
 
-      var tokenPriorities = [String: Int](minimumCapacity: priorities.count)
+      let start = aliases.count
       var short = [Score](repeating: Score(), count: Self.shortKeyCount)
       for (text, priority) in priorities {
         let posting = Posting(row: row, priority: priority)
         aliases.append(Alias(text: text, posting: posting))
         masks.append(EmojiTextFingerprint(text))
         Self.collectShortScores(text, priority: priority, into: &short)
-        for token in EmojiSearchNormalization.tokens(inNormalized: text)
-        where priority < tokenPriorities[token, default: .max] {
-          tokenPriorities[token] = priority
-        }
       }
+      aliasRanges.append(start..<aliases.count)
       for key in short.indices { shortScores[key].append(short[key]) }
-      for (token, priority) in tokenPriorities {
-        tokens[token, default: []].append(Posting(row: row, priority: priority))
+      for (token, posting) in rowTokens {
+        tokens[token, default: []].append(posting)
       }
       for (token, priority) in fuzzy {
         fuzzyPostings[token, default: []].append(Posting(row: row, priority: priority))
@@ -240,15 +268,22 @@ nonisolated struct EmojiKeywordIndex: Sendable {
   func matches(_ query: String, spelling: String? = nil) -> Matches {
     guard !query.isEmpty else { return Matches() }
     let words = EmojiSearchNormalization.tokens(inNormalized: query)
-    var scores = aliasScores(query)
+    let whole = wholeWord(query, spelling: spelling)
+    var scores = aliasScores(query, candidates: whole)
     var coverage = [Coverage](repeating: Coverage(), count: results.count)
+    var preferredCorrections = Set<Int>()
     for word in words {
-      let meaningful = words.count == 1 || !Self.framingWords.contains(word)
-      var corrected = words.count <= 4 ? corrections(word) : [:]
-      for post in tokens[word] ?? [] {
+      let meaningful =
+        words.count == 1 || (!Self.framingWords.contains(word) && !Self.negations.contains(word))
+      var corrected =
+        whole == nil && words.count <= 4
+        ? corrections(word, preferred: &preferredCorrections) : [:]
+      let posts = tokens[word] ?? []
+      let hasPreferredWord = words.count > 1 && posts.contains(where: \.isPreferred)
+      for post in posts where !hasPreferredWord || post.secondaryLocale == nil {
         coverage[post.row]
           .match(
-            post.priority, correction: corrected.removeValue(forKey: post.row),
+            post, correction: corrected.removeValue(forKey: post.row),
             meaningful: meaningful)
       }
       for (row, priority) in corrected { coverage[row].correct(priority) }
@@ -281,28 +316,57 @@ nonisolated struct EmojiKeywordIndex: Sendable {
         scores[row].tier = 4
       }
     }
-    let preferred = authored[query]
+    var preferred = authored[query]
+    if let whole {
+      rows = wholeWordRows(whole, query: query, spelling: spelling, scores: scores)
+    } else if preferred != nil && words.first != query {
+      rows.removeAll { scores[$0].tier != 0 }
+    } else if words.count > 1 {
+      let complete = rows.filter { coverage[$0].exactCount == words.count || scores[$0].tier <= 1 }
+      if complete.contains(where: { scores[$0].isStrong }) {
+        rows = complete
+      } else if rows.contains(where: { scores[$0].isStrong }) {
+        rows.removeAll { scores[$0].tier == 9 }
+      }
+    } else if Self.isASCIIWord(query), rows.contains(where: { scores[$0].isPreferredPrefix }) {
+      let short = Self.isShortPrefix(query)
+      preferred = Set(authored.filter { $0.key.hasPrefix(query) }.flatMap(\.value))
+      rows.removeAll { row in
+        let score = scores[row]
+        if !short && (score.tier == 0 || score.tier == 4 || coverage[row].exactCount > 0) {
+          return false
+        }
+        return !score.isPreferredPrefix && preferred?.contains(row) != true
+          && !(score.tier == 3 && score.priority <= 1)
+      }
+    }
     rows.sort { left, right in
       let a = scores[left], b = scores[right]
       if a.tier != b.tier { return a.tier < b.tier }
       if a.tier == 9, coverage[left].meaningfulCount != coverage[right].meaningfulCount {
         return coverage[left].meaningfulCount > coverage[right].meaningfulCount
       }
+      if a.tier == 9, coverage[left].hasCompleteName != coverage[right].hasCompleteName {
+        return coverage[left].hasCompleteName
+      }
       if coverage[left].exactCount != coverage[right].exactCount {
         return coverage[left].exactCount > coverage[right].exactCount
       }
-      // Whole product synonyms resolve keyword and cross-language ambiguity after
-      // literals, preferred-language/English names and derived shortcodes.
-      if let preferred, a.tier == 0, a.priority >= 2, b.priority >= 2 {
-        let l = preferred.contains(left), r = preferred.contains(right)
-        if l != r { return l }
-      }
-      if a.priority != b.priority { return a.priority < b.priority }
+
       if a.tier == 0, let spelling {
         let l = originalSpellings[left].contains(spelling)
         let r = originalSpellings[right].contains(spelling)
         if l != r { return l }
       }
+      if a.tier == 4 {
+        let l = preferredCorrections.contains(left), r = preferredCorrections.contains(right)
+        if l != r { return l }
+      }
+      if let preferred, a.tier == 1 || (a.tier == 0 && a.priority >= 2 && b.priority >= 2) {
+        let l = preferred.contains(left), r = preferred.contains(right)
+        if l != r { return l }
+      }
+      if a.priority != b.priority { return a.priority < b.priority }
       if a.tier == 0, coverage[left].best != coverage[right].best {
         return coverage[left].best < coverage[right].best
       }
@@ -325,27 +389,86 @@ nonisolated struct EmojiKeywordIndex: Sendable {
     return matches
   }
 
-  private func corrections(_ word: String) -> [Int: Int] {
+  private static func isShortPrefix(_ query: String) -> Bool {
+    query.utf8.count <= 3 && isASCIIWord(query)
+  }
+
+  private static func isASCIIWord(_ query: String) -> Bool {
+    query.utf8.allSatisfy { (97...122).contains($0) }
+  }
+
+  private func wholeWord(_ query: String, spelling: String?) -> [WordPosting]? {
+    guard let posts = tokens[query],
+      posts.contains(where: { $0.priority < Field.category.rawValue })
+    else { return nil }
+    if Self.isShortPrefix(query), spelling == nil, authored[query] == nil,
+      !posts.contains(where: { $0.isPreferred || $0.isUnaccentedName })
+    {
+      return nil
+    }
+    return posts
+  }
+
+  private func wholeWordRows(
+    _ posts: [WordPosting], query: String, spelling: String?, scores: [Score]
+  ) -> [Int] {
+    if query.unicodeScalars.contains(where: { $0.properties.isIdeographic }) {
+      return posts.map(\.row)
+    }
+    let hasPreferred = posts.contains(where: \.isPreferred)
+    let namedLocales = Set(posts.compactMap { scores[$0.row].isDirect ? $0.secondaryLocale : nil })
+    let preferred = authored[query]
+    if !hasPreferred && namedLocales.isEmpty {
+      let exact = posts.filter { scores[$0.row].tier == 0 }
+      return (exact.isEmpty ? posts : exact).map(\.row)
+    }
+    return posts.compactMap { post in
+      let row = post.row
+      if preferred?.contains(row) == true || post.isPreferred || post.isUnaccentedName {
+        return row
+      }
+      if let spelling, originalSpellings[row].contains(spelling) { return row }
+      if post.priority == Field.curatedAlias.rawValue { return nil }
+      guard let code = post.secondaryLocale else { return row }
+      if !hasPreferred && namedLocales.contains(code) { return row }
+      return nil
+    }
+  }
+
+  private func corrections(_ word: String, preferred: inout Set<Int>) -> [Int: Int] {
     guard Self.allowsTypo(word) else { return [:] }
     let bytes = Array(word.utf8)
     var result: [Int: Int] = [:]
+    var unambiguous: [UInt8]?
     for length in (bytes.count - 1)...(bytes.count + 1) {
       for candidate in fuzzyByLength[length] ?? [] where Self.oneEditApart(bytes, candidate.bytes) {
-        for p in candidate.postings where p.priority < result[p.row, default: .max] {
-          result[p.row] = p.priority
+        unambiguous = result.isEmpty ? candidate.bytes : nil
+        for post in candidate.postings where post.priority < result[post.row, default: .max] {
+          result[post.row] = post.priority
         }
       }
     }
+    if let unambiguous, let reviewed = authored[String(decoding: unambiguous, as: UTF8.self)] {
+      for row in reviewed where result[row] != nil { preferred.insert(row) }
+    }
     return result
   }
-  private func aliasScores(_ query: String) -> [Score] {
+
+  private func aliasScores(_ query: String, candidates: [WordPosting]?) -> [Score] {
     if let key = Self.shortKey(query) { return shortScores[key] }
     let required = EmojiTextFingerprint(query)
     var scores = [Score](repeating: Score(), count: results.count)
-    for i in masks.indices where masks[i].mayContain(required) {
-      let alias = aliases[i]
-      guard let quality = Self.quality(alias.text, query) else { continue }
-      scores[alias.posting.row].considerAlias(quality: quality, priority: alias.posting.priority)
+    func scan(_ range: Range<Int>) {
+      for i in range where masks[i].mayContain(required) {
+        let alias = aliases[i]
+        guard let quality = Self.quality(alias.text, query) else { continue }
+        scores[alias.posting.row].considerAlias(quality: quality, priority: alias.posting.priority)
+      }
+    }
+    if let candidates {
+      for candidate in candidates { scan(aliasRanges[candidate.row]) }
+    } else {
+      scan(masks.indices)
     }
     return scores
   }
@@ -353,7 +476,12 @@ nonisolated struct EmojiKeywordIndex: Sendable {
   private static func quality(_ text: String, _ query: String) -> Int? {
     if text == query { return 0 }
     if text.hasPrefix(query) { return 1 }
-    return text.contains(query) ? 3 : nil
+    guard text.contains(query) else { return nil }
+    if isShortPrefix(query) {
+      return EmojiSearchNormalization.tokens(inNormalized: text)
+        .contains(where: { $0.hasPrefix(query) }) ? 3 : nil
+    }
+    return 3
   }
 
   private static func letter(_ byte: UInt8) -> Int? {
@@ -374,44 +502,17 @@ nonisolated struct EmojiKeywordIndex: Sendable {
 
   private static func collectShortScores(_ text: String, priority: Int, into scores: inout [Score])
   {
-    let bytes = text.utf8
-    if bytes.allSatisfy({ $0 < 128 }) {
-      var previous: Int?
-      for (index, byte) in bytes.enumerated() {
-        let current = letter(byte)
-        if let current {
-          let single = index == 0 ? (bytes.count == 1 ? 0 : 1) : 3
-          scores[current].considerAlias(quality: single, priority: priority)
-          if let previous {
-            let adjacent = index == 1 ? (bytes.count == 2 ? 0 : 1) : 3
-            scores[pair(previous, current)].considerAlias(quality: adjacent, priority: priority)
-          }
-        }
-        previous = current
-      }
-      return
-    }
-
-    // Only whole ASCII characters count in mixed-script terms. Walk grapheme
-    // boundaries once instead of searching the whole alias for each fragment.
-    guard bytes.contains(where: { letter($0) != nil }) else { return }
-    var previous: Int?
-    for (index, character) in text.enumerated() {
-      let current = character.asciiValue.flatMap(letter)
-      if let current {
-        scores[current].considerAlias(quality: index == 0 ? 1 : 3, priority: priority)
-        if let previous {
-          scores[pair(previous, current)]
-            .considerAlias(
-              quality: index == 1 ? 1 : 3, priority: priority)
-        }
-      }
-      previous = current
-    }
+    guard let first = text.first?.asciiValue.flatMap(letter) else { return }
+    let rest = text.dropFirst()
+    scores[first].considerAlias(quality: rest.isEmpty ? 0 : 1, priority: priority)
+    guard let second = rest.first?.asciiValue.flatMap(letter) else { return }
+    scores[pair(first, second)]
+      .considerAlias(
+        quality: rest.dropFirst().isEmpty ? 0 : 1, priority: priority)
   }
 
   static func allowsTypo(_ token: String) -> Bool {
-    (4...32).contains(token.utf8.count) && token.utf8.allSatisfy { (97...122).contains($0) }
+    (4...32).contains(token.utf8.count) && isASCIIWord(token)
   }
 
   static func oneEditApart(_ lhs: [UInt8], _ rhs: [UInt8]) -> Bool {
@@ -546,6 +647,22 @@ nonisolated enum EmojiSearchNormalization {
 
   private static func subject(in text: String, lowercased: String) -> String? {
     guard lowercased.utf8.contains(32) else { return nil }
+    if let comma = text.lastIndex(of: ",") {
+      let qualifier = text[text.index(after: comma)...].trimmingCharacters(in: .whitespaces)
+        .lowercased()
+      if (qualifier.hasPrefix("not ") || qualifier.hasPrefix("no ")),
+        !qualifier.hasPrefix("not only "), !qualifier.hasPrefix("no longer ")
+      {
+        let included = text[..<comma].trimmingCharacters(in: .whitespaces)
+        if !included.isEmpty {
+          return framedSubject(in: included, lowercased: included.lowercased()) ?? included
+        }
+      }
+    }
+    return framedSubject(in: text, lowercased: lowercased)
+  }
+
+  private static func framedSubject(in text: String, lowercased: String) -> String? {
     if let prefix = framingPrefixes.first(where: lowercased.hasPrefix) {
       let subject = text.dropFirst(prefix.count)
       guard !subject.isEmpty else { return nil }

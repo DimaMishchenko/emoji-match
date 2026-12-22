@@ -15,11 +15,9 @@ import Testing
       let base = EmojiSelection(id: emoji.id.rawValue, value: emoji.value)
       for choice in catalog.variants(for: base) {
         let found = store.exactResults(for: choice.value).first
-        let route = EmojiSemanticLanguageRouter.Route(enabled: enabled, query: choice.value)
+        let route = EmojiSearchRoute(enabled: enabled, query: choice.value)
         let providers = route.providers
-        if found?.id != choice.id || found?.value != choice.value || providers != [.lexical]
-          || route.needsDetection
-        {
+        if found?.id != choice.id || found?.value != choice.value || providers != [.lexical] {
           missing.append(choice.id)
         }
       }
@@ -30,7 +28,7 @@ import Testing
     #expect(EmojiSearchStore.literal(for: "😀😃") == nil)
     #expect(EmojiSearchStore.literal(for: "🏿") == nil)
     #expect(EmojiSearchStore.literal(for: "👩‍🦄") == nil)
-    #expect(EmojiSemanticLanguageRouter.Route(enabled: [.luna], query: "☕").providers == [.luna])
+    #expect(EmojiSearchRoute(enabled: [.luna], query: "☕").providers == [.luna])
   }
 
   @Test func completeSequencesPreserveFamiliesAndOrder() throws {
@@ -58,6 +56,12 @@ import Testing
     #expect(mapper.matches(for: ["😀", "😃"], limit: 1).map(\.value) == ["😀"])
     #expect(mapper.matches(for: ["😀"], limit: 0).isEmpty)
     #expect(mapper.matches(for: ["😀"], limit: -1).isEmpty)
-    #expect(mapper.matches(for: ["😀", "😃", "😄", "😁", "😆", "😅", "😂"]).count == 6)
+  }
+
+  @Test func onlineLimitCountsDistinctCatalogFamiliesInProviderOrder() throws {
+    let mapper = try EmojiCatalogMapping.apple.get()
+    let values = "👍😀😃😄😁😆😅😂🤣😊😇🙂🙃".map(String.init)
+    let matches = mapper.matches(for: ["unknown", "👍🏿", "👍🏽"] + values)
+    #expect(matches.map(\.value) == Array(values.prefix(12)))
   }
 }

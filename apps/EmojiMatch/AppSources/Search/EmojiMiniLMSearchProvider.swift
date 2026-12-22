@@ -1,4 +1,3 @@
-import Accelerate
 import CoreML
 import Foundation
 
@@ -24,33 +23,34 @@ actor EmojiMiniLMSearchProvider {
 
   private let resourceDirectory: URL
   private var resources: Resources?
-  private var lastEmbedding: (query: String, vector: [Float])?
+  private var lastEmbedding: EmojiModelInference.Embedding?
 
   init(resourceDirectory: URL) throws {
     self.resourceDirectory = resourceDirectory
   }
 
-  func matches(for query: String, localeIdentifier: String) async throws -> [EmojiSearchMatch] {
+  func matches(
+    for query: String, localeIdentifier: String,
+    ranking: EmojiModelInference.Ranking = .suggestions
+  ) async throws -> [EmojiSearchMatch] {
     try Task.checkCancellation()
     guard EmojiSearchInput.accepts(query) else { throw Failure.invalidInput }
     guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return [] }
-    let vector = try embedding(for: query)
+    if ranking == .suggestions {
+      let letters = query.decomposedStringWithCanonicalMapping.unicodeScalars
+      guard letters.contains(where: { $0.isASCII && CharacterSet.alphanumerics.contains($0) })
+      else { return [] }
+    }
+    let embedding = try prediction(for: query)
     guard let resources else { throw Failure.invalidResources }
-    var scores = [Float](repeating: 0, count: resources.catalog.count)
-    vDSP_mmul(
-      resources.matrix, 1, vector, 1, &scores, 1,
-      vDSP_Length(resources.catalog.count), 1, 384)
+    let scores = EmojiModelInference.scores(matrix: resources.matrix, vector: embedding.vector)
     try Task.checkCancellation()
-    return Self.rankedIndices(for: scores)
+    return ranking.indices(for: scores, embedding: embedding, profile: .miniLM)
       .map { index in
         let entry = resources.catalog[index]
         return EmojiSearchMatch(
           id: entry.id, value: entry.value, score: Double(scores[index]), sourceURLs: [])
       }
-  }
-
-  static func rankedIndices(for scores: [Float]) -> [Int] {
-    EmojiModelInference.topSix(scores)
   }
 
   func rankedIDs(for query: String, candidateIDs: [String]) async throws -> [String] {
@@ -81,10 +81,7 @@ actor EmojiMiniLMSearchProvider {
       indices.append(index)
     }
     let vector = try embedding(for: query)
-    var scores = [Float](repeating: 0, count: resources.catalog.count)
-    vDSP_mmul(
-      resources.matrix, 1, vector, 1, &scores, 1,
-      vDSP_Length(resources.catalog.count), 1, 384)
+    let scores = EmojiModelInference.scores(matrix: resources.matrix, vector: vector)
     let candidateScores = indices.map { scores[$0] }
     return try Self.rankedCandidateIndices(for: candidateScores).map { candidates[$0] }
   }
@@ -99,6 +96,10 @@ actor EmojiMiniLMSearchProvider {
   }
 
   func embedding(for query: String) throws -> [Float] {
+    try prediction(for: query).vector
+  }
+
+  private func prediction(for query: String) throws -> EmojiModelInference.Embedding {
     try Task.checkCancellation()
     guard EmojiSearchInput.accepts(query) else { throw Failure.invalidInput }
     if let lastEmbedding, lastEmbedding.query == query {
@@ -106,7 +107,7 @@ actor EmojiMiniLMSearchProvider {
         throw Failure.invalidEmbedding
       }
       try Task.checkCancellation()
-      return lastEmbedding.vector
+      return lastEmbedding
     }
     let resources = try loadResources()
     let ids = try resources.tokenizer.tokenIDs(for: query)
@@ -122,8 +123,11 @@ actor EmojiMiniLMSearchProvider {
     let vector = EmojiModelInference.vector(output)
     guard vector.allSatisfy(\.isFinite) else { throw Failure.invalidEmbedding }
     try Task.checkCancellation()
-    lastEmbedding = (query, vector)
-    return vector
+    let tokens = ids.dropFirst().dropLast()
+    let embedding = EmojiModelInference.Embedding(
+      query: query, vector: vector, tokenCount: tokens.contains { $0 > 103 } ? tokens.count : 0)
+    lastEmbedding = embedding
+    return embedding
   }
 
   func clearQuery() {

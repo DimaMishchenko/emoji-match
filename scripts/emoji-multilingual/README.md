@@ -114,3 +114,8 @@ The focused tests use tiny synthetic inventories and in-memory responses, deny r
 and cover deterministic packing, round trips and rejection paths. They neither download the real
 asset nor establish release availability or runtime model parity. Finalize implementation hashes,
 repack, review the generated descriptor, and publish matching assets as a separate release step.
+
+Raw parity checks exercise the six nearest catalog rows before picker filtering. The app uses a
+separate adaptive shortlist of up to 18 suggestions with no required minimum. E5 corrects for
+the query prefix once per model load before choosing suggestions. Raw parity keeps the
+original similarities to detect model, tokenization or index changes independently.

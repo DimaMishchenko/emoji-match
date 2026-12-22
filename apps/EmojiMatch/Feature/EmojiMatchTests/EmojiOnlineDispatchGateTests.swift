@@ -4,9 +4,9 @@ import Testing
 
 @testable import EmojiMatch
 
-struct EmojiLunaDispatchGateTests {
+struct EmojiOnlineDispatchGateTests {
   @Test func rejectedCredentialsStayBlockedUntilKeyActuallyChanges() async throws {
-    let gate = EmojiLunaDispatchGate(minimumSpacing: 0)
+    let gate = EmojiOnlineDispatchGate(minimumSpacing: 0)
     let admission = try await gate.waitToDispatch(credential: "synthetic-a")
     await gate.record(try response(401), admission: admission)
     for _ in 0..<3 {
@@ -25,7 +25,7 @@ struct EmojiLunaDispatchGateTests {
 
   @Test func rateLimitHasNoRetryAndSurvivesPickerRecreation() async throws {
     let clock = GateClock()
-    let gate = EmojiLunaDispatchGate(minimumSpacing: 0, now: { clock.now })
+    let gate = EmojiOnlineDispatchGate(minimumSpacing: 0, now: { clock.now })
     let admission = try await gate.waitToDispatch(credential: "synthetic-a")
     await gate.record(try response(429, retryAfter: "3600"), admission: admission)
     let issue = EmojiSearchIssue(.rateLimited, retryAt: clock.now.addingTimeInterval(3600))
@@ -44,7 +44,7 @@ struct EmojiLunaDispatchGateTests {
   @Test func spacingWaitIsCancelableAndDoesNotBecomeARetry() async throws {
     let clock = GateClock()
     let waits = Mutex<[Duration]>([])
-    let gate = EmojiLunaDispatchGate(
+    let gate = EmojiOnlineDispatchGate(
       minimumSpacing: 1, now: { clock.now }, monotonicNow: { clock.instant },
       sleep: { duration in
         waits.withLock { $0.append(duration) }
@@ -63,7 +63,7 @@ struct EmojiLunaDispatchGateTests {
   @Test func spacingRechecksRejectionAfterSuspension() async throws {
     let clock = GateClock()
     let waiter = GateWaiter()
-    let gate = EmojiLunaDispatchGate(
+    let gate = EmojiOnlineDispatchGate(
       minimumSpacing: 1, now: { clock.now }, monotonicNow: { clock.instant },
       sleep: { _ in await waiter.wait() })
     let admission = try await gate.waitToDispatch(credential: "synthetic-a")
@@ -74,9 +74,39 @@ struct EmojiLunaDispatchGateTests {
     await #expect(throws: EmojiSearchIssue(.rejectedCredential)) { try await pending.value }
   }
 
+  @Test func cancelledRequestCannotResetRejectionOfTheCurrentKey() async throws {
+    let gate = EmojiOnlineDispatchGate(minimumSpacing: 0)
+    let admission = try await gate.waitToDispatch(credential: "current")
+    await gate.record(try response(401), admission: admission)
+    let cancelled = Task {
+      withUnsafeCurrentTask { $0?.cancel() }
+      return try await gate.waitToDispatch(credential: "previous")
+    }
+    await #expect(throws: CancellationError.self) { try await cancelled.value }
+    await #expect(throws: EmojiSearchIssue(.rejectedCredential)) {
+      try await gate.waitToDispatch(credential: "current")
+    }
+  }
+
+  @Test func replacingCredentialsInvalidatesWaitingRequestsEvenForTheSameKey() async throws {
+    let clock = GateClock()
+    let waiter = GateWaiter()
+    let gate = EmojiOnlineDispatchGate(
+      monotonicNow: { clock.instant }, sleep: { _ in await waiter.wait() })
+    try await gate.waitToDispatch(credential: "original")
+    let pending = Task { try await gate.waitToDispatch(credential: "original") }
+    try await waiter.waitForSuspension()
+    await gate.credentialsDidChange()
+    clock.advance(1)
+    await waiter.resume()
+    await #expect(throws: CancellationError.self) { try await pending.value }
+    clock.advance(1)
+    try await gate.waitToDispatch(credential: "original")
+  }
+
   @Test func explicitCredentialWriteClearsOnlyAuthAndIgnoresOldResponses() async throws {
     let clock = GateClock()
-    let gate = EmojiLunaDispatchGate(minimumSpacing: 0, now: { clock.now })
+    let gate = EmojiOnlineDispatchGate(minimumSpacing: 0, now: { clock.now })
     let old = try await gate.waitToDispatch(credential: "synthetic-a")
     await gate.record(try response(401), admission: old)
     await gate.credentialsDidChange()
@@ -95,7 +125,7 @@ struct EmojiLunaDispatchGateTests {
   @Test func dispatchSpacingIgnoresForwardAndBackwardWallClockJumps() async throws {
     let clock = GateClock()
     let waits = Mutex<[Duration]>([])
-    let gate = EmojiLunaDispatchGate(
+    let gate = EmojiOnlineDispatchGate(
       minimumSpacing: 1, now: { clock.now }, monotonicNow: { clock.instant },
       sleep: { duration in
         waits.withLock { $0.append(duration) }

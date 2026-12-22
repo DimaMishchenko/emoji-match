@@ -22,14 +22,14 @@ import Testing
   @Test func staleRouteAndLiteralCannotDispatchToWrongEncoder() async {
     let recorder = SearchRecorder(result: [Self.cat])
     let model = EmojiAsyncSearchModel(
-      search: { await recorder.search($0, $1) }, debounce: .zero, encoder: .miniLM)
+      search: { await recorder.search($0, $1) }, debounce: .zero, provider: .miniLM)
     let enabled = Set(EmojiSearchProvider.allCases)
-    let pending = EmojiSemanticLanguageRouter.Route(enabled: enabled, query: "coffee")
-    await model.request(query: "coffee", localeIdentifier: "en", route: pending)
-    let route = await pending.resolved()
+    let disabled = EmojiSearchRoute(enabled: [.multilingual], query: "coffee")
+    await model.request(query: "coffee", localeIdentifier: "en", route: disabled)
+    let route = EmojiSearchRoute(enabled: enabled, query: "coffee")
     await model.request(query: "good morning", localeIdentifier: "en", route: route)
     await model.request(query: "Ранкова кава", localeIdentifier: "en", route: route)
-    let literal = EmojiSemanticLanguageRouter.Route(enabled: enabled, query: "👍🏽")
+    let literal = EmojiSearchRoute(enabled: enabled, query: "👍🏽")
     await model.request(query: "👍🏽", localeIdentifier: "en", route: literal)
     #expect(await recorder.calls.isEmpty)
     await model.request(query: " coffee ", localeIdentifier: "en", route: route)
@@ -49,6 +49,30 @@ import Testing
       ])
     #expect(model.matches(for: "selected phrase", localeIdentifier: "en-GB").isEmpty)
     #expect(model.matches(for: "edited phrase", localeIdentifier: "en-GB") == [Self.cat])
+  }
+
+  @Test func cloudSnapshotsDistinguishTypingFromSearchingAndCachedResults() async throws {
+    let provider = SearchProviderFixture()
+    let model = EmojiAsyncSearchModel(
+      search: { try await provider.search($0, $1) }, debounce: .milliseconds(300), provider: .luna)
+    func snapshot() -> EmojiSearchProviderResult {
+      model.result(for: "cat", localeIdentifier: "en", provider: .luna)
+    }
+    let waiting = Task { await model.request(query: "cat", localeIdentifier: "en") }
+    try await waitUntil { model.isLoading }
+    #expect(snapshot().isPending)
+    #expect(!snapshot().isLoading)
+    try await provider.waitForCalls(1)
+    #expect(!snapshot().isPending)
+    #expect(snapshot().isLoading)
+    await provider.complete(0, with: .success([Self.cat]))
+    await waiting.value
+    let completed = snapshot()
+    #expect(!completed.isPending && !completed.isLoading)
+    #expect(completed.matches == [Self.cat])
+    await model.request(query: "cat", localeIdentifier: "en")
+    #expect(snapshot() == completed)
+    #expect(await provider.calls.count == 1)
   }
 
   @Test func debounceAndWhitespacePreventDispatch() async throws {
@@ -285,13 +309,13 @@ import Testing
 
   @Test func providerIssuesMapToOwnedMessagesAndUnknownErrorsUseInjectedFallback() async {
     let cases: [(any Error, EmojiSearchIssue.Kind)] = [
-      (EmojiLunaSearchError.httpStatus(401), .rejectedCredential),
-      (EmojiLunaSearchError.httpStatus(403), .rejectedCredential),
-      (EmojiLunaSearchError.httpStatus(404), .modelUnavailable),
-      (EmojiLunaSearchError.timedOut, .timedOut),
-      (EmojiLunaSearchError.offline, .offline),
-      (EmojiLunaSearchError.refusal, .refusal),
-      (EmojiLunaSearchError.malformedResponse, .malformedResponse),
+      (EmojiOnlineSearchError.httpStatus(401), .rejectedCredential),
+      (EmojiOnlineSearchError.httpStatus(403), .rejectedCredential),
+      (EmojiOnlineSearchError.httpStatus(404), .modelUnavailable),
+      (EmojiOnlineSearchError.timedOut, .timedOut),
+      (EmojiOnlineSearchError.offline, .offline),
+      (EmojiOnlineSearchError.refusal, .refusal),
+      (EmojiOnlineSearchError.malformedResponse, .malformedResponse),
       (URLError(.notConnectedToInternet), .offline)
     ]
     for (error, kind) in cases {

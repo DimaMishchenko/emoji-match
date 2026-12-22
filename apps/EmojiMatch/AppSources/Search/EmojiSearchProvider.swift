@@ -1,7 +1,41 @@
 import Foundation
 
-nonisolated enum EmojiSearchProvider: String, CaseIterable, Identifiable, Sendable {
-  case lexical, miniLM, multilingual, luna
+nonisolated enum EmojiSearchProvider: String, CaseIterable, Identifiable, Sendable, Codable {
+  case lexical, miniLM, multilingual, chatGPT, luna, anthropic
+
+  static let local: [Self] = [.lexical, .miniLM, .multilingual]
+  static let online: [Self] = [.chatGPT, .luna, .anthropic]
+
+  var usesAPIKey: Bool { self == .luna || self == .anthropic }
+  var isOnline: Bool { usesAPIKey || self == .chatGPT }
+
+  var sourceName: String {
+    switch self {
+    case .luna: "OpenAI API key"
+    case .anthropic: "Anthropic API key"
+    default: title
+    }
+  }
+
+  var billingDescription: String {
+    switch self {
+    case .chatGPT: "OpenAI · ChatGPT plan or credits"
+    case .luna: "GPT-6 Luna · OpenAI API billing"
+    case .anthropic: "Claude Haiku 5.5 · Anthropic API billing"
+    default: ""
+    }
+  }
+
+  var disclosure: String {
+    switch self {
+    case .chatGPT: "Sign in with OpenAI. Your connection is saved in Keychain on this Mac."
+    case .luna:
+      "OpenAI bills API searches separately from ChatGPT. Your key stays in this Mac’s Keychain."
+    case .anthropic:
+      "Anthropic bills API searches separately from Claude subscriptions. Your key stays in this Mac’s Keychain."
+    default: ""
+    }
+  }
 
   var id: Self { self }
 
@@ -10,7 +44,9 @@ nonisolated enum EmojiSearchProvider: String, CaseIterable, Identifiable, Sendab
     case .lexical: "Names & Keywords"
     case .miniLM: "MiniLM (English)"
     case .multilingual: "E5 (Multilingual)"
-    case .luna: "Luna (OpenAI)"
+    case .chatGPT: "ChatGPT plan"
+    case .luna: "OpenAI API (Luna)"
+    case .anthropic: "Anthropic API (Haiku)"
     }
   }
 }

@@ -70,7 +70,7 @@ struct App: SwiftUI.App {
             initialValue: AppSettings(
               defaults: defaults, prefix: "verification.settings",
               credentialService: "com.dimasike.EmojiMatch.verification."
-                + directory.lastPathComponent + ".search"))
+                + directory.lastPathComponent + ".search", credentialDirectory: directory))
           usageStore = EmojiUsageStore(
             defaults: defaults, storageKey: "verification.history",
             libraryDirectory: directory.appendingPathComponent("library"),
@@ -223,7 +223,7 @@ struct App: SwiftUI.App {
       contentSize: size,
       onClose: {
         PickerPerformance.mark("Closed")
-        for source in searchModels { source.model.clear() }
+        for source in searchModels { source.model.invalidate() }
         guard sessionID == request else { return }
         searchServices.endSession()
         searchStore.clearQuery()
@@ -260,7 +260,7 @@ struct App: SwiftUI.App {
         allowsRichContent: captured?.allowsRichContent ?? true,
         defaultSkinTone: settings.defaultSkinTone,
         onCopySelection: copy,
-        enabledSearchProviders: providers,
+        enabledSearchProviders: providers, configuredCloudProviders: settings.onlineProviders,
         groupSearchResultsByProvider: settings.groupSearchResultsByProvider,
         searchModels: searchModels, multilingualModel: multilingualModel,
         onClearQuery: searchServices.clearQuery,
@@ -286,7 +286,11 @@ struct App: SwiftUI.App {
       genmojiCapture = nil
       do {
         let selection = try usageStore.importAdaptiveGlyph(glyph, asGenmoji: true)
-        if let onFinish { onFinish() } else { deliver(selection, to: destination) }
+        if let onFinish {
+          onFinish()
+        } else {
+          deliver(selection, to: destination, afterGenmoji: true)
+        }
       } catch {
         showError("Couldn’t Save Genmoji", detail: error.localizedDescription)
         onFinish?()
@@ -295,7 +299,7 @@ struct App: SwiftUI.App {
     capture.onCancel = {
       guard sessionID == request else { return }
       genmojiCapture = nil
-      _ = destination?.restoreFocus()
+      _ = destination?.activatedForDelivery(afterGenmoji: true)
       onFinish?()
     }
     capture.onError = { _ in
@@ -304,7 +308,7 @@ struct App: SwiftUI.App {
       showError(
         "Couldn’t Open Genmoji",
         detail: "You can import a copied Genmoji in Settings → Genmoji.")
-      _ = destination?.restoreFocus()
+      _ = destination?.activatedForDelivery(afterGenmoji: true)
       onFinish?()
     }
     #if DEBUG
@@ -316,7 +320,9 @@ struct App: SwiftUI.App {
     capture.start(prompt: prompt, anchorRect: appKitAnchor)
   }
 
-  private func deliver(_ selection: EmojiSelection, to destination: InsertionDestination?) {
+  private func deliver(
+    _ selection: EmojiSelection, to destination: InsertionDestination?, afterGenmoji: Bool = false
+  ) {
     let request = sessionID
     guard let destination, destination.initialSelectedRange != nil else {
       offerCopy(
@@ -335,9 +341,17 @@ struct App: SwiftUI.App {
     let write = session.beginRequest()
     PickerPerformance.mark("Delivery")
     Task {
-      // Let the recipient regain keyboard ownership while preparing the original.
-      // No temporary clipboard data is exposed during image conversion.
-      if sessionID == request, session.isPending(write), destination.restoreFocus() {
+      if afterGenmoji {
+        for _ in 0..<25 {
+          guard sessionID == request, session.isPending(write),
+            GenmojiCaptureSession.paletteIsFrontmost
+          else { break }
+          do { try await Task.sleep(for: .milliseconds(20)) } catch { return }
+        }
+      }
+      if sessionID == request, session.isPending(write),
+        let destination = destination.activatedForDelivery(afterGenmoji: afterGenmoji)
+      {
         PickerPerformance.mark("RecipientActivated")
         let firstFocusTurn = ContinuousClock.now.advanced(by: .milliseconds(20))
         if let delivery = await usageStore.delivery(for: selection),
@@ -451,6 +465,7 @@ struct App: SwiftUI.App {
         styleMask: [.titled, .closable, .miniaturizable, .resizable],
         backing: .buffered, defer: false)
       window.title = "Emoji Match Settings"
+      window.identifier = EmojiMatchSettingsView.windowIdentifier
       window.minSize = NSSize(width: 740, height: 560)
       window.isReleasedWhenClosed = false
       window.contentViewController = NSHostingController(
@@ -476,9 +491,8 @@ struct App: SwiftUI.App {
                   x: anchor.midX, y: anchor.minY, width: 1, height: anchor.height),
                 onFinish: restoreSettingsAfterGenmoji)
             } : nil,
-          onSearchCredentialsChanged: {
-            Task { await searchServices.credentialsDidChange() }
-          }, multilingualModel: multilingualModel,
+          onSearchCredentialsChanged: searchServices.credentialsDidChange,
+          multilingualModel: multilingualModel,
           onRemoveMultilingualModel: {
             await searchServices.releaseMultilingualResources()
             try await multilingualModel?.remove()

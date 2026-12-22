@@ -5,6 +5,7 @@ nonisolated struct EmojiSearchIssue: Error, Sendable, Equatable {
     case missingCredential
     case unreadableCredential
     case rejectedCredential
+    case signIn, planPermission, planLimit, planRestricted, planConfiguration, connectionStorage
     case rateLimited
     case offline
     case timedOut
@@ -23,6 +24,15 @@ nonisolated struct EmojiSearchIssue: Error, Sendable, Equatable {
     case none
   }
 
+  struct Diagnostic: Equatable, Sendable {
+    enum Shape: Sendable { case structured, detail, event, other }
+    let status: Int?
+    let shape: Shape
+    let code: String?
+    let requestID: String?
+  }
+
+  var diagnostic: Diagnostic?
   let kind: Kind
   let message: String
   let recovery: Recovery
@@ -40,6 +50,24 @@ nonisolated struct EmojiSearchIssue: Error, Sendable, Equatable {
       recovery = .settings
     case .rejectedCredential:
       message = "The API key was rejected. Update it in Settings → Search."
+      recovery = .settings
+    case .signIn:
+      message = "Sign in with ChatGPT in Settings → Search."
+      recovery = .settings
+    case .planPermission:
+      message = "Allow ChatGPT plan usage in Settings → Search."
+      recovery = .settings
+    case .planLimit:
+      message = "ChatGPT usage limit reached. Manage usage, then resume in Search settings."
+      recovery = .settings
+    case .planRestricted:
+      message = "ChatGPT plan usage is unavailable for this account, workspace or region."
+      recovery = .settings
+    case .planConfiguration:
+      message = "ChatGPT doesn’t support this request. Check the model in Search settings."
+      recovery = .settings
+    case .connectionStorage:
+      message = "Couldn’t access the ChatGPT connection in Keychain."
       recovery = .settings
     case .rateLimited:
       message = "Search is rate limited. Try again after the cooldown."
@@ -80,7 +108,14 @@ nonisolated struct EmojiSearchIssue: Error, Sendable, Equatable {
 
   static func from(_ error: any Error, fallbackMessage: String) -> Self {
     if let issue = error as? Self { return issue }
-    if let error = error as? EmojiLunaSearchError {
+    if let auth = error as? ChatGPTAuthError {
+      switch auth {
+      case .keychain: return Self(.connectionStorage)
+      case .invalidGrant, .invalidIdentity, .changedAccount, .invalidClient: return Self(.signIn)
+      default: return Self(.unavailable)
+      }
+    }
+    if let error = error as? EmojiOnlineSearchError {
       switch error {
       case .invalidInput: return Self(.inputTooLong)
       case .httpStatus(401), .httpStatus(403): return Self(.rejectedCredential)

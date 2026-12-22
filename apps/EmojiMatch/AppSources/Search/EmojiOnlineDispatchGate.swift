@@ -1,7 +1,7 @@
 import CryptoKit
 import Foundation
 
-actor EmojiLunaDispatchGate {
+actor EmojiOnlineDispatchGate {
   struct Admission: Sendable {
     fileprivate let revision: UUID
   }
@@ -30,15 +30,17 @@ actor EmojiLunaDispatchGate {
 
   @discardableResult
   func waitToDispatch(credential key: String) async throws -> Admission {
+    try Task.checkCancellation()
     let digest = Data(SHA256.hash(data: Data(key.utf8)))
     if credential != digest {
       credential = digest
       rejected = false
       revision = UUID()
     }
+    let admission = Admission(revision: revision)
     while true {
       try Task.checkCancellation()
-      guard credential == digest else { throw CancellationError() }
+      guard revision == admission.revision else { throw CancellationError() }
       if rejected { throw EmojiSearchIssue(.rejectedCredential) }
       let instant = now()
       if let pauseUntil, instant < pauseUntil {
@@ -50,7 +52,7 @@ actor EmojiLunaDispatchGate {
         continue
       }
       nextDispatch = monotonicInstant.advanced(by: .seconds(spacing))
-      return Admission(revision: revision)
+      return admission
     }
   }
 

@@ -234,11 +234,14 @@ enum TextPasteController {
         focusRestored || dependencies.restoreFocus(destination)
       else { return .failed }
       guard dependencies.validate(destination) else { return .awaitingFocus }
+      func validDestination() -> Bool {
+        current() && dependencies.validate(destination) && current()
+      }
       guard let item = payload.makeItem(), current(), isPending(request),
-        let token = beginWrite(item, request: request, isCurrent: current)
+        let token = beginWrite(item, request: request, isCurrent: validDestination)
       else { return .failed }
       func validate() -> Bool {
-        current() && dependencies.validate(destination) && current() && owns(token)
+        validDestination() && owns(token)
       }
       let pid = destination.application.processIdentifier
       let result: RecipientPasteCommand.Result

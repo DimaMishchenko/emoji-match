@@ -9,89 +9,154 @@ enum EmojiMatchNavigationDirection {
 
 struct EmojiMatchNavigationState: Equatable, Sendable {
   private(set) var selectedItemID: String?
+  private(set) var pendingProvider: EmojiSearchProvider?
+  private(set) var expandedProviders: Set<EmojiSearchProvider> = []
   private var preservesTarget = false
 
   mutating func update(for content: EmojiMatchContent, newQuery: Bool, navigating: Bool) {
+    if newQuery { expandedProviders.removeAll() }
+    if !newQuery, let pendingProvider,
+      content.sections.contains(where: { $0.provider == pendingProvider })
+    {
+      selectProvider(pendingProvider, in: content)
+      return
+    }
+    pendingProvider = nil
     let layout = content.navigationLayout
-    if !newQuery && (navigating || preservesTarget) {
+    let keepsSelection = !newQuery && (navigating || preservesTarget)
+    if keepsSelection {
       clampSelection(in: layout)
     } else {
-      resetSelection(in: layout)
+      selectedItemID = defaultItem(in: layout)?.id
     }
-    preservesTarget = selectedItemID != nil && (navigating || content.hasLeadingMatch)
+    preservesTarget =
+      selectedItemID != nil
+      && (keepsSelection || content.hasLeadingMatch || layout.firstLocalItem == nil)
+  }
+
+  mutating func selectProvider(_ provider: EmojiSearchProvider, in content: EmojiMatchContent) {
+    guard let section = content.sections.first(where: { $0.provider == provider }) else { return }
+    selectedItemID = section.items.first?.id
+    pendingProvider = selectedItemID == nil ? provider : nil
+    preservesTarget = selectedItemID != nil
   }
 
   mutating func selectItemID(_ selectedItemID: String?) {
+    pendingProvider = nil
     self.selectedItemID = selectedItemID
   }
 
   mutating func resetSelection(in layout: EmojiMatchNavigationLayout) {
+    pendingProvider = nil
     selectedItemID = layout.items.first?.id
   }
 
-  mutating func clampSelection(in layout: EmojiMatchNavigationLayout) {
-    guard !layout.items.isEmpty else {
-      selectedItemID = nil
-      return
-    }
+  private func defaultItem(in layout: EmojiMatchNavigationLayout) -> EmojiMatchItem? {
+    layout.firstLocalItem ?? layout.items.first
+  }
 
-    guard let selectedItemID, layout.items.contains(where: { $0.id == selectedItemID }) else {
-      selectedItemID = layout.items.first?.id
+  mutating func clampSelection(in layout: EmojiMatchNavigationLayout) {
+    pendingProvider = nil
+    guard let position = layout.position(of: selectedItemID) else {
+      resetSelection(in: layout)
       return
     }
+    if let provider = layout.additionalCloudRows[position.row] {
+      expandedProviders.insert(provider)
+    }
+  }
+
+  mutating func toggleExpansion(
+    for provider: EmojiSearchProvider, in layout: EmojiMatchNavigationLayout
+  ) {
+    guard layout.additionalCloudRows.values.contains(provider) else { return }
+    guard expandedProviders.remove(provider) != nil else {
+      expandedProviders.insert(provider)
+      return
+    }
+    guard let position = layout.position(of: selectedItemID),
+      layout.additionalCloudRows[position.row] == provider
+    else { return }
+    var firstRow = position.row
+    while layout.additionalCloudRows[firstRow] == provider { firstRow -= 1 }
+    selectedItemID = layout.rows[firstRow][position.column].id
+    preservesTarget = true
   }
 
   mutating func move(
     _ direction: EmojiMatchNavigationDirection,
     in layout: EmojiMatchNavigationLayout
   ) -> Bool {
-    guard !layout.rows.isEmpty else {
-      selectedItemID = nil
-      return false
+    pendingProvider = nil
+    guard let current = layout.position(of: selectedItemID) else {
+      resetSelection(in: layout)
+      return selectedItemID != nil
     }
-
-    let currentPosition = layout.position(of: selectedItemID) ?? (row: 0, column: 0)
-    let nextPosition = layout.position(
-      moving: direction,
-      from: currentPosition
-    )
-    let nextID = layout.rows[nextPosition.row][nextPosition.column].id
+    let next = layout.position(
+      moving: direction, from: current, expandedProviders: expandedProviders)
+    let nextID = layout.rows[next.row][next.column].id
+    if let provider = layout.additionalCloudRows[next.row] {
+      expandedProviders.insert(provider)
+    }
     let didMove = nextID != selectedItemID
     selectedItemID = nextID
     return didMove
   }
 
-  func resolvedSelection(in layout: EmojiMatchNavigationLayout) -> EmojiSelection? {
-    guard let selectedItemID else {
-      return layout.items.first?.selection
-    }
+  func returnTargetID(in layout: EmojiMatchNavigationLayout) -> String? {
+    guard pendingProvider == nil else { return nil }
+    return selectedItemID ?? defaultItem(in: layout)?.id
+  }
 
-    return layout.items.first(where: { $0.id == selectedItemID })?.selection
-      ?? layout.items.first?.selection
+  func resolvedSelection(in layout: EmojiMatchNavigationLayout) -> EmojiSelection? {
+    guard let position = layout.position(of: returnTargetID(in: layout)) else { return nil }
+    guard layout.isVisible(row: position.row, expanding: expandedProviders) else { return nil }
+    return layout.rows[position.row][position.column].selection
   }
 }
 
 struct EmojiMatchNavigationLayout: Equatable, Sendable {
   let rows: [[EmojiMatchItem]]
-
   let items: [EmojiMatchItem]
+  let firstLocalItem: EmojiMatchItem?
+  private(set) var additionalCloudRows: [Int: EmojiSearchProvider] = [:]
+
+  func isVisible(row: Int, expanding providers: Set<EmojiSearchProvider>) -> Bool {
+    guard let provider = additionalCloudRows[row] else { return true }
+    return providers.contains(provider)
+  }
 
   init(rows: [[EmojiMatchItem]]) {
     self.rows = rows.filter { !$0.isEmpty }
     items = self.rows.flatMap { $0 }
+    firstLocalItem = items.first
   }
 
   init(sections: [EmojiMatchContent.Section], columnCount: Int) {
-    self.init(rows: sections.flatMap { Self.rows(for: $0.items, columnCount: columnCount) })
+    var rows: [[EmojiMatchItem]] = []
+    var firstLocal: EmojiMatchItem?
+    for section in sections where !section.items.isEmpty {
+      let sectionRows = Self.rows(for: section.items, columnCount: columnCount)
+      if let provider = section.provider, provider.isOnline {
+        for offset in sectionRows.indices.dropFirst() {
+          additionalCloudRows[rows.count + offset] = provider
+        }
+      } else if firstLocal == nil {
+        firstLocal = sectionRows.first?.first
+      }
+      rows += sectionRows
+    }
+    self.rows = rows
+    items = rows.flatMap { $0 }
+    firstLocalItem = firstLocal
   }
 
   init(items: [EmojiMatchItem], columnCount: Int) {
     self.rows = Self.rows(for: items, columnCount: columnCount)
     self.items = columnCount > 0 ? items : []
+    firstLocalItem = self.items.first
   }
 
-  /// Each section starts a new row. The same slot survives a change in rank,
-  /// while selection and submission continue to follow the item's identity.
   struct RowID: Hashable {
     let section: String
     let index: Int
@@ -117,34 +182,41 @@ struct EmojiMatchNavigationLayout: Equatable, Sendable {
 
 private extension EmojiMatchNavigationLayout {
   func position(of itemID: String?) -> (row: Int, column: Int)? {
-    guard let itemID else {
-      return nil
-    }
-
+    guard let itemID else { return nil }
     for (rowIndex, row) in rows.enumerated() {
       if let columnIndex = row.firstIndex(where: { $0.id == itemID }) {
         return (rowIndex, columnIndex)
       }
     }
-
     return nil
   }
 
   func position(
     moving direction: EmojiMatchNavigationDirection,
-    from position: (row: Int, column: Int)
+    from position: (row: Int, column: Int), expandedProviders: Set<EmojiSearchProvider>
   ) -> (row: Int, column: Int) {
+    let (row, column) = position
     switch direction {
     case .left:
-      return (position.row, max(0, position.column - 1))
+      if column == 0, additionalCloudRows[row] != nil {
+        return (row - 1, rows[row - 1].count - 1)
+      }
+      return (row, max(0, column - 1))
     case .right:
-      return (position.row, min(rows[position.row].count - 1, position.column + 1))
-    case .up:
-      let row = max(0, position.row - 1)
-      return (row, min(position.column, rows[row].count - 1))
-    case .down:
-      let row = min(rows.count - 1, position.row + 1)
-      return (row, min(position.column, rows[row].count - 1))
+      if column == rows[row].count - 1, additionalCloudRows[row + 1] != nil {
+        return (row + 1, 0)
+      }
+      return (row, min(rows[row].count - 1, column + 1))
+    case .up, .down:
+      let step = direction == .up ? -1 : 1
+      var next = row + step
+      while rows.indices.contains(next) {
+        if isVisible(row: next, expanding: expandedProviders) {
+          return (next, min(column, rows[next].count - 1))
+        }
+        next += step
+      }
+      return position
     }
   }
 }

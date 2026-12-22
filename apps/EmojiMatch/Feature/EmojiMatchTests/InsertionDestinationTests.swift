@@ -143,6 +143,111 @@ import Testing
     #expect(fixture.activations == 0)
   }
 
+  @Test func genmojiCanReturnToARecipientThatHidesFocusWhileInactive() throws {
+    let fixture = DestinationFixture()
+    let recipient = try otherApplication()
+    fixture.frontmost = recipient
+    fixture.ownProcessIdentifier = NSRunningApplication.current.processIdentifier
+    let original = try #require(fixture.element)
+    let destination = try #require(fixture.capture())
+    fixture.frontmost = .current
+    fixture.element = nil
+    #expect(!destination.restoreFocus())
+    #expect(fixture.activations == 0)
+    fixture.onActivate = { [unowned fixture] in fixture.frontmost = recipient }
+    let activated = try #require(destination.activatedForDelivery(afterGenmoji: true))
+    #expect(fixture.activations == 1)
+    #expect(fixture.focusRequests.isEmpty)
+    #expect(!activated.isValidForDelivery())
+    #expect(activated.restoreFocus())
+    #expect(!activated.isValidForDelivery())
+    fixture.element = fixture.otherElement
+    #expect(!activated.restoreFocus())
+    #expect(!activated.isValidForDelivery())
+    fixture.element = original
+    fixture.text = "edited"
+    #expect(!activated.isValidForDelivery())
+    fixture.text = "chosen"
+    #expect(activated.isValidForDelivery())
+    fixture.writable = false
+    #expect(!activated.isValidForDelivery())
+    #expect(!activated.restoreFocus())
+    #expect(fixture.activations == 1)
+    #expect(fixture.focusRequests.isEmpty)
+  }
+
+  @Test func lateCaretAfterGenmojiNeverRequestsFocusOrAcceptsAnotherWindow() throws {
+    let fixture = DestinationFixture()
+    let recipient = try otherApplication()
+    fixture.frontmost = recipient
+    fixture.ownProcessIdentifier = NSRunningApplication.current.processIdentifier
+    fixture.range = CFRange(location: 0, length: 0)
+    let original = try #require(fixture.element)
+    let destination = try #require(fixture.capture())
+    fixture.frontmost = .current
+    fixture.element = nil
+    let activated = try #require(destination.activatedForDelivery(afterGenmoji: true))
+    #expect(activated.restoreFocus())
+    fixture.frontmost = recipient
+    #expect(activated.restoreFocus())
+    #expect(!activated.isValidForDelivery())
+    fixture.frontmost = nil
+    #expect(!activated.restoreFocus())
+    fixture.frontmost = recipient
+    fixture.rawFocus = fixture.currentWindow
+    #expect(!activated.restoreFocus())
+    fixture.rawFocus = nil
+    fixture.element = original
+    #expect(activated.isValidForDelivery())
+    fixture.currentWindow = fixture.otherElement
+    #expect(!activated.restoreFocus())
+    #expect(!activated.isValidForDelivery())
+    #expect(fixture.activations == 1)
+    #expect(fixture.focusRequests.isEmpty)
+    #expect(fixture.textReads == 0)
+  }
+
+  enum GenmojiVeto: CaseIterable {
+    case frontmostRecipient, missingWindow, changedWindow, changedElementWindow
+    case missingRange, changedRange, changedText, otherControl, rawFocusElsewhere
+    case disabled, readOnly, failedFocusRead, terminated, switchDuringRangeRead,
+      focusDuringRangeRead
+  }
+
+  @Test(arguments: GenmojiVeto.allCases)
+  func hiddenFocusRecoveryRequiresUnchangedInactiveRecipient(_ change: GenmojiVeto) throws {
+    let fixture = DestinationFixture()
+    let recipient = try otherApplication()
+    fixture.frontmost = recipient
+    fixture.ownProcessIdentifier = NSRunningApplication.current.processIdentifier
+    let destination = try #require(fixture.capture())
+    fixture.frontmost = .current
+    fixture.element = nil
+    switch change {
+    case .frontmostRecipient: fixture.frontmost = recipient
+    case .missingWindow: fixture.currentWindow = nil
+    case .changedWindow: fixture.currentWindow = fixture.otherElement
+    case .changedElementWindow: fixture.elementWindow = fixture.otherElement
+    case .missingRange: fixture.range = nil
+    case .changedRange: fixture.range = CFRange(location: 1, length: 0)
+    case .changedText: fixture.text = "edited"
+    case .otherControl: fixture.element = fixture.otherElement
+    case .rawFocusElsewhere: fixture.rawFocus = fixture.otherElement
+    case .disabled: fixture.editable = false
+    case .readOnly: fixture.writable = false
+    case .failedFocusRead: fixture.focusReadFailed = true
+    case .terminated: fixture.alive = false
+    case .switchDuringRangeRead:
+      fixture.onRangeRead = { [unowned fixture] in fixture.frontmost = nil }
+    case .focusDuringRangeRead:
+      fixture.onRangeRead = { [unowned fixture] in fixture.element = fixture.otherElement }
+    }
+    #expect(destination.activatedForDelivery(afterGenmoji: true) == nil)
+    #expect(fixture.activations == 0)
+    #expect(fixture.focusRequests.isEmpty)
+    #expect(!destination.isValidForDelivery())
+  }
+
   @Test func alreadyFrontmostRecipientStillRestoresKeyboardFocus() throws {
     let fixture = DestinationFixture()
     let destination = try #require(fixture.capture())
@@ -407,6 +512,7 @@ private final class DestinationFixture {
   lazy var currentWindow: AXUIElement? = window
   lazy var elementWindow: AXUIElement? = window
   var rawFocus: AXUIElement?
+  var focusReadFailed = false
   var range: CFRange? = CFRange(location: 2, length: 6)
   var editable = true
   var writable = true
@@ -459,6 +565,8 @@ private final class DestinationFixture {
         rawFocusedElement: { [unowned self] _ in
           onRawFocusRead?()
           return rawFocus
+        },
+        reportsNoFocus: { [unowned self] _ in !focusReadFailed && rawFocus == nil && element == nil
         },
         focusedWindow: { [unowned self] _ in
           onFocusedWindowRead?()

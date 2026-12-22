@@ -6,6 +6,10 @@ final class EmojiMatchContent {
     let title: String
     let symbolName: String
     let items: [EmojiMatchItem]
+    var provider: EmojiSearchProvider?
+    var isLoading = false
+    var isPending = false
+    var issue: EmojiSearchIssue?
     var status: String? = nil
     var opensSettings = false
     var downloadsModel = false
@@ -42,13 +46,11 @@ final class EmojiMatchContent {
       let responses: [EmojiSearchProviderResult]
       let canDownload: Bool
       let canCancel: Bool
-      var detectingLanguage: Bool = false
       var grouped: Bool = false
 
-      // While waiting for supplementary matches the mixed grid stays identical
-      // for a strong local hit. Header progress is observed independently.
       private var hasNoSupplement: Bool {
         !grouped && providers.contains(.lexical)
+          && providers.isDisjoint(with: EmojiSearchProvider.online)
           && responses.allSatisfy {
             $0.matches.isEmpty && $0.progressMessage == nil
               && ($0.failure == nil || $0.issue?.kind == .modelNotInstalled)
@@ -86,11 +88,11 @@ final class EmojiMatchContent {
     catalog: EmojiBrowserCatalog = .shared, page: Int = 0, allowsRichContent: Bool = true,
     defaultSkinTone: DefaultSkinTone = .yellow,
     enabledSearchProviders: Set<EmojiSearchProvider> = [.lexical],
+    protectsSelectedText: Bool = false,
     groupSearchResultsByProvider: Bool = false,
-    configuredSearchProviders: Set<EmojiSearchProvider>? = nil,
     providerResults: [EmojiSearchProviderResult] = [],
     canDownloadMultilingualModel: Bool = false,
-    canCancelMultilingualModel: Bool = false, detectingLanguage: Bool = false
+    canCancelMultilingualModel: Bool = false
   ) {
     categories = Self.categories(
       catalog: catalog, usageStore: usageStore, page: page, allowsRichContent: allowsRichContent)
@@ -105,40 +107,35 @@ final class EmojiMatchContent {
     if !query.isEmpty {
       let lexicalEnabled = enabledSearchProviders.contains(.lexical)
       let keywords = lexicalEnabled ? searchStore.lookup(query) : .init()
-      if lexicalEnabled && searchStore.isPreparing && keywords.literal == nil {
-        sections = [
-          Section(
-            id: "search", title: "", symbolName: "magnifyingglass", items: [],
-            status: "Preparing search…")
-        ]
-        return
-      }
-      if enabledSearchProviders.isEmpty && detectingLanguage {
-        sections = [
-          Section(
-            id: "search", title: "", symbolName: "magnifyingglass", items: [],
-            status: "Searching…")
-        ]
-        return
-      }
       if enabledSearchProviders.isEmpty {
-        let configured = configuredSearchProviders ?? enabledSearchProviders
+        let status =
+          protectsSelectedText
+          ? "Selected text stays on this Mac. Enable a local search source or reopen the picker without a selection."
+          : "Search sources are turned off."
         sections = [
           Section(
             id: "search", title: "", symbolName: "magnifyingglass", items: [],
-            status: configured.isEmpty
-              ? "Search sources are turned off."
-              : "Turn on the language model for this query in Search settings.",
-            opensSettings: true)
+            status: status, opensSettings: true)
         ]
         return
       }
       let imported: [EmojiMatchItem]
+      var hasExactTitle = false
       if lexicalEnabled && allowsRichContent {
         let term = EmojiSearchNormalization.normalize(query)
+        let matchWholeWords =
+          !keywords.strong.isEmpty && term.utf8.allSatisfy { (97...122).contains($0) || $0 == 32 }
         imported = usageStore.matchingImports(term)
-          .map { selection in
-            EmojiMatchItem(
+          .compactMap { selection in
+            let title = EmojiSearchNormalization.normalize(selection.value)
+            if title == term {
+              hasExactTitle = true
+            } else if matchWholeWords {
+              let words = EmojiSearchNormalization.tokens(inNormalized: title)
+                .joined(separator: " ")
+              guard " \(words) ".contains(" \(term) ") else { return nil }
+            }
+            return EmojiMatchItem(
               id: "search:\(selection.id)", selection: selection,
               accessibilityLabel: selection.value)
           }
@@ -146,21 +143,15 @@ final class EmojiMatchContent {
         imported = []
       }
       let activeProviders = keywords.literal == nil ? enabledSearchProviders : [.lexical]
-      let providers = providerResults.filter {
-        $0.provider != .lexical && activeProviders.contains($0.provider)
+      let local = EmojiSearchProvider.local.filter(activeProviders.contains)
+      let cloud = EmojiSearchProvider.online.filter(activeProviders.contains)
+      let localResults = providerResults.filter {
+        $0.provider != .lexical && local.contains($0.provider)
       }
+      let preparing = searchStore.isPreparing && keywords.literal == nil
       hasStrongKeywords = !keywords.strong.isEmpty
-      hasLeadingMatch =
-        hasStrongKeywords || !imported.isEmpty
-        || providers.contains { !$0.matches.isEmpty }
-      func cancelsModel(_ result: EmojiSearchProviderResult?) -> Bool {
-        canCancelMultilingualModel && result?.provider == .multilingual
-          && result?.progressMessage != nil
-      }
-      func downloadsModel(_ result: EmojiSearchProviderResult?) -> Bool {
-        canDownloadMultilingualModel && result?.provider == .multilingual
-          && result?.issue?.kind == .modelNotInstalled
-      }
+      hasLeadingMatch = hasStrongKeywords || !imported.isEmpty
+
       func items(
         for results: [EmojiSearchResult], deduplicateFamilies: Bool = false
       ) -> [EmojiMatchItem] {
@@ -185,7 +176,8 @@ final class EmojiMatchContent {
         }
       }
       let symbols =
-        lexicalEnabled && keywords.literal == nil ? catalog.symbols(matching: query) : []
+        lexicalEnabled && keywords.literal == nil
+        ? catalog.symbols(matching: query, hasStrongKeywords: !keywords.strong.isEmpty) : []
       func localItems(_ ranked: [EmojiSearchResult], grouped: Bool) -> [EmojiMatchItem] {
         var local = items(for: ranked, deduplicateFamilies: grouped)
         if !imported.isEmpty {
@@ -195,99 +187,96 @@ final class EmojiMatchContent {
         local.append(contentsOf: symbols)
         return local
       }
-      if groupSearchResultsByProvider {
-        sections = EmojiSearchProvider.allCases.filter { activeProviders.contains($0) }
-          .map { provider in
-            let result = providers.first { $0.provider == provider }
-            let sourceItems =
-              provider == .lexical
-              ? localItems(keywords.all, grouped: true)
-              : items(
-                for: result?.matches.compactMap { searchStore.result(id: $0.id) } ?? [],
-                deduplicateFamilies: true)
-            var seen = Set<String>()
-            let namespacedItems = sourceItems.filter { seen.insert($0.selection.id).inserted }
-              .map { item in
-                EmojiMatchItem(
-                  id: "provider:\(provider.rawValue):\(item.id)", selection: item.selection,
-                  accessibilityLabel: item.accessibilityLabel, familyBase: item.familyBase)
-              }
-            let status: String?
-            if let progress = result?.progressMessage {
-              status = progress
-            } else if provider != .lexical
-              && (result == nil || result?.isPending == true || result?.isLoading == true)
-            {
-              status = "Searching…"
-            } else if let failure = result?.failure {
-              status = failure
-            } else if namespacedItems.isEmpty {
-              status = "No results"
-            } else {
-              status = nil
-            }
-            return Section(
-              id: "provider:\(provider.rawValue)", title: provider.title,
-              symbolName: "magnifyingglass", items: namespacedItems, status: status,
-              opensSettings: result?.issue?.recovery == .settings && !downloadsModel(result),
-              downloadsModel: downloadsModel(result), cancelsModel: cancelsModel(result))
+      func providerSection(_ provider: EmojiSearchProvider) -> Section {
+        let result = providerResults.first { $0.provider == provider }
+        let sourceItems =
+          provider == .lexical
+          ? localItems(keywords.all, grouped: true)
+          : items(
+            for: result?.matches.compactMap { searchStore.result(id: $0.id) } ?? [],
+            deduplicateFamilies: true)
+        var seen = Set<String>()
+        let namespacedItems = sourceItems.filter { seen.insert($0.selection.id).inserted }
+          .map { item in
+            EmojiMatchItem(
+              id: "provider:\(provider.rawValue):\(item.id)", selection: item.selection,
+              accessibilityLabel: item.accessibilityLabel, familyBase: item.familyBase)
           }
-      } else {
+        let waiting =
+          provider == .lexical
+          ? preparing
+          : result == nil || result?.isPending == true || result?.isLoading == true
+            || (preparing && result?.matches.isEmpty == false)
+        let message = result?.progressMessage ?? result?.failure
+        let loading = waiting && message == nil && namespacedItems.isEmpty
+        let download =
+          provider == .multilingual && canDownloadMultilingualModel
+          && result?.issue?.kind == .modelNotInstalled
+        return Section(
+          id: "provider:\(provider.rawValue)", title: provider.title,
+          symbolName: provider.isOnline ? "cloud" : "magnifyingglass",
+          items: namespacedItems, provider: provider, isLoading: loading,
+          isPending: provider.isOnline && loading && (result?.isPending ?? true),
+          issue: result?.issue,
+          status: message ?? (namespacedItems.isEmpty && !loading ? "No results" : nil),
+          opensSettings: result?.issue?.recovery == .settings && !download,
+          downloadsModel: download,
+          cancelsModel: provider == .multilingual && canCancelMultilingualModel
+            && result?.progressMessage != nil)
+      }
+
+      var searchSections: [Section] = []
+      if groupSearchResultsByProvider {
+        searchSections = local.map(providerSection)
+      } else if !local.isEmpty {
+        let hasPredictions = localResults.contains { !$0.matches.isEmpty }
         let mixedItems: [EmojiMatchItem]
-        if providers.contains(where: { !$0.matches.isEmpty }) {
+        if hasPredictions && !hasExactTitle {
+          let lexicalIDs: [String]
+          if keywords.strong.isEmpty {
+            let candidates = Set(localResults.flatMap { $0.matches.map(\.id) })
+            lexicalIDs = keywords.all.compactMap { candidates.contains($0.id) ? $0.id : nil }
+          } else {
+            lexicalIDs = keywords.strong.map(\.id)
+          }
           let fused = EmojiSearchFusion.rankedIDs(
-            exactIDs: keywords.leadingIDs, lexicalIDs: keywords.strong.map(\.id),
-            providers: providers)
+            exactIDs: keywords.leadingIDs, lexicalIDs: lexicalIDs,
+            providers: localResults)
           let seen = Set(fused)
           var ranked = fused.compactMap { searchStore.result(id: $0) }
           ranked.append(contentsOf: keywords.all.filter { !seen.contains($0.id) })
           mixedItems = localItems(ranked, grouped: false)
+          if !ranked.isEmpty { hasLeadingMatch = true }
         } else {
           mixedItems = localItems(keywords.all, grouped: false)
         }
-        let progress = providers.first { $0.progressMessage != nil }
-        let waiting =
-          detectingLanguage
-          || providers.contains {
-            $0.isPending || $0.isLoading || $0.progressMessage != nil
+        let pending =
+          preparing
+          || localResults.contains {
+            $0.isPending || ($0.isLoading && $0.progressMessage == nil)
           }
-        let failed = providers.first { $0.failure != nil }
-        let status: String?
-        if mixedItems.isEmpty && waiting {
-          status = progress?.progressMessage ?? "Searching…"
-        } else if mixedItems.isEmpty, let failed, let failure = failed.failure {
-          status = "\(failed.provider.title): \(failure)"
-        } else {
-          status = nil
+        let issues = localResults.filter {
+          ($0.failure != nil || $0.progressMessage != nil)
+            && ($0.issue?.kind != .modelNotInstalled || keywords.strong.isEmpty)
         }
         let suggestions =
-          !hasStrongKeywords && imported.isEmpty && !mixedItems.isEmpty
-          && providers.contains { !$0.matches.isEmpty }
-        var mixedSections = [
-          Section(
-            id: "search", title: suggestions ? String(localized: "Suggestions") : "",
-            symbolName: "magnifyingglass", items: mixedItems,
-            status: status,
-            opensSettings: mixedItems.isEmpty && !waiting
-              && failed?.issue?.recovery == .settings && !downloadsModel(failed),
-            downloadsModel: mixedItems.isEmpty && !waiting && downloadsModel(failed),
-            cancelsModel: mixedItems.isEmpty && cancelsModel(progress))
-        ]
-        let displayedProvider =
-          mixedItems.isEmpty ? (waiting ? progress?.provider : failed?.provider) : nil
-        if let multilingual = providers.first(where: { $0.provider == .multilingual }),
-          displayedProvider != .multilingual,
-          multilingual.issue?.kind != .modelNotInstalled || keywords.strong.isEmpty,
-          let message = multilingual.progressMessage ?? multilingual.failure
-        {
-          mixedSections.append(
+          !hasStrongKeywords && imported.isEmpty && !mixedItems.isEmpty && hasPredictions
+        if !mixedItems.isEmpty || pending || issues.isEmpty {
+          let title =
+            suggestions ? String(localized: "Suggestions") : (cloud.isEmpty ? "" : "On This Mac")
+          searchSections.append(
             Section(
-              id: "provider:multilingual", title: EmojiSearchProvider.multilingual.title,
-              symbolName: "magnifyingglass", items: [], status: message,
-              downloadsModel: downloadsModel(multilingual), cancelsModel: cancelsModel(multilingual)
-            ))
+              id: "search", title: title, symbolName: "magnifyingglass", items: mixedItems,
+              isLoading: mixedItems.isEmpty && pending,
+              status: !cloud.isEmpty && mixedItems.isEmpty && !pending ? "No results" : nil))
         }
-        sections = mixedSections
+        searchSections += issues.map { providerSection($0.provider) }
+      }
+      sections = cloud.map(providerSection) + searchSections
+      if let provider = searchSections.first(where: { !$0.items.isEmpty })?.provider,
+        provider != .lexical
+      {
+        hasLeadingMatch = true
       }
       return
     }

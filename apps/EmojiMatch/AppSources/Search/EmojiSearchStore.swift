@@ -149,7 +149,7 @@ final class EmojiSearchStore {
 
   nonisolated private static func loadIndex() throws -> EmojiKeywordIndex {
     let curatedAliases = try EmojiAliasLoader().load()
-    let displayEmojis = try EmojiCatalogMapping.appleEmojis()
+    let displayEmojis = try EmojiCatalogMapping.appleEmojis().filter { $0.group != .component }
     let displayNamesByID = Dictionary(
       uniqueKeysWithValues: displayEmojis.map { emoji in
         (emoji.id.rawValue, emoji.localization.name)

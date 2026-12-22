@@ -6,26 +6,28 @@ import Testing
 @testable import EmojiMatch
 
 @Suite struct EmojiSearchProviderContentTests {
-  @Test func groupedSectionsKeepProviderOrderAndIndependentRanks() throws {
+  @Test(arguments: EmojiSearchProvider.online)
+  func groupedSectionsKeepProviderOrderAndIndependentRanks(online: EmojiSearchProvider) throws {
+    let providers: [EmojiSearchProvider] = [online, .lexical, .miniLM, .multilingual]
     try withStore { usage in
       let search = EmojiSearchStore()
       let content = EmojiMatchContent(
         query: "coffee", searchStore: search, usageStore: usage, catalog: catalog(),
-        enabledSearchProviders: Set(EmojiSearchProvider.allCases),
+        enabledSearchProviders: Set(providers),
         groupSearchResultsByProvider: true,
         providerResults: [
-          result(.luna, ["2615", "1F375"]),
+          result(online, ["2615", "1F375"]),
           result(.multilingual, ["1FA81", "1F375"]),
           result(.miniLM, ["1F375", "2615", "1F375"])
         ])
-      #expect(content.sections.map(\.title) == EmojiSearchProvider.allCases.map(\.title))
+      #expect(content.sections.map(\.title) == providers.map(\.title))
       #expect(
-        content.sections.map(\.id) == EmojiSearchProvider.allCases.map { "provider:\($0.rawValue)" }
+        content.sections.map(\.id) == providers.map { "provider:\($0.rawValue)" }
       )
-      #expect(content.sections[1].items.map(\.selection.id) == ["1F375", "2615"])
-      #expect(content.sections[2].items.map(\.selection.id) == ["1FA81", "1F375"])
-      #expect(content.sections[3].items.map(\.selection.id) == ["2615", "1F375"])
-      #expect(content.sections[0].items.first?.selection.id == "2615")
+      #expect(content.sections[0].items.map(\.selection.id) == ["2615", "1F375"])
+      #expect(content.sections[1].items.first?.selection.id == "2615")
+      #expect(content.sections[2].items.map(\.selection.id) == ["1F375", "2615"])
+      #expect(content.sections[3].items.map(\.selection.id) == ["1FA81", "1F375"])
       #expect(content.navigationLayout.items == content.sections.flatMap(\.items))
       #expect(
         Set(content.navigationLayout.items.map(\.id)).count == content.navigationLayout.items.count)
@@ -45,13 +47,13 @@ import Testing
             failure: "Disabled failure")
         ])
       let ids = content.navigationLayout.items.map(\.selection.id)
-      #expect(ids.first == "2615")
+      #expect(ids.first == "1FA81")
+      #expect(content.sections.last?.items.first?.selection.id == "2615")
       #expect(Set(ids) == ["1F375", "2615", "1FA81"])
       #expect(ids.count == 3)
-      #expect(content.sections.count == 1)
-      #expect(content.sections.first?.id == "search")
+      #expect(content.sections.map(\.id) == ["provider:luna", "search"])
       #expect(content.sections.allSatisfy { $0.status != "Disabled failure" })
-      #expect(content.sections.first?.title == "Suggestions")
+      #expect(content.sections.last?.title == "Suggestions")
     }
   }
 
@@ -133,6 +135,22 @@ import Testing
         navigation.selectItemID(item.id)
         #expect(navigation.resolvedSelection(in: preferred.navigationLayout) == variant)
       }
+      let withExtraMatches = EmojiMatchContent(
+        query: "thumb", searchStore: search, usageStore: usage, catalog: catalog,
+        enabledSearchProviders: [.luna],
+        providerResults: [
+          result(.luna, ["1F375", "2615", "1FA81", "1F34E", "1F34F", "1F352", base.id, base.id])
+        ])
+      var navigation = EmojiMatchNavigationState()
+      let layout = withExtraMatches.navigationLayout
+      navigation.selectProvider(.luna, in: withExtraMatches)
+      navigation.toggleExpansion(for: .luna, in: layout)
+      #expect(layout.rows.count == 2)
+      #expect(layout.rows.last?.count == 1)
+      #expect(layout.rows.last?.first?.familyBase == base.selection)
+      let moved = navigation.move(.down, in: layout)
+      #expect(moved)
+      #expect(navigation.resolvedSelection(in: layout) == variant)
     }
   }
 
@@ -178,6 +196,29 @@ import Testing
     }
   }
 
+  @Test func embeddedTitleFragmentsCannotDisplaceWholeKeywordHits() throws {
+    try withStore { usage in
+      let imported = try importImage(into: usage, title: "Orchidstar")
+      let store = EmojiSearchStore()
+      let catalog = catalog()
+      func snapshot(_ query: String, grouped: Bool) -> EmojiMatchContent {
+        EmojiMatchContent(
+          query: query, searchStore: store, usageStore: usage, catalog: catalog,
+          enabledSearchProviders: [.lexical, .miniLM],
+          groupSearchResultsByProvider: grouped,
+          providerResults: [result(.miniLM, ["2615"])])
+      }
+      for grouped in [true, false] {
+        let greeting = snapshot("hi", grouped: grouped)
+        #expect(greeting.navigationLayout.items.first?.selection.value == "👋")
+        #expect(!greeting.navigationLayout.items.contains { $0.selection.id == imported.id })
+        let exact = snapshot("orchidstar", grouped: grouped)
+        #expect(exact.navigationLayout.items.first?.selection == imported)
+        #expect(exact.sections.first?.items.map(\.selection) == [imported])
+      }
+    }
+  }
+
   @Test func groupedStatusesBelongToEnabledProvidersAndPreserveOtherResults() throws {
     try withStore { usage in
       let content = EmojiMatchContent(
@@ -190,10 +231,11 @@ import Testing
           result(.luna, ["2615"])
         ])
       #expect(content.sections.count == 4)
-      #expect(content.sections[0].status == "No results")
-      #expect(content.sections[1].status == "Searching…")
-      #expect(content.sections[2].status == "Unavailable")
-      #expect(content.sections[3].status == nil)
+      #expect(content.sections[0].status == nil)
+      #expect(content.sections[1].status == "No results")
+      #expect(content.sections[2].isLoading)
+      #expect(content.sections[2].status == nil)
+      #expect(content.sections[3].status == "Unavailable")
       #expect(content.navigationLayout.items.map(\.selection.id) == ["2615"])
       let completed = EmojiMatchContent(
         query: "zzzzzzzz", searchStore: EmojiSearchStore(), usageStore: usage, catalog: catalog(),
@@ -265,16 +307,18 @@ import Testing
       let late = snapshot("cofee", ["1F375", "1FA81"])
       navigation.update(for: late, newQuery: false, navigating: false)
       #expect(navigation.resolvedSelection(in: late.navigationLayout)?.value == "☕")
-      #expect(late.navigationLayout.items.first?.selection.value == "☕")
-      let moved = navigation.move(.right, in: late.navigationLayout)
+      #expect(late.navigationLayout.items.map(\.selection.value) == ["☕"])
+      let tea = snapshot("tea", ["1F375", "2615"])
+      navigation.update(for: tea, newQuery: true, navigating: false)
+      let moved = navigation.move(.right, in: tea.navigationLayout)
       #expect(moved)
       let chosen = navigation.selectedItemID
-      let last = snapshot("cofee", ["1FA81", "1F375"])
+      let last = snapshot("tea", ["2615", "1F375"])
       navigation.update(for: last, newQuery: false, navigating: true)
       #expect(navigation.selectedItemID == chosen)
       let heart = snapshot("heart", ["2665-FE0F", "1F375"])
       #expect(heart.navigationLayout.items.first?.selection.value == "❤️")
-      let other = snapshot("tea")
+      let other = snapshot("kite")
       navigation.update(for: other, newQuery: true, navigating: false)
       #expect(navigation.selectedItemID == other.navigationLayout.items.first?.id)
     }
@@ -295,13 +339,12 @@ import Testing
           query: query, page: 0, indexRevision: 1,
           preparing: false, catalogRevision: 1, libraryRevision: revision, localeIdentifier: "en",
           providers: providers, responses: result.map { [$0] } ?? [],
-          canDownload: true, canCancel: false, detectingLanguage: result == nil, grouped: grouped)
+          canDownload: true, canCancel: false, grouped: grouped)
         return cache.snapshot(for: key) {
           EmojiMatchContent(
             query: query, searchStore: search, usageStore: usage, catalog: catalog,
             enabledSearchProviders: providers, groupSearchResultsByProvider: grouped,
-            providerResults: key.responses, canDownloadMultilingualModel: true,
-            detectingLanguage: result == nil)
+            providerResults: key.responses, canDownloadMultilingualModel: true)
         }
       }
       let pending = EmojiSearchProviderResult(provider: .multilingual, matches: [], isPending: true)
@@ -338,7 +381,7 @@ import Testing
           providerResults: [result(.miniLM, ["1F375", "2615", "1FA81"])])
         let values = content.navigationLayout.items.map(\.selection.value)
         #expect(Set(values.prefix(2)) == expected)
-        #expect(values.contains("🍵"))
+        #expect(!values.contains("🍵"))
       }
       #expect(EmojiSearchStore.literal(for: "😀😀")?.value == "😀")
       #expect(EmojiSearchStore.literal(for: "😀😍") == nil)
@@ -364,6 +407,186 @@ import Testing
       #expect(!showsDownload("avocado", grouped: false))
       #expect(showsDownload("avocado", grouped: true))
       #expect(showsDownload("zzzzxxyy", grouped: false))
+    }
+  }
+
+  @Test func lateCloudAnswersNeverRerankLocalFamiliesOrOtherCloudSections() throws {
+    try withStore { usage in
+      let store = EmojiSearchStore()
+      let catalog = catalog()
+      for grouped in [false, true] {
+        func snapshot(_ results: [EmojiSearchProviderResult]) -> EmojiMatchContent {
+          EmojiMatchContent(
+            query: "coffee", searchStore: store, usageStore: usage, catalog: catalog,
+            enabledSearchProviders: Set(EmojiSearchProvider.allCases),
+            groupSearchResultsByProvider: grouped,
+            providerResults: [
+              result(.miniLM, ["2615", "1FA81"]), result(.multilingual, ["1F375", "2615"])
+            ] + results)
+        }
+        let pending = EmojiSearchProvider.online.map {
+          EmojiSearchProviderResult(provider: $0, matches: [], isLoading: true)
+        }
+        let start = snapshot(pending)
+        let localIDs = start.navigationLayout.items.map(\.id)
+        #expect(start.sections.prefix(3).map(\.provider) == [.chatGPT, .luna, .anthropic])
+        #expect(start.sections.prefix(3).allSatisfy { $0.isLoading })
+        let first = snapshot([result(.anthropic, ["2615", "1F375"]), pending[1], pending[0]])
+        var navigation = EmojiMatchNavigationState()
+        let picked = try #require(first.sections.first { $0.provider == .anthropic }?.items.last)
+        navigation.selectItemID(picked.id)
+        let complete = snapshot([
+          result(.luna, ["1F375", "1F375", "2615"]), result(.anthropic, ["2615", "1F375"]),
+          result(.chatGPT, ["1FA81", "2615"])
+        ])
+        #expect(start.sections.map(\.id) == complete.sections.map(\.id))
+        #expect(complete.sections.dropFirst(3).flatMap(\.items).map(\.id) == localIDs)
+        #expect(
+          complete.sections.prefix(3).map { $0.items.map(\.selection.id) }
+            == [["1FA81", "2615"], ["1F375", "2615"], ["2615", "1F375"]])
+        navigation.update(for: complete, newQuery: false, navigating: true)
+        #expect(navigation.selectedItemID == picked.id)
+        #expect(navigation.resolvedSelection(in: complete.navigationLayout) == picked.selection)
+        #expect(
+          Set(complete.navigationLayout.items.map(\.id)).count
+            == complete.navigationLayout.items.count)
+      }
+    }
+  }
+
+  @Test func expansionKeepsReturnAndSurvivesLateRepliesAndJumpsUntilTheNextQuery() throws {
+    try withStore { usage in
+      let store = EmojiSearchStore()
+      let catalog = catalog()
+      let ids = ["1F375", "2615", "1FA81", "1F44D", "1F34E", "1F34F", "1F352", "1F349"]
+      func snapshot(_ results: [EmojiSearchProviderResult]) -> EmojiMatchContent {
+        EmojiMatchContent(
+          query: "coffee", searchStore: store, usageStore: usage, catalog: catalog,
+          enabledSearchProviders: [.lexical, .chatGPT, .luna], providerResults: results)
+      }
+      let waiting = snapshot([])
+      let first = snapshot([result(.luna, ids)])
+      let complete = snapshot([result(.luna, ids), result(.chatGPT, ids)])
+      let items = first.sections[1].items
+      try #require(items.count == 8)
+      var navigation = EmojiMatchNavigationState()
+      navigation.update(for: waiting, newQuery: true, navigating: false)
+      let local = try #require(navigation.selectedItemID)
+      navigation.update(for: first, newQuery: false, navigating: false)
+      navigation.toggleExpansion(for: .luna, in: first.navigationLayout)
+      #expect(navigation.selectedItemID == local)
+      #expect(navigation.resolvedSelection(in: first.navigationLayout)?.value == "☕")
+      navigation.resetSelection(in: first.navigationLayout)
+      #expect(navigation.selectedItemID == items[0].id)
+      let moved = navigation.move(.down, in: first.navigationLayout)
+      #expect(moved)
+      #expect(navigation.selectedItemID == items[6].id)
+      navigation.update(for: complete, newQuery: false, navigating: true)
+      #expect(navigation.selectedItemID == items[6].id)
+      #expect(navigation.resolvedSelection(in: complete.navigationLayout)?.value == "🍒")
+      navigation.selectProvider(.luna, in: complete)
+      #expect(navigation.selectedItemID == items.first?.id)
+      #expect(navigation.expandedProviders == [.luna])
+      navigation.toggleExpansion(for: .chatGPT, in: complete.navigationLayout)
+      navigation.update(for: complete, newQuery: true, navigating: false)
+      #expect(navigation.expandedProviders.isEmpty)
+      #expect(navigation.selectedItemID == local)
+    }
+  }
+
+  @Test func firstAvailableAnswerKeepsReturnUntilExplicitNavigation() throws {
+    try withStore { usage in
+      let store = EmojiSearchStore()
+      let catalog = catalog()
+      func snapshot(_ results: [EmojiSearchProviderResult]) -> EmojiMatchContent {
+        EmojiMatchContent(
+          query: "morning", searchStore: store, usageStore: usage, catalog: catalog,
+          enabledSearchProviders: [.miniLM, .chatGPT, .luna, .anthropic], providerResults: results)
+      }
+      var navigation = EmojiMatchNavigationState()
+      let start = snapshot([])
+      navigation.update(for: start, newQuery: true, navigating: false)
+      #expect(navigation.resolvedSelection(in: start.navigationLayout) == nil)
+      let answers = [
+        result(.anthropic, ["1F375"]), result(.chatGPT, ["1FA81"]),
+        result(.miniLM, ["2615"]), result(.luna, ["1F44D"])
+      ]
+      for count in 1...answers.count {
+        let next = snapshot(Array(answers.prefix(count)))
+        navigation.update(for: next, newQuery: false, navigating: false)
+        #expect(navigation.resolvedSelection(in: next.navigationLayout)?.value == "🍵")
+      }
+      let layout = snapshot(answers).navigationLayout
+      navigation.resetSelection(in: layout)
+      #expect(navigation.resolvedSelection(in: layout)?.value == "🪁")
+    }
+  }
+
+  @Test func fastCloudAnswersDoNotPinAWeakLocalLead() throws {
+    try withStore { usage in
+      let store = EmojiSearchStore()
+      let catalog = catalog()
+      func snapshot(_ results: [EmojiSearchProviderResult]) -> EmojiMatchContent {
+        EmojiMatchContent(
+          query: "quiet moment", searchStore: store, usageStore: usage, catalog: catalog,
+          enabledSearchProviders: [.lexical, .miniLM, .multilingual, .luna],
+          providerResults: results)
+      }
+      let weak = snapshot([])
+      let original = try #require(weak.navigationLayout.items.first)
+      let cloud = result(.luna, ["1F375"])
+      let partial = snapshot([cloud])
+      let complete = snapshot([
+        cloud, result(.miniLM, ["1F62F"]), result(.multilingual, ["1F92B"])
+      ])
+      #expect(!weak.hasLeadingMatch)
+      #expect(!partial.hasLeadingMatch)
+      #expect(complete.hasLeadingMatch)
+      #expect(complete.sections.last?.items.first?.selection.value == "🤫")
+      for navigating in [false, true] {
+        var navigation = EmojiMatchNavigationState()
+        navigation.update(for: weak, newQuery: true, navigating: false)
+        navigation.update(for: partial, newQuery: false, navigating: navigating)
+        #expect(navigation.selectedItemID == original.id)
+        navigation.update(for: complete, newQuery: false, navigating: navigating)
+        let expected = navigating ? original.selection.value : "🤫"
+        #expect(navigation.resolvedSelection(in: complete.navigationLayout)?.value == expected)
+      }
+    }
+  }
+
+  @Test func providerJumpNeverSubmitsHiddenLocalResults() throws {
+    try withStore { usage in
+      let store = EmojiSearchStore()
+      let catalog = catalog()
+      func snapshot(_ matches: [String], pending: Bool = false) -> EmojiMatchContent {
+        var response = result(.luna, matches)
+        response.isPending = pending
+        return EmojiMatchContent(
+          query: "coffee", searchStore: store, usageStore: usage, catalog: catalog,
+          enabledSearchProviders: [.lexical, .luna], providerResults: [response])
+      }
+      let waiting = snapshot([], pending: true)
+      let empty = snapshot([])
+      let complete = snapshot(["1F375", "2615"])
+      var navigation = EmojiMatchNavigationState()
+      navigation.update(for: waiting, newQuery: true, navigating: false)
+      #expect(navigation.resolvedSelection(in: waiting.navigationLayout)?.value == "☕")
+      navigation.selectProvider(.luna, in: waiting)
+      #expect(navigation.resolvedSelection(in: waiting.navigationLayout) == nil)
+      navigation.update(for: empty, newQuery: false, navigating: true)
+      #expect(navigation.resolvedSelection(in: empty.navigationLayout) == nil)
+      navigation.update(for: complete, newQuery: false, navigating: true)
+      #expect(navigation.resolvedSelection(in: complete.navigationLayout)?.value == "🍵")
+      navigation.selectProvider(.luna, in: waiting)
+      navigation.resetSelection(in: waiting.navigationLayout)
+      navigation.update(for: complete, newQuery: false, navigating: true)
+      #expect(navigation.resolvedSelection(in: complete.navigationLayout)?.value == "☕")
+      navigation.selectProvider(.luna, in: complete)
+      #expect(navigation.resolvedSelection(in: complete.navigationLayout)?.value == "🍵")
+      navigation.selectProvider(.luna, in: waiting)
+      navigation.update(for: complete, newQuery: true, navigating: false)
+      #expect(navigation.resolvedSelection(in: complete.navigationLayout)?.value == "☕")
     }
   }
 

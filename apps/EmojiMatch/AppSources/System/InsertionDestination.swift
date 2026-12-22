@@ -13,6 +13,7 @@ struct InsertionDestination {
     var activate: (NSRunningApplication) -> Bool
     var ownProcessIdentifier: pid_t
     var rawFocusedElement: (pid_t) -> AXUIElement? = { _ in nil }
+    var reportsNoFocus: (pid_t) -> Bool = { _ in false }
     var focusedWindow: (pid_t) -> AXUIElement? = { _ in nil }
     var elementWindow: (AXUIElement) -> AXUIElement? = { _ in nil }
     var hasWritableValue: (AXUIElement) -> Bool = { _ in false }
@@ -58,6 +59,12 @@ struct InsertionDestination {
         rawFocusedElement: { pid in
           elementAttribute(kAXFocusedUIElementAttribute, of: AXUIElementCreateApplication(pid))
         },
+        reportsNoFocus: { pid in
+          var value: CFTypeRef?
+          return AXUIElementCopyAttributeValue(
+            AXUIElementCreateApplication(pid), kAXFocusedUIElementAttribute as CFString, &value)
+            == .noValue
+        },
         focusedWindow: { pid in
           elementAttribute(kAXFocusedWindowAttribute, of: AXUIElementCreateApplication(pid))
         },
@@ -82,6 +89,7 @@ struct InsertionDestination {
   let allowsRichContent: Bool
   private let capturedWindow: AXUIElement?
   private let dependencies: Dependencies
+  private var waitingForReportedFocus = false
 
   static func capture(includeSelectedText: Bool = true) -> Self? {
     capture(includeSelectedText: includeSelectedText, dependencies: .live)
@@ -125,7 +133,24 @@ struct InsertionDestination {
     return destination.validatesIdentity(checkText: false) ? destination : nil
   }
 
+  func activatedForDelivery(afterGenmoji: Bool) -> Self? {
+    if afterGenmoji && dependencies.reportsNoFocus(application.processIdentifier) {
+      guard hasUnchangedHiddenControl(allowRecipient: false), dependencies.activate(application)
+      else { return nil }
+      var destination = self
+      destination.waitingForReportedFocus = true
+      return destination
+    }
+    return restoreFocus() ? self : nil
+  }
+
   func restoreFocus() -> Bool {
+    if waitingForReportedFocus {
+      if hasUnchangedHiddenControl(allowRecipient: true) { return true }
+      guard let capturedWindow else { return false }
+      return canActivateRecipient() && isInFocusedWindow(capturedWindow)
+        && hasUnchangedControl() && canActivateRecipient()
+    }
     guard initialSelectedRange != nil, canActivateRecipient() else { return false }
     if hasUnchangedControl() {
       return canActivateRecipient() && dependencies.activate(application)
@@ -137,6 +162,21 @@ struct InsertionDestination {
       return isInFocusedWindow(window) && canActivateRecipient()
     }
     return canReassertFocus(in: window) && dependencies.focus(focusedElement)
+  }
+
+  private func hasUnchangedHiddenControl(allowRecipient: Bool) -> Bool {
+    guard let window = capturedWindow, initialSelectedRange != nil else { return false }
+    let pid = application.processIdentifier
+    func stillHidden() -> Bool {
+      guard dependencies.isAlive(application), isInFocusedWindow(window),
+        dependencies.focusedElement(pid) == nil, dependencies.reportsNoFocus(pid),
+        let frontmost = dependencies.frontmostApplication()?.processIdentifier
+      else { return false }
+      return frontmost == dependencies.ownProcessIdentifier || (allowRecipient && frontmost == pid)
+    }
+    return stillHidden() && dependencies.isEditable(focusedElement)
+      && dependencies.hasWritableValue(focusedElement)
+      && hasUnchangedRange(of: focusedElement) && stillHidden()
   }
 
   func isValidForDelivery() -> Bool {
@@ -191,6 +231,7 @@ struct InsertionDestination {
 
   private func hasUnchangedControl(checkText: Bool = true) -> Bool {
     guard dependencies.isAlive(application), dependencies.isEditable(focusedElement),
+      !waitingForReportedFocus || dependencies.hasWritableValue(focusedElement),
       let focused = dependencies.focusedElement(application.processIdentifier),
       CFEqual(focused, focusedElement)
     else { return false }

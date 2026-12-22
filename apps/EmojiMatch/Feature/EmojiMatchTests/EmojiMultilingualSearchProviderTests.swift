@@ -38,29 +38,57 @@ import Testing
       let vector = try await provider.embedding(for: probe.query)
       #expect(vector.count == 384)
       #expect(zip(vector, probe.vector).allSatisfy { abs($0 - $1) < 0.0001 })
-      let matches = try await provider.matches(for: probe.query, localeIdentifier: "en")
+      let matches = try await provider.matches(
+        for: probe.query, localeIdentifier: "en", ranking: .nearest(limit: 6))
       if probe.query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
         #expect(matches.isEmpty)
       } else {
         #expect(matches.map(\.id) == probe.topIDs)
         #expect(zip(matches, probe.scores).allSatisfy { abs($0.score - $1) < 0.0001 })
         #expect(matches.allSatisfy { !$0.value.isEmpty && $0.sourceURLs.isEmpty })
-        let repeated = try await provider.matches(for: probe.query, localeIdentifier: "ja")
+        let repeated = try await provider.matches(
+          for: probe.query, localeIdentifier: "ja", ranking: .nearest(limit: 6))
         #expect(repeated == matches)
       }
     }
   }
 
-  @Test func equalScoresKeepCanonicalCatalogOrder() {
+  @Test func calibratedSuggestionsPreserveRawScoresAndRejectIrrelevantTails() async throws {
+    let provider = try EmojiMultilingualSearchProvider(resourceDirectory: resourceDirectory)
+    let query = "Ранкова кава"
+    let raw = try await provider.matches(
+      for: query, localeIdentifier: "uk", ranking: .nearest(limit: 6))
+    let coffee = try await provider.matches(for: query, localeIdentifier: "en")
+    #expect(coffee.first?.value == "☕")
+    #expect(!coffee.contains { $0.value == "®️" })
     #expect(
-      EmojiMultilingualSearchProvider.rankedIndices(for: [0.4, 0.8, 0.8, -0.1, 0.4, 0.8, 0.4, 0.4])
-        == [1, 2, 5, 0, 4, 6])
+      try await provider.matches(for: query, localeIdentifier: "uk", ranking: .nearest(limit: 6))
+        == raw)
+    await provider.clearQuery()
+    #expect(try await provider.matches(for: query, localeIdentifier: "uk") == coffee)
+    for name in ["cat", "gato", "кіт", "猫", "고양이"] {
+      let matches = try await provider.matches(for: name, localeIdentifier: "en")
+      #expect(matches.first?.value == "🐈")
+    }
+    let fruit = try await provider.matches(for: "fruit", localeIdentifier: "en")
+    #expect((7...18).contains(fruit.count))
+    #expect(fruit.contains { $0.value == "🍐" })
+    #expect(fruit.contains { $0.value == "🍌" })
+    let tea = try await provider.matches(for: "tea", localeIdentifier: "en")
+    #expect(tea.contains { $0.value == "🍵" })
+    let flag = try await provider.matches(for: "us flag", localeIdentifier: "en")
+    #expect(flag.map(\.value) == ["🇺🇸"])
+    for text in ["qzmxvbp", "<unk>"] {
+      #expect(try await provider.matches(for: text, localeIdentifier: "en").isEmpty)
+    }
   }
 
-  @Test func emptyQueryNeedsNoResources() async throws {
+  @Test func emptyAndNonverbalQueriesNeedNoResources() async throws {
     let provider = try EmojiMultilingualSearchProvider(
       resourceDirectory: URL(fileURLWithPath: "/missing-multilingual-resources"))
-    #expect(try await provider.matches(for: " \n\t", localeIdentifier: "en").isEmpty)
+    for query in [" \n\t", "🐈", "!!!"] {
+      #expect(try await provider.matches(for: query, localeIdentifier: "en").isEmpty)
+    }
   }
 
   @Test func cancellationPrecedesLoading() async throws {

@@ -76,15 +76,143 @@ final class AppSettings {
       defaults.set(multilingualSearchEnabled, forKey: prefix + ".multilingualSearchEnabled")
     }
   }
-  var lunaSearchEnabled: Bool {
-    didSet { defaults.set(lunaSearchEnabled, forKey: prefix + ".lunaSearchEnabled") }
-  }
-  var sharePrefilledSearchesWithLuna: Bool {
-    didSet {
-      defaults.set(
-        sharePrefilledSearchesWithLuna, forKey: prefix + ".sharePrefilledSearchesWithLuna")
+  private struct Online: Codable, Equatable {
+    var enabled: Set<EmojiSearchProvider> = []
+    var sharing: [String: String] = [:]
+    var accountID: UUID?
+    var model: String?
+    var fastMode = false
+
+    static func load(_ data: Data?) -> Self {
+      guard let data, let saved = try? JSONDecoder().decode(Self.self, from: data),
+        saved.enabled.isSubset(of: EmojiSearchProvider.online),
+        saved.model == nil || (saved.accountID != nil && saved.model?.isEmpty == false)
+      else { return Self() }
+      for (source, identifier) in saved.sharing {
+        guard let provider = EmojiSearchProvider(rawValue: source), saved.enabled.contains(provider)
+        else { return Self() }
+        if provider == .chatGPT {
+          guard saved.accountID?.uuidString == identifier else { return Self() }
+        } else {
+          guard EmojiSearchConnection.isKeyFingerprint(identifier) else { return Self() }
+        }
+      }
+      return saved
     }
   }
+
+  private var online: Online {
+    didSet {
+      guard online != oldValue else { return }
+      var changed = online.enabled.symmetricDifference(oldValue.enabled)
+      for provider in EmojiSearchProvider.online
+      where online.sharing[provider.rawValue] != oldValue.sharing[provider.rawValue] {
+        changed.insert(provider)
+      }
+      if online.accountID != oldValue.accountID || online.model != oldValue.model {
+        changed.insert(.chatGPT)
+      }
+      if online.fastMode != oldValue.fastMode { changed.formUnion(oldValue.enabled) }
+      for provider in changed { invalidateOnlineSearch(provider) }
+      if let data = try? JSONEncoder().encode(online) {
+        defaults.set(data, forKey: prefix + ".onlineSearch")
+      }
+    }
+  }
+
+  @ObservationIgnored private var cancellations: [EmojiSearchProvider: () -> Void] = [:]
+
+  func bindOnlineSearch(_ provider: EmojiSearchProvider, cancel: @escaping () -> Void) {
+    invalidateOnlineSearch(provider)
+    cancellations[provider] = cancel
+  }
+
+  private func invalidateOnlineSearch(_ provider: EmojiSearchProvider) {
+    cancellations.removeValue(forKey: provider)?()
+  }
+
+  var onlineProviders: Set<EmojiSearchProvider> {
+    get { online.enabled }
+    set {
+      guard newValue.isSubset(of: EmojiSearchProvider.online) else { return }
+      var updated = online
+      updated.enabled = newValue
+      for provider in online.enabled.subtracting(newValue) {
+        updated.sharing.removeValue(forKey: provider.rawValue)
+      }
+      online = updated
+    }
+  }
+
+  var fastCloudSearch: Bool {
+    get { online.fastMode }
+    set { online.fastMode = newValue }
+  }
+
+  func sharesPrefill(with provider: EmojiSearchProvider) -> Bool {
+    online.sharing[provider.rawValue] != nil
+  }
+
+  func grantPrefill(to connection: EmojiSearchConnection) {
+    guard online.enabled.contains(connection.provider),
+      connection.provider != .chatGPT || online.accountID?.uuidString == connection.identifier
+    else { return }
+    online.sharing[connection.provider.rawValue] = connection.identifier
+  }
+
+  func revokePrefill(for provider: EmojiSearchProvider) {
+    online.sharing.removeValue(forKey: provider.rawValue)
+  }
+
+  @discardableResult
+  func verifyPrefill(for provider: EmojiSearchProvider, connection: EmojiSearchConnection?) -> Bool
+  {
+    guard let grant = online.sharing[provider.rawValue] else { return false }
+    guard connection?.provider == provider, connection?.identifier == grant else {
+      revokePrefill(for: provider)
+      return false
+    }
+    return true
+  }
+
+  var chatGPTAccountID: UUID? { online.accountID }
+
+  var chatGPTModel: String? {
+    get { online.model }
+    set {
+      guard newValue != online.model else { return }
+      var updated = online
+      updated.model = newValue
+      updated.sharing.removeValue(forKey: EmojiSearchProvider.chatGPT.rawValue)
+      online = updated
+    }
+  }
+
+  func selectChatGPTAccount(_ id: UUID?) {
+    guard id != online.accountID else { return }
+    var updated = online
+    updated.accountID = id
+    updated.model = nil
+    updated.sharing.removeValue(forKey: EmojiSearchProvider.chatGPT.rawValue)
+    online = updated
+  }
+
+  func credentialsWillChange(for provider: EmojiSearchProvider) {
+    invalidateOnlineSearch(provider)
+    revokePrefill(for: provider)
+  }
+
+  var unconfirmedChatGPTSignOut: Bool {
+    didSet {
+      defaults.set(unconfirmedChatGPTSignOut, forKey: prefix + ".unconfirmedChatGPTSignOut")
+    }
+  }
+
+  var confirmedPlanUsage: Bool {
+    get { defaults.bool(forKey: prefix + ".confirmedPlanUsage") }
+    set { defaults.set(newValue, forKey: prefix + ".confirmedPlanUsage") }
+  }
+
   var groupSearchResultsByProvider: Bool {
     didSet {
       defaults.set(groupSearchResultsByProvider, forKey: prefix + ".groupSearchResultsByProvider")
@@ -96,26 +224,36 @@ final class AppSettings {
     if lexicalSearchEnabled { providers.insert(.lexical) }
     if miniLMSearchEnabled { providers.insert(.miniLM) }
     if multilingualSearchEnabled { providers.insert(.multilingual) }
-    if lunaSearchEnabled { providers.insert(.luna) }
+    providers.formUnion(onlineProviders)
     return providers
   }
 
-  /// Scope this decision to the entire picker. Edits and undo can recover selected
-  /// text even after the visible field has been emptied.
   func searchProviders(prefilled: Bool) -> Set<EmojiSearchProvider> {
-    guard prefilled, !sharePrefilledSearchesWithLuna else { return enabledSearchProviders }
-    return enabledSearchProviders.subtracting([.luna])
+    guard prefilled else { return enabledSearchProviders }
+    return enabledSearchProviders.filter { !$0.isOnline || sharesPrefill(with: $0) }
   }
 
   let searchCredentialService: String
+  let chatGPT: ChatGPTPlan
 
   init(
     defaults: UserDefaults = .standard, prefix: String = "com.dimasike.EmojiMatch.settings",
-    credentialService: String? = nil
+    credentialService: String? = nil, credentialDirectory: URL? = nil, chatGPT: ChatGPTPlan? = nil
   ) {
     self.defaults = defaults
     self.prefix = prefix
-    self.searchCredentialService = credentialService ?? prefix + ".search"
+    unconfirmedChatGPTSignOut = defaults.bool(forKey: prefix + ".unconfirmedChatGPTSignOut")
+    let service = credentialService ?? prefix + ".search"
+    self.searchCredentialService = service
+    self.chatGPT =
+      chatGPT
+      ?? ChatGPTPlan(
+        accounts: ChatGPTAccounts(
+          storage: .keychain(
+            service: service,
+            directory: credentialDirectory
+              ?? URL.applicationSupportDirectory.appending(path: service))))
+    online = Online.load(defaults.data(forKey: prefix + ".onlineSearch"))
     openShortcut =
       defaults.data(forKey: prefix + ".shortcut")
       .flatMap {
@@ -131,10 +269,6 @@ final class AppSettings {
       defaults.object(forKey: prefix + ".miniLMSearchEnabled") as? Bool ?? true
     multilingualSearchEnabled =
       defaults.object(forKey: prefix + ".multilingualSearchEnabled") as? Bool ?? true
-    lunaSearchEnabled =
-      defaults.object(forKey: prefix + ".lunaSearchEnabled") as? Bool ?? false
-    sharePrefilledSearchesWithLuna =
-      defaults.object(forKey: prefix + ".sharePrefilledSearchesWithLuna") as? Bool ?? false
     groupSearchResultsByProvider =
       defaults.object(forKey: prefix + ".groupSearchResultsByProvider") as? Bool ?? false
   }

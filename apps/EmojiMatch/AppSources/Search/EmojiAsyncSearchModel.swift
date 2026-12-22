@@ -18,7 +18,10 @@ final class EmojiAsyncSearchModel {
     let insertedAt: ContinuousClock.Instant
   }
 
-  private(set) var isLoading = false
+  private enum Phase { case idle, waiting, searching }
+  private var phase = Phase.idle
+  var isLoading: Bool { phase != .idle }
+  private(set) var invalidated = false
   private(set) var failure: String?
   private(set) var issue: EmojiSearchIssue?
   private var visibleKey: Key?
@@ -31,7 +34,7 @@ final class EmojiAsyncSearchModel {
   private let failureMessage: String
   private let search: @Sendable (String, String) async throws -> [EmojiSearchMatch]
   private let debounce: Duration
-  private let encoder: EmojiSearchProvider?
+  private let provider: EmojiSearchProvider?
   private let cacheCapacity: Int
   private let cacheTTL: Duration
   private let now: () -> ContinuousClock.Instant
@@ -39,14 +42,14 @@ final class EmojiAsyncSearchModel {
   init(
     search: @escaping @Sendable (String, String) async throws -> [EmojiSearchMatch],
     debounce: Duration = .milliseconds(300),
-    encoder: EmojiSearchProvider? = nil,
+    provider: EmojiSearchProvider? = nil,
     failureMessage: String = "Online search is unavailable. Local results are still available.",
     cacheCapacity: Int = 64,
     cacheTTL: Duration = .seconds(300),
     now: @escaping () -> ContinuousClock.Instant = { ContinuousClock.now }
   ) {
     self.search = search
-    self.encoder = encoder
+    self.provider = provider
     self.failureMessage = failureMessage
     self.debounce = max(.zero, debounce)
     self.cacheCapacity = max(0, cacheCapacity)
@@ -55,16 +58,14 @@ final class EmojiAsyncSearchModel {
   }
 
   func delay(hasLocalResults: Bool) -> Duration {
-    // Core ML cannot interrupt an in-flight prediction. Let ordinary typing
-    // settle before starting E5 when the picker already has something to show.
-    encoder == .multilingual && hasLocalResults ? .milliseconds(225) : debounce
+    provider == .multilingual && hasLocalResults ? .milliseconds(150) : debounce
   }
 
   func request(
     query: String, localeIdentifier: String,
-    route: EmojiSemanticLanguageRouter.Route? = nil, hasLocalResults: Bool = false
+    route: EmojiSearchRoute? = nil, hasLocalResults: Bool = false
   ) async {
-    guard !Task.isCancelled else { return }
+    guard !invalidated, !Task.isCancelled else { return }
     cancel()
     guard EmojiSearchQuery.accepts(query) else {
       issue = EmojiSearchIssue(.inputTooLong)
@@ -77,18 +78,7 @@ final class EmojiAsyncSearchModel {
       return
     }
     let id = requestID
-    if let encoder {
-      let active: EmojiSemanticLanguageRouter.Route
-      if let route {
-        active = route
-      } else {
-        active = await EmojiSemanticLanguageRouter.Route(enabled: [encoder], query: key.query)
-          .resolved()
-      }
-      guard !Task.isCancelled, requestID == id, active.allows(encoder, for: key.query) else {
-        return
-      }
-    }
+    if let provider, let route, !route.allows(provider, for: key.query) { return }
     visibleKey = key
     if let cached = cachedMatches(for: key) {
       visibleMatches = cached
@@ -97,15 +87,20 @@ final class EmojiAsyncSearchModel {
 
     let search = search
     let debounce = delay(hasLocalResults: hasLocalResults)
-    let task = Task {
+    let waitsForCloud = provider?.isOnline == true && debounce > .zero
+    phase = waitsForCloud ? .waiting : .searching
+    let task = Task { [weak self] in
       try await Task.sleep(for: debounce)
       try Task.checkCancellation()
+      if waitsForCloud {
+        guard let self, self.requestID == id else { throw CancellationError() }
+        self.phase = .searching
+      }
       PickerPerformance.mark("ProviderStarted")
       defer { PickerPerformance.mark("ProviderFinished") }
       return try await search(key.query, key.localeIdentifier)
     }
     operation = task
-    isLoading = true
 
     await withTaskCancellationHandler {
       do {
@@ -113,11 +108,11 @@ final class EmojiAsyncSearchModel {
         guard requestID == id, !Task.isCancelled, !task.isCancelled else { return }
         visibleMatches = results
         store(results, for: key)
-        isLoading = false
+        phase = .idle
         operation = nil
       } catch {
         guard requestID == id, !Task.isCancelled, !task.isCancelled else { return }
-        isLoading = false
+        phase = .idle
         operation = nil
         if !(error is CancellationError) {
           issue = EmojiSearchIssue.from(error, fallbackMessage: failureMessage)
@@ -133,6 +128,14 @@ final class EmojiAsyncSearchModel {
     }
   }
 
+  func retry(query: String, localeIdentifier: String, route: EmojiSearchRoute) async {
+    guard !invalidated, visibleKey == Key(query: query, localeIdentifier: localeIdentifier),
+      let issue, issue.recovery == .retry || issue.recovery == .wait,
+      issue.retryAt.map({ $0 <= Date() }) ?? true
+    else { return }
+    await request(query: query, localeIdentifier: localeIdentifier, route: route)
+  }
+
   func matches(for query: String, localeIdentifier: String) -> [EmojiSearchMatch] {
     guard EmojiSearchQuery.accepts(query) else { return [] }
     let key = Key(query: query, localeIdentifier: localeIdentifier)
@@ -143,7 +146,7 @@ final class EmojiAsyncSearchModel {
   func result(
     for query: String, localeIdentifier: String, provider: EmojiSearchProvider
   ) -> EmojiSearchProviderResult {
-    guard EmojiSearchQuery.accepts(query) else {
+    guard !invalidated, EmojiSearchQuery.accepts(query) else {
       return EmojiSearchProviderResult(provider: provider, matches: [])
     }
     let key = Key(query: query, localeIdentifier: localeIdentifier)
@@ -154,8 +157,13 @@ final class EmojiAsyncSearchModel {
       return EmojiSearchProviderResult(provider: provider, matches: [], isPending: true)
     }
     return EmojiSearchProviderResult(
-      provider: provider, matches: visibleMatches, isLoading: isLoading, failure: failure,
-      issue: issue)
+      provider: provider, matches: visibleMatches, isLoading: phase == .searching,
+      failure: failure, isPending: phase == .waiting, issue: issue)
+  }
+
+  func invalidate() {
+    invalidated = true
+    clear()
   }
 
   func clear() {
@@ -176,7 +184,7 @@ final class EmojiAsyncSearchModel {
     operation = nil
     visibleKey = nil
     visibleMatches = []
-    isLoading = false
+    phase = .idle
     failure = nil
     issue = nil
   }

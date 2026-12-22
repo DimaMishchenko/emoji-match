@@ -5,6 +5,7 @@ import DesignSystem
 import SwiftUI
 
 struct EmojiMatchSettingsView: View {
+  static let windowIdentifier = NSUserInterfaceItemIdentifier("EmojiMatch.Settings")
   @Bindable var settings: AppSettings
   let clearHistory: () -> Void
   let setShortcutRecording: (Bool) -> Void
@@ -38,7 +39,7 @@ struct EmojiMatchSettingsView: View {
   let library: StickerLibraryModel
   let genmojiLibrary: StickerLibraryModel
   let onCreateGenmoji: ((CGRect) -> Void)?
-  var onSearchCredentialsChanged: () -> Void = {}
+  let onSearchCredentialsChanged: (EmojiSearchProvider) async -> Void
   var multilingualModel: EmojiMultilingualModelStore? = nil
   let onRemoveMultilingualModel: () async throws -> Void
 

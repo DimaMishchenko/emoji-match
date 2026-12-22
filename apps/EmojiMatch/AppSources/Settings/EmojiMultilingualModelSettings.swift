@@ -8,59 +8,68 @@ struct EmojiMultilingualModelSettings: View {
   @State private var removing = false
 
   var body: some View {
-    if let model {
-      Group {
-        switch model.state {
-        case .notInstalled:
-          HStack {
-            Text("Not downloaded").foregroundStyle(Color.ds.textSecondary)
-            Spacer()
-            Button("Download") { model.startDownload() }
+    VStack(alignment: .leading, spacing: .ds.spacing.xs) {
+      HStack {
+        VStack(alignment: .leading) {
+          Text(EmojiSearchProvider.multilingual.title)
+          if let model {
+            detail(model)
+          } else {
+            Text(EmojiMultilingualModelFeedback.unavailableMessage)
+              .font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
           }
-        case .checking:
-          ProgressView("Checking language model…").controlSize(.small)
-        case .downloading(let progress):
-          ProgressView(value: progress) {
-            Text("Downloading language model…")
-          } currentValueLabel: {
-            Text(progress, format: .percent.precision(.fractionLength(0)))
-          }
-          Button("Cancel") { Task { await model.cancel() } }
-        case .installing:
-          ProgressView("Installing language model…").controlSize(.small)
-          Button("Cancel") { Task { await model.cancel() } }
-        case .cancelling:
-          ProgressView("Cancelling…").controlSize(.small)
-        case .ready:
-          HStack {
-            Text("Available offline").foregroundStyle(Color.ds.textSecondary)
-            Spacer()
-            Button("Remove", role: .destructive) {
-              removing = true
-              removalError = nil
-              Task {
-                defer { removing = false }
-                do { try await onRemove() } catch { removalError = error.localizedDescription }
-              }
-            }
-            .disabled(removing)
-          }
-        case .failed(let message):
-          Text(message).font(.caption).foregroundStyle(Color.ds.textSecondary)
-          Button("Try Again") { model.startDownload() }
         }
-        if let removalError {
-          Text(removalError).font(.caption).foregroundStyle(Color.ds.textSecondary)
+        Spacer()
+        if let model { action(model) }
+      }
+      if let model, case .downloading(let progress) = model.state {
+        ProgressView(value: progress)
+      }
+      if let removalError {
+        Text(removalError).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
+      }
+    }
+    .task {
+      if let model, model.state == .notInstalled {
+        _ = try? await model.availableResourceDirectory(recheck: true)
+      }
+    }
+  }
+
+  private func detail(_ model: EmojiMultilingualModelStore) -> some View {
+    let text: String
+    switch model.state {
+    case .notInstalled: text = model.downloadSummary
+    case .checking: text = "Checking model…"
+    case .downloading(let progress):
+      text = "Downloading " + progress.formatted(.percent.precision(.fractionLength(0)))
+    case .installing: text = "Installing…"
+    case .cancelling: text = "Cancelling…"
+    case .ready: text = "Available offline"
+    case .failed(let message): text = message
+    }
+    return Text(text).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
+  }
+
+  @ViewBuilder private func action(_ model: EmojiMultilingualModelStore) -> some View {
+    switch model.state {
+    case .notInstalled, .failed:
+      Button(model.state == .notInstalled ? "Download" : "Try Again") { model.startDownload() }
+        .help("Download E5 from GitHub without sending searches. " + model.downloadSummary)
+    case .downloading, .installing:
+      Button("Cancel") { Task { await model.cancel() } }
+    case .checking, .cancelling:
+      ProgressView().controlSize(.small)
+    case .ready:
+      Button("Remove", role: .destructive) {
+        removing = true
+        removalError = nil
+        Task {
+          defer { removing = false }
+          do { try await onRemove() } catch { removalError = error.localizedDescription }
         }
       }
-      .task {
-        if model.state == .notInstalled {
-          _ = try? await model.availableResourceDirectory(recheck: true)
-        }
-      }
-    } else {
-      Text(EmojiMultilingualModelFeedback.unavailableMessage)
-        .font(.caption).foregroundStyle(Color.ds.textSecondary)
+      .disabled(removing)
     }
   }
 }

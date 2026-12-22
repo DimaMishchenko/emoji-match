@@ -6,6 +6,7 @@ nonisolated struct Probe: Decodable {
   let tokenIDs: [Int]
   let vector: [Float]
   let topIDs: [String]
+  let scores: [Double]
 }
 
 @main struct NativeCheck {
@@ -53,12 +54,16 @@ nonisolated struct Probe: Decodable {
       let vector = try await provider.embedding(for: probe.query)
       let error = zip(vector, probe.vector).map { abs($0 - $1) }.max() ?? .infinity
       guard error < 0.0001 else { fatalError("Vector mismatch: \(error)") }
-      let matches = try await provider.matches(for: probe.query, localeIdentifier: "en")
+      let matches = try await provider.matches(
+        for: probe.query, localeIdentifier: "en", ranking: .nearest(limit: 6))
       guard matches.map(\.id) == (probe.query.isEmpty ? [] : probe.topIDs) else {
         fatalError("Ranking mismatch \(probe.query) \(matches)")
       }
+      let scoreError = zip(matches, probe.scores).map { abs($0.score - $1) }.max() ?? 0
+      guard scoreError < 0.0001 else { fatalError("Score mismatch: \(scoreError)") }
       rows.append([
         "query": String(probe.query.prefix(80)), "maxVectorError": error,
+        "maxScoreError": scoreError,
         "topIDs": matches.map(\.id)
       ])
     }

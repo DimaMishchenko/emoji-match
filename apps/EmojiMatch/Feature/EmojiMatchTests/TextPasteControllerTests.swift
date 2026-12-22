@@ -452,11 +452,24 @@ import Testing
     }
   }
 
+  @Test func staleDestinationAfterSnapshotNeverChangesClipboard() throws {
+    let harness = PasteHarness()
+    defer { harness.board.releaseGlobally() }
+    let changeCount = harness.board.changeCount
+    harness.failValidationOnCall = 2
+    #expect(!harness.session.paste(emoji, to: try destination()))
+    #expect(harness.board.changeCount == changeCount)
+    #expect(harness.board.string(forType: .string) == "original")
+    #expect(harness.events.isEmpty)
+  }
+
   @Test func staleDestinationAfterWriteRollsBackWithoutPosting() throws {
     let harness = PasteHarness()
     defer { harness.board.releaseGlobally() }
-    harness.failValidationOnCall = 2
+    let changeCount = harness.board.changeCount
+    harness.failValidationOnCall = 3
     #expect(!harness.session.paste(emoji, to: try destination()))
+    #expect(harness.board.changeCount > changeCount)
     #expect(harness.board.string(forType: .string) == "original")
     #expect(harness.events.isEmpty)
   }

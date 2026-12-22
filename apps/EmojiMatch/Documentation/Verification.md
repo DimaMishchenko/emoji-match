@@ -62,19 +62,40 @@ controlled fixture copies; restore only while still owning the value, preserving
 
 ## Observe the affected outcomes
 
-For FIND-05/SET-05, Settings → Search independently controls Names & Keywords, MiniLM, E5 and Luna. With
-Luna off and E5 already installed, verify each local model and automatic selection with both enabled without network, and direct name/shortcode/glyph matches staying
-ahead of suggestions. Verify cold model loading, repeated searches, typing during inference, clearing,
-dismissal and preserved keyboard selection. Luna requires a saved Keychain key; never paste real keys into logs or fixtures. Verify Save/Remove using a task-owned credential namespace,
-and observe local fallback after an injected/unavailable provider without treating it as live success.
-Verify the online opt-in explains that selected-text prefill also becomes a transmitted query,
-including a picker opened without further typing. Changes apply on reopening the picker.
+For OPEN-02, FIND-03, FIND-05, SET-05 and dependent SEND-01, start with all cloud providers
+off. Check immediate local matches, both local encoders, late results, editing and dismissal.
+Use a task-owned recipient with known selected text. Enable all providers without sharing and
+verify the On Mac explanation, editing, clearing, retyping and Undo. A separate opt-in is
+required for each prefilled destination. Check a permitted subset and verify the Cloud popover
+identifies allowed, excluded and billable destinations. Change the ChatGPT account or model,
+disable one provider and replace one credential. Each change should revoke only the affected
+grant and cancel only that provider's in-flight results. Use an injected key change outside
+Settings too. Verify that the new key receives no selected text until explicitly approved.
+Verify that starting and cancelling Add Account cannot grant access to the prior registration.
 
-Use Settings → Search in the isolated app to configure Luna with its Keychain key.
-Request secrets through the secure secret tool. Provider transport unit tests use injected responses;
-they do not establish live-provider behavior. No key-file override or search-result recording path is maintained. The five-minute caches are scoped to one picker
-presentation. Native tokenizer/vector parity and logic tests support, but do not prove, visible
-result order or live-provider quality.
+With staggered synthetic answers, check the six static circles during typing, then the
+Searching label and gentle pulse. With Reduce Motion on, keep the circles still. Compare the
+local row positions, selection, text caret and scroll offset before and after each reply.
+Follow a Cloud result link while that section is still loading. Return must never select a
+hidden local item. Once loaded, check the selected item and its visibility as earlier providers
+finish. Compare normal and Fast mode at the transport boundary using identical models and
+credentials. Report that measurement separately from server and display latency.
+
+- Use separate throwaway keys to verify Save, replacement, removal while inactive and persistence
+  without making a network request. Do not send a real credential through chat, logs, the
+  clipboard, screenshots or a test fixture. Request a live key only through a private secret tool.
+- For ChatGPT, have the user complete the browser sign-in and grant plan usage personally.
+  Do not inspect browser credentials or other sessions. Check the first-use notice, account and
+  model choices, Manage usage, sign-out and removal. Exclude email, callback URLs and identifiers
+  from evidence. Cancel an attempt and check the listener stops.
+- For each authorized live check, enable grouping, disable the local sources and type one
+  synthetic query such as “coffee” into an initially empty picker. Check that the selected
+  provider returns a catalog family. Check the recipient's final value separately if testing
+  insertion. Do not count a browser redirect, saved credential, model list, HTTP success alone,
+  injected response or local result as a live recommendation. Report gaps separately for each path.
+
+No key-file override or result recording path is maintained in the app. Follow the
+[online search contract](OnlineSearch.md) for credential isolation and recovery.
 
 Prefer native computer-use interaction with the actual app and recipient. Bounded native AX or
 keyboard helpers are allowed when needed for inspection/input; keep them task-owned and temporary.
@@ -90,7 +111,10 @@ Choose flows from the changed IDs and their dependencies, for example:
   restart when persistence changes, and confirm source files remain intact.
 - Genmoji changes: GEN-01–02 plus affected library/delivery flows. Move/resize Settings before
   clicking Create Genmoji to check its fresh, horizontally centered button anchor; observe capture,
-  cancellation and visibility.
+  cancellation and visibility. For picker-origin creation, check return to a task-owned
+  recipient that temporarily hides its focused control. Inspect the final range and glyph
+  representation. A focus-only probe, a supplied adaptive glyph and a real system-generated
+  glyph are different checks. Distinguish each from a T3 composer actually accepting the paste.
 - Insertion/clipboard changes: SEND-01–03 with an owned recipient, a known selection, actual
   resulting content and an intervening copy. Cover Unicode-only and rich paths relevant to the fix.
 
@@ -164,33 +188,48 @@ opens the actual picker with that query and no captured recipient; it can verify
 typing/cancellation and navigation, but cannot establish insertion. For SEND-01 use the normal
 menu/shortcut entry from a task-owned recipient. Both overrides are absent in Release.
 
-For independent source controls, check Luna key entry/save appears only while enabled and a saved key remains removable when disabled;
-reopen the picker after changing settings. Disable all four and
-verify a nonempty query yields no source results while empty-query browsing still works. Enable
-Names & Keywords alone and verify imported-title, emoji and symbol matching. Enable each model
-alone, then both; ensure disabled sources do not dispatch and only the language-appropriate model
-runs. A disabled selected model must not fall back to the other encoder. Enable Luna in an isolated
-profile without a Luna key: Luna should report its own missing-key message while other sources
-remain usable. Never use a real key for this check.
+In Search settings check Local Models and Cloud Providers, setup sheets, Fast mode disclosure,
+and saved connection management with the provider disabled. Reopen the picker after a change.
+Disable every source and verify that an empty query still browses and a typed query offers
+settings. With Names & Keywords alone inspect `cat`, `car`, `hi`, a typo, an imported title,
+a symbol and an exact toned emoji. Include short, ambiguous, misspelled, multilingual and
+no-answer probes. Compare warm timings separately from model load and dispatch delays.
 
-Enable Group results by provider. Verify fixed labeled sections, independent loading/error/no-results
-messages, and the same family under two providers with distinct item identities. Check arrows,
-Return and skin-tone variants across section boundaries. Turn grouping off, reopen and confirm
-mixed results deduplicate while keeping exact lexical protection. Clearing restores browsing and
-cancels every operation; editing query/locale hides stale statuses as well as old matches. Grouping
-alone must not alter requests or enabled source membership.
+Enable Group local results by source with E5 installed. Verify MiniLM and E5 sections together
+for “cat”, “tea”, “fruit” and “good morning”. Check more than six meaningful suggestions for a
+broad query, fewer for a specific query and the absence of unrelated substring matches. Replace
+the query with “Ранкова кава”, “bonjour” and Japanese text. Check the original results disappear,
+including when MiniLM has no supported input. Try a different interface locale, then each encoder
+alone. Only enabled sources should dispatch. Literal emoji with Names & Keywords stay local.
 
-For semantic language routing, use an isolated profile with E5 installed, both models enabled, grouping on and
-Luna off. Search “good morning” and verify MiniLM alone appears; replace it with
-“Ранкова кава”, “bonjour” or Japanese text and verify E5 alone appears with no stale MiniLM rows
-or status. Repeat English text in a non-English interface and non-English text in an English
-interface. Ambiguous short terms can use E5. Clear/dismiss must cancel the active model.
+With all three cloud providers enabled, inspect sign-in and missing-key states in an isolated
+profile. Exercise independent offline transports with staggered responses, including an empty
+answer, error and responses of one, six, seven, ten and twelve. Confirm that the Cloud popover and
+provider headings omit numeric counts. Down enters the first ready row. Only answers with more than
+six matches show More. Confirm the first row stays put as the rest appear below.
+Move forward from six to seven with the keyboard, back to six, then vertically through the
+visible rows. After scrolling back up, check that the provider heading and its disclosure
+are visible. Check a short second row, simultaneous disclosures, Less with a selection on
+each row and a late reply while expanded. Confirm the recipient after Return on a second-row
+item and after expanding with a local selection. Scroll down in a long list, replace the query
+and verify the first provider is visible with all disclosures reset. Test both a fresh query
+and a cached answer. In a right-to-left layout check that the forward and back keys reverse.
+Check variant identity and grouping on and off.
+Confirm expansion and grouping never change dispatch or transmitted input. Compare Fast mode dispatch
+to standard mode with the same model and billing route. Report server latency only when measured
+against a separately authorized live account. Clearing and dismissal must cancel outstanding work.
+
+When testing GEN-01, distinguish focus restoration from receipt of the actual glyph. Check
+a control that reports AX no-value while inactive. Only the original window and unchanged
+selection can reactivate through the creator handoff. Verify that a changed field, window,
+selection or foreground app prevents stale insertion. Check a task-owned rich recipient’s
+final content and the clipboard restoration marker. Never send a message to establish insertion.
 
 ## Optional model installation and owned recovery
 
 For FIND-05/SET-05, start with E5 absent in a task-owned isolated profile. MiniLM English search
-must work offline; another-language query must offer an explicit model-download action, without
-starting a download automatically. In Settings, inspect the approximately 235 MB download and 575 MB installed-size disclosure.
+must work offline. Grouped E5 or an unresolved query must offer an explicit download action
+without starting it automatically. In Settings, inspect the approximately 235 MB download and 575 MB installed-size disclosure.
 Explicitly start download, observe progress, cancel, retry and remove. The picker also offers Cancel Download while an explicit download is active. Downloading must send no search
 query. Verify failure/cancellation leaves no promoted partial model; a successful install validates
 the pinned archive, exact extracted inventory and source model, compiles it, and enables offline E5
@@ -199,8 +238,9 @@ after source/grouping changes. Treat real download/compilation, cancellation and
 as runtime checks; small injected fixtures establish only validation and state-machine behavior.
 Do not alter the pinned descriptor or use the production model directory for destructive probes.
 
-For Luna, verify app-owned request spacing and rejected-key/cooldown state across close/reopen; a rejected key
-requires credential recovery, and reopening cannot evade a rate limit. Inspect typed Settings,
+For both API providers, verify request spacing and rejected-key/cooldown state across close/reopen.
+A rejected key requires credential recovery, and reopening cannot evade a rate limit.
+Check that plan limits pause only the affected ChatGPT account and no provider substitutes for it. Inspect typed Settings,
 Retry, wait and query-edit recovery without logging credentials or raw responses. Missing/failed
 sources must preserve all other enabled sources, grouping and navigation.
 

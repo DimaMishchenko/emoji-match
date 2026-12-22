@@ -12,6 +12,8 @@ struct BrowserView: View {
   let usageStore: EmojiUsageStore
   let searchQuery: String
   let selectedItemID: String?
+  let expandedProviders: Set<EmojiSearchProvider>
+  let onToggleExpansion: (EmojiSearchProvider) -> Void
   let followsSelection: Bool
   let onSelectItemID: (String) -> Void
   let onSelectEmoji: (EmojiSelection) -> Void
@@ -21,6 +23,8 @@ struct BrowserView: View {
   let onDownloadMultilingualModel: (() -> Void)?
   let onCancelMultilingualModel: (() -> Void)?
   let multilingualDownloadDescription: String?
+  let onRetry: (EmojiSearchProvider) -> Void
+  @Binding var jumpToProvider: EmojiSearchProvider?
   @Binding var categoryPage: Int
   @Binding var variantRequestID: String?
 
@@ -28,7 +32,9 @@ struct BrowserView: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @State private var visibleSectionIDs: [String] = []
   @State private var activeCategoryID: String?
+  @State private var scrollPosition = ScrollPosition()
   @State private var scrolledAwayFromTop = false
+  @State private var manuallyScrolled = false
 
   init(
     contentWidth: CGFloat = EmojiPickerMetrics.contentWidth,
@@ -37,6 +43,8 @@ struct BrowserView: View {
     usageStore: EmojiUsageStore,
     searchQuery: String,
     selectedItemID: String? = nil,
+    expandedProviders: Set<EmojiSearchProvider>,
+    onToggleExpansion: @escaping (EmojiSearchProvider) -> Void,
     followsSelection: Bool,
     onSelectItemID: @escaping (String) -> Void,
     onSelectEmoji: @escaping (EmojiSelection) -> Void,
@@ -46,6 +54,8 @@ struct BrowserView: View {
     onDownloadMultilingualModel: (() -> Void)? = nil,
     onCancelMultilingualModel: (() -> Void)? = nil,
     multilingualDownloadDescription: String? = nil,
+    onRetry: @escaping (EmojiSearchProvider) -> Void,
+    jumpToProvider: Binding<EmojiSearchProvider?>,
     categoryPage: Binding<Int> = .constant(0),
     variantRequestID: Binding<String?> = .constant(nil)
   ) {
@@ -55,10 +65,14 @@ struct BrowserView: View {
     self.usageStore = usageStore
     self.searchQuery = searchQuery
     self.selectedItemID = selectedItemID
+    self.expandedProviders = expandedProviders
+    self.onToggleExpansion = onToggleExpansion
     self.followsSelection = followsSelection
     self.onSelectItemID = onSelectItemID
     self.onSelectEmoji = onSelectEmoji
     self.onCopySelection = onCopySelection
+    self.onRetry = onRetry
+    self._jumpToProvider = jumpToProvider
     self._categoryPage = categoryPage
     self._variantRequestID = variantRequestID
     self.content = content
@@ -70,57 +84,59 @@ struct BrowserView: View {
 
   var body: some View {
     ScrollViewReader { proxy in
-      ZStack(alignment: .bottom) {
-        ScrollView(.vertical, showsIndicators: false) {
-          LazyVStack(alignment: .leading, spacing: EmojiPickerMetrics.sectionSpacing) {
-            if let error = catalog.loadError ?? (isSearching ? searchStore.loadError : nil) {
-              VStack(spacing: .ds.spacing.xs) {
-                Text(String(localized: "Emoji unavailable"))
-                Text(error).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
-                Button(String(localized: "Retry")) {
-                  if catalog.loadError != nil { catalog.reload() }
-                  if searchStore.loadError != nil { searchStore.reload() }
-                }
+      ScrollView(.vertical, showsIndicators: false) {
+        LazyVStack(alignment: .leading, spacing: EmojiPickerMetrics.sectionSpacing) {
+          if let error = catalog.loadError ?? (isSearching ? searchStore.loadError : nil) {
+            VStack(spacing: .ds.spacing.xs) {
+              Text(String(localized: "Emoji unavailable"))
+              Text(error).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
+              Button(String(localized: "Retry")) {
+                if catalog.loadError != nil { catalog.reload() }
+                if searchStore.loadError != nil { searchStore.reload() }
               }
-              .frame(maxWidth: .infinity)
-              .padding(.vertical, .ds.spacing.sm)
             }
-            ForEach(content.sections) { section in
-              sectionView(section).id(section.id)
-            }
-            if isSearching && content.navigationLayout.items.isEmpty && searchStore.loadError == nil
-              && catalog.loadError == nil && !content.sections.contains(where: { $0.status != nil })
-            {
-              Text(String(localized: .emNoResults))
-                .font(.ds.caption.weight(.semibold))
-                .foregroundStyle(Color.ds.textSecondary)
-                .frame(
-                  maxWidth: .infinity, minHeight: EmojiPickerMetrics.scrollHeight - .ds.spacing.lg)
-            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, .ds.spacing.sm)
           }
-          .id("browser-top")
-          .scrollTargetLayout()
-          .padding(.horizontal, horizontalContentInset)
-          .padding(
-            .top,
-            isSearching
-              ? EmojiPickerMetrics.searchResultsTopInset : EmojiPickerMetrics.browseTopInset
-          )
-          .padding(.bottom, EmojiPickerMetrics.categoryBarHeight + .ds.spacing.xs)
+          ForEach(content.sections) { section in
+            sectionView(section).id(section.id)
+          }
+          if isSearching && content.navigationLayout.items.isEmpty && searchStore.loadError == nil
+            && catalog.loadError == nil
+            && !content.sections.contains(where: { $0.status != nil || $0.isLoading })
+          {
+            Text(String(localized: .emNoResults))
+              .font(.ds.caption.weight(.semibold))
+              .foregroundStyle(Color.ds.textSecondary)
+              .frame(
+                maxWidth: .infinity, minHeight: EmojiPickerMetrics.scrollHeight - .ds.spacing.lg)
+          }
         }
-        .onScrollGeometryChange(for: Bool.self) { geometry in
-          geometry.contentOffset.y + geometry.contentInsets.top > 0.5
-        } action: { _, scrolled in
-          scrolledAwayFromTop = scrolled
+        .scrollTargetLayout()
+        .padding(.horizontal, horizontalContentInset)
+        .padding(.bottom, .ds.spacing.xs)
+      }
+      .contentMargins(
+        .top,
+        isSearching ? EmojiPickerMetrics.searchResultsTopInset : EmojiPickerMetrics.browseTopInset,
+        for: .scrollContent
+      )
+      .scrollPosition($scrollPosition)
+      .onScrollGeometryChange(for: Bool.self) { geometry in
+        geometry.contentOffset.y + geometry.contentInsets.top > 0.5
+      } action: { _, scrolled in
+        scrolledAwayFromTop = scrolled
+      }
+      .onScrollPhaseChange { _, phase in
+        if phase == .interacting {
+          activeCategoryID = nil
+          manuallyScrolled = true
         }
-        .onScrollPhaseChange { _, phase in
-          if phase == .interacting { activeCategoryID = nil }
-        }
-
-        .frame(height: EmojiPickerMetrics.browserHeight)
+      }
+      .safeAreaInset(edge: .bottom, spacing: 0) {
         categoryBar(proxy: proxy)
           .padding(.horizontal, categoryPage == 1 ? 12 : 8)
-          .frame(height: EmojiPickerMetrics.categoryBarHeight)
+          .frame(width: contentWidth, height: EmojiPickerMetrics.categoryBarHeight)
           .background(.ultraThinMaterial)
       }
       .onScrollTargetVisibilityChange(idType: String.self, threshold: 0.01) {
@@ -131,22 +147,58 @@ struct BrowserView: View {
         selectCategory(section, proxy: proxy)
       }
       .onChange(of: searchQuery) { _, newQuery in
+        manuallyScrolled = false
         guard scrolledAwayFromTop, !newQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         else { return }
-        proxy.scrollTo("browser-top", anchor: .top)
+        scrollPosition.scrollTo(edge: .top)
       }
-      .onChange(of: selectedItemID) { _, id in
-        // New searches already reset the scroll position. Follow only explicit
-        // movement so an arriving provider cannot animate a second scroll.
-        guard followsSelection, let id,
-          let row = EmojiMatchNavigationLayout.rowID(containing: id, in: content.sections)
-        else { return }
+      .onChange(of: jumpToProvider) { _, provider in
+        guard let provider else { return }
+        jumpToProvider = nil
+        manuallyScrolled = false
+        guard let section = content.sections.first(where: { $0.provider == provider }) else {
+          return
+        }
         withAnimation(reduceMotion ? nil : .snappy(duration: .ds.motion.quick)) {
-          proxy.scrollTo(row)
+          proxy.scrollTo(section.id, anchor: .top)
+        }
+      }
+      .onChange(of: scrollTarget) { previous, target in
+        guard let target else { return }
+        if previous?.item == target.item {
+          if !manuallyScrolled { reveal(target.row, using: proxy) }
+          return
+        }
+        manuallyScrolled = false
+        withAnimation(reduceMotion ? nil : .snappy(duration: .ds.motion.quick)) {
+          reveal(target.row, using: proxy)
         }
       }
     }
     .frame(width: contentWidth, height: Self.preferredHeight)
+  }
+
+  private func reveal(_ row: EmojiMatchNavigationLayout.RowID, using proxy: ScrollViewProxy) {
+    if content.sections.first(where: { $0.id == row.section })?.provider?.isOnline == true {
+      proxy.scrollTo(row.section)
+    } else {
+      proxy.scrollTo(row)
+    }
+  }
+
+  private struct ScrollTarget: Equatable {
+    let item: String
+    let row: EmojiMatchNavigationLayout.RowID
+    let rowsAboveSection: Int
+  }
+
+  private var scrollTarget: ScrollTarget? {
+    guard followsSelection, let selectedItemID,
+      let row = EmojiMatchNavigationLayout.rowID(containing: selectedItemID, in: content.sections)
+    else { return nil }
+    let preceding = content.sections.prefix { $0.id != row.section }
+    let rowsAbove = preceding.reduce(0) { $0 + $1.visibleRowCount(expanding: expandedProviders) }
+    return ScrollTarget(item: selectedItemID, row: row, rowsAboveSection: rowsAbove)
   }
 
   private var isSearching: Bool {
@@ -155,54 +207,157 @@ struct BrowserView: View {
 
   private func sectionView(_ section: EmojiMatchContent.Section) -> some View {
     VStack(alignment: .leading, spacing: .ds.spacing.xs) {
+      let items = section.items
+      let cloud = section.provider.flatMap { $0.isOnline ? $0 : nil }
       if !section.title.isEmpty {
-        Text(section.title).font(.ds.caption.weight(.semibold))
-          .foregroundStyle(Color.ds.textSecondary)
-          .padding(.horizontal, .ds.spacing.xs)
-          .accessibilityAddTraits(.isHeader)
-      }
-      if let status = section.status {
-        VStack(alignment: .leading, spacing: .ds.spacing.sm) {
-          Text(status).font(.ds.caption).foregroundStyle(Color.ds.textPrimary)
-          if section.downloadsModel, let onDownloadMultilingualModel {
-            if let multilingualDownloadDescription {
-              Text(multilingualDownloadDescription)
-                .font(.ds.caption).foregroundStyle(Color.ds.textPrimary)
+        HStack(spacing: .ds.spacing.xxs) {
+          if cloud != nil {
+            Image(systemName: "icloud").accessibilityHidden(true)
+          }
+          Text(section.title).accessibilityAddTraits(.isHeader)
+          Spacer()
+          if let cloud {
+            if items.count > EmojiPickerMetrics.columnCount {
+              disclosureButton(for: cloud)
+            } else if section.isLoading && !section.isPending {
+              Text("Searching…").fontWeight(.regular).accessibilityHidden(true)
             }
-            Button("Download Language Model", action: onDownloadMultilingualModel)
-              .buttonStyle(.bordered).controlSize(.small)
-          }
-          if section.cancelsModel, let onCancelMultilingualModel {
-            Button("Cancel Download", action: onCancelMultilingualModel)
-              .buttonStyle(.bordered).controlSize(.small)
-          }
-          if section.opensSettings, let onOpenSearchSettings {
-            Button("Search Settings…", action: onOpenSearchSettings)
-              .buttonStyle(.bordered).controlSize(.small)
           }
         }
-        .padding(.ds.spacing.sm)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 8))
+        .font(.ds.caption.weight(.semibold))
+        .foregroundStyle(Color.ds.textSecondary)
+        .frame(height: cloud == nil ? nil : 16)
+        .padding(.horizontal, .ds.spacing.xs)
       }
-      let columns = EmojiPickerMetrics.columnCount
-      let rowCount = (section.items.count + columns - 1) / columns
-      let extraHeight = EmojiPickerMetrics.selectionSize.height - EmojiPickerMetrics.emojiCellSize
-      LazyVStack(spacing: EmojiPickerMetrics.rowSpacing - extraHeight) {
-        ForEach(0..<rowCount, id: \.self) { row in
-          let first = row * columns
-          let end = min(first + columns, section.items.count)
-          EmojiMatchRow(
-            items: section.items[first..<end], horizontalInset: horizontalContentInset,
-            selectedItemID: selectedItemID, usageStore: usageStore, onSelect: onSelectEmoji,
-            onCopy: onCopySelection, variantRequestID: $variantRequestID
-          )
-          .frame(width: contentWidth, height: EmojiPickerMetrics.selectionSize.height)
-          .id(EmojiMatchNavigationLayout.RowID(section: section.id, index: row))
+      if section.isLoading {
+        SearchSkeleton(pending: section.isPending)
+          .accessibilityLabel(section.title.isEmpty ? "Searching" : "Searching " + section.title)
+      } else if let status = section.status {
+        if let cloud {
+          cloudFeedback(status, for: cloud, issue: section.issue)
+        } else {
+          feedback(status, for: section)
         }
       }
-      .padding(.horizontal, -horizontalContentInset)
-      .padding(.vertical, rowCount == 0 ? 0 : -extraHeight / 2)
+      if !items.isEmpty {
+        let columns = EmojiPickerMetrics.columnCount
+        let extraHeight = EmojiPickerMetrics.selectionSize.height - EmojiPickerMetrics.emojiCellSize
+        LazyVStack(spacing: EmojiPickerMetrics.rowSpacing - extraHeight) {
+          ForEach(0..<section.visibleRowCount(expanding: expandedProviders), id: \.self) { row in
+            let first = row * columns
+            let end = min(first + columns, items.endIndex)
+            EmojiMatchRow(
+              items: items[first..<end], horizontalInset: horizontalContentInset,
+              selectedItemID: selectedItemID, usageStore: usageStore, onSelect: onSelectEmoji,
+              onCopy: onCopySelection, variantRequestID: $variantRequestID
+            )
+            .frame(width: contentWidth, height: EmojiPickerMetrics.selectionSize.height)
+            .id(EmojiMatchNavigationLayout.RowID(section: section.id, index: row))
+          }
+        }
+        .padding(.horizontal, -horizontalContentInset)
+        .padding(.vertical, -extraHeight / 2)
+      }
+    }
+  }
+
+  private func disclosureButton(for provider: EmojiSearchProvider) -> some View {
+    let expanded = expandedProviders.contains(provider)
+    let label =
+      expanded ? "Show fewer \(provider.title) results" : "Show more \(provider.title) results"
+    return Button {
+      onToggleExpansion(provider)
+    } label: {
+      HStack(spacing: .ds.spacing.xxs) {
+        Text(expanded ? "Less" : "More")
+        Image(systemName: expanded ? "chevron.up" : "chevron.down")
+      }
+      .foregroundStyle(Color.accentColor)
+      .padding(.vertical, .ds.spacing.xs)
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel(label)
+    .help(label)
+  }
+
+  private func cloudFeedback(
+    _ message: String, for provider: EmojiSearchProvider, issue: EmojiSearchIssue?
+  ) -> some View {
+    HStack(spacing: .ds.spacing.sm) {
+      Text(issue?.pickerSummary ?? message)
+        .foregroundStyle(issue == nil ? Color.ds.textSecondary : Color.ds.textPrimary)
+        .accessibilityLabel(message)
+        .help(message)
+      Spacer(minLength: 0)
+      if let issue {
+        switch issue.recovery {
+        case .settings:
+          if issue.kind == .planLimit, let usage = ChatGPTAuthorization.usageURL {
+            Link("Manage usage", destination: usage)
+          }
+          if let onOpenSearchSettings {
+            Button("Settings…", action: onOpenSearchSettings)
+          }
+        case .retry, .wait:
+          retryButton(for: provider, after: issue.retryAt)
+        case .none:
+          EmptyView()
+        }
+      }
+    }
+    .font(.ds.caption)
+    .buttonStyle(.link)
+    .controlSize(.small)
+    .padding(.horizontal, .ds.spacing.xs)
+    .frame(height: EmojiPickerMetrics.emojiCellSize)
+  }
+
+  private func feedback(_ message: String, for section: EmojiMatchContent.Section) -> some View {
+    VStack(alignment: .leading, spacing: .ds.spacing.xs) {
+      Text(message).font(.ds.caption)
+        .foregroundStyle(section.issue == nil ? Color.ds.textSecondary : Color.ds.textPrimary)
+        .fixedSize(horizontal: false, vertical: true)
+      if section.downloadsModel, let onDownloadMultilingualModel {
+        if let multilingualDownloadDescription {
+          Text(multilingualDownloadDescription).font(.ds.caption)
+        }
+        Button("Download E5", action: onDownloadMultilingualModel)
+      }
+      if section.cancelsModel, let onCancelMultilingualModel {
+        Button("Cancel Download", action: onCancelMultilingualModel)
+      }
+      if section.opensSettings, let onOpenSearchSettings {
+        Button("Search Settings…", action: onOpenSearchSettings)
+      }
+      if let provider = section.provider, let issue = section.issue,
+        issue.recovery == .retry || issue.recovery == .wait
+      {
+        retryButton(for: provider, after: issue.retryAt)
+      }
+    }
+    .buttonStyle(.bordered)
+    .controlSize(.small)
+    .padding(.horizontal, .ds.spacing.xs)
+    .frame(maxWidth: .infinity, minHeight: EmojiPickerMetrics.emojiCellSize, alignment: .leading)
+  }
+
+  @ViewBuilder private func retryButton(
+    for provider: EmojiSearchProvider, after deadline: Date?
+  ) -> some View {
+    let button = Button("Retry") { onRetry(provider) }
+      .accessibilityLabel("Retry \(provider.title)")
+    if let deadline {
+      TimelineView(.periodic(from: .now, by: 1)) { context in
+        HStack {
+          if deadline > context.date {
+            Text(deadline, style: .relative).font(.ds.caption).monospacedDigit()
+          }
+          button.disabled(deadline > context.date)
+        }
+      }
+    } else {
+      button
     }
   }
 
@@ -221,7 +376,11 @@ struct BrowserView: View {
     Task { @MainActor in
       await Task.yield()
       withAnimation(reduceMotion ? nil : .snappy(duration: .ds.motion.quick)) {
-        proxy.scrollTo(section.firstItemID == nil ? "browser-top" : section.id, anchor: .top)
+        if section.firstItemID == nil {
+          scrollPosition.scrollTo(edge: .top)
+        } else {
+          proxy.scrollTo(section.id, anchor: .top)
+        }
       }
     }
   }
@@ -284,6 +443,71 @@ struct BrowserView: View {
     .buttonStyle(.plain)
     .accessibilityLabel(String(localized: forward ? "Forward" : "Back"))
     .help(String(localized: forward ? "Symbols" : "Emoji"))
+  }
+}
+
+private extension EmojiMatchContent.Section {
+  func visibleRowCount(expanding providers: Set<EmojiSearchProvider>) -> Int {
+    if let provider, provider.isOnline, !providers.contains(provider) { return 1 }
+    guard !items.isEmpty else { return 1 }
+    return 1 + (items.count - 1) / EmojiPickerMetrics.columnCount
+  }
+}
+
+private extension EmojiSearchIssue {
+  var pickerSummary: String {
+    switch kind {
+    case .missingCredential: "Add an API key"
+    case .unreadableCredential: "Can’t read the saved API key"
+    case .rejectedCredential: "API key rejected"
+    case .signIn: "Sign in to ChatGPT"
+    case .planPermission: "Allow ChatGPT plan usage"
+    case .planLimit: "Usage limit reached"
+    case .planRestricted: "Plan unavailable for this account"
+    case .planConfiguration: "Check the ChatGPT model"
+    case .connectionStorage: "Can’t access Keychain"
+    case .rateLimited: "Rate limit reached"
+    case .offline: "You’re offline"
+    case .timedOut: "Search timed out"
+    case .inputTooLong: "Shorten your search to try again."
+    case .modelNotInstalled, .modelUnavailable: "Model unavailable"
+    case .malformedResponse: "Invalid response"
+    case .refusal: "Couldn’t answer. Try different words."
+    case .unavailable: "Temporarily unavailable"
+    }
+  }
+}
+
+private struct SearchSkeleton: View {
+  let pending: Bool
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+  var body: some View {
+    Group {
+      if pending || reduceMotion {
+        cells
+      } else {
+        cells.phaseAnimator([false, true]) { row, faded in
+          row.opacity(faded ? 0.58 : 1)
+        } animation: { _ in
+          .easeInOut(duration: 0.85)
+        }
+      }
+    }
+    .accessibilityElement(children: .ignore)
+    .allowsHitTesting(false)
+  }
+
+  private var cells: some View {
+    HStack(spacing: 0) {
+      ForEach(0..<EmojiPickerMetrics.columnCount, id: \.self) { _ in
+        Circle()
+          .fill(.primary.opacity(0.16))
+          .frame(width: EmojiPickerMetrics.emojiFontSize, height: EmojiPickerMetrics.emojiFontSize)
+          .frame(maxWidth: .infinity)
+      }
+    }
+    .frame(height: EmojiPickerMetrics.emojiCellSize)
   }
 }
 

@@ -10,7 +10,7 @@ import Testing
       exactIDs: [id, id], lexicalIDs: ["local", id],
       providers: [
         .init(provider: .miniLM, matches: [match("local")]),
-        .init(provider: .luna, matches: [match("local"), match(id)])
+        .init(provider: .multilingual, matches: [match("local"), match(id)])
       ])
     #expect(result == [id, "local"])
   }
@@ -24,6 +24,20 @@ import Testing
       ])
     #expect(result.first == "supported")
     #expect(Set(result) == ["weak", "supported", "tail", "semantic-only", "distraction"])
+  }
+
+  @Test func aProtectedLocalHitRequiresAgreementForAdditionalSuggestions() {
+    let miniLM = EmojiSearchProviderResult(
+      provider: .miniLM, matches: [match("bear"), match("bee"), match("honey")])
+    let e5 = EmojiSearchProviderResult(
+      provider: .multilingual, matches: [match("bee"), match("honey"), match("sheep")])
+    let online = EmojiSearchProviderResult(provider: .chatGPT, matches: [match("bear")])
+    func ranked(_ providers: [EmojiSearchProviderResult]) -> [String] {
+      EmojiSearchFusion.rankedIDs(
+        exactIDs: ["bee"], lexicalIDs: ["bee", "hive"], providers: providers)
+    }
+    #expect(ranked([miniLM, miniLM, online]) == ["bee", "hive"])
+    #expect(ranked([miniLM, e5, online]) == ["bee", "honey", "hive"])
   }
 
   @Test func duplicatesCannotCreateConsensusOrConsumeRanks() {
@@ -45,7 +59,7 @@ import Testing
           provider: .miniLM,
           matches: [.init(id: "scientist", value: "👩‍🔬", score: 0.7, sourceURLs: [])]),
         .init(
-          provider: .luna,
+          provider: .multilingual,
           matches: [.init(id: "scientist", value: "👩🏿‍🔬", score: 2, sourceURLs: [])])
       ])
     #expect(result == ["scientist"])
@@ -58,7 +72,7 @@ import Testing
         providers: [
           .init(
             provider: .miniLM, matches: [match("b", score: scores[0]), match("c", score: scores[1])]
-          ), .init(provider: .luna, matches: [match("c", score: scores[2])])
+          ), .init(provider: .multilingual, matches: [match("c", score: scores[2])])
         ])
     }
     #expect(order([0.2, 0.1, 1]) == ["b", "c", "a"])
@@ -73,13 +87,14 @@ import Testing
       EmojiSearchFusion.rankedIDs(
         exactIDs: [], lexicalIDs: ["a", "b"],
         providers: [
-          .init(provider: .multilingual, matches: []), .init(provider: .luna, matches: [])
+          .init(provider: .multilingual, matches: []), .init(provider: .multilingual, matches: [])
         ])
         == ["a", "b"]
     )
     #expect(
       EmojiSearchFusion.rankedIDs(
-        exactIDs: [], lexicalIDs: [], providers: [.init(provider: .luna, matches: [match("only")])])
+        exactIDs: [], lexicalIDs: [],
+        providers: [.init(provider: .multilingual, matches: [match("only")])])
         == ["only"])
     #expect(
       EmojiSearchFusion.rankedIDs(exactIDs: [], lexicalIDs: [], providers: []).isEmpty)
@@ -103,14 +118,23 @@ import Testing
       .isEmpty)
   }
 
+  @Test func onlineMatchesCannotVoteInTheLocalRanking() {
+    let suggestions = EmojiSearchProvider.online.map {
+      EmojiSearchProviderResult(provider: $0, matches: [match("b"), match("cloud-only")])
+    }
+    #expect(
+      EmojiSearchFusion.rankedIDs(
+        exactIDs: [], lexicalIDs: ["a", "b"], providers: suggestions) == ["a", "b"])
+  }
+
   @Test func sourceGroupOrderDoesNotChangeRanking() {
-    let luna = EmojiSearchProviderResult(provider: .luna, matches: [match("a"), match("b")])
+    let miniLM = EmojiSearchProviderResult(provider: .miniLM, matches: [match("a"), match("b")])
     let e5 = EmojiSearchProviderResult(provider: .multilingual, matches: [match("b"), match("a")])
     #expect(
       EmojiSearchFusion.rankedIDs(
-        exactIDs: [], lexicalIDs: [], providers: [luna, e5])
+        exactIDs: [], lexicalIDs: [], providers: [miniLM, e5])
         == EmojiSearchFusion.rankedIDs(
-          exactIDs: [], lexicalIDs: [], providers: [e5, luna]))
+          exactIDs: [], lexicalIDs: [], providers: [e5, miniLM]))
   }
 }
 

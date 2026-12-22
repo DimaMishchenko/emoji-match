@@ -92,13 +92,15 @@ final class EmojiBrowserCatalog {
 }
 
 extension EmojiBrowserCatalog {
-  func symbols(matching query: String) -> [EmojiMatchItem] {
-    let name = EmojiSearchNormalization.normalize(query)
-    guard !name.isEmpty else { return [] }
+  func symbols(matching query: String, hasStrongKeywords: Bool) -> [EmojiMatchItem] {
+    let subject = EmojiSearchNormalization.searchQuery(query)
+    guard !subject.isEmpty else { return [] }
+    let words = EmojiSearchNormalization.tokens(inNormalized: subject).joined(separator: " ")
+    let name = hasStrongKeywords ? " \(words) " : " \(words)"
     let nameFilter = EmojiTextFingerprint(name)
-    let glyphFilter = name == query ? nameFilter : EmojiTextFingerprint(query)
+    let glyphFilter = EmojiTextFingerprint(query)
     return symbolIndex.compactMap { symbol in
-      if (symbol.nameFilter.mayContain(nameFilter) && symbol.name.contains(name))
+      if (!words.isEmpty && symbol.nameFilter.mayContain(nameFilter) && symbol.name.contains(name))
         || (symbol.glyphFilter.mayContain(glyphFilter)
           && symbol.item.selection.value.contains(query))
       {
@@ -133,7 +135,9 @@ extension EmojiBrowserCatalog {
           let hit = EmojiMatchItem(
             id: "search:\(item.id)", selection: item.selection,
             accessibilityLabel: item.accessibilityLabel)
-          let name = EmojiSearchNormalization.normalize(item.accessibilityLabel)
+          let description = EmojiSearchNormalization.normalize(item.accessibilityLabel)
+          let words = EmojiSearchNormalization.tokens(inNormalized: description)
+          let name = " " + words.joined(separator: " ") + " "
           return SymbolEntry(
             name: name, nameFilter: EmojiTextFingerprint(name),
             glyphFilter: EmojiTextFingerprint(item.selection.value), item: hit)
