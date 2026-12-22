@@ -232,6 +232,176 @@ import Testing
     #expect(store.results(for: "smileys").map(\.id) == ["smile", "sad"])
   }
 
+  @Test func completingGreenKeepsReviewedMatchesAndNarrowsToTheRequestedPhrase() {
+    let store = EmojiSearchStore()
+    let green = Set(["💚", "🍏", "🥬", "🥗", "📗", "🟢", "🟩", "🍵", "✅", "🌳", "🔰"])
+    for query in ["gree", "ＧＲＥＥ", "green", "GREEN", "green ", "green"] {
+      let matches = store.strongResults(for: query).map(\.value)
+      #expect(Set(matches).isSuperset(of: green), "\(query)")
+      #expect(Set(matches).count == matches.count)
+      #expect(Set(matches).isDisjoint(with: ["🆓", "🩶", "🎄", "🌲"]), "\(query)")
+    }
+    #expect(!store.results(for: "green").contains { ["🇬🇱", "🇬🇷", "👋"].contains($0.value) })
+    let ranked = store.results(for: "green").map(\.value)
+    let beforeGolf = ranked.prefix(while: { $0 != "🏌️" })
+    #expect(beforeGolf.contains("🍵") && beforeGolf.contains("✅"))
+    for query in [
+      "green t", "green te", "green tea", "tea green", "green-tea", "gree tea", "tea gr"
+    ] {
+      #expect(store.results(for: query).map(\.value) == ["🍵"], "\(query)")
+    }
+    for query in ["green ch", "green che", "green check"] {
+      #expect(store.results(for: query).map(\.value) == ["✅"], "\(query)")
+    }
+  }
+
+  @Test func reviewedWordsSurviveOtherFieldsWithoutPromotingConnectingWords() {
+    let store = makeStore(
+      entries: [
+        entry(
+          id: "book", value: "📕",
+          localizations: [
+            localization("en", name: "book", tokens: ["reading"])
+          ]),
+        entry(
+          id: "chair", value: "🪑",
+          localizations: [
+            localization("en", name: "chair", tokens: []),
+            localization("fr", name: "chaise", tokens: ["reading"])
+          ]),
+        entry(
+          id: "light", value: "💡",
+          localizations: [
+            localization("en", name: "bulb", tokens: [])
+          ])
+      ],
+      curatedAliases: [
+        "chair": ["reading chair", "a place for reading"],
+        "light": ["reading light", "for reading"]
+      ])
+    #expect(store.strongResults(for: "reading").map(\.id) == ["book", "chair", "light"])
+    #expect(store.results(for: "place").map(\.id) == ["chair"])
+    #expect(store.results(for: "reading light").map(\.id) == ["light"])
+    #expect(store.results(for: "reading chair").map(\.id) == ["chair"])
+    #expect(store.results(for: "reading").count == 3)
+  }
+
+  @Test func reviewedPhraseWordsAlsoMatchInTheMiddleAndAtTheEnd() {
+    let bundled = EmojiSearchStore()
+    for (query, expected) in [
+      ("break", ["☕", "🍽️"]), ("work", ["🚧", "👍", "👏", "💼"]),
+      ("ramen", ["🍜", "🍥"]), ("luck", ["🍀", "🤞"]), ("signal", ["📵"])
+    ] {
+      #expect(
+        Set(bundled.strongResults(for: query).map(\.value)).isSuperset(of: expected), "\(query)")
+    }
+    #expect(bundled.results(for: "us").map(\.value) == ["🇺🇸"])
+  }
+
+  @Test func reviewedPhrasesKeepLiteralPhrasesInLongerNames() {
+    let store = EmojiSearchStore()
+    #expect(Set(store.results(for: "phone off").map(\.value)) == ["📵", "📴"])
+    #expect(Set(store.results(for: "tears of joy").map(\.value)).isSuperset(of: ["😂", "😹"]))
+    for query in ["good morning", "good-morning", ":good_morning:"] {
+      #expect(store.results(for: query).map(\.value) == ["🌅"])
+    }
+  }
+
+  @Test func typingInsideALongerNameKeepsEveryMatchingFamily() {
+    let store = EmojiSearchStore()
+    #expect(store.strongResults(for: "a pic").contains { $0.value == "📷" })
+    for query in ["blue h", "blue he", "blue hea", "blue hear", "blue heart", "blu heart"] {
+      #expect(
+        Set(store.strongResults(for: query).map(\.value)).isSuperset(of: ["💙", "🩵"]), "\(query)")
+    }
+    for (query, expected) in [
+      ("crescent mo", ["🌙", "🌒", "🌘"]),
+      ("construction wo", ["👷", "👷‍♂️", "👷‍♀️"]),
+      ("south sud", ["🇸🇸"]), ("gree te", ["🍵"])
+    ] {
+      #expect(
+        Set(store.strongResults(for: query).map(\.value)).isSuperset(of: expected), "\(query)")
+    }
+  }
+
+  @Test func partialResultsDoNotCombineTwoUnrelatedLists() {
+    let store = EmojiSearchStore()
+    #expect(store.results(for: "red flag").map(\.value) == ["🚩"])
+    #expect(store.results(for: "red").contains { $0.value == "🚩" })
+    #expect(store.results(for: "green flag").isEmpty)
+    #expect(store.results(for: "story flag").isEmpty)
+    #expect(!store.results(for: "cat food").contains { ["🍔", "🍕", "🌽"].contains($0.value) })
+    #expect(store.results(for: "black dog").first?.value == "🐕")
+    #expect(store.results(for: "green drink").map(\.value) == ["🍵"])
+    #expect(store.results(for: "quiet moment").contains { $0.value == "🤫" })
+    #expect(store.strongResults(for: "quiet moment").isEmpty)
+    #expect(store.results(for: "flag").count > 200)
+  }
+
+  @Test func wordStartsAndReviewedAliasesPreserveWholeTranslations() {
+    let store = makeStore(
+      entries: [
+        entry(id: "cat", value: "🐈", localizations: [localization("fr", name: "chat", tokens: [])]),
+        entry(
+          id: "black", value: "🐈‍⬛",
+          localizations: [localization("fr", name: "chat noir", tokens: [])]),
+        entry(
+          id: "talk", value: "🗣️", localizations: [localization("en", name: "chatter", tokens: [])])
+      ])
+    #expect(Set(store.results(for: "chat").map(\.id)) == ["cat", "black", "talk"])
+    let bundled = EmojiSearchStore()
+    for (query, expected) in [
+      ("vert", ["💚", "🟢", "🟩"]), ("Herz", ["❤️", "💚", "💔"]),
+      ("hola", ["👋", "🙋"]), ("утро", ["🌄", "🌅"]), ("vin", ["🍷"]),
+      ("riz", ["🌾", "🍙", "🍚"]), ("pub", ["🍺", "🍻"])
+    ] {
+      #expect(Set(bundled.results(for: query).map(\.value)).isSuperset(of: expected), "\(query)")
+    }
+  }
+
+  @Test func preferredWordStartsIncludeKeywordsButExcludeEmbeddedFragmentsAndTypos() {
+    let store = EmojiSearchStore()
+    let apples = Set(store.results(for: "appl").map(\.value))
+    #expect(apples.isSuperset(of: ["🍏", "🍎", "🥧", "👏"]))
+    #expect(apples.isDisjoint(with: ["🍍", "🤼", "🤼‍♂️", "🤼‍♀️"]))
+    let happy = Set(store.results(for: "happ").map(\.value))
+    #expect(happy.isSuperset(of: ["😀", "😊", "🎂"]))
+    #expect(happy.isDisjoint(with: ["😢", "😭", "😞"]))
+    for query in ["smi", "smil", "smile"] {
+      #expect(store.strongResults(for: query).contains { $0.value == "😀" }, "\(query)")
+    }
+    #expect(store.strongResults(for: "anim").contains { $0.value == "🌸" })
+    #expect(store.strongResults(for: "slee").contains { $0.value == "😴" })
+    #expect(store.results(for: "greet").map(\.value) == ["👋"])
+    #expect(!store.results(for: "than").contains { $0.value == "🧞" })
+    #expect(store.strongResults(for: "haert").first?.value == "❤️")
+  }
+
+  @Test func specificCategoriesDoNotPullInTheirWholeParentGroup() {
+    let store = EmojiSearchStore()
+    let drinks = Set(store.results(for: "drink").map(\.value))
+    #expect(drinks.isSuperset(of: ["🍵", "☕", "🧃", "🧋", "🍺", "🥃"]))
+    #expect(drinks.isDisjoint(with: ["🍎", "🍕", "🍔"]))
+    let group = Set(store.results(for: "food & drink").map(\.value))
+    #expect(group.isSuperset(of: ["🍎", "🍕", "🍔", "🍵", "☕", "🧃", "🧋", "🍺"]))
+    #expect(Set(store.results(for: "food drink").map(\.value)) == group)
+    #expect(Set(store.results(for: "food and drink").map(\.value)) == group)
+  }
+
+  @Test func fullGroupAndSubgroupNamesIncludeAllSupportedMembers() throws {
+    var categories: [String: Set<String>] = [:]
+    for emoji in try EmojiCatalogMapping.appleEmojis() where emoji.group != .component {
+      categories[emoji.group.rawValue, default: []].insert(emoji.id.rawValue)
+      categories[emoji.subgroup.rawValue, default: []].insert(emoji.id.rawValue)
+    }
+    let store = EmojiSearchStore()
+    for (label, members) in categories {
+      let found = store.results(for: label).map(\.id)
+      #expect(members.subtracting(found).isEmpty, "\(label)")
+      #expect(found.count == Set(found).count, "\(label)")
+    }
+  }
+
   @Test func commonQueriesKeepUsefulBreadthWithoutUnrelatedFamilies() {
     let store = EmojiSearchStore()
     let cats = store.results(for: "cat").map(\.value)
@@ -424,6 +594,7 @@ import Testing
         })
     let results = store.results(for: "face")
     #expect(results.count == 61)
+    #expect(store.results(for: "fac").count == 61)
     #expect(Set(results.map(\.id)).count == 61)
     #expect(store.results(for: "face", limit: 24) == Array(results.prefix(24)))
     #expect(store.results(for: "face", limit: -1).isEmpty)

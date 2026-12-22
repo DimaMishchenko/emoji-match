@@ -130,17 +130,18 @@ final class MojiMojiContent {
       var hasExactTitle = false
       if lexicalEnabled && allowsRichContent {
         let term = EmojiSearchNormalization.normalize(query)
-        let matchWholeWords =
+        let matchWordBoundaries =
           !keywords.strong.isEmpty && term.utf8.allSatisfy { (97...122).contains($0) || $0 == 32 }
+        let wordQuery = keywords.isWordPrefix ? " \(term)" : " \(term) "
         imported = usageStore.matchingImports(term)
           .compactMap { selection in
             let title = EmojiSearchNormalization.normalize(selection.value)
             if title == term {
               hasExactTitle = true
-            } else if matchWholeWords {
+            } else if matchWordBoundaries {
               let words = EmojiSearchNormalization.tokens(inNormalized: title)
                 .joined(separator: " ")
-              guard " \(words) ".contains(" \(term) ") else { return nil }
+              guard " \(words) ".contains(wordQuery) else { return nil }
             }
             return MojiMojiItem(
               id: "search:\(selection.id)", selection: selection,
@@ -184,7 +185,8 @@ final class MojiMojiContent {
       }
       let symbols =
         lexicalEnabled && keywords.literal == nil
-        ? catalog.symbols(matching: query, hasStrongKeywords: !keywords.strong.isEmpty) : []
+        ? catalog.symbols(
+          matching: query, hasStrongKeywords: hasStrongKeywords && !keywords.isWordPrefix) : []
       func localItems(_ ranked: [EmojiSearchResult], grouped: Bool) -> [MojiMojiItem] {
         var local = items(for: ranked, deduplicateFamilies: grouped)
         if !imported.isEmpty {
@@ -237,7 +239,7 @@ final class MojiMojiContent {
       } else if !local.isEmpty {
         let hasPredictions = localResults.contains { !$0.matches.isEmpty }
         let mixedItems: [MojiMojiItem]
-        if hasPredictions && !hasExactTitle {
+        if hasPredictions && !hasExactTitle && !keywords.hasMatchingPhrase {
           let lexicalIDs: [String]
           if keywords.strong.isEmpty {
             let candidates = Set(localResults.flatMap { $0.matches.map(\.id) })

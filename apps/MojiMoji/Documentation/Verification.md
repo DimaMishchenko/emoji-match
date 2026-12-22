@@ -213,6 +213,15 @@ settings. With Names & Keywords alone inspect `cat`, `car`, `hi`, a typo, an imp
 a symbol and an exact toned emoji. Include short, ambiguous, misspelled, multilingual and
 no-answer probes. Compare warm timings separately from model load and dispatch delays.
 
+For FIND-02 and FIND-03, start with Names & Keywords alone. Type `gree`, add `n`, then
+append ` tea`. Keep 🍵 and ✅ through the first two edits and only 🍵 for the full phrase.
+Backspace to `green` and check both items return. Verify that `appl` excludes pineapple and
+wrestlers, `blue hea` includes both blue hearts, and `drink` includes 🥃 without unrelated food.
+Compare the full `food & drink` group. Move through results with the arrows and clear with
+Escape. Repeat the tea search with both local encoders ready. In Combined confirm that
+late suggestions leave `green t`, `green te` and `green tea` focused on 🍵. Inspect each
+source separately. Verify that `red flag` finds 🚩 and `flag` still lists countries.
+
 In Local → Results compare Combined (the default) and By source for the same query. Check
 that a strong combined result only has a “Local” heading when cloud rows are present.
 With E5 installed, choose By source and verify English and multilingual suggestions together

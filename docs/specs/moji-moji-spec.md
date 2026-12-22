@@ -86,7 +86,8 @@ Concrete search behavior:
   update the pending query on completion and expose retry on failure. Keep the last query's rankings
   only for the open session. Reuse them for normal, strong and exact results.
 - search against every bundled locale loaded through `Emojis.searchIndex(locales: .all)`
-- include the reviewed aliases from `emoji-search-aliases.json` in the same search index
+- index reviewed aliases from `emoji-search-aliases.json` and the meaningful words in each phrase
+- include all qualifying Names & Keywords results without a count limit
 - rank exact matches ahead of prefix matches, prefix matches ahead of contains matches, and use
   stable sort-order ties after that
 - ignore unsupported Apple-only emoji in the same way the app’s browser already does
@@ -534,7 +535,7 @@ and segmentation. Synchronous Core ML prediction checks cancellation before and 
 Both encoders score the contiguous Float32 matrices in catalog order. Raw nearest-neighbor
 parity is a separate maintenance operation. Picker suggestions use the distribution for the
 current query, including the distance of the best score above the mean, score spread and
-gaps between candidates. Cap each at 18 families, preserve catalog ties and never pad. Empty,
+gaps between candidates. Cap each encoder at 18 families, preserve catalog ties and never pad. Empty,
 unsupported or poorly tokenized input can yield no suggestions. English MiniLM skips text
 without a usable Latin or numeric token. E5 subtracts 75 percent of each positive deviation
 from the average score of its empty query prefix. Compute that correction once per loaded
@@ -612,11 +613,15 @@ Hide missing-E5 suggestions for such hits while keeping Settings and grouped rec
 Strong lexical evidence, MiniLM and E5 each contribute one vote per family. If there are no
 strong lexical hits, partial matches can support candidates already proposed by a model.
 Rank agreement from multiple local sources by the sum of `1/(60+rank)`, breaking ties by lexical, MiniLM
-and E5 positions and then ID. With a protected lexical lead, admit additional model-only
-families only on agreement between the encoders. Otherwise interleave remaining suggestions
-by source rank. Append remaining lexical candidates. Without a strong keyword or custom
-title, label mixed model results Suggestions. Apply tone preferences after merging.
-For a strong English word or phrase, include a saved title only when its whole words match.
+and E5 positions and then ID. When a strong keyword result covers every word of a multiword
+query, including an unfinished word or a complete correction, keep the lexical ranking in
+Combined even if both encoders propose additional families.
+By source still shows each encoder's suggestions. With other protected lexical leads, admit
+additional model-only families only on agreement between the encoders. Otherwise interleave
+remaining suggestions by source rank. Append all remaining lexical candidates. Without a strong
+keyword or custom title, label mixed model results Suggestions. Apply tone preferences after merging.
+Match a saved title at word boundaries for strong English queries. Allow the last word to
+continue while the user is typing a prefix. A completed keyword requires a whole word.
 An exact saved title keeps unrelated model guesses out of the mixed list. When the final
 clause starts with “no” or “not” after a comma, as in “coffee, no tea”, use the positive
 subject for local retrieval. Keep clauses beginning with “no longer” or “not only”.
@@ -744,26 +749,53 @@ Use the bundled emoji dataset for:
 Ranking retains field and locale evidence. Preferred-language names precede English and other-language
 names on equal match quality. A whole maintained alias follows preferred-language names,
 English names and shortcodes. It resolves conflicts with names from other languages and keywords.
-Other matches use CLDR keywords ahead of maintained aliases. Group and subgroup
-evidence ranks below complete name/keyword/curated matches, including complete typo
-matches. Multi-token completeness uses the weakest contributing field priority; a partial exact word
-does not suppress complete typo-aware retrieval. Weak exact tokens also do not suppress stronger
-authoritative corrections. For a single word of at least five ASCII letters, a one-edit correction
-to a preferred or English name precedes a keyword-only prefix in another language. Break exact
-keyword ties using the original spelling when folding loses accents, then a corresponding whole
-name token. Include that spelling in the cache key. Prefer meaningful words over isolated
+For a word that occurs in a preferred-language or English name, rank corresponding name
+words and reviewed phrase words above incidental keyword tags. Otherwise give a whole
+CLDR keyword priority over a fragment of a reviewed phrase. Group and subgroup evidence
+ranks below complete names, keywords, maintained aliases and complete typo matches. Rank a
+multiword match by its weakest contributing field. A partial match or a weak exact token
+must leave room for a stronger complete correction. For a single word of at least five ASCII
+letters, a one-edit correction to a preferred or English name precedes a keyword-only prefix
+in another language. Break exact keyword ties using the original spelling when folding loses
+accents, then a corresponding whole name token. Include that spelling in the cache key.
+Prefer meaningful words over isolated
 English function words for incomplete matches. In requests of 3–12 words, a whole, consecutive
 2–4 word maintained phrase may lead partial results, below complete names and corrections.
 Skip this phrase rule for explicit English negation. Equal evidence falls back to catalog order.
-Search all bundled locales. A complete term or reviewed phrase suppresses unrelated
-substring, partial and typo expansions. Corrected phrases outrank incomplete matches.
-Use whole terms for ideographs when available and word starts for short Latin prefixes.
-Alongside a strong name match require full symbol terms. Otherwise allow symbol word prefixes.
-There is no arbitrary count cap on qualifying lexical results. Keep the zero-width joiner inside a token so a pasted sequence stays intact
-beside words. Short Latin lookups use precomputed scores for whole characters. Fast substring
-filters can reject impossible matches, but must verify surviving names, aliases and symbols with
-their original text and preserve canonical equivalence. Existing Apple support filtering remains
-at production load time.
+Search all bundled locales. For a whole word include every preferred-language and English name
+or keyword containing that word, along with reviewed aliases containing it anywhere. Skip English
+framing words and negations within reviewed aliases while preserving the original phrases and
+standalone aliases. Keep independent evidence for reviewed words even when another translation
+uses the same spelling. A completed term suppresses incidental prefixes, substrings and typos.
+Use whole terms for ideographs when available.
+
+When typing an unfinished Latin word, search word starts in preferred-language and English
+names, keywords and reviewed phrases. Include words inside a field, so `gree` and `green` both
+return 🍵 and ✅. Exclude embedded fragments such as `appl` inside `pineapple`. Keep verbatim
+whole names and keywords from other languages alongside matching word starts. Retain the
+original spelling for explicit accents. A long correction to a complete name can still follow
+a keyword-only prefix.
+
+For phrases, keep consecutive word starts anywhere in a field, so `blue hea` includes 💙 and 🩵.
+Allow unfinished words in different positions of a short query. A whole reviewed phrase keeps
+other literal occurrences within longer names or keywords, as in `phone off`. Prefer complete
+matches over corrected phrases and corrected phrases over loose partials. If a query has
+several meaningful words and no complete match, keep a partial result with at least two
+meaningful matches or a standalone name, reviewed alias or keyword that has no competing
+name or reviewed alias. Avoid combining every result for each word.
+
+Keep group and subgroup membership independent of other translations. Return all members
+for the whole label, including `food & drink`, `food drink` and `food and drink`. A specific
+subgroup such as `drink` must not pull in every other item through the end of its parent label.
+A category word alone cannot complete an unrelated phrase alongside stronger keyword results.
+Require full symbol terms alongside a completed strong match. Allow symbol word starts
+while the keyword itself is unfinished.
+
+Return every qualifying lexical result without a count limit. Keep the zero-width joiner
+inside a token so a pasted sequence stays intact beside words. Short Latin lookups use
+precomputed scores for whole characters. Fast substring filters can reject impossible matches,
+but must verify surviving names, aliases and symbols with their original text and preserve
+canonical equivalence. Existing Apple support filtering remains at production load time.
 
 Typo retrieval accepts one insertion, deletion, substitution or adjacent transposition per word, only
 for normalized Latin words of 4–32 ASCII letters in preferred-language/English names and CLDR keywords.

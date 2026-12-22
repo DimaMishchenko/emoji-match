@@ -75,6 +75,31 @@ import Testing
     }
   }
 
+  @Test(arguments: [
+    "green t", "green te", "green tea", "green-tea", "tea green", ":green_tea:", "tea gr"
+  ])
+  func matchingPhrasesStayFocusedWhenBothModelsAgreeOnOtherItems(query: String) throws {
+    try withStore { usage in
+      let store = EmojiSearchStore()
+      let catalog = catalog()
+      let guesses = ["1F957", "1F9CB", "1F34F"]
+      func search(grouped: Bool, predictions: [EmojiSearchProviderResult]) -> MojiMojiContent {
+        MojiMojiContent(
+          query: query, searchStore: store, usageStore: usage, catalog: catalog,
+          enabledSearchProviders: [.lexical, .miniLM, .multilingual],
+          groupSearchResultsByProvider: grouped, providerResults: predictions)
+      }
+      let predictions = [result(.miniLM, guesses), result(.multilingual, guesses)]
+      let before = search(grouped: false, predictions: [])
+      let after = search(grouped: false, predictions: predictions)
+      #expect(before.navigationLayout.items.map(\.selection.value) == ["🍵"])
+      #expect(after.navigationLayout == before.navigationLayout)
+      let bySource = search(grouped: true, predictions: predictions)
+      #expect(
+        bySource.sections.map { $0.items.map(\.selection.id) } == [["1F375"], guesses, guesses])
+    }
+  }
+
   @Test func duplicateSelectionsRemainSeparatelyNavigableAcrossProviders() throws {
     try withStore { usage in
       let search = EmojiSearchStore()
@@ -216,6 +241,30 @@ import Testing
         #expect(exact.navigationLayout.items.first?.selection == imported)
         #expect(exact.sections.first?.items.map(\.selection) == [imported])
       }
+    }
+  }
+
+  @Test func unfinishedKeywordsMatchWordStartsInSavedTitlesAndSymbols() throws {
+    try withStore { usage in
+      let sticker = try importImage(into: usage, title: "Green tea sticker")
+      let store = EmojiSearchStore()
+      let catalog = catalog()
+      func ids(_ query: String) -> Set<String> {
+        let content = MojiMojiContent(
+          query: query, searchStore: store, usageStore: usage, catalog: catalog,
+          enabledSearchProviders: [.lexical])
+        return Set(content.navigationLayout.items.map(\.selection.id))
+      }
+      for query in ["gree", "green", "green t", "green tea"] {
+        #expect(ids(query).isSuperset(of: [sticker.id, "1F375"]), "\(query)")
+      }
+      let compound = try usage.renameImported(sticker, to: "Greenhouse")
+      #expect(ids("gree").contains(compound.id))
+      #expect(!ids("green").contains(compound.id))
+      let fragment = try usage.renameImported(compound, to: "Evergreen")
+      #expect(!ids("gree").contains(fragment.id))
+      #expect(!ids("green").contains(fragment.id))
+      #expect(ids("coff").contains("symbol:coffee"))
     }
   }
 
