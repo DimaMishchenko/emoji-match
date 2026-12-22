@@ -1,8 +1,10 @@
-# emoji-match
+<img src="website/assets/moji-moji.png" width="104" height="104" alt="">
 
-🎯 Emoji Match is a macOS utility for finding and inserting emoji while writing.
+# Moji Moji
 
-This repository contains the Emoji Match app, its shared Swift packages, and the tooling that generates its bundled emoji data. The app is under active development; the [working spec](docs/specs/emoji-match-spec.md) describes the intended experience.
+A better emoji picker for Mac. Press **Control-Command-Space**, type what you mean, and press **Return** to insert an emoji.
+
+This repository contains the app, its shared Swift packages, and the tooling that generates its bundled emoji data. The [working spec](docs/specs/moji-moji-spec.md) describes the intended experience.
 
 ## Development
 
@@ -12,10 +14,10 @@ Generate the Xcode workspace:
 
 ```sh
 tuist generate --no-open
-open emoji-match.xcworkspace
+open moji-moji.xcworkspace
 ```
 
-Build and run the `EmojiMatch` scheme on your Mac. App targets live in `apps/EmojiMatch` and are managed by Tuist. The root Swift package contains `DesignSystem`, `Emojis`, and the `EmojiKit` data generator with its `emoji` command-line tool.
+Build and run the `MojiMoji` scheme on your Mac. App targets live in `apps/MojiMoji` and are managed by Tuist. The root Swift package contains `DesignSystem`, `Emojis`, and the `EmojiKit` data generator with its `emoji` command-line tool.
 
 Run shared package tests and lint Swift code from the repository root:
 
@@ -24,7 +26,7 @@ swift test
 swift format lint Sources Tests apps -r -p
 ```
 
-For app changes, follow [real-app verification](apps/EmojiMatch/Documentation/Verification.md).
+For app changes, follow [real-app verification](apps/MojiMoji/Documentation/Verification.md).
 
 See the [emoji data contract](docs/specs/emojis-spec.md) for generation and resource details.
 

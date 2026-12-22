@@ -5,12 +5,12 @@ JSON in `Sources/Emojis/Resources` is generated-only Unicode/CLDR data. Never ha
 `Unicode-LICENSE.txt` is the full upstream notice from https://www.unicode.org/license.txt.
 Keep it with the data when distributing the package or its resource bundle. SwiftPM processes
 the entire resource directory, including the notice, for apps that depend on `Emojis`.
-`apps/EmojiMatch/AppSources/Search` owns lexical ranking and runtime-derived English-name shortcodes.
+`apps/MojiMoji/AppSources/Search` owns lexical ranking and runtime-derived English-name shortcodes.
 Shortcodes split normalized English names into words joined by underscores; optional surrounding
 colons are query syntax. These are derived from existing Unicode/CLDR data, not GitHub/Slack aliases.
 No external shortcode dataset or additional license dependency was added.
 
-`apps/EmojiMatch/Resources/emoji-search-aliases.json` is the maintained product synonym list.
+`apps/MojiMoji/Resources/emoji-search-aliases.json` is the maintained product synonym list.
 Its provenance identifies maintainer-authored synonyms. Review each addition against its canonical
 ID and add a focused regression for surprising behavior. Keep product words out of generated CLDR.
 

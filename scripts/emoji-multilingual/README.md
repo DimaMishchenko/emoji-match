@@ -12,9 +12,9 @@ MiniLM ships in the app for English. E5 is an explicit on-demand download from t
 release ZIP, approximately 235 MB; retained source plus compiled resources occupy approximately
 575 MB after installation. Search works offline after installation. Downloading the model sends no
 search query. Settings offers download progress, cancellation, removal and retry after failure.
-`apps/EmojiMatch/ModelResources/Multilingual` holds maintenance inputs and is excluded from the app
+`apps/MojiMoji/ModelResources/Multilingual` holds maintenance inputs and is excluded from the app
 bundle; model `.mlpackage` directories are ignored by Git. The bundled
-`apps/EmojiMatch/Resources/multilingual-download.json` pins the release URL, revision, archive size
+`apps/MojiMoji/Resources/multilingual-download.json` pins the release URL, revision, archive size
 and SHA256, and every extracted file's size and SHA256. Keep the complete exact file inventory.
 
 From the repository root, restore the ignored model package once on a fresh checkout before
@@ -23,8 +23,8 @@ not require the E5 package and never bundle it.
 
 ```sh
 python3 -B scripts/emoji-multilingual/resources.py fetch \
-  --descriptor apps/EmojiMatch/Resources/multilingual-download.json \
-  --destination apps/EmojiMatch/ModelResources/Multilingual
+  --descriptor apps/MojiMoji/Resources/multilingual-download.json \
+  --destination apps/MojiMoji/ModelResources/Multilingual
 python3 -B scripts/emoji-models/contracts.py
 python3 -B scripts/emoji-multilingual/verify_manifest.py
 zsh scripts/emoji-multilingual/verify.sh
@@ -90,13 +90,13 @@ and Python/zlib toolchain. Compression bytes are not promised across toolchain v
 
 ```sh
 python3 -B scripts/emoji-multilingual/resources.py pack \
-  --source apps/EmojiMatch/ModelResources/Multilingual \
+  --source apps/MojiMoji/ModelResources/Multilingual \
   --output /tmp/multilingual-e5-small.zip \
   --descriptor /tmp/multilingual-download.json \
-  --url https://github.com/DimaMishchenko/emoji-match/releases/download/models-e5-small-614241f-v1/multilingual-e5-small.zip
+  --url https://github.com/DimaMishchenko/moji-moji/releases/download/models-e5-small-614241f-v1/multilingual-e5-small.zip
 python3 -B scripts/emoji-multilingual/resources.py fetch \
-  --descriptor apps/EmojiMatch/Resources/multilingual-download.json \
-  --destination apps/EmojiMatch/ModelResources/Multilingual
+  --descriptor apps/MojiMoji/Resources/multilingual-download.json \
+  --destination apps/MojiMoji/ModelResources/Multilingual
 python3 -B -m unittest discover -s scripts/emoji-multilingual -p 'test_resources.py' -v
 ```
 

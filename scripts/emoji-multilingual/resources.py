@@ -11,8 +11,8 @@ from urllib.parse import urlsplit
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / 'apps/EmojiMatch/ModelResources/Multilingual'
-DESCRIPTOR = ROOT / 'apps/EmojiMatch/Resources/multilingual-download.json'
+SOURCE = ROOT / 'apps/MojiMoji/ModelResources/Multilingual'
+DESCRIPTOR = ROOT / 'apps/MojiMoji/Resources/multilingual-download.json'
 REVISION = '614241f622f53c4eeff9890bdc4f31cfecc418b3'
 HOSTS = {'github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com'}
 

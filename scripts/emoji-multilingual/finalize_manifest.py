@@ -11,16 +11,16 @@ CURRENT = Path(__file__).with_name('implementation-files.json')
 
 def implementation_files():
     paths = [
-        *ROOT.glob('apps/EmojiMatch/AppSources/Search/EmojiMultilingual*.swift'),
-        *ROOT.glob('apps/EmojiMatch/Feature/EmojiMatchTests/EmojiMultilingual*.swift'),
+        *ROOT.glob('apps/MojiMoji/AppSources/Search/EmojiMultilingual*.swift'),
+        *ROOT.glob('apps/MojiMoji/Feature/MojiMojiTests/EmojiMultilingual*.swift'),
         *ROOT.glob('scripts/emoji-multilingual/*.py'),
         *ROOT.glob('scripts/emoji-multilingual/*.swift'),
         *ROOT.glob('scripts/emoji-multilingual/*.sh'),
         *ROOT.glob('scripts/emoji-models/*.py'),
         ROOT / 'scripts/emoji-multilingual/requirements.txt',
-        ROOT / 'apps/EmojiMatch/AppSources/Search/EmojiSearchInput.swift',
-        ROOT / 'apps/EmojiMatch/AppSources/Search/EmojiModelResourceValidation.swift',
-        ROOT / 'apps/EmojiMatch/AppSources/Search/EmojiModelInference.swift',
+        ROOT / 'apps/MojiMoji/AppSources/Search/EmojiSearchInput.swift',
+        ROOT / 'apps/MojiMoji/AppSources/Search/EmojiModelResourceValidation.swift',
+        ROOT / 'apps/MojiMoji/AppSources/Search/EmojiModelInference.swift',
     ]
     return {path.relative_to(ROOT).as_posix(): digest(path) for path in sorted(paths)}
 

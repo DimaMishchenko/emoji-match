@@ -1,8 +1,8 @@
 import ProjectDescription
 
 let workspace = Workspace(
-  name: "emoji-match",
+  name: "moji-moji",
   projects: [
-    "apps/EmojiMatch"
+    "apps/MojiMoji"
   ]
 )

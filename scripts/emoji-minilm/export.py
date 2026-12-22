@@ -7,7 +7,7 @@ import sys
 import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'apps/EmojiMatch/Resources/MiniLM'
+OUT = ROOT / 'apps/MojiMoji/Resources/MiniLM'
 REVISION = '1110a243fdf4706b3f48f1d95db1a4f5529b4d41'
 sys.path.insert(0, str(ROOT / 'scripts/emoji-models'))
 from contracts import checked_snapshot, descriptor_bytes, descriptors as canonical_descriptors, snapshot_argument

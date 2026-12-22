@@ -33,6 +33,6 @@ fastlane/test_output/
 tmp/
 
 # Generated model packages fetched from the pinned release asset
-apps/EmojiMatch/ModelResources/Multilingual/Multilingual.mlpackage/
+apps/MojiMoji/ModelResources/Multilingual/Multilingual.mlpackage/
 __pycache__/
 *.py[cod]

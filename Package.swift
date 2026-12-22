@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-  name: "emoji-match",
+  name: "moji-moji",
   platforms: [
     .iOS(.v26),
     .macOS(.v26),

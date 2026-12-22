@@ -10,7 +10,7 @@ from contracts import checked_snapshot
 parser.add_argument('--snapshot', type=Path, required=True)
 parser.add_argument('output', type=Path)
 args = parser.parse_args()
-manifest = json.loads((ROOT / 'apps/EmojiMatch/ModelResources/Multilingual/multilingual-manifest.json').read_text())
+manifest = json.loads((ROOT / 'apps/MojiMoji/ModelResources/Multilingual/multilingual-manifest.json').read_text())
 snapshot = checked_snapshot(args.snapshot, manifest)
 from tokenizers import Tokenizer
 tokenizer = Tokenizer.from_file(str(snapshot / 'tokenizer.json'))

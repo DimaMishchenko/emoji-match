@@ -10,7 +10,7 @@ parser.add_argument('model', choices=['minilm', 'multilingual'])
 parser.add_argument('--snapshot', required=True, type=Path)
 args = parser.parse_args()
 prefix = '' if args.model == 'minilm' else 'multilingual-'
-resources = ROOT / 'apps/EmojiMatch' / ('Resources/MiniLM' if args.model == 'minilm' else 'ModelResources/Multilingual')
+resources = ROOT / 'apps/MojiMoji' / ('Resources/MiniLM' if args.model == 'minilm' else 'ModelResources/Multilingual')
 manifest = json.loads((resources / (prefix + 'manifest.json')).read_text())
 snapshot = checked_snapshot(args.snapshot, manifest)
 rows = descriptors()

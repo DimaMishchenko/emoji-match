@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 argparse.ArgumentParser(description='Verify packaged resource SHA256 contracts').parse_args()
 root = Path(__file__).resolve().parents[2]
-resources = root / 'apps/EmojiMatch/Resources/MiniLM'
+resources = root / 'apps/MojiMoji/Resources/MiniLM'
 manifest = json.loads((resources / 'manifest.json').read_text())
 for name, expected in manifest['files'].items():
     assert hashlib.sha256((resources / name).read_bytes()).hexdigest() == expected, name

@@ -74,7 +74,7 @@ if __name__ == '__main__':
     catalog = json.loads((ROOT / 'Sources/Emojis/Resources/emojis.json').read_text())
     expected_catalog = [{'id': row['id'], 'value': row['value']} for row in catalog]
     for directory, prefix, manifest_name in [('MiniLM', '', 'manifest.json'), ('Multilingual', 'multilingual-', 'multilingual-manifest.json')]:
-        resources = ROOT / 'apps/EmojiMatch' / ('Resources' if directory == 'MiniLM' else 'ModelResources') / directory
+        resources = ROOT / 'apps/MojiMoji' / ('Resources' if directory == 'MiniLM' else 'ModelResources') / directory
         manifest = json.loads((resources / manifest_name).read_text())
         require(manifest['descriptorSHA256'] == DESCRIPTOR_SHA256, f'{directory} descriptor mismatch')
         require(manifest['count'] == len(rows) and manifest['dimensions'] == 384,
