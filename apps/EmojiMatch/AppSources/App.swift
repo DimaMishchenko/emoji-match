@@ -131,11 +131,15 @@ struct App: SwiftUI.App {
       Button("Settings…") { openSettings() }.keyboardShortcut(",")
       Button(String(localized: .menuQuit)) { NSApp.terminate(nil) }.keyboardShortcut("q")
     } label: {
-      Label(
-        String(localized: .appName),
-        systemImage: needsClipboardRecovery || pendingCopy != nil
-          || settings.registrationError != nil ? "exclamationmark.triangle" : "face.smiling"
-      )
+      Label {
+        Text(String(localized: .appName))
+      } icon: {
+        if needsClipboardRecovery || pendingCopy != nil || settings.registrationError != nil {
+          Image(systemName: "exclamationmark.triangle")
+        } else {
+          Image(.menuBarIcon)
+        }
+      }
       .task {
         TextPasteController.session.recoveryChanged = { needsClipboardRecovery = $0 }
         systemShortcutMonitor.onRegistrationChanged = { settings.registrationError = $0 }

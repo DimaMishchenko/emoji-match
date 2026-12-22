@@ -27,3 +27,8 @@ swift format lint Sources Tests apps -r -p
 For app changes, follow [real-app verification](apps/EmojiMatch/Documentation/Verification.md).
 
 See the [emoji data contract](docs/specs/emojis-spec.md) for generation and resource details.
+
+## Website
+
+Open [the Moji Moji landing page](website/index.html) directly in a browser. It works offline.
+Click the wordmark to cycle through the four emoji from the app icon.

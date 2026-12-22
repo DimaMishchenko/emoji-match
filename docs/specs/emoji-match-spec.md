@@ -48,7 +48,9 @@ slow, repetitive, and unnecessary for such a small task.
 
 #### 1. Global shortcut launcher
 
-The app opens from a user-configurable global shortcut.
+The app opens from a user-configurable global shortcut or from Open in the menu bar.
+The menu bar shows a smiling magnifier. A warning triangle replaces it if shortcut registration
+fails, the clipboard needs restoring or a selection is waiting for manual copying.
 
 Expected behavior:
 
