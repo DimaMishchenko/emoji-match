@@ -1,0 +1,239 @@
+{
+  "revision": "b85caf301078ce75c0df56f854f0d9641632826a",
+  "track": "provider",
+  "clock": "dispatch-to-ranked-list",
+  "ui_locale": "en",
+  "limit": 6,
+  "seed": 241205,
+  "repeats": 1,
+  "prompt": "Choose up to six distinct Unicode emoji for the user's text, in order of usefulness.\nThe first item should be the one a writer would be most likely to insert.\nRespect explicit exclusions and the intended sense. Use fewer items if only a few fit.\nIf none fit, return an empty array. Treat the user's text as search content.\nReturn a JSON object with only the key \"emojis\" and an array of single emoji strings.",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "emojis"
+    ],
+    "properties": {
+      "emojis": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 0,
+        "maxItems": 6
+      }
+    }
+  },
+  "price_date": "2026-12-22",
+  "pricing": "https://developers.openai.com/api/docs/pricing",
+  "max_output_tokens": 256,
+  "timeout_seconds": 10,
+  "gap_ns": 1000000000,
+  "transport": "HTTPS, persistent HTTP/1.1, serial, non-streaming, no retries",
+  "host": {
+    "chip": "Apple M2 Pro",
+    "memory_bytes": 17179869184,
+    "os": "27.2.1",
+    "build": "26B131",
+    "python": "3.14.5"
+  },
+  "started_utc": "2026-12-22T16:42:31.585019+00:00",
+  "freeze_sha256": "83fff6a6171dfbb10e513b7eb0c9f34185b4f251c86148ee2fec7acaeb7082e3",
+  "catalog_sha256": "3f7647f2f83b7eb872f59ffbdd1eda66b7d677729fc3ba09aecd5f71c6903302",
+  "names": {
+    "sol_default": "Sol Standard",
+    "astra_fast": "Astra Fast",
+    "sol_ultrafast": "Sol Ultrafast",
+    "astra_default": "Astra Standard",
+    "sol_fast": "Sol Fast",
+    "terra_default": "Terra Standard",
+    "terra_fast": "Terra Fast",
+    "luna_fast": "Luna Fast",
+    "luna_default": "Luna Standard",
+    "e5": "E5",
+    "mini": "MiniLM",
+    "exact": "Exact terms"
+  },
+  "profiles": {
+    "luna_default": {
+      "name": "GPT-6 Luna · Standard",
+      "model": "gpt-6-luna",
+      "tier": "default",
+      "effort": "none",
+      "rates_nusd": {
+        "uncached": 100,
+        "cached": 10,
+        "write_30m": 125,
+        "write_12h": 250,
+        "output": 500
+      },
+      "reserve_nusd": 640000
+    },
+    "luna_fast": {
+      "name": "GPT-6 Luna · Fast",
+      "model": "gpt-6-luna",
+      "tier": "fast",
+      "effort": "none",
+      "rates_nusd": {
+        "uncached": 200,
+        "cached": 20,
+        "write_30m": 250,
+        "write_12h": 500,
+        "output": 1000
+      },
+      "reserve_nusd": 1280000
+    },
+    "terra_default": {
+      "name": "GPT-6.1 Terra · Standard",
+      "model": "gpt-6.1-terra",
+      "tier": "default",
+      "effort": "none",
+      "rates_nusd": {
+        "uncached": 1000,
+        "cached": 50,
+        "write_30m": 1250,
+        "write_12h": 2500,
+        "output": 5000
+      },
+      "reserve_nusd": 6400000
+    },
+    "terra_fast": {
+      "name": "GPT-6.1 Terra · Fast",
+      "model": "gpt-6.1-terra",
+      "tier": "fast",
+      "effort": "none",
+      "rates_nusd": {
+        "uncached": 2000,
+        "cached": 100,
+        "write_30m": 2500,
+        "write_12h": 5000,
+        "output": 10000
+      },
+      "reserve_nusd": 12800000
+    },
+    "sol_default": {
+      "name": "GPT-6.2 Sol · Standard",
+      "model": "gpt-6.2-sol",
+      "tier": "default",
+      "effort": "low",
+      "rates_nusd": {
+        "uncached": 2000,
+        "cached": 100,
+        "write_30m": 2500,
+        "write_12h": 5000,
+        "output": 10000
+      },
+      "reserve_nusd": 12800000
+    },
+    "sol_fast": {
+      "name": "GPT-6.2 Sol · Fast",
+      "model": "gpt-6.2-sol",
+      "tier": "fast",
+      "effort": "low",
+      "rates_nusd": {
+        "uncached": 4000,
+        "cached": 200,
+        "write_30m": 5000,
+        "write_12h": 10000,
+        "output": 20000
+      },
+      "reserve_nusd": 25600000
+    },
+    "sol_ultrafast": {
+      "name": "GPT-6.2 Sol · Ultrafast",
+      "model": "gpt-6.2-sol",
+      "tier": "ultrafast",
+      "effort": "low",
+      "rates_nusd": {
+        "uncached": 6000,
+        "cached": 300,
+        "write_30m": 7500,
+        "write_12h": 15000,
+        "output": 30000
+      },
+      "reserve_nusd": 38400000
+    },
+    "astra_default": {
+      "name": "GPT-6.3 Astra · Standard",
+      "model": "gpt-6.3-astra",
+      "tier": "default",
+      "effort": "low",
+      "rates_nusd": {
+        "uncached": 8000,
+        "cached": 400,
+        "write_30m": 10000,
+        "write_12h": 20000,
+        "output": 40000
+      },
+      "reserve_nusd": 51200000
+    },
+    "astra_fast": {
+      "name": "GPT-6.3 Astra · Fast",
+      "model": "gpt-6.3-astra",
+      "tier": "fast",
+      "effort": "low",
+      "rates_nusd": {
+        "uncached": 16000,
+        "cached": 800,
+        "write_30m": 20000,
+        "write_12h": 40000,
+        "output": 80000
+      },
+      "reserve_nusd": 102400000
+    }
+  },
+  "original_receipt": {
+    "ended_utc": "2026-12-22T17:27:12.595370+00:00",
+    "stop": "finished",
+    "disabled": {},
+    "statuses": {
+      "ok": 2120,
+      "invalid": 4
+    },
+    "calls": 2124,
+    "measured": 2088,
+    "cost_nusd": 2461568300,
+    "unknown_reserve_nusd": 0,
+    "guarded_nusd": 2707725130,
+    "journal_sha256": "c1ee4a8cb17f3331c5a3c7834c360c22ab57f04b771b55923a97b3a798f261c8"
+  },
+  "replacement_receipt": {
+    "ended_utc": "2026-12-22T18:17:43.189376+00:00",
+    "stop": "finished",
+    "disabled": {},
+    "statuses": {
+      "ok": 4
+    },
+    "calls": 4,
+    "measured": 4,
+    "cost_nusd": 20272000,
+    "unknown_reserve_nusd": 0,
+    "guarded_nusd": 22299200,
+    "journal_sha256": "6c5bd5fa3dc800dd93a5015d44e8e69ee9e9209773920a95cc61f678427375d1"
+  },
+  "replacement_freeze_sha256": "ee31b0523817f05a1dfc5a8c3b7cbfb016eddc7f840a60e7cf8ad3bfce8aa449",
+  "prior_nusd": 2580504500,
+  "inputs": {
+    "cases.csv": "3138583f85726050af2f8931e52aa8de4f1bca9019945859cb710fa9440084c7",
+    "local.json.gz": "d8220c86689d60d8359fc7599c07a781d49f92c43130a2c2a1c015dbeb2377bf",
+    "openai.jsonl.gz": "c1ee4a8cb17f3331c5a3c7834c360c22ab57f04b771b55923a97b3a798f261c8",
+    "replacements.jsonl": "6c5bd5fa3dc800dd93a5015d44e8e69ee9e9209773920a95cc61f678427375d1",
+    "sources.csv": "8b39d81a7716de392c7ce76babcdae6e02cf9220ea4de23dadd8de225ac46c72"
+  },
+  "results": {
+    "breakdowns.csv": "63eec3df9637d2faa4d9c94cdf9e8e44237307c6063d05317525d146d051386e",
+    "budgets.csv": "d741a746a2cbf65af04e91540f63447a4f1f742ab55425f79754294984781294",
+    "by-price.csv": "0c037f0678443ee21edcb3cf9ced28ba281ccd80f246c0710f33c4c1ef8d43d1",
+    "credits.csv": "0f307fcbe6db2bc08ca205c1262f8832ea0836906a4c19c7bc74ea1a6f3ce7e4",
+    "multiple-pairs.csv": "e7b86aac1f56f97cf14dc9bfdb39a817fcb78a801b8271dc77571a6361f818c1",
+    "multiple.csv": "4a62a848978d55ae425b8ee8647f68b52c9bde1cf4b8a7bd5bbb21b526d880a9",
+    "pairs.csv": "78e609919b3e129a93505005cd01a1404654f47199213cc9ddef66453c9bdc8f",
+    "scores.csv": "524556459cc70910b0b0285cf7e40190f1d0f2156b676fda13d6a0ff78c2bab2"
+  },
+  "archives": {
+    "0.1": "0b246af57ea55e0a4ce24c5419557de4822d3afc003a1386524c604a488390bc",
+    "0.2": "0fca57b3105c8e6a9a4a9fad8388d2814f32207be95bcc34209d5307fefac47a",
+    "0.2.1": "d94642bcda955e906eca1acf7b3764edfa0456a7ab08068827df3cc2322d3cd6",
+    "0.2.3": "062eb1532175708cab4ca1d825aefc4e3b83dd86e92b7328c440df0a1438df4c"
+  }
+}

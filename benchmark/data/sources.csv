@@ -1,0 +1,87 @@
+key,title,url,evidence
+gboard,Gboard flag and nod searches,https://www.reddit.com/r/gboard/comments/1vv7tre/i_can_use_search_in_emojis_but_i_cant_search_for/,"Replies give country cues, a suggested Pride lookup and contrasting yes and nod searches."
+style,Style Roots stone icon,https://www.reddit.com/r/StyleRoots/comments/1s0n9xq/stone_emoji/,The Stone style group describes searches for the rock icon on phone keyboards.
+grin,Apple Community suggestion mismatch,https://discussions.apple.com/thread/255523320,A grin cue produced a bicycle on macOS. This was a suggestion problem.
+roll,iPhone eye roll lookup,https://www.reddit.com/r/iphonehelp/comments/1whwg7b/i_cant_search_the_roll_eyes_emoji/,The author names both the old search text and the target.
+fries,SwiftKey restaurant lookup,https://www.reddit.com/r/Swiftkey/comments/1w9wrtz/when_are_emoji_predictions_coming_back_to/,A reply recalls brand lookup retrieving fries and a burger.
+flame,Predictive text and prefixes,https://www.reddit.com/r/PetPeeves/comments/1txdj5a/ios_when_you_wish_to_include_an_emoji_in_your/,Replies report a flame appearing and disappearing as the last letter is typed.
+splat,Finding the splatter,https://www.reddit.com/r/Emoji/comments/1sbjqoc/what_is_the_keyword_of_this_emoji/,Initial search terms and a suggested shorter keyword point to the same glyph. Includes a festival association.
+giggling,Forgotten face name,https://www.reddit.com/r/Emoji/comments/1ahvpvo/,Two remembered descriptions for the hand covering a smile.
+dae,Typed shortcuts,https://www.reddit.com/r/DoesAnybodyElse/comments/hqs32v/,"Commenters give trigger words for surprise, sunglasses and a pleading expression."
+emo,Keyboard substitutions,https://www.reddit.com/r/DoesAnybodyElse/comments/14dz6bl/,Replies describe keyboard triggers for a black heart and skull.
+ios,Reordering iOS emoji,https://www.reddit.com/r/ios/comments/1djj05l/is_there_a_way_to_sort_emojis_in_a_custom_order/,A commenter describes the words they use to get a grimace and loud crying.
+discord,Discord name recall,https://www.reddit.com/r/coaxedintoasnafu/comments/1vb8r6s/coaxed_into_discord_emoji_names/,"Replies discuss the thanks alias, a proposed salute alias and visual recall of a wastebasket and moai."
+veg,MCEmojiPicker synonyms,https://github.com/izyumkin/MCEmojiPicker/issues/62,"A public issue lists missing vegetable synonyms, including cucumber as the requested proxy for courgette."
+twake,Twake multiword lookup,https://github.com/linagora/twake-project/issues/631,Reproduction steps name inner phrases and expected emoji for an open mouth and joyful tears.
+ibus,IBus fuzzy matching request,https://github.com/ibus/ibus/issues/2294,Proposed deletion and run-together examples with expected results.
+wyrm,Pointliner alternate keywords,https://github.com/zntznt/pointliner/issues/592,Discoverability review uses an alternate dragon keyword as an example.
+lurker,Lurker reaction picker,https://github.com/amiantos/lurker/issues/1660,The issue specifies missing crying faces and two laughing alternatives.
+love,Niri picker keyword indexing,https://github.com/LFPaiser/fedora-niri-setup/issues/160,The feature request lists two concrete results as an acceptance example.
+flex,Flow Launcher synonym request,https://github.com/kalvn/Flow.Launcher.Plugin.EmojiFinder/issues/3,Muscle and flex are compared for a biceps target.
+dance,Shared dance keywords,https://github.com/gingerbeardman/Emojipedia/issues/10,Proposal to make three dancers discoverable through related word forms.
+nom,Expansion triggers,https://github.com/jobiewong/espanso-emojis/issues/5,Request suggests food-related alternate triggers for a savoring face.
+journal,Journal search examples,https://github.com/2002Bishwajeet/journal/issues/580,Report contrasts laughter with a lollipop substring and includes a spaced thumbs-up command.
+french,Tinycast language support,https://github.com/abue-ammar/tinycast/issues/890,French chicken example. The exact choice between animal and food is unspecified.
+typst,Tinymist completion,https://github.com/Myriad-Dreamin/tinymist/issues/2284,Attempt to complete a shrug in Typst. The printed caret marker is omitted.
+glyph,Glyphfinder related results,https://github.com/ueberdosis/glyphfinder/issues/25,The searcher wanted people at a laptop in addition to the machine.
+fold,Mattermost gesture alias,https://github.com/mattermost/mattermost/issues/39197,Requested folded hands shortcode as an alternative to pray.
+rocket,Rocket.Chat alias table,https://github.com/RocketChat/feature-requests/issues/960,"Examples compare skull, German flag and exploding head aliases across products."
+nvim,Neovim completion issue,https://github.com/hrsh7th/nvim-compe/issues/547,The issue gives an expected set of upwards arrows for a prefix without underscores.
+smile,Smile tag example,https://github.com/mijorus/smile,Documentation illustrates an internet keyword for the globe with meridians.
+heat,Gboard missing names,https://www.reddit.com/r/gboard/comments/1tr5f0c/where_to_find_keywords_to_search_for_the_right/,A reply asks what to call the hot face. The description here was composed for this benchmark.
+unicode,Unicode Emoji 18.0 data,https://unicode.org/Public/18.0.0/emoji/emoji-test.txt,"Inventory and canonical sequence names only. Wording, constraints, distractors and pragmatic interpretations are authored here."
+gitmoji,Gitmoji commit guide,https://gitmoji.dev/,"Official project table gives distinct icons for repair, CI changes, dependencies, releases, deployment, hotfixes and external API changes."
+slack,Slack blog on triage,https://slack.com/intl/zh-cn/blog/productivity/assign-and-complete-how-to-run-a-triage-channel,"The Assign and Complete example distinguishes claimed and completed requests, and two levels of urgency. Other teams use other mappings."
+github,GitHub REST reactions,https://docs.github.com/en/rest/reactions/reactions,The reaction content table fixes each API token’s corresponding emoji.
+snap,Snapchat friend emoji,https://help.snapchat.com/hc/en-gb/articles/7012335460372-What-do-my-Friend-Emojis-mean-on-Snapchat,"Default meanings distinguish mutual status, two-week and two-month milestones, active and expiring streaks."
+hearts,Emojipedia heart usage,https://blog.emojipedia.org/what-every-heart-emoji-really-means/,The study describes associations of BTS fans with purple and NCT fans with green.
+fans,Emojipedia fandoms,https://blog.emojipedia.org/10-years-of-celebrity-emoji-associations/,Examples include a scarf for All Too Well and a snake for Reputation.
+cap,Emojipedia billed cap,https://emojipedia.org/billed-cap,An accusation of lying can use a cap.
+goat,Dictionary.com GOAT,https://www.dictionary.com/culture/slang/g-o-a-t,The acronym for greatest of all time is often represented by the animal.
+hidden,Dictionary.com secondary meanings,https://www.dictionary.com/articles/emoji-with-hidden-meaning,"The article covers disloyalty, confidence, foolishness, strong agreement and figurative death by laughter."
+chair,Emojipedia chair,https://emojipedia.org/chair,A TikTok trend in 2021 used the chair for amusement.
+moai,Emojipedia moai,https://emojipedia.org/moai,The statue appears in deadpan sigma memes.
+receipts,Dictionary.com receipts,https://www.dictionary.com/culture/slang/receipts,The term can mean evidence of a claim. Emoji choices are authored.
+redflag,Emojipedia triangular flag,https://emojipedia.org/triangular-flag,A red flag can call out a warning sign in someone’s conduct.
+o7,Emojipedia salute,https://prod-v2.emojipedia.org/saluting-face,The text emoticon o7 depicts a head and raised arm.
+gesture,Emojipedia pinched fingers,https://emojipedia.org/pinched-fingers,The page describes the Italian hand gesture of questioning or disbelief.
+finger,Emojipedia finger heart,https://emojipedia.org/hand-with-index-finger-and-thumb-crossed,The crossed thumb and finger represent a tiny heart in Korean pop culture.
+asl,Emojipedia love-you gesture,https://emojipedia.org/love-you-gesture,The extended thumb distinguishes the ASL gesture from metal horns.
+horns,Emojipedia horns,https://emojipedia.org/sign-of-the-horns,The rock hand extends the index and little fingers.
+shaka,Emojipedia shaka,https://emojipedia.org/call-me-hand,Surfers use the thumb and pinky gesture for hang loose.
+popcorn,Emojipedia popcorn,https://emojipedia.org/popcorn,Eating popcorn is a familiar online drama spectator reaction.
+eyes,Emojipedia eyes,https://emojipedia.org/eyes,Eyes can signal curiosity about gossip.
+beginner,Emojipedia new driver,https://emojipedia.org/japanese-symbol-for-beginner,Japan’s beginner driver marker also means a newcomer.
+onsen,Emojipedia hot springs,https://emojipedia.org/hot-springs,Hot springs and the bath symbol are associated with onsen.
+moon,NASA lunar phases,https://science.nasa.gov/moon/moon-phases/,The phase sequence determines which side of a new or full moon each name falls on.
+sidelight,IMO model inland navigation regulations,https://wwwcdn.imo.org/localresources/en/MediaCentre/Documents/MODEL%20final%20SAFETY%20REGULATIONS%20INLAND%20Africa-1.pdf#page=122,The sidelight definition gives red on port and green on starboard. The circular icon request is authored.
+f1,Formula 1 flag guide,https://www.formula1.com/en/latest/article/the-beginners-guide-to-formula-1-flags.T5DqOqbWI6S4Va8Y5yMld,Plain black disqualifies a driver. The chequered flag ends the session.
+cards,IFAB Law 12,https://theifab.com/laws/latest/fouls-and-misconduct/,A caution is yellow and a sending-off red. The square shorthand is authored.
+brass,Yamaha brass comparison,https://hub.yamaha.com/winds/brass/trumpet-vs-trombone/,Slide and valve mechanisms distinguish the two instruments in this brass section exercise.
+full,Emojipedia no vacancy,https://emojipedia.org/japanese-no-vacancy-button,The full ideograph is the no-vacancy square.
+vacant,Emojipedia vacancy,https://emojipedia.org/japanese-vacancy-button,The empty ideograph marks an available place.
+pound,Emojipedia pound note,https://emojipedia.org/pound-banknote,British currency is represented by the pound banknote.
+euro,Emojipedia euro note,https://emojipedia.org/euro-banknote,The euro banknote is separate from other banknote symbols.
+track,Emojipedia next track,https://emojipedia.org/next-track-button,Skipping to the next item uses triangles ending at a bar.
+studio,Emojipedia studio mic,https://prod-v2.emojipedia.org/studio-microphone,The studio microphone is distinct from the handheld singing microphone.
+flash,Emojipedia flash camera,https://prod-v2.emojipedia.org/camera-with-flash,A firing flash distinguishes this still camera.
+cometa,Cambridge Spanish cometa,https://dictionary.cambridge.org/es/diccionario/espanol-ingles/cometa,Gender and context distinguish a kite from a comet.
+avocat,Cambridge French avocat,https://dictionary.cambridge.org/dictionary/french-english/avocat,The same noun can be an avocado or a lawyer.
+birne,Cambridge German Birne,https://dictionary.cambridge.org/us/dictionary/german-english/birne,A pear and a light bulb share this word.
+hahn,Cambridge German Hahn,https://dictionary.cambridge.org/de/worterbuch/deutsch-englisch/hahn,Context selects a rooster or a tap.
+zamek,Cambridge Polish zamek,https://dictionary.cambridge.org/us/dictionary/polish-english/zamek,Both a castle and a lock are possible.
+manga,Cambridge Portuguese manga,https://dictionary.cambridge.org/pt/dicionario/portugues-ingles/manga,The fruit shares its name with a garment sleeve.
+hashi,Wiktionary Japanese はし,https://en.wiktionary.org/wiki/%E3%81%AF%E3%81%97,Hiragana permits both bridge and chopsticks.
+pear,Wiktionary Korean 배,https://en.wiktionary.org/wiki/%EB%B0%B0,The cue can refer to a pear.
+boat,Cambridge Korean boat,https://dictionary.cambridge.org/us/dictionary/english-korean/boat,The Korean word for boat has the same spelling as pear.
+onion,Cambridge Russian onion,https://dictionary.cambridge.org/dictionary/english-russian/onion,The vegetable is written лук.
+bow,Cambridge Russian bow,https://dictionary.cambridge.org/dictionary/english-russian/bow,The archery equipment shares the spelling of onion.
+ayn,Wiktionary Arabic عين,https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D9%86,"The noun can refer to an eye, envy or a water source."
+cg,UN Data Congo,https://data.un.org/legacy/en/iso/cg.html,Capital Brazzaville and country code CG.
+cd,UN Data DR Congo,https://data.un.org/legacy/en/iso/cd.html,Capital Kinshasa and country code CD.
+gn,UN Data Guinea,https://data.un.org/legacy/en/iso/gn.html,Capital Conakry and country code GN.
+gw,UN Data Guinea-Bissau,https://data.un.org/legacy/en/iso/gw.html,Capital Bissau and country code GW.
+tags,Emojipedia UK flag tags,https://blog.emojipedia.org/emoji-flags-approved-for-england-scotland-wales/,Specific Unicode sequences are available for three UK subdivisions.
+dogs,Emojipedia assistance dogs,https://blog.emojipedia.org/apple-proposes-new-accessibility-emojis/,The guide dog harness and service dog vest distinguish the proposed symbols. Verify against the final Unicode inventory.
+modifiers,Unicode modifier sequences,https://www.unicode.org/emoji/charts-18.0/full-emoji-modifiers.html,The order of modifiers in handshake sequences and the individual skin tones are distinct.
+nazar,Emojipedia nazar,https://prod-v2.emojipedia.org/nazar-amulet,The charm is conventionally represented by a blue eye bead.
