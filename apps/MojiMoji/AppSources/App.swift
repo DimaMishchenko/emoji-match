@@ -14,6 +14,8 @@ struct App: SwiftUI.App {
   @State private var needsClipboardRecovery = false
   @State private var pendingCopy: EmojiSelection?
   @State private var settings: AppSettings
+  private let launchAtLogin = LaunchAtLogin()
+  private let shouldConfigureLoginItem: Bool
   @State private var panel: NSPanel?
   @State private var settingsWindow: NSWindow?
   @State private var settingsPage: MojiMojiSettingsView.Page? = .general
@@ -71,6 +73,7 @@ struct App: SwiftUI.App {
           }
           let suite = AppIdentity.bundleID + ".verification." + directory.lastPathComponent
           let defaults = UserDefaults(suiteName: suite) ?? .standard
+          shouldConfigureLoginItem = false
           _settings = State(
             initialValue: AppSettings(
               defaults: defaults, prefix: "verification.settings",
@@ -87,6 +90,9 @@ struct App: SwiftUI.App {
         }
       }
     #endif
+    let environment = ProcessInfo.processInfo.environment
+    shouldConfigureLoginItem =
+      environment["XCTestConfigurationFilePath"] == nil && environment["XCTestBundlePath"] == nil
     _settings = State(initialValue: AppSettings())
     usageStore = EmojiUsageStore(preparesInBackground: true)
     let model = try? EmojiMultilingualModelStore.live(
@@ -150,6 +156,7 @@ struct App: SwiftUI.App {
         systemShortcutMonitor.start { openMojiMoji() }
         PickerPerformance.mark(
           settings.registrationError == nil ? "ShortcutReady" : "ShortcutFailed")
+        if shouldConfigureLoginItem { launchAtLogin.applyDefault(in: .standard) }
         #if DEBUG
           if !didOpenVerificationWindow, let verificationLaunch {
             if let verificationAppearance {
@@ -481,7 +488,8 @@ struct App: SwiftUI.App {
       window.isReleasedWhenClosed = false
       window.contentViewController = NSHostingController(
         rootView: MojiMojiSettingsView(
-          settings: settings, clearHistory: { usageStore.clearHistory() },
+          settings: settings, launchAtLogin: launchAtLogin,
+          clearHistory: { usageStore.clearHistory() },
           setShortcutRecording: { recording in
             if !recording { systemShortcutMonitor.shortcut = settings.openShortcut }
             systemShortcutMonitor.isSuspended = recording

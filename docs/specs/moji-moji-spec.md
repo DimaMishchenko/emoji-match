@@ -466,8 +466,9 @@ local and cloud sources, grouping, cloud timing and selected-text sharing.
 #### Flow 9: First run
 
 1. User launches Moji Moji for the first time.
-2. App explains the core shortcut-driven model briefly.
-3. App may surface any important permission or setup steps.
+2. Moji Moji requests launch at login for the current Mac user unless macOS already manages the item.
+3. App explains the core shortcut-driven model briefly.
+4. App may surface any important permission or setup steps.
 
 Exact onboarding depth remains open.
 
@@ -481,7 +482,7 @@ Exact toggle behavior remains open.
 
 ## Deferred decisions
 
-Emojify, synchronization and launch-on-login remain future product decisions.
+Emojify and synchronization remain future product decisions.
 Current navigation, fixed picker dimensions, native catalog grouping, settings, copy actions and
 clipboard ownership are specified by the implemented contracts below rather than undecided.
 Finder direct input and generic plain/rich recipient capability detection remain open platform work.
@@ -975,6 +976,18 @@ Search selected text and Default skin tone under Picker. Reset appears for a cus
 Accessibility shows permission status and a link to System Settings in General.
 Recents has a trailing Clear button and confirmation that preserves saved items and favorites.
 Switching panels or leaving the window ends shortcut recording and resumes registration.
+
+Launch at login controls the main app’s macOS login item. On the first normal launch with this
+feature, request registration once if the main app has no record or is unregistered. Remember
+only that setup ran. Later launches respect changes made in General or System Settings. At login
+the app starts in the menu bar without opening the picker or Settings. Turning the switch off
+leaves the current session running.
+
+Show the status reported by macOS when General opens and when the app becomes active again.
+If macOS requires approval, explain how to allow background activity and link to Login Items
+in System Settings. If the item is unavailable or a change fails, keep the actual state visible
+and offer the same link. Never open System Settings automatically. Test hosts and isolated Debug
+launches skip automatic registration.
 
 Settings → Stickers is a thumbnail gallery for saved images and photo stickers. Settings → Genmoji
 is a separate gallery for items saved through Create Genmoji or explicitly imported there as adaptive

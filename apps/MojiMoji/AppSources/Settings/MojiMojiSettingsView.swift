@@ -2,11 +2,13 @@ import AccessibilitySupport
 import AppKit
 import Carbon.HIToolbox
 import DesignSystem
+import ServiceManagement
 import SwiftUI
 
 struct MojiMojiSettingsView: View {
   static let windowIdentifier = NSUserInterfaceItemIdentifier("MojiMoji.Settings")
   @Bindable var settings: AppSettings
+  @Bindable var launchAtLogin: LaunchAtLogin
   let clearHistory: () -> Void
   let setShortcutRecording: (Bool) -> Void
   @State private var recording = false
@@ -85,6 +87,7 @@ struct MojiMojiSettingsView: View {
     .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification))
     { _ in
       hasAccessibility = AccessibilityPermission.isGranted
+      launchAtLogin.refresh()
     }
   }
 
@@ -117,6 +120,7 @@ struct MojiMojiSettingsView: View {
         .pickerStyle(.segmented)
       }
       Section {
+        launchAtLoginRow
         LabeledContent("Accessibility") {
           Image(systemName: hasAccessibility ? "checkmark.circle.fill" : "exclamationmark.circle")
             .foregroundStyle(hasAccessibility ? Color.ds.success : Color.ds.textPrimary)
@@ -146,6 +150,36 @@ struct MojiMojiSettingsView: View {
     } message: {
       Text("Saved items and favorites will stay.")
     }
+  }
+
+  private var launchAtLoginRow: some View {
+    Group {
+      switch launchAtLogin.status {
+      case .enabled, .notRegistered, .notFound:
+        Toggle("Launch at login", isOn: $launchAtLogin.isEnabled)
+          .help("Open Moji Moji in the menu bar when you log in to your Mac.")
+        if launchAtLogin.changeFailed {
+          LabeledContent("Couldn’t update the login item.") { loginItemsButton }
+        }
+      default:
+        LabeledContent {
+          loginItemsButton
+        } label: {
+          Text("Launch at login")
+          if launchAtLogin.status == .requiresApproval {
+            Text("Allow Moji Moji to run in the background in System Settings.")
+          } else {
+            Text("Unavailable")
+          }
+        }
+      }
+    }
+    .onAppear { launchAtLogin.refresh() }
+  }
+
+  private var loginItemsButton: some View {
+    Button("Login Items…", action: SMAppService.openSystemSettingsLoginItems)
+      .accessibilityLabel("Open Login Items Settings")
   }
 
   private func openAccessibilitySettings() {

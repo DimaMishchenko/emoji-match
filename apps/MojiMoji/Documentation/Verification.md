@@ -54,6 +54,17 @@ executable before interacting. Isolation covers app settings/history/library, no
 clipboard, permissions, shortcut registration or recipient documents. The defaults suite is named
 `com.dimasike.mojimoji.verification.` followed by the directory's final path component.
 
+For SET-06, test hosts and isolated Debug launches skip automatic registration. The switch
+controls the real macOS login item even with isolated defaults. Use a separately signed copy
+with a unique, task-owned bundle identifier and fresh defaults before changing it. Launch
+normally and confirm it appears in Login Items without opening a window. Switch
+Launch at login off, check that the app keeps running and relaunch to verify the opt-out. Switch
+it on. If macOS offers a background activity switch for the test copy, turn it off and reopen
+General. Check the approval guidance and Login Items button, then restore the test copy’s
+approval. Remove only the test copy from Open at Login in System Settings. Return to General
+and relaunch to check that the item stays off. Confirm both system lists are clear of test items
+before retiring the copy and its data. Report an actual sign-out and login separately.
+
 Use a task-owned recipient document or local editable fixture with known starting content and a
 known selection/caret. Never send real messages or change an existing user document. Use original,
 nonprivate image/glyph fixtures for rich content; a screenshot of a Genmoji is not an original glyph.

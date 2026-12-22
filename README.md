@@ -4,6 +4,8 @@
 
 A better emoji picker for Mac. Press **Control-Command-Space**, type what you mean, and press **Return** to insert an emoji.
 
+Moji Moji adds itself to your Mac’s login items on first launch. You can turn this off in **Settings → General → Launch at login**.
+
 This repository contains the app, its shared Swift packages, and the tooling that generates its bundled emoji data. The [working spec](docs/specs/moji-moji-spec.md) describes the intended experience.
 
 ## Development
