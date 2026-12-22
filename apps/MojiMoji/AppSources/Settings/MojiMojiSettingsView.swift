@@ -20,7 +20,6 @@ struct MojiMojiSettingsView: View {
     case search = "Search"
     case stickers = "Stickers"
     case genmoji = "Genmoji"
-    case accessibility = "Accessibility"
 
     var id: Self { self }
     var symbol: String {
@@ -29,12 +28,12 @@ struct MojiMojiSettingsView: View {
       case .search: "magnifyingglass"
       case .stickers: "square.grid.2x2"
       case .genmoji: "apple.intelligence"
-      case .accessibility: "accessibility"
       }
     }
   }
 
   @Binding var page: Page?
+  @Binding var searchConnection: EmojiSearchProvider?
   @State private var confirmsClearHistory = false
   let library: StickerLibraryModel
   let genmojiLibrary: StickerLibraryModel
@@ -52,23 +51,20 @@ struct MojiMojiSettingsView: View {
       }
       .navigationSplitViewColumnWidth(min: 160, ideal: 180, max: 220)
       .toolbar(removing: .sidebarToggle)
-      .safeAreaInset(edge: .bottom, alignment: .leading) {
-        Text(.appName).font(.caption).foregroundStyle(Color.ds.textSecondary)
-          .padding(.horizontal, CGFloat.ds.spacing.md).padding(.vertical, CGFloat.ds.spacing.sm)
-      }
+      .accessibilityLabel(Text(.appName))
     } detail: {
       Group {
         switch page ?? .general {
         case .general: generalSettings
         case .search:
           EmojiSearchSettingsView(
-            settings: settings, onCredentialsChanged: onSearchCredentialsChanged,
+            settings: settings, connection: $searchConnection,
+            onCredentialsChanged: onSearchCredentialsChanged,
             multilingualModel: multilingualModel,
             onRemoveMultilingualModel: onRemoveMultilingualModel)
         case .stickers: StickerLibrarySettingsView(model: library)
         case .genmoji:
           StickerLibrarySettingsView(model: genmojiLibrary, onCreateGenmoji: onCreateGenmoji)
-        case .accessibility: accessibilitySettings
         }
       }
       .id(page)
@@ -94,19 +90,25 @@ struct MojiMojiSettingsView: View {
 
   private var generalSettings: some View {
     Form {
-      Section("Opening the Picker") {
+      Section("Picker") {
         LabeledContent("Keyboard shortcut") {
           Button(recording ? "Press a shortcut…" : settings.openShortcut.label) { startRecording() }
             .accessibilityLabel("Record opening shortcut")
-          Button("Reset") { settings.openShortcut = .defaultOpen }
-            .disabled(recording)
+            .accessibilityValue(recording ? "Press a shortcut" : settings.openShortcut.label)
+            .help("Change the keyboard shortcut")
+          if recording {
+            Button("Cancel", action: stopRecording)
+          } else if settings.openShortcut != .defaultOpen {
+            Button("Reset") { settings.openShortcut = .defaultOpen }
+              .help("Restore \(AppSettings.Shortcut.defaultOpen.label)")
+          }
         }
         if let error = shortcutError ?? settings.registrationError {
-          Text(error).foregroundStyle(.red).font(.caption)
+          Label(error, systemImage: "exclamationmark.triangle")
+            .foregroundStyle(Color.ds.danger)
         }
-        Toggle("Use selected text as the initial search", isOn: $settings.prefillSelectedText)
-      }
-      Section("Emoji") {
+        Toggle("Search selected text", isOn: $settings.prefillSelectedText)
+          .help("Start a search with the text selected when you open the picker.")
         Picker("Default skin tone", selection: $settings.defaultSkinTone) {
           ForEach(DefaultSkinTone.allCases) { tone in
             Text(tone.hand).tag(tone).accessibilityLabel(tone.label)
@@ -114,40 +116,44 @@ struct MojiMojiSettingsView: View {
         }
         .pickerStyle(.segmented)
       }
-      Section("History") {
-        if library.needsHistoryRecovery {
-          Text("Recent history couldn’t be read. Clear it to start saving recents again.")
-            .font(.callout).foregroundStyle(Color.ds.textSecondary)
+      Section {
+        LabeledContent("Accessibility") {
+          Image(systemName: hasAccessibility ? "checkmark.circle.fill" : "exclamationmark.circle")
+            .foregroundStyle(hasAccessibility ? Color.ds.success : Color.ds.textPrimary)
+            .accessibilityHidden(true)
+          Text(hasAccessibility ? "Allowed" : "Not allowed")
+            .foregroundStyle(Color.ds.textPrimary)
+          Button("System Settings…", action: openAccessibilitySettings)
+            .accessibilityLabel("Open Accessibility Settings")
         }
-        LabeledContent("Clear Recent") {
+        .help("Accessibility lets Moji Moji open at the cursor and insert emoji in other apps.")
+        if library.needsHistoryRecovery {
+          Label(
+            "Clear unreadable history to save recents again.",
+            systemImage: "exclamationmark.triangle")
+        }
+        LabeledContent("Recents") {
           Button("Clear…") { confirmsClearHistory = true }
+            .accessibilityLabel("Clear Recents")
         }
       }
     }
     .formStyle(.grouped)
-    .confirmationDialog("Clear recent history?", isPresented: $confirmsClearHistory) {
-      Button("Clear History", role: .destructive, action: clearHistory)
+    .confirmationDialog(
+      "Clear recents?", isPresented: $confirmsClearHistory, titleVisibility: .visible
+    ) {
+      Button("Clear Recents", role: .destructive, action: clearHistory)
     } message: {
-      Text("Your saved items and favorites will remain in the library.")
+      Text("Saved items and favorites will stay.")
     }
   }
 
-  private var accessibilitySettings: some View {
-    Form {
-      Section("Accessibility Access") {
-        LabeledContent("Status", value: hasAccessibility ? "Granted" : "Not granted")
-        Button("Open Accessibility Settings…") {
-          if let url = URL(
-            string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
-          {
-            NSWorkspace.shared.open(url)
-          }
-        }
-        Text("Allows Moji Moji to position the picker and insert items into your current app.")
-          .font(.caption).foregroundStyle(Color.ds.textSecondary)
-      }
+  private func openAccessibilitySettings() {
+    if let url = URL(
+      string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
+    {
+      NSWorkspace.shared.open(url)
     }
-    .formStyle(.grouped)
   }
 
   private func startRecording() {
@@ -155,7 +161,6 @@ struct MojiMojiSettingsView: View {
     recording = true
     recordingWindowNumber = NSApp.keyWindow?.windowNumber
     setShortcutRecording(true)
-    shortcutError = nil
     keyboardMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
       if event.keyCode == UInt16(kVK_Escape) { stopRecording(); return nil }
       let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
@@ -181,6 +186,7 @@ struct MojiMojiSettingsView: View {
   }
 
   private func stopRecording() {
+    shortcutError = nil
     if let keyboardMonitor { NSEvent.removeMonitor(keyboardMonitor) }
     keyboardMonitor = nil
     recording = false

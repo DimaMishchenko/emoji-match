@@ -5,6 +5,69 @@ import Testing
 @testable import MojiMoji
 
 struct EmojiOnlineIsolationTests {
+  @Test(arguments: [true, false], [true, false])
+  func firstSignInRequiresPlanAccessBeforeEnablingSearch(
+    failedExchange: Bool, forget: Bool
+  )
+    async throws
+  {
+    let suite = "MojiMoji.FirstSignIn.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let fixture = try ChatGPTFixture()
+    let plan = ChatGPTPlan(accounts: fixture.store(), load: { try fixture.load($0) })
+    let settings = AppSettings(defaults: defaults, prefix: "settings", chatGPT: plan)
+    let model = ChatGPTSettingsModel(settings: settings)
+    defer { model.cancel() }
+    settings.onlineProviders = [.anthropic]
+
+    model.connect()
+    model.closeConnectionSettings()
+    #expect(!model.isBusy)
+    #expect(settings.onlineProviders == [.anthropic])
+
+    fixture.state.withLock {
+      $0.tokenFailure = failedExchange ? "invalid_grant" : nil
+      $0.grantedPlan = false
+    }
+    model.connect()
+    try await waitForAccountChange(model)
+    let registration = try #require(model.selected)
+    #expect(model.needsSetup)
+    #expect(model.sharingConnection == nil)
+    #expect(settings.onlineProviders == [.anthropic])
+    #expect(!settings.confirmedPlanUsage)
+
+    fixture.state.withLock {
+      $0.tokenFailure = nil
+      $0.grantedPlan = true
+    }
+    model.connect()
+    try await waitForAccountChange(model)
+    #expect(!model.needsSetup)
+    #expect(settings.chatGPTAccountID == registration.id)
+    #expect(settings.onlineProviders == [.anthropic, .chatGPT])
+    #expect(!settings.sharesPrefill(with: .chatGPT))
+    #expect(settings.confirmedPlanUsage)
+    #expect(fixture.state.withLock { $0.attempts.last?.requestConsent } == !failedExchange)
+
+    settings.grantPrefill(to: try #require(model.sharingConnection))
+    model.disconnect(registration.id, forget: forget)
+    try await waitForAccountChange(model)
+    #expect(settings.onlineProviders == [.anthropic])
+    #expect(!settings.sharesPrefill(with: .chatGPT))
+    #expect(settings.chatGPTAccountID == (forget ? nil : registration.id))
+    #expect(model.needsSetup)
+  }
+
+  private func waitForAccountChange(_ model: ChatGPTSettingsModel) async throws {
+    let deadline = ContinuousClock.now + .seconds(5)
+    while model.isBusy && ContinuousClock.now < deadline {
+      try await Task.sleep(for: .milliseconds(5))
+    }
+    try #require(!model.isBusy)
+  }
+
   @Test func addingAnAccountCannotGrantThePreviousRegistrationAccess() async throws {
     let suite = "MojiMoji.AccountSelection.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))

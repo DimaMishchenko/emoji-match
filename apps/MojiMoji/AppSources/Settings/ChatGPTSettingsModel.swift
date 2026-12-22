@@ -22,6 +22,7 @@ final class ChatGPTSettingsModel {
   init(settings: AppSettings) { self.settings = settings }
 
   var selected: ChatGPTAccount? { accounts.first { $0.id == settings.chatGPTAccountID } }
+  var needsSetup: Bool { !accounts.contains(where: \.permitsInference) }
   var isBusy: Bool { isConnecting || isDisconnecting }
   var sharingConnection: EmojiSearchConnection? {
     guard !addingAccount, !isBusy, let selected, selected.permitsInference else { return nil }
@@ -71,7 +72,8 @@ final class ChatGPTSettingsModel {
   }
 
   func connect() {
-    guard !isBusy, settings.onlineProviders.contains(.chatGPT) else { return }
+    let enabled = settings.onlineProviders.contains(.chatGPT)
+    guard !isBusy, enabled || needsSetup else { return }
     let account = addingAccount ? nil : selected
     let requestConsent =
       account?.isSignedIn == true && (account?.permitsInference == false || needsConsent)
@@ -80,34 +82,53 @@ final class ChatGPTSettingsModel {
     isConnecting = true
     let current = revision
     authorization = Task {
+      var reloadModels = false
+      defer {
+        if revision == current {
+          isConnecting = false
+          authorization = nil
+          if reloadModels { loadModels() }
+        }
+      }
       do {
+        try Task.checkCancellation()
         let authorized = try await plan.accounts.signIn(
           id: account?.id,
           requestConsent: requestConsent)
         try Task.checkCancellation()
-        guard revision == current, settings.onlineProviders.contains(.chatGPT) else { return }
+        guard revision == current, settings.onlineProviders.contains(.chatGPT) == enabled else {
+          return
+        }
         settings.credentialsWillChange(for: .chatGPT)
         await plan.invalidate(authorized.id)
         let profiles = try await plan.accounts.accounts()
-        guard revision == current, !Task.isCancelled, settings.onlineProviders.contains(.chatGPT)
+        guard revision == current, !Task.isCancelled,
+          settings.onlineProviders.contains(.chatGPT) == enabled
         else {
           return
         }
         accounts = profiles
         settings.selectChatGPTAccount(authorized.id)
-        if authorized.permitsInference && !settings.confirmedPlanUsage {
+        guard authorized.permitsInference else { return }
+        if enabled {
+          reloadModels = true
+        } else {
+          settings.onlineProviders.insert(.chatGPT)
+        }
+        if !settings.confirmedPlanUsage {
           showConfirmation = true
           settings.confirmedPlanUsage = true
         }
-        isConnecting = false
-        authorization = nil
-        loadModels()
       } catch {
+        guard revision == current, !Task.isCancelled else { return }
         let profiles = try? await plan.accounts.accounts()
         guard revision == current, !Task.isCancelled else { return }
-        if let profiles { accounts = profiles }
-        isConnecting = false
-        authorization = nil
+        if let profiles {
+          accounts = profiles
+          if !enabled, profiles.count == 1, let profile = profiles.first, !profile.isSignedIn {
+            settings.selectChatGPTAccount(profile.id)
+          }
+        }
         message = (error as? ChatGPTAuthError ?? .unavailable).message
       }
     }
@@ -117,15 +138,19 @@ final class ChatGPTSettingsModel {
     guard !isBusy else { return }
     cancel()
     isDisconnecting = true
-    if settings.chatGPTAccountID == id {
+    let removingSelection = settings.chatGPTAccountID == id
+    if removingSelection {
       settings.credentialsWillChange(for: .chatGPT)
-      if forget { settings.selectChatGPTAccount(nil) }
     }
     Task {
       defer { isDisconnecting = false }
       await plan.invalidate(id)
       do {
         let revoked = try await plan.accounts.disconnect(id: id, forget: forget)
+        if removingSelection {
+          settings.onlineProviders.remove(.chatGPT)
+          if forget { settings.selectChatGPTAccount(nil) }
+        }
         if !revoked { settings.unconfirmedChatGPTSignOut = true }
         accounts = try await plan.accounts.accounts()
       } catch {

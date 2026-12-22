@@ -15,9 +15,14 @@ final class MojiMojiPanelPresentation {
   @ObservationIgnored var onDetach: (() -> Void)?
   @ObservationIgnored var resolveCloseButton: ((NSWindow) -> NSButton?)?
   @ObservationIgnored weak var closeButtonHost: MojiMojiCloseButtonHost?
+  @ObservationIgnored weak var searchField: NSSearchField?
   @ObservationIgnored private var isReconciling = false
 
   func beginDrag() { onDetach?() }
+
+  func restoreSearchFocus() {
+    NativeEmojiSearchField.restoreFocus(to: searchField)
+  }
 
   func attach(_ host: MojiMojiCloseButtonHost) {
     closeButtonHost = host

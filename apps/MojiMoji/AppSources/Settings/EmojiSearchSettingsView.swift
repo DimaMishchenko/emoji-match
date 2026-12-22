@@ -3,19 +3,23 @@ import SwiftUI
 
 struct EmojiSearchSettingsView: View {
   @Bindable var settings: AppSettings
+  @Binding var connection: EmojiSearchProvider?
   @State private var chatGPT: ChatGPTSettingsModel
   @State private var openAI: EmojiSearchCredentialModel
   @State private var anthropic: EmojiSearchCredentialModel
+  @State private var showingCloudInfo = false
   private let onCredentialsChanged: (EmojiSearchProvider) async -> Void
   private let multilingualModel: EmojiMultilingualModelStore?
   private let onRemoveMultilingualModel: () async throws -> Void
 
   init(
-    settings: AppSettings, onCredentialsChanged: @escaping (EmojiSearchProvider) async -> Void,
+    settings: AppSettings, connection: Binding<EmojiSearchProvider?>,
+    onCredentialsChanged: @escaping (EmojiSearchProvider) async -> Void,
     multilingualModel: EmojiMultilingualModelStore? = nil,
     onRemoveMultilingualModel: @escaping () async throws -> Void
   ) {
     self.settings = settings
+    self._connection = connection
     self.multilingualModel = multilingualModel
     self.onRemoveMultilingualModel = onRemoveMultilingualModel
     self.onCredentialsChanged = onCredentialsChanged
@@ -25,45 +29,63 @@ struct EmojiSearchSettingsView: View {
     _anthropic = State(initialValue: EmojiSearchCredentialModel(credentials: credentials))
   }
 
-  @State private var connection: EmojiSearchProvider?
-
   var body: some View {
     Form {
-      Section("Local Models") {
-        Toggle(EmojiSearchProvider.lexical.title, isOn: $settings.lexicalSearchEnabled)
-        Toggle(EmojiSearchProvider.miniLM.title, isOn: $settings.miniLMSearchEnabled)
-        HStack {
-          EmojiMultilingualModelSettings(
-            model: multilingualModel, onRemove: onRemoveMultilingualModel)
-          Toggle(EmojiSearchProvider.multilingual.title, isOn: $settings.multilingualSearchEnabled)
-            .labelsHidden()
+      Section("Local") {
+        Toggle(EmojiSearchProvider.lexical.sourceName, isOn: $settings.lexicalSearchEnabled)
+          .help("Search emoji names, keywords, shortcodes, symbols and saved items.")
+        Toggle(EmojiSearchProvider.miniLM.sourceName, isOn: $settings.miniLMSearchEnabled)
+          .help("Find related emoji with MiniLM on this Mac.")
+        EmojiMultilingualModelSettings(
+          model: multilingualModel, enabled: $settings.multilingualSearchEnabled,
+          onRemove: onRemoveMultilingualModel)
+        Picker("Results", selection: $settings.groupSearchResultsByProvider) {
+          Text("Combined").tag(false)
+          Text("By source").tag(true)
         }
-        Toggle(isOn: $settings.groupSearchResultsByProvider) {
-          Text("Group local results by source")
-          Text("Show each source separately. The same emoji can appear more than once.")
-        }
+        .pickerStyle(.segmented)
+        .help("Separate sources can show the same emoji more than once.")
       }
       Section {
         ForEach(EmojiSearchProvider.online) { provider in
           providerRow(provider)
         }
-        Toggle(isOn: $settings.fastCloudSearch) {
-          Text("Fast mode")
-          Text(
-            "Shorten the pause from 300 to 120 ms. More searches can use extra credits or increase API costs."
-          )
+        if !settings.onlineProviders.isEmpty {
+          Picker("Search speed", selection: $settings.fastCloudSearch) {
+            Text("Standard").tag(false)
+            Text("Fast").tag(true)
+          }
+          .pickerStyle(.segmented)
+          .help(cloudTiming)
+          .accessibilityHint(cloudTiming)
         }
       } header: {
-        Text("Cloud Providers")
-      } footer: {
-        explanation(
-          "Each enabled provider receives your search and language and has its own results. Selected text stays on this Mac unless you allow sharing with that provider."
-        )
+        HStack(spacing: .ds.spacing.xs) {
+          Text("Cloud")
+          Button("About cloud search", systemImage: "info.circle") {
+            showingCloudInfo.toggle()
+          }
+          .buttonStyle(.plain)
+          .labelStyle(.iconOnly)
+          .help("Cloud search, privacy and usage")
+          .popover(isPresented: $showingCloudInfo) {
+            VStack(alignment: .leading, spacing: .ds.spacing.sm) {
+              Text(
+                "Enabled providers receive your search and language. Selected text stays on this Mac unless you allow sharing."
+              )
+              Text(cloudTiming)
+            }
+            .font(.ds.body)
+            .frame(width: 280, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.ds.spacing.md)
+          }
+        }
       }
       if settings.unconfirmedChatGPTSignOut {
-        Section("ChatGPT Sign-Out") {
-          explanation(
-            "Signed out on this Mac. Remote sign-out wasn’t confirmed. Disconnect Moji Moji in ChatGPT settings."
+        Section {
+          Text(
+            "Signed out on this Mac. To finish signing out, disconnect Moji Moji in ChatGPT settings."
           )
           HStack {
             if let url = ChatGPTAuthorization.usageURL {
@@ -80,8 +102,8 @@ struct EmojiSearchSettingsView: View {
       connectionSettings(provider)
     }
     .task {
-      await refreshKey(.luna)
-      await refreshKey(.anthropic)
+      await openAI.refreshConnection(.luna, settings: settings)
+      await anthropic.refreshConnection(.anthropic, settings: settings)
     }
     .task(id: settings.onlineProviders.contains(.chatGPT)) {
       chatGPT.cancel()
@@ -104,96 +126,104 @@ struct EmojiSearchSettingsView: View {
     }
   }
 
+  private let cloudTiming =
+    "Fast starts after 120 ms instead of 300 ms. Extra requests can use more credits or increase API costs."
+
   private func providerRow(_ provider: EmojiSearchProvider) -> some View {
     let enabled = settings.onlineProviders.contains(provider)
-    let ready =
-      provider == .chatGPT ? chatGPT.sharingConnection != nil : keyModel(provider).connection != nil
-    let saved = provider == .chatGPT ? !chatGPT.accounts.isEmpty : keyModel(provider).hasSavedKey
+    let saved = provider == .chatGPT ? !chatGPT.needsSetup : keyModel(provider).hasSavedKey
+    let setup = provider == .chatGPT ? "Sign In…" : "Add Key…"
     return HStack {
-      VStack(alignment: .leading) {
-        Text(provider.sourceName)
-        explanation(provider.billingDescription)
-      }
+      Text(provider.sourceName)
+        .help(provider.disclosure)
       Spacer()
-      if enabled || saved {
-        if settings.sharesPrefill(with: provider) {
-          Image(systemName: "text.quote")
-            .foregroundStyle(Color.ds.textSecondary)
-            .help("Selected text and edits can be sent to this provider.")
-            .accessibilityLabel("Selected text sharing on")
-        }
-        Button(saved ? "Manage…" : "Set Up…") { connection = provider }
-          .accessibilityLabel("Configure " + provider.sourceName)
+      if settings.sharesPrefill(with: provider) {
+        Image(systemName: "text.quote")
+          .foregroundStyle(Color.ds.textSecondary)
+          .help("Selected text and edits can be sent to this provider.")
+          .accessibilityLabel("Selected text sharing on")
       }
-      Toggle(
-        provider.sourceName,
-        isOn: Binding(
-          get: { settings.onlineProviders.contains(provider) },
-          set: { active in
-            if active {
-              settings.onlineProviders.insert(provider)
-              if !ready { connection = provider }
-            } else {
-              settings.onlineProviders.remove(provider)
-            }
-          })
-      )
-      .labelsHidden()
+      Button(saved ? "Manage…" : setup) { connection = provider }
+        .accessibilityLabel((saved ? "Manage " : "Set up ") + provider.sourceName)
+        .accessibilityHint(provider.disclosure)
+      if enabled || saved {
+        Toggle(
+          provider.sourceName,
+          isOn: Binding(
+            get: { settings.onlineProviders.contains(provider) },
+            set: { active in
+              if active {
+                settings.onlineProviders.insert(provider)
+                if provider == .chatGPT
+                  ? chatGPT.sharingConnection == nil : keyModel(provider).connection == nil
+                {
+                  connection = provider
+                }
+              } else {
+                settings.onlineProviders.remove(provider)
+              }
+            })
+        )
+        .labelsHidden()
+        .help(provider.disclosure)
+      }
     }
     .disabled(provider == .chatGPT ? chatGPT.isDisconnecting : keyModel(provider).isBusy)
   }
 
   private func connectionSettings(_ provider: EmojiSearchProvider) -> some View {
-    let enabled = settings.onlineProviders.contains(provider)
-    return VStack(alignment: .leading, spacing: .ds.spacing.md) {
-      Text(provider.sourceName).font(.headline)
-      Text(provider.billingDescription + ". " + provider.disclosure)
-        .foregroundStyle(Color.ds.textSecondary)
-        .fixedSize(horizontal: false, vertical: true)
-      Divider()
+    VStack(alignment: .leading, spacing: .ds.spacing.md) {
+      Text(provider.sourceName).font(.ds.title3.bold())
       if provider == .chatGPT {
-        if enabled {
-          ChatGPTSearchSettings(settings: settings, model: chatGPT)
-          if !chatGPT.addingAccount && !chatGPT.isConnecting {
-            PrefillSharingSettings(
-              settings: settings, provider: provider, connection: chatGPT.sharingConnection)
-          }
-        } else {
-          ForEach(chatGPT.accounts) { profile in
-            LabeledContent(profile.label) {
-              Button("Remove Account", role: .destructive) {
-                chatGPT.disconnect(profile.id, forget: true)
-              }
-              .disabled(chatGPT.isBusy)
-            }
-          }
-          if let message = chatGPT.message { explanation(message) }
-        }
+        chatGPTSettings
       } else {
         APIKeySettings(
           settings: settings, provider: provider, model: keyModel(provider),
           onCredentialsChanged: onCredentialsChanged
         )
-        .task { await refreshKey(provider) }
-      }
-      HStack {
-        Spacer()
-        Button("Done") { connection = nil }
-          .keyboardShortcut(.defaultAction)
-          .disabled(provider == .chatGPT ? chatGPT.isBusy : keyModel(provider).isBusy)
       }
     }
-    .frame(width: 420, alignment: .leading)
+    .frame(width: 380, alignment: .leading)
     .padding(.ds.spacing.lg)
     .onDisappear {
       if provider == .chatGPT { chatGPT.closeConnectionSettings() }
     }
-    .alert("You’re using your ChatGPT plan", isPresented: $chatGPT.showConfirmation) {
+    .alert("ChatGPT search is on", isPresented: $chatGPT.showConfirmation) {
       Button("Got it") {}
     } message: {
-      Text(
-        "Eligible searches use your ChatGPT allowance or available credits. Manage usage and limits in ChatGPT settings."
-      )
+      Text("Searches use your ChatGPT plan or credits.")
+    }
+  }
+
+  @ViewBuilder private var chatGPTSettings: some View {
+    let enabled = settings.onlineProviders.contains(.chatGPT)
+    if enabled || chatGPT.needsSetup {
+      ChatGPTSearchSettings(settings: settings, model: chatGPT)
+      if enabled && !chatGPT.addingAccount && !chatGPT.isConnecting {
+        PrefillSharingSettings(
+          settings: settings, provider: .chatGPT, connection: chatGPT.sharingConnection)
+      }
+    } else {
+      ForEach(chatGPT.accounts) { profile in
+        LabeledContent(profile.label) {
+          Button("Remove Account", role: .destructive) {
+            chatGPT.disconnect(profile.id, forget: true)
+          }
+          .disabled(chatGPT.isBusy)
+        }
+      }
+      if let message = chatGPT.message { Text(message) }
+    }
+    HStack {
+      if let usage = ChatGPTAuthorization.usageURL {
+        Link("Manage usage", destination: usage)
+      }
+      Spacer()
+      if !chatGPT.isConnecting && !chatGPT.addingAccount {
+        Button(chatGPT.needsSetup ? "Cancel" : "Done") { connection = nil }
+          .keyboardShortcut(chatGPT.needsSetup ? .cancelAction : .defaultAction)
+          .disabled(chatGPT.isBusy)
+      }
     }
   }
 
@@ -201,16 +231,13 @@ struct EmojiSearchSettingsView: View {
     provider == .luna ? openAI : anthropic
   }
 
-  private func refreshKey(_ provider: EmojiSearchProvider) async {
-    let model = keyModel(provider)
-    await model.refresh(provider: provider)
-    guard !Task.isCancelled, !model.isBusy else { return }
-    settings.verifyPrefill(for: provider, connection: model.connection)
-  }
+}
 
-  private func explanation(_ text: String) -> some View {
-    Text(text).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
-      .fixedSize(horizontal: false, vertical: true)
+private extension EmojiSearchCredentialModel {
+  func refreshConnection(_ provider: EmojiSearchProvider, settings: AppSettings) async {
+    await refresh(provider: provider)
+    guard !Task.isCancelled, !isBusy else { return }
+    settings.verifyPrefill(for: provider, connection: connection)
   }
 }
 
@@ -218,29 +245,41 @@ private struct PrefillSharingSettings: View {
   let settings: AppSettings
   let provider: EmojiSearchProvider
   let connection: EmojiSearchConnection?
+  @State private var pending: EmojiSearchConnection?
 
   var body: some View {
-    Divider()
-    Toggle(
-      isOn: Binding(
-        get: { settings.sharesPrefill(with: provider) },
-        set: { enabled in
-          if !enabled {
-            settings.revokePrefill(for: provider)
-          } else if let connection, connection.provider == provider {
-            settings.grantPrefill(to: connection)
-          }
-        })
-    ) {
-      Text("Share selected text and edits with " + provider.title)
+    if connection != nil || settings.sharesPrefill(with: provider) {
+      Toggle(
+        isOn: Binding(
+          get: { settings.sharesPrefill(with: provider) },
+          set: { enabled in
+            if enabled {
+              pending = connection
+            } else {
+              settings.revokePrefill(for: provider)
+            }
+          })
+      ) {
+        Text("Share selected text and edits")
+          .frame(maxWidth: .infinity, alignment: .leading)
+      }
+      .toggleStyle(.switch)
+      .help(
+        "When off, searches started with a selection stay private from this provider, even after editing."
+      )
+      .confirmationDialog(
+        "Share selected text with \(provider.sourceName)?",
+        isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
+        titleVisibility: .visible, presenting: pending
+      ) { requested in
+        Button("Allow Sharing") {
+          if requested == connection { settings.grantPrefill(to: requested) }
+        }
+        Button("Cancel", role: .cancel) {}
+      } message: { _ in
+        Text("Opening the picker can send your selection before you type. Edits are shared too.")
+      }
     }
-    .toggleStyle(.switch)
-    .disabled(connection == nil && !settings.sharesPrefill(with: provider))
-    Text(
-      "Opening the picker can send the selection before you type. When off, this provider skips the entire prefilled search, even after clearing or Undo."
-    )
-    .font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
-    .fixedSize(horizontal: false, vertical: true)
   }
 }
 
@@ -249,67 +288,96 @@ private struct APIKeySettings: View {
   let provider: EmojiSearchProvider
   let model: EmojiSearchCredentialModel
   let onCredentialsChanged: (EmojiSearchProvider) async -> Void
+  @Environment(\.dismiss) private var dismiss
   @State private var key = ""
+  @State private var replacing = false
+  @FocusState private var keyFocused: Bool
+
+  private var editing: Bool { replacing || !model.hasSavedKey }
 
   var body: some View {
-    let selected = settings.onlineProviders.contains(provider)
-    Group {
-      if selected {
-        SecureField(model.hasSavedKey ? "Replace API key" : "API key", text: $key)
+    VStack(alignment: .leading, spacing: .ds.spacing.md) {
+      if editing {
+        Text(provider.disclosure)
+          .fixedSize(horizontal: false, vertical: true)
+        SecureField(replacing ? "New API key" : "API key", text: $key)
           .textContentType(.password)
+          .focused($keyFocused)
+          .onDisappear { keyFocused = false }
+          .help("Stored in Keychain on this Mac.")
           .onSubmit(save)
       }
+      if let message = model.message, model.hasError {
+        Label(message, systemImage: "exclamationmark.triangle")
+          .foregroundStyle(Color.ds.danger)
+      }
+      if !editing && settings.onlineProviders.contains(provider) {
+        PrefillSharingSettings(
+          settings: settings, provider: provider,
+          connection: model.isBusy ? nil : model.connection)
+      }
       HStack {
-        if selected {
-          Button("Save Key", action: save)
-            .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-        } else {
-          Text(provider.title)
-        }
-        Spacer()
-        if model.hasSavedKey {
-          Button("Remove Key", role: .destructive) {
+        if editing {
+          Spacer()
+          Button("Cancel") {
             key = ""
-            settings.credentialsWillChange(for: provider)
-            Task {
-              if await model.remove(provider: provider) { await onCredentialsChanged(provider) }
+            if replacing {
+              replacing = false
+            } else {
+              dismiss()
             }
           }
+          .keyboardShortcut(.cancelAction)
+          Button(replacing ? "Save Key" : "Save & Enable", action: save)
+            .keyboardShortcut(.defaultAction)
+            .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        } else {
+          Button("Remove Key", role: .destructive, action: remove)
+          Spacer()
+          Button("Replace Key…") { replacing = true }
+          Button("Done") { dismiss() }
+            .keyboardShortcut(.defaultAction)
         }
-      }
-      if let message = model.message {
-        Text(message).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
-      } else if selected && model.hasSavedKey {
-        Text("Key saved in Keychain.").font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
       }
     }
     .disabled(model.isBusy)
+    .task(id: replacing) {
+      if !replacing { await model.refreshConnection(provider, settings: settings) }
+      await Task.yield()
+      if !Task.isCancelled && editing { keyFocused = true }
+    }
     .onDisappear { key = "" }
     .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { event in
       if (event.object as? NSWindow)?.identifier == MojiMojiSettingsView.windowIdentifier {
         key = ""
       }
     }
-    if selected {
-      PrefillSharingSettings(
-        settings: settings, provider: provider,
-        connection: key.isEmpty && !model.isBusy ? model.connection : nil)
+  }
+
+  private func remove() {
+    guard !model.isBusy else { return }
+    settings.credentialsWillChange(for: provider)
+    Task {
+      if await model.remove(provider: provider) {
+        settings.onlineProviders.remove(provider)
+        await onCredentialsChanged(provider)
+        dismiss()
+      }
     }
   }
 
   private func save() {
-    guard !model.isBusy, settings.onlineProviders.contains(provider),
-      !key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    else { return }
-    let draft = key
-    if EmojiSearchCredentials.accepts(
-      draft.trimmingCharacters(in: .whitespacesAndNewlines), for: provider)
-    {
+    let draft = key.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !model.isBusy, !draft.isEmpty else { return }
+    if EmojiSearchCredentials.accepts(draft, for: provider) {
       settings.credentialsWillChange(for: provider)
     }
+    let activate = !replacing
     Task {
       if await model.save(draft, provider: provider) {
-        if key == draft { key = "" }
+        key = ""
+        replacing = false
+        if activate { settings.onlineProviders.insert(provider) }
         await onCredentialsChanged(provider)
       }
     }

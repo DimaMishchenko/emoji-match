@@ -23,70 +23,34 @@ struct StickerLibrarySettingsView: View {
 
   var body: some View {
     VStack(spacing: 0) {
-      HStack(spacing: CGFloat.ds.spacing.sm) {
+      if !emptyCollection {
         HStack(spacing: CGFloat.ds.spacing.sm) {
-          Image(systemName: "magnifyingglass")
-            .foregroundStyle(Color.ds.textSecondary)
-            .accessibilityHidden(true)
-          TextField("Search \(title.lowercased())", text: $model.query)
-            .textFieldStyle(.plain)
-            .focused($searchFocused)
-            .accessibilityLabel("Search saved \(title.lowercased())")
+          searchField
+          importActions
+            .labelStyle(.iconOnly)
         }
-        .font(.body)
-        .padding(.horizontal, CGFloat.ds.spacing.sm)
-        .frame(height: 28)
-        .background {
-          RoundedRectangle(cornerRadius: CGFloat.ds.radius.sm)
-            .fill(Color(nsColor: .textBackgroundColor))
-        }
-        .overlay {
-          RoundedRectangle(cornerRadius: CGFloat.ds.radius.sm)
-            .strokeBorder(Color(nsColor: .separatorColor))
-        }
-        .layoutPriority(1)
-        if model.collection == .stickers {
-          Button("Add Images") { isImporting = true }
-            .disabled(model.importing || model.needsRecovery)
-            .fixedSize()
-        } else if let onCreateGenmoji {
-          ScreenAnchoredButton(title: "Create Genmoji", action: onCreateGenmoji)
-            .disabled(model.importing || model.needsRecovery)
-        }
-        Button {
-          Task { await model.importClipboard() }
-        } label: {
-          Label("Import from Clipboard", systemImage: "document.on.clipboard")
-        }
-        .disabled(model.importing || model.needsRecovery)
-        .labelStyle(.iconOnly)
-        .help("Import from Clipboard")
-        .accessibilityLabel("Import from Clipboard")
+        .padding(.horizontal, CGFloat.ds.spacing.lg)
+        .padding(.top, CGFloat.ds.spacing.lg)
+        .padding(.bottom, CGFloat.ds.spacing.sm)
       }
-      .controlSize(.regular)
-      .padding(.horizontal, CGFloat.ds.spacing.lg)
-      .padding(.top, CGFloat.ds.spacing.lg)
-      .padding(.bottom, CGFloat.ds.spacing.sm)
       recovery
       if model.isRefreshing || model.importing {
         ProgressView(model.importing ? "Importing…" : "Checking saved items…")
           .controlSize(.small)
           .padding(.bottom, .ds.spacing.sm)
       }
-      if model.items.isEmpty {
+      if emptyCollection {
         ContentUnavailableView {
           Label(
-            model.query.isEmpty ? "No Saved \(title)" : "No Matching \(title)",
+            "No \(title)",
             systemImage: model.collection == .genmoji ? "face.smiling" : "square.grid.2x2")
-        } description: {
-          Text(
-            model.query.isEmpty
-              ? (model.collection == .genmoji
-                ? "Copy a Genmoji, then import it from the clipboard."
-                : "Add images or import a copied sticker from the clipboard.")
-              : "Try another search.")
+        } actions: {
+          HStack(spacing: .ds.spacing.xs) { importActions }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+      } else if model.items.isEmpty {
+        ContentUnavailableView("No Results", systemImage: "magnifyingglass")
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
       } else {
         gallery.disabled(model.importing)
       }
@@ -156,6 +120,62 @@ struct StickerLibrarySettingsView: View {
     } message: {
       Text(model.errorMessage ?? "")
     }
+  }
+
+  private var emptyCollection: Bool {
+    model.query.isEmpty && model.items.isEmpty
+  }
+
+  private var searchField: some View {
+    HStack(spacing: CGFloat.ds.spacing.xs) {
+      Image(systemName: "magnifyingglass")
+        .foregroundStyle(Color.ds.textSecondary)
+        .accessibilityHidden(true)
+      TextField("Search", text: $model.query)
+        .textFieldStyle(.plain)
+        .focused($searchFocused)
+        .accessibilityLabel("Search saved \(title.lowercased())")
+      if !model.query.isEmpty {
+        Button("Clear search", systemImage: "xmark.circle.fill") {
+          model.query = ""
+          searchFocused = true
+        }
+        .buttonStyle(.plain)
+        .labelStyle(.iconOnly)
+        .foregroundStyle(Color.ds.textSecondary)
+        .help("Clear search")
+      }
+    }
+    .font(.ds.body)
+    .padding(.horizontal, CGFloat.ds.spacing.sm)
+    .frame(height: 28)
+    .background(
+      Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: CGFloat.ds.radius.sm)
+    )
+    .overlay {
+      RoundedRectangle(cornerRadius: CGFloat.ds.radius.sm)
+        .strokeBorder(Color(nsColor: .separatorColor))
+    }
+    .layoutPriority(1)
+  }
+
+  private var importActions: some View {
+    Group {
+      if model.collection == .stickers {
+        Button("Add Images") { isImporting = true }
+          .fixedSize()
+      } else if let onCreateGenmoji {
+        ScreenAnchoredButton(title: "Create Genmoji", action: onCreateGenmoji)
+      }
+      Button {
+        Task { await model.importClipboard() }
+      } label: {
+        Label("Import from Clipboard", systemImage: "document.on.clipboard")
+      }
+      .help("Import from Clipboard")
+    }
+    .controlSize(.regular)
+    .disabled(model.importing || model.needsRecovery)
   }
 
   @ViewBuilder private var recovery: some View {

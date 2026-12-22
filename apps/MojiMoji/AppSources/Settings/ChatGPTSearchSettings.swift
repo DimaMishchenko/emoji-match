@@ -7,42 +7,26 @@ struct ChatGPTSearchSettings: View {
   @Environment(\.colorScheme) private var colorScheme
 
   var body: some View {
-    if !model.accounts.isEmpty {
-      Picker(
-        "ChatGPT account",
-        selection: Binding(
-          get: { model.selected?.id },
-          set: { model.select($0) }
-        )
-      ) {
-        Text("Choose an account").tag(UUID?.none)
-        ForEach(model.accounts) { profile in
-          Text(profile.label + (profile.isSignedIn ? "" : " (signed out)"))
-            .tag(Optional(profile.id))
-        }
-      }
-      .disabled(model.isBusy || model.addingAccount)
-    }
+    if !model.accounts.isEmpty && !model.addingAccount { accountControls }
     if model.isConnecting {
       HStack {
         ProgressView().controlSize(.small)
-        Text("Finish in your browser.")
+        Text("Finish in your browser")
         Spacer()
         Button("Cancel") { model.cancelAuthorization() }
+          .keyboardShortcut(.cancelAction)
       }
     } else if model.isDisconnecting {
       ProgressView("Signing out…").controlSize(.small)
     } else {
-      if let selected = model.selected, selected.permitsInference, !model.addingAccount {
+      if model.selected?.permitsInference == true && !model.addingAccount {
         modelControls
-      }
-      if !model.accounts.isEmpty && model.selected == nil && !model.addingAccount {
-        Button("Add Account…") { model.addingAccount = true }
-      } else if model.addingAccount || model.selected?.permitsInference != true {
-        if model.selected?.isSignedIn == true && !model.addingAccount {
-          Text("ChatGPT plan usage is off. Continue to review permissions.")
-            .font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
-        }
+      } else if model.addingAccount || model.accounts.isEmpty || model.selected != nil {
+        Text(
+          model.selected?.isSignedIn == true && !model.addingAccount
+            ? "Allow plan access to search with ChatGPT." : EmojiSearchProvider.chatGPT.disclosure
+        )
+        .fixedSize(horizontal: false, vertical: true)
         HStack {
           Button(action: model.connect) {
             HStack(spacing: .ds.spacing.xs) {
@@ -55,41 +39,65 @@ struct ChatGPTSearchSettings: View {
             .background(colorScheme == .dark ? Color.white : Color.black, in: Capsule())
           }
           .buttonStyle(.plain)
+          .help("Sign in with OpenAI. Your connection is saved in Keychain on this Mac.")
           if model.addingAccount {
             Button("Cancel") { model.addingAccount = false }
+              .keyboardShortcut(.cancelAction)
           }
         }
       }
-      if !model.addingAccount, let selected = model.selected {
-        HStack {
+    }
+    if let message = model.message {
+      Label(message, systemImage: "exclamationmark.triangle")
+        .fixedSize(horizontal: false, vertical: true)
+    }
+  }
+
+  private var accountControls: some View {
+    HStack {
+      Text("Account")
+      Spacer()
+      Picker(
+        "Account",
+        selection: Binding(
+          get: { model.selected?.id },
+          set: { model.select($0) })
+      ) {
+        Text("Choose…").tag(UUID?.none)
+        ForEach(model.accounts) { profile in
+          Text(profile.label + (profile.isSignedIn ? "" : " (signed out)"))
+            .tag(Optional(profile.id))
+        }
+      }
+      .labelsHidden()
+      .frame(maxWidth: 230, alignment: .trailing)
+      .lineLimit(1)
+      .truncationMode(.middle)
+      Menu("Account options", systemImage: "ellipsis.circle") {
+        Button("Add Account…") { model.addingAccount = true }
+        if let selected = model.selected {
+          Divider()
           if selected.isSignedIn {
             Button("Sign Out") { model.disconnect(selected.id, forget: false) }
           }
           Button("Remove Account", role: .destructive) {
             model.disconnect(selected.id, forget: true)
           }
-          Spacer()
-          Button("Add Account…") { model.addingAccount = true }
         }
       }
+      .labelStyle(.iconOnly)
+      .menuIndicator(.hidden)
+      .fixedSize()
+      .help("Add, sign out or remove an account")
     }
-    if let message = model.message {
-      Text(message).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
-    }
-    if let usage = ChatGPTAuthorization.usageURL {
-      LabeledContent(
-        model.selected?.permitsInference == true ? "Using ChatGPT plan" : "ChatGPT plan and credits"
-      ) {
-        Link("Manage usage", destination: usage)
-      }
-    }
+    .disabled(model.isBusy)
   }
 
   @ViewBuilder private var modelControls: some View {
     if model.isLoadingModels {
       ProgressView("Loading models…").controlSize(.small)
     } else if model.paused {
-      Button("Resume After Reviewing Usage") { model.loadModels(resume: true) }
+      Button("Resume Search") { model.loadModels(resume: true) }
     } else if model.models.isEmpty {
       HStack {
         Button("Reload Models") { model.loadModels() }
@@ -97,6 +105,8 @@ struct ChatGPTSearchSettings: View {
       }
     } else {
       HStack {
+        Text("Model")
+        Spacer()
         Picker(
           "Model",
           selection: Binding(
@@ -108,6 +118,8 @@ struct ChatGPTSearchSettings: View {
           }
           ForEach(model.models) { Text($0.name).tag($0.id) }
         }
+        .labelsHidden()
+        .frame(maxWidth: 230, alignment: .trailing)
         Button("Reload Models", systemImage: "arrow.clockwise") { model.loadModels() }
           .labelStyle(.iconOnly)
           .help("Reload available models")

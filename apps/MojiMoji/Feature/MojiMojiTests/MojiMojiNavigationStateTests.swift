@@ -10,7 +10,7 @@ import Testing
     let items = makeLayout(rowCounts: [count]).items
     let sections = [
       MojiMojiContent.Section(
-        id: "luna", title: "", symbolName: "", items: items, provider: .luna)
+        id: "luna", title: "", items: items, provider: .luna)
     ]
     let layout = MojiMojiNavigationLayout(sections: sections, columnCount: 6)
     #expect(layout.rows.count == (count > 6 ? 2 : 1))
@@ -47,7 +47,7 @@ import Testing
   @Test func collapsingMovesOnlyAHiddenSelectionToTheSameColumnAbove() {
     let items = makeLayout(rowCounts: [10]).items
     let layout = MojiMojiNavigationLayout(
-      sections: [.init(id: "luna", title: "", symbolName: "", items: items, provider: .luna)],
+      sections: [.init(id: "luna", title: "", items: items, provider: .luna)],
       columnCount: 6)
     var state = MojiMojiNavigationState()
     for (index, item) in items.enumerated() {
@@ -66,8 +66,8 @@ import Testing
     let rows = makeLayout(rowCounts: [9, 3]).rows
     let layout = MojiMojiNavigationLayout(
       sections: [
-        .init(id: "luna", title: "", symbolName: "", items: rows[0], provider: .luna),
-        .init(id: "local", title: "", symbolName: "", items: rows[1])
+        .init(id: "luna", title: "", items: rows[0], provider: .luna),
+        .init(id: "local", title: "", items: rows[1])
       ], columnCount: 6)
     var state = MojiMojiNavigationState()
     #expect(state.returnTargetID(in: layout) == rows[1][0].id)
@@ -85,10 +85,10 @@ import Testing
     let rows = makeLayout(rowCounts: [10, 12, 8]).rows
     let sections = [
       MojiMojiContent.Section(
-        id: "plan", title: "", symbolName: "", items: rows[0], provider: .chatGPT),
-      .init(id: "luna", title: "", symbolName: "", items: [], provider: .luna, isLoading: true),
-      .init(id: "haiku", title: "", symbolName: "", items: rows[1], provider: .anthropic),
-      .init(id: "local", title: "", symbolName: "", items: rows[2])
+        id: "plan", title: "", items: rows[0], provider: .chatGPT),
+      .init(id: "luna", title: "", items: [], provider: .luna, isLoading: true),
+      .init(id: "haiku", title: "", items: rows[1], provider: .anthropic),
+      .init(id: "local", title: "", items: rows[2])
     ]
     let layout = MojiMojiNavigationLayout(sections: sections, columnCount: 6)
     #expect(layout.rows.map(\.count) == [6, 4, 6, 6, 6, 2])
@@ -123,7 +123,7 @@ import Testing
   @Test func verticalMovementAtTheBottomStopsBeforeCollapsedResults() {
     let items = makeLayout(rowCounts: [7]).items
     let layout = MojiMojiNavigationLayout(
-      sections: [.init(id: "plan", title: "", symbolName: "", items: items, provider: .chatGPT)],
+      sections: [.init(id: "plan", title: "", items: items, provider: .chatGPT)],
       columnCount: 6)
     var state = MojiMojiNavigationState()
     state.selectItemID(items[5].id)
@@ -151,8 +151,8 @@ import Testing
   @Test func scrollAnchorBelongsToTheSelectedRowAcrossPartialSections() {
     let rows = makeLayout(rowCounts: [2, 6, 4]).rows
     let sections = [
-      MojiMojiContent.Section(id: "first", title: "", symbolName: "", items: rows[0]),
-      MojiMojiContent.Section(id: "next", title: "", symbolName: "", items: rows[1] + rows[2])
+      MojiMojiContent.Section(id: "first", title: "", items: rows[0]),
+      MojiMojiContent.Section(id: "next", title: "", items: rows[1] + rows[2])
     ]
     for (index, row) in rows.enumerated() {
       let expected = MojiMojiNavigationLayout.RowID(

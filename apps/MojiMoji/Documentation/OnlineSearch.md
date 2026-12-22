@@ -15,21 +15,33 @@ for query limits, lexical protection, independent local models, navigation and d
 - Enable any subset of the three cloud providers. All start off. Local switches and grouping
   remain independent. Each selected provider has a separate connection, usage policy, cache,
   dispatch gate, task and recovery action. Never fall back to another billing path.
+- In Search → Cloud, offer Sign In for ChatGPT and Add Key for the APIs. Show the recipient,
+  input and billing route at setup. First setup enables a provider after plan access or
+  Save & Enable. Cancelling setup, a failed exchange or declining plan access leaves it off.
+  Manage opens saved connections. Replacing a key preserves the switch state. Removing
+  the key, signing out or removing the selected registration turns that provider off.
+  Use the Account options menu to add, sign out or remove a registration. Request
+  per-connection confirmation before enabling selected-text sharing.
 - Reserve one row above the local results for each eligible provider in ChatGPT, OpenAI API,
   Anthropic API order, regardless of grouping or completion order. Show six quiet skeleton cells
   during the typing delay. Pulse them during search unless Reduce Motion is on. Results, empty
-  answers and recovery actions occupy the same space. Late responses leave the local order,
+  answers and recovery actions occupy the same space. Keep the searching state accessible
+  without a repeated caption. Sign In and Add Key open the affected provider directly.
+  Late responses leave the local order,
   Return target, caret and scroll position intact. When nothing is selected yet, the first
   available result can become the target.
-- Omit result counts in provider headings and in the Cloud popover. Show More only for
-  answers with over six families. More reveals every remaining match below the first row.
+- Omit result counts in provider headings and selected-text privacy details. Show a neutral
+  down chevron only for answers with over six families. Clicking the chevron reveals the
+  extra matches below the first row. Provider names are static headings.
   Moving forward from the sixth also expands that provider and selects the seventh. Moving
-  back keeps it open. Less hides the extra row and moves a selection on that row to the
-  same column above. Keep other selections and disclosures intact. Expansion never dispatches
-  a request, changes a cache or affects billing. Reset disclosures on edit or dismissal.
-  The popover’s Show results link targets the first match without collapsing the provider.
-  Return stays inactive while a requested provider has no answer.
+  back keeps it open. The upward chevron hides the extra row and moves a selection on that row
+  to the same column above. Preserve the search caret, other selections and disclosures.
+  Expansion never dispatches a request, changes a cache or affects billing. Reset disclosures
+  on edit or dismissal. In selected-text privacy details, click a provider row to jump to its
+  first match without collapsing it. Return stays inactive until there is an answer.
 - Start one request per eligible uncached query after a 300 ms pause, or 120 ms with Fast mode.
+  Show Search speed when at least one cloud provider is on. The Cloud info button describes
+  both delays, usage and the default selection policy.
   Shorter pauses can send more incomplete phrases and increase usage or API costs. Keep the
   selected account, model, effort, token budget, rate limits and admission spacing unchanged.
   Changing the delay invalidates the current cloud tasks. New settings apply to a new picker.
@@ -50,10 +62,16 @@ for query limits, lexical protection, independent local models, navigation and d
   connection. This restriction survives editing, clearing, retyping and Undo. Opening alone
   can send a selection to each approved provider. A fresh empty picker sends nothing until
   the user types. A supported literal handled by Names & Keywords needs no cloud request.
-- On Mac explains why a prefilled search stays local. Cloud identifies each permitted destination
-  and billing option, with provider status and a jump to its results. With partial permission,
-  list excluded providers as well. Label ChatGPT matches “Using ChatGPT plan” and keep its
-  usage link accessible. Never display raw transport errors or credential material.
+- Leave the search bar free of status buttons for typed searches and when cloud search is off.
+  When cloud search is enabled, field help identifies permitted destinations before typing.
+  Keep provider and billing information in heading help and Search settings. No heading opens
+  a details popover. Show loading, empty answers and recovery in each provider’s row.
+- For selected text with cloud search enabled, keep a neutral button beside the field. A lock
+  explains why the selection stays local. The cloud button shows which providers can receive
+  the selection, their status, result links and Search Settings. List any excluded providers.
+  Escape dismisses this popover first and preserves the query and caret. Label ChatGPT matches
+  “Using ChatGPT plan” and keep its usage link accessible. Never display raw transport errors
+  or credential material.
 - Use the app's non-synchronizing macOS Keychain service, isolated by the Debug verification
   namespace when present. Separate accounts hold the OpenAI key (`luna`), Anthropic key
   (`anthropic`) and ChatGPT registrations (`chatGPT`). Serialize Keychain I/O off the main actor.

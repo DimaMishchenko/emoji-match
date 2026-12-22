@@ -17,6 +17,7 @@ struct App: SwiftUI.App {
   @State private var panel: NSPanel?
   @State private var settingsWindow: NSWindow?
   @State private var settingsPage: MojiMojiSettingsView.Page? = .general
+  @State private var searchConnection: EmojiSearchProvider?
   @State private var sessionID = UUID()
   @State private var opening: Task<Void, Never>?
   @State private var genmojiCapture: GenmojiCaptureSession?
@@ -269,7 +270,7 @@ struct App: SwiftUI.App {
         groupSearchResultsByProvider: settings.groupSearchResultsByProvider,
         searchModels: searchModels, multilingualModel: multilingualModel,
         onClearQuery: searchServices.clearQuery,
-        onOpenSearchSettings: { openSettings(search: true) }
+        onOpenSearchSettings: { openSettings(page: .search, connection: $0) }
       )
     }
     self.panel = panel
@@ -451,9 +452,14 @@ struct App: SwiftUI.App {
     return usageStore.contains(delivery) && session.replaceClipboard(payload, request: request)
   }
 
-  private func openSettings(search: Bool = false) {
+  private func openSettings(
+    page: MojiMojiSettingsView.Page? = nil, connection: EmojiSearchProvider? = nil
+  ) {
     opening?.cancel()
-    if search { settingsPage = .search }
+    if let page {
+      settingsPage = page
+      searchConnection = connection
+    }
     let initiatingApplication = NSWorkspace.shared.frontmostApplication
     sessionID = UUID()
     let request = sessionID
@@ -480,7 +486,7 @@ struct App: SwiftUI.App {
             if !recording { systemShortcutMonitor.shortcut = settings.openShortcut }
             systemShortcutMonitor.isSuspended = recording
           },
-          page: $settingsPage,
+          page: $settingsPage, searchConnection: $searchConnection,
           library: StickerLibraryModel(
             store: usageStore,
             copy: copyToClipboard),

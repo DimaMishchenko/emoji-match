@@ -5,6 +5,7 @@ import SwiftUI
 
 struct BrowserView: View {
   static let preferredHeight = EmojiPickerMetrics.browserHeight
+  private static let cloudHeadingHeight: CGFloat = 16
 
   let contentWidth: CGFloat
   let horizontalContentInset: CGFloat
@@ -19,16 +20,15 @@ struct BrowserView: View {
   let onSelectEmoji: (EmojiSelection) -> Void
   let onCopySelection: ((EmojiSelection) -> Void)?
   let content: MojiMojiContent
-  let onOpenSearchSettings: (() -> Void)?
-  let onDownloadMultilingualModel: (() -> Void)?
-  let onCancelMultilingualModel: (() -> Void)?
-  let multilingualDownloadDescription: String?
+  let onOpenSearchSettings: ((EmojiSearchProvider?) -> Void)?
+  let multilingualModel: EmojiMultilingualModelStore?
   let onRetry: (EmojiSearchProvider) -> Void
   @Binding var jumpToProvider: EmojiSearchProvider?
   @Binding var categoryPage: Int
   @Binding var variantRequestID: String?
 
   private let catalog = EmojiBrowserCatalog.shared
+  @Environment(\.mojiMojiPresentation) private var presentation
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @State private var visibleSectionIDs: [String] = []
   @State private var activeCategoryID: String?
@@ -50,10 +50,8 @@ struct BrowserView: View {
     onSelectEmoji: @escaping (EmojiSelection) -> Void,
     onCopySelection: ((EmojiSelection) -> Void)? = nil,
     content: MojiMojiContent,
-    onOpenSearchSettings: (() -> Void)? = nil,
-    onDownloadMultilingualModel: (() -> Void)? = nil,
-    onCancelMultilingualModel: (() -> Void)? = nil,
-    multilingualDownloadDescription: String? = nil,
+    onOpenSearchSettings: ((EmojiSearchProvider?) -> Void)?,
+    multilingualModel: EmojiMultilingualModelStore?,
     onRetry: @escaping (EmojiSearchProvider) -> Void,
     jumpToProvider: Binding<EmojiSearchProvider?>,
     categoryPage: Binding<Int> = .constant(0),
@@ -77,9 +75,7 @@ struct BrowserView: View {
     self._variantRequestID = variantRequestID
     self.content = content
     self.onOpenSearchSettings = onOpenSearchSettings
-    self.onDownloadMultilingualModel = onDownloadMultilingualModel
-    self.onCancelMultilingualModel = onCancelMultilingualModel
-    self.multilingualDownloadDescription = multilingualDownloadDescription
+    self.multilingualModel = multilingualModel
   }
 
   var body: some View {
@@ -87,9 +83,10 @@ struct BrowserView: View {
       ScrollView(.vertical, showsIndicators: false) {
         LazyVStack(alignment: .leading, spacing: EmojiPickerMetrics.sectionSpacing) {
           if let error = catalog.loadError ?? (isSearching ? searchStore.loadError : nil) {
-            VStack(spacing: .ds.spacing.xs) {
+            HStack(spacing: .ds.spacing.xs) {
               Text(String(localized: "Emoji unavailable"))
-              Text(error).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
+                .help(error)
+                .accessibilityHint(error)
               Button(String(localized: "Retry")) {
                 if catalog.loadError != nil { catalog.reload() }
                 if searchStore.loadError != nil { searchStore.reload() }
@@ -209,33 +206,54 @@ struct BrowserView: View {
     VStack(alignment: .leading, spacing: .ds.spacing.xs) {
       let items = section.items
       let cloud = section.provider.flatMap { $0.isOnline ? $0 : nil }
+      let setup = onOpenSearchSettings == nil ? nil : section.issue?.setupAction
       if !section.title.isEmpty {
         HStack(spacing: .ds.spacing.xxs) {
-          if cloud != nil {
-            Image(systemName: "icloud").accessibilityHidden(true)
+          if let source = section.provider {
+            let help = source.isOnline ? source.disclosure : source.title
+            Text(source.sourceName)
+              .accessibilityHint(help)
+              .help(help)
+              .accessibilityAddTraits(.isHeader)
+          } else {
+            Text(section.title).accessibilityAddTraits(.isHeader)
           }
-          Text(section.title).accessibilityAddTraits(.isHeader)
           Spacer()
-          if let cloud {
-            if items.count > EmojiPickerMetrics.columnCount {
-              disclosureButton(for: cloud)
-            } else if section.isLoading && !section.isPending {
-              Text("Searching…").fontWeight(.regular).accessibilityHidden(true)
-            }
+          if section.showsNoResults {
+            Text(String(localized: .pickerNoResults)).fontWeight(.regular)
+          } else if let cloud, items.count > EmojiPickerMetrics.columnCount {
+            disclosureButton(for: cloud)
+          } else if let cloud, let setup, let onOpenSearchSettings {
+            Button(setup) { onOpenSearchSettings(cloud) }
+              .controlSize(.small)
+              .foregroundStyle(Color.ds.textPrimary)
+              .accessibilityLabel(cloud.sourceName + " " + setup)
+              .help(section.status ?? cloud.disclosure)
+          } else if section.downloadsModel, let multilingualModel {
+            MultilingualDownloadButton(model: multilingualModel)
+              .controlSize(.small)
+              .foregroundStyle(Color.ds.textPrimary)
           }
         }
         .font(.ds.caption.weight(.semibold))
         .foregroundStyle(Color.ds.textSecondary)
-        .frame(height: cloud == nil ? nil : 16)
+        .frame(height: cloud == nil ? nil : Self.cloudHeadingHeight)
+        .padding(
+          .vertical,
+          cloud != nil && (setup != nil || section.showsNoResults)
+            ? (EmojiPickerMetrics.emojiCellSize + CGFloat.ds.spacing.xs) / 2 : 0
+        )
         .padding(.horizontal, .ds.spacing.xs)
       }
       if section.isLoading {
         SearchSkeleton(pending: section.isPending)
           .accessibilityLabel(section.title.isEmpty ? "Searching" : "Searching " + section.title)
-      } else if let status = section.status {
+      } else if let status = section.message {
         if let cloud {
-          cloudFeedback(status, for: cloud, issue: section.issue)
-        } else {
+          if setup == nil {
+            cloudFeedback(status, for: cloud, issue: section.issue)
+          }
+        } else if !section.downloadsModel || multilingualModel?.state != .notInstalled {
           feedback(status, for: section)
         }
       }
@@ -264,17 +282,16 @@ struct BrowserView: View {
   private func disclosureButton(for provider: EmojiSearchProvider) -> some View {
     let expanded = expandedProviders.contains(provider)
     let label =
-      expanded ? "Show fewer \(provider.title) results" : "Show more \(provider.title) results"
+      expanded
+      ? "Show fewer \(provider.sourceName) results" : "Show more \(provider.sourceName) results"
     return Button {
       onToggleExpansion(provider)
+      presentation?.restoreSearchFocus()
     } label: {
-      HStack(spacing: .ds.spacing.xxs) {
-        Text(expanded ? "Less" : "More")
-        Image(systemName: expanded ? "chevron.up" : "chevron.down")
-      }
-      .foregroundStyle(Color.accentColor)
-      .padding(.vertical, .ds.spacing.xs)
-      .contentShape(Rectangle())
+      Image(systemName: expanded ? "chevron.up" : "chevron.down")
+        .font(.ds.body.weight(.semibold))
+        .frame(width: EmojiPickerMetrics.emojiCellSize, height: EmojiPickerMetrics.actionSize)
+        .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
     .accessibilityLabel(label)
@@ -297,7 +314,10 @@ struct BrowserView: View {
             Link("Manage usage", destination: usage)
           }
           if let onOpenSearchSettings {
-            Button("Settings…", action: onOpenSearchSettings)
+            Button(issue.kind == .rejectedCredential ? "Manage Key…" : "Settings…") {
+              onOpenSearchSettings(provider)
+            }
+            .accessibilityLabel(provider.sourceName + " settings")
           }
         case .retry, .wait:
           retryButton(for: provider, after: issue.retryAt)
@@ -314,21 +334,20 @@ struct BrowserView: View {
   }
 
   private func feedback(_ message: String, for section: MojiMojiContent.Section) -> some View {
-    VStack(alignment: .leading, spacing: .ds.spacing.xs) {
+    HStack(spacing: .ds.spacing.xs) {
       Text(message).font(.ds.caption)
         .foregroundStyle(section.issue == nil ? Color.ds.textSecondary : Color.ds.textPrimary)
         .fixedSize(horizontal: false, vertical: true)
-      if section.downloadsModel, let onDownloadMultilingualModel {
-        if let multilingualDownloadDescription {
-          Text(multilingualDownloadDescription).font(.ds.caption)
+      Spacer(minLength: 0)
+      if section.cancelsModel, let multilingualModel {
+        Button("Cancel") {
+          Task { await multilingualModel.cancel() }
+          presentation?.restoreSearchFocus()
         }
-        Button("Download E5", action: onDownloadMultilingualModel)
-      }
-      if section.cancelsModel, let onCancelMultilingualModel {
-        Button("Cancel Download", action: onCancelMultilingualModel)
+        .accessibilityLabel("Cancel multilingual download")
       }
       if section.opensSettings, let onOpenSearchSettings {
-        Button("Search Settings…", action: onOpenSearchSettings)
+        Button("Search Settings…") { onOpenSearchSettings(nil) }
       }
       if let provider = section.provider, let issue = section.issue,
         issue.recovery == .retry || issue.recovery == .wait
@@ -455,6 +474,14 @@ private extension MojiMojiContent.Section {
 }
 
 private extension EmojiSearchIssue {
+  var setupAction: String? {
+    switch kind {
+    case .missingCredential: "Add Key…"
+    case .signIn: "Sign In…"
+    default: nil
+    }
+  }
+
   var pickerSummary: String {
     switch kind {
     case .missingCredential: "Add an API key"

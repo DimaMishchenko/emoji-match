@@ -64,9 +64,10 @@ controlled fixture copies; restore only while still owning the value, preserving
 
 For OPEN-02, FIND-03, FIND-05, SET-05 and dependent SEND-01, start with all cloud providers
 off. Check immediate local matches, both local encoders, late results, editing and dismissal.
+Check that neither typing nor opening with selected text shows a lock when cloud search is off.
 Use a task-owned recipient with known selected text. Enable all providers without sharing and
-verify the On Mac explanation, editing, clearing, retyping and Undo. A separate opt-in is
-required for each prefilled destination. Check a permitted subset and verify the Cloud popover
+verify the lock explanation, editing, clearing, retyping and Undo. A separate opt-in is
+required for each prefilled destination. Check a permitted subset and verify the selection privacy popover
 identifies allowed, excluded and billable destinations. Change the ChatGPT account or model,
 disable one provider and replace one credential. Each change should revoke only the affected
 grant and cancel only that provider's in-flight results. Use an injected key change outside
@@ -74,10 +75,10 @@ Settings too. Verify that the new key receives no selected text until explicitly
 Verify that starting and cancelling Add Account cannot grant access to the prior registration.
 
 With staggered synthetic answers, check the six static circles during typing, then the
-Searching label and gentle pulse. With Reduce Motion on, keep the circles still. Compare the
+accessible searching state and gentle pulse. With Reduce Motion on, keep the circles still. Compare the
 local row positions, selection, text caret and scroll offset before and after each reply.
-Follow a Cloud result link while that section is still loading. Return must never select a
-hidden local item. Once loaded, check the selected item and its visibility as earlier providers
+In the privacy popover, select a provider while its section is loading. Return must never select
+a hidden local item. Once loaded, check the selected item and its visibility as earlier providers
 finish. Compare normal and Fast mode at the transport boundary using identical models and
 credentials. Report that measurement separately from server and display latency.
 
@@ -160,6 +161,10 @@ and fixtures; keep the retained verification captures. Clean the exact isolated 
 preferences or revoke system permissions. Temporary tools must clean up their files automatically,
 including on failure; retain ownership information until cleanup completes.
 
+For SET-01 and SET-02, use General to record a shortcut, test invalid input, cancel, then
+record a valid one. Check that Reset appears for a custom shortcut and the permission row
+reflects current Accessibility access. Check the Recents confirmation before clearing history.
+
 For SET-03, choose a skin tone in General, reopen the picker and search for a hand/person emoji;
 observe the selected tone. Restart the isolated app to check persistence, then choose yellow.
 Verify an explicit per-emoji variant remains unchanged and favorites/recents retain their exact
@@ -188,14 +193,18 @@ opens the actual picker with that query and no captured recipient; it can verify
 typing/cancellation and navigation, but cannot establish insertion. For SEND-01 use the normal
 menu/shortcut entry from a task-owned recipient. Both overrides are absent in Release.
 
-In Search settings check Local Models and Cloud Providers, setup sheets, Fast mode disclosure,
-and saved connection management with the provider disabled. Reopen the picker after a change.
+In Search settings check Local and Cloud. Verify that cancelling Sign In or Add Key
+leaves the provider off. Compare Standard and Fast after enabling one. Check the Cloud
+info popover, automatic key-field focus, sharing confirmation, the Account options menu and
+saved connection management with the provider disabled. Reopen the picker after a change.
 Disable every source and verify that an empty query still browses and a typed query offers
 settings. With Names & Keywords alone inspect `cat`, `car`, `hi`, a typo, an imported title,
 a symbol and an exact toned emoji. Include short, ambiguous, misspelled, multilingual and
 no-answer probes. Compare warm timings separately from model load and dispatch delays.
 
-Enable Group local results by source with E5 installed. Verify MiniLM and E5 sections together
+In Local → Results compare Combined (the default) and By source for the same query. Check
+that a strong combined result only has a “Local” heading when cloud rows are present.
+With E5 installed, choose By source and verify English and multilingual suggestions together
 for “cat”, “tea”, “fruit” and “good morning”. Check more than six meaningful suggestions for a
 broad query, fewer for a specific query and the absence of unrelated substring matches. Replace
 the query with “Ранкова кава”, “bonjour” and Japanese text. Check the original results disappear,
@@ -203,13 +212,21 @@ including when MiniLM has no supported input. Try a different interface locale, 
 alone. Only enabled sources should dispatch. Literal emoji with Names & Keywords stay local.
 
 With all three cloud providers enabled, inspect sign-in and missing-key states in an isolated
-profile. Exercise independent offline transports with staggered responses, including an empty
-answer, error and responses of one, six, seven, ten and twelve. Confirm that the Cloud popover and
-provider headings omit numeric counts. Down enters the first ready row. Only answers with more than
-six matches show More. Confirm the first row stays put as the rest appear below.
+profile. Confirm the actions open the correct setup sheet directly. Before typing, check field
+help names the enabled destinations. A typed query has no separate cloud button. Check
+billing help on provider names. With the caret in the middle of a query, click a provider
+name and the gap beside it. The row should stay unchanged and typing should continue at
+the same caret. Tab should still reach the grid. Clicking the chevron toggles extra matches.
+With selected text, check usage, settings and result links in the privacy popover. Press Escape to dismiss it
+and continue typing at the original caret. Check both light and dark appearances. Exercise
+independent offline transports with staggered responses, including an empty answer, an error
+and responses of one, six, seven, ten and twelve. Confirm that the selection privacy popover
+and provider headings omit numeric counts. Down enters the first ready row. Only answers with more than
+six matches show a down chevron. Confirm the first row stays put as the rest appear below.
+Click both chevrons with the caret in the middle of a query and continue typing at that position.
 Move forward from six to seven with the keyboard, back to six, then vertically through the
 visible rows. After scrolling back up, check that the provider heading and its disclosure
-are visible. Check a short second row, simultaneous disclosures, Less with a selection on
+are visible. Check a short second row, simultaneous disclosures, collapse with a selection on
 each row and a late reply while expanded. Confirm the recipient after Return on a second-row
 item and after expanding with a local selection. Scroll down in a long list, replace the query
 and verify the first provider is visible with all disclosures reset. Test both a fresh query
@@ -229,8 +246,10 @@ final content and the clipboard restoration marker. Never send a message to esta
 
 For FIND-05/SET-05, start with E5 absent in a task-owned isolated profile. MiniLM English search
 must work offline. Grouped E5 or an unresolved query must offer an explicit download action
-without starting it automatically. In Settings, inspect the approximately 235 MB download and 575 MB installed-size disclosure.
-Explicitly start download, observe progress, cancel, retry and remove. The picker also offers Cancel Download while an explicit download is active. Downloading must send no search
+without starting it automatically. In Settings, check the approximately 235 MB download and
+the 575 MB installed-size help. Toggle Show Download in Picker and reopen to check visibility.
+Explicitly start download, observe progress, cancel, retry and remove. The picker also offers
+Cancel during a download. Downloading must send no search
 query. Verify failure/cancellation leaves no promoted partial model; a successful install validates
 the pinned archive, exact extracted inventory and source model, compiles it, and enables offline E5
 search. Remove must release the model and retain usable MiniLM/lexical results. Reopen the picker

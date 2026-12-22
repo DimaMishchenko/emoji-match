@@ -2,7 +2,9 @@ import AppKit
 import SwiftUI
 
 struct NativeEmojiSearchField: NSViewRepresentable {
+  @Environment(\.mojiMojiPresentation) private var presentation
   @Binding var text: String
+  let cloudDisclosure: String?
   let onFocusSearch: () -> Void
   let onKeyDown: (NSEvent, NSTextView) -> Bool
 
@@ -18,7 +20,6 @@ struct NativeEmojiSearchField: NSViewRepresentable {
     field.backgroundColor = .clear
     field.placeholderString = String(localized: .pickerSearchPlaceholder)
     field.setAccessibilityLabel(String(localized: .pickerSearchPlaceholder))
-    field.toolTip = "Search up to \(EmojiSearchQuery.maximumCharacters) characters."
     field.maximumRecents = 0
     field.sendsSearchStringImmediately = true
     field.sendsWholeSearchString = false
@@ -26,11 +27,17 @@ struct NativeEmojiSearchField: NSViewRepresentable {
     field.target = context.coordinator
     field.action = #selector(Coordinator.searchChanged(_:))
     context.coordinator.installMonitor(for: field)
+    presentation?.searchField = field
     return field
   }
 
   func updateNSView(_ field: NSSearchField, context: Context) {
     context.coordinator.parent = self
+    let help = cloudDisclosure ?? "Search up to \(EmojiSearchQuery.maximumCharacters) characters."
+    if field.toolTip != help {
+      field.toolTip = help
+      field.setAccessibilityHelp(help)
+    }
     if field.stringValue != text, (field.currentEditor() as? NSTextView)?.hasMarkedText() != true {
       field.stringValue = text
     }
@@ -49,15 +56,18 @@ struct NativeEmojiSearchField: NSViewRepresentable {
     field.action = nil
   }
 
-  static func focus(in window: NSWindow?) {
-    func find(in view: NSView) -> NSSearchField? {
-      if let field = view as? NSSearchField { return field }
-      return view.subviews.lazy.compactMap { find(in: $0) }.first
+  static func restoreFocus(to field: NSSearchField?) {
+    DispatchQueue.main.async { [weak field] in
+      guard let field = field as? EmojiSearchField, let window = field.window,
+        window.isKeyWindow, field.currentEditor() == nil
+      else { return }
+      window.makeFirstResponder(field)
+      if let editor = field.currentEditor() as? NSTextView, let range = field.previousSelection,
+        NSMaxRange(range) <= editor.string.utf16.count
+      {
+        editor.setSelectedRange(range)
+      }
     }
-    guard let window, let content = window.contentView, let field = find(in: content) else {
-      return
-    }
-    window.makeFirstResponder(field)
   }
 
   final class Coordinator: NSObject, NSSearchFieldDelegate {
@@ -78,6 +88,8 @@ struct NativeEmojiSearchField: NSViewRepresentable {
         if event.type != .keyDown {
           if field.bounds.contains(field.convert(event.locationInWindow, from: nil)) {
             parent.onFocusSearch()
+          } else if let editor = field.currentEditor() as? NSTextView, !editor.hasMarkedText() {
+            (field as? EmojiSearchField)?.previousSelection = editor.selectedRange()
           }
           return event
         }
@@ -114,6 +126,7 @@ struct NativeEmojiSearchField: NSViewRepresentable {
 /// Let NSSearchField configure the cell during initialization. Replacing it
 /// afterwards loses the editable, selectable, bezel and field-editor defaults.
 private final class EmojiSearchField: NSSearchField {
+  var previousSelection: NSRange?
   private var hasDrawn = false
 
   override func viewWillDraw() {

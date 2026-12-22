@@ -11,28 +11,23 @@ nonisolated enum EmojiSearchProvider: String, CaseIterable, Identifiable, Sendab
 
   var sourceName: String {
     switch self {
-    case .luna: "OpenAI API key"
-    case .anthropic: "Anthropic API key"
-    default: title
-    }
-  }
-
-  var billingDescription: String {
-    switch self {
-    case .chatGPT: "OpenAI · ChatGPT plan or credits"
-    case .luna: "GPT-6 Luna · OpenAI API billing"
-    case .anthropic: "Claude Haiku 5.5 · Anthropic API billing"
-    default: ""
+    case .lexical: "Names & keywords"
+    case .miniLM: "English suggestions"
+    case .multilingual: "Multilingual suggestions"
+    case .chatGPT: "ChatGPT plan"
+    case .luna: "OpenAI API"
+    case .anthropic: "Anthropic API"
     }
   }
 
   var disclosure: String {
     switch self {
-    case .chatGPT: "Sign in with OpenAI. Your connection is saved in Keychain on this Mac."
+    case .chatGPT:
+      "OpenAI receives your search and language. Searches use your ChatGPT plan or credits."
     case .luna:
-      "OpenAI bills API searches separately from ChatGPT. Your key stays in this Mac’s Keychain."
+      "OpenAI receives your search and language. GPT-6 Luna is billed separately from ChatGPT."
     case .anthropic:
-      "Anthropic bills API searches separately from Claude subscriptions. Your key stays in this Mac’s Keychain."
+      "Anthropic receives your search and language. Claude Haiku 5.5 is billed separately from your Claude plan."
     default: ""
     }
   }

@@ -14,7 +14,7 @@ struct MojiMojiView: View {
   let allowsRichContent: Bool
   let onClose: () -> Void
   let onCopySelection: ((EmojiSelection) -> Void)?
-  let onOpenSearchSettings: (() -> Void)?
+  let onOpenSearchSettings: ((EmojiSearchProvider?) -> Void)?
   let onClearQuery: (() -> Void)?
   let prefilled: Bool
   let multilingualModel: EmojiMultilingualModelStore?
@@ -32,6 +32,7 @@ struct MojiMojiView: View {
   @State private var searchModels: [EmojiSearchProviderModel]
   @State private var route: EmojiSearchRoute
   @State private var jumpToProvider: EmojiSearchProvider?
+  @State private var showingSelectionPrivacy = false
   private var availableProviders: Set<EmojiSearchProvider> {
     enabledSearchProviders.subtracting(
       searchModels.compactMap {
@@ -66,7 +67,7 @@ struct MojiMojiView: View {
     searchModels: [EmojiSearchProviderModel] = [],
     multilingualModel: EmojiMultilingualModelStore? = nil,
     onClearQuery: (() -> Void)? = nil,
-    onOpenSearchSettings: (() -> Void)? = nil
+    onOpenSearchSettings: ((EmojiSearchProvider?) -> Void)? = nil
   ) {
     let initialQuery = EmojiSearchQuery.limited(initialQuery)
     self.defaultSkinTone = defaultSkinTone
@@ -125,11 +126,7 @@ struct MojiMojiView: View {
         onCopySelection: onCopySelection,
         content: content,
         onOpenSearchSettings: onOpenSearchSettings,
-        onDownloadMultilingualModel: multilingualModel.map { model in { model.startDownload() } },
-        onCancelMultilingualModel: multilingualModel.map { model in
-          { Task { await model.cancel() } }
-        },
-        multilingualDownloadDescription: multilingualModel?.downloadSummary,
+        multilingualModel: multilingualModel,
         onRetry: retry,
         jumpToProvider: $jumpToProvider,
         categoryPage: $categoryPage,
@@ -175,7 +172,17 @@ struct MojiMojiView: View {
       Text(usageStore.libraryWarning ?? "")
     }
     .onChange(of: isGridFocused) { _, focused in
-      if focused { gridNavigationActive = true }
+      guard focused else { return }
+      if !query.isEmpty, let presentation, let event = NSApp.currentEvent,
+        event.type == .leftMouseDown || event.type == .leftMouseUp
+      {
+        presentation.restoreSearchFocus()
+      } else {
+        gridNavigationActive = true
+      }
+    }
+    .onChange(of: showingSelectionPrivacy) { _, presented in
+      if !presented { presentation?.restoreSearchFocus() }
     }
     .onChange(of: ObjectIdentifier(content), initial: true) { _, _ in
       navigation.update(for: content, newQuery: false, navigating: gridNavigationActive)
@@ -235,25 +242,29 @@ struct MojiMojiView: View {
     return navigation.returnTargetID(in: content.navigationLayout)
   }
 
-  private func topBar(_ providerResults: [EmojiSearchProviderResult]) -> some View {
-    HStack(spacing: EmojiPickerMetrics.headerControlSpacing) {
+  private func topBar(_ results: [EmojiSearchProviderResult]) -> some View {
+    let privacy = EmojiSearchPrivacy(
+      prefilled: prefilled, configured: configuredCloudProviders,
+      allowed: availableProviders.intersection(EmojiSearchProvider.online))
+    return HStack(spacing: EmojiPickerMetrics.headerControlSpacing) {
       NativeEmojiSearchField(
         text: Binding(get: { query }, set: updateQuery),
+        cloudDisclosure: privacy.allowed.isEmpty ? nil : privacy.summary,
         onFocusSearch: { gridNavigationActive = false }, onKeyDown: handleSearchKey
       )
       .controlSize(.large)
       .frame(maxWidth: .infinity)
       .frame(height: EmojiPickerMetrics.searchHeight)
       .glassEffect(.regular.tint(.black.opacity(0.075)), in: Capsule())
-      EmojiSearchPrivacyButton(
-        prefilled: prefilled, configured: configuredCloudProviders,
-        allowed: availableProviders.intersection(EmojiSearchProvider.online),
-        results: providerResults.filter { $0.provider.isOnline },
-        onShowResults: { provider in
-          navigation.selectProvider(provider, in: currentContent)
-          gridNavigationActive = true
-          jumpToProvider = provider
-        }, onOpenSettings: onOpenSearchSettings)
+      if prefilled && !configuredCloudProviders.isEmpty {
+        EmojiSearchPrivacyButton(
+          isPresented: $showingSelectionPrivacy, search: privacy, results: results,
+          onShowResults: { provider in
+            navigation.selectProvider(provider, in: currentContent)
+            gridNavigationActive = true
+            jumpToProvider = provider
+          }, onOpenSettings: onOpenSearchSettings)
+      }
       if query.count >= 224 {
         Text("\(query.count)/\(EmojiSearchQuery.maximumCharacters)")
           .font(.ds.caption)
@@ -321,6 +332,7 @@ struct MojiMojiView: View {
   private func updateQuery(_ value: String) {
     let value = EmojiSearchQuery.limited(value)
     guard query != value else { return }
+    showingSelectionPrivacy = false
     PickerPerformance.mark("Edit")
     // A rapid edit and Undo can coalesce into the same visible string. A new
     // task must replace the requests cancelled by the intervening edit.
@@ -480,13 +492,15 @@ struct MojiMojiView: View {
 
   private func escape() -> KeyPress.Result {
     guard !isComposing else { return .ignored }
-    if query.isEmpty {
+    if showingSelectionPrivacy {
+      showingSelectionPrivacy = false
+    } else if query.isEmpty {
       onClose()
     } else {
       updateQuery("")
       isGridFocused = false
       gridNavigationActive = false
-      NativeEmojiSearchField.focus(in: NSApp.keyWindow)
+      presentation?.restoreSearchFocus()
     }
     return .handled
   }

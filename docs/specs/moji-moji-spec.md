@@ -309,7 +309,7 @@ remain unchanged. There is no compact or expansion state.
 The measured layout uses a 49.5-point header, 28-point search field, six emoji columns with a
 44-point row pitch, 32-point emoji artwork with a measured one-point baseline adjustment,
 and a 44-point category bar. Catalog section gaps are 14 points. Nonempty browse sections, including Recents and saved items,
-have visible, accessible headings. Mixed results with strong local matches use the On This Mac
+have visible, accessible headings. Combined results with strong local matches use the “Local”
 heading when cloud rows are present and omit it in a local-only search.
 Static symbol glyphs use
 the adaptive text color rather than label color. The scroll content continues behind the material footer, with bottom
@@ -488,13 +488,16 @@ Finder direct input and generic plain/rich recipient capability detection remain
 
 ## Search Model
 
-Settings → Search separates Local Models from Cloud Providers. Names & Keywords, MiniLM
-(English) and E5 (Multilingual) default on with independent switches. E5 needs a separate
-installation. Every cloud switch, selected-text sharing, Fast mode and local grouping default
-off. Any combination of ChatGPT plan, OpenAI API key and Anthropic API key can run, including
-with all local sources disabled. Settings shows the model or plan and billing path. Each
-connection has its own setup, sharing and removal controls. Saved connections remain removable
-while inactive. Disabled providers do no search work. Disabling Names & Keywords removes
+Settings → Search separates Local from Cloud. Names & keywords, English suggestions
+(MiniLM) and Multilingual suggestions (E5) default on. Until E5 is installed, its download
+menu controls whether the picker offers the download. Installed models have independent
+switches. Every cloud provider, selected-text sharing, Fast mode and local grouping default
+off. Any combination of ChatGPT plan, OpenAI API and Anthropic API can run, including
+with all local sources disabled. Sign In and Add Key open setup with the destination and
+billing path. Initial setup enables search only after plan access or Save & Enable.
+Manage opens connection-specific controls. Saved connections remain removable while inactive.
+Search speed appears when any cloud provider is enabled. The Cloud info button explains
+timing, usage and sharing. Disabled providers do no search work. Disabling Names & Keywords removes
 imported-title and symbol search. Empty-query browsing is independent of the switches.
 
 After the keyword index is ready, names, keywords, shortcodes and corrections appear
@@ -549,10 +552,15 @@ API billing. An Anthropic key uses Claude Haiku 5.5 with Anthropic API billing.
 
 Only the trimmed query and locale are inference input. Selected text requires a second,
 default-off opt-in for each enabled connection. An unapproved provider gets no model for the
-entire prefilled picker, including edits, clearing, retyping and Undo. The On Mac button
-explains this when no destination is permitted. With permission, opening alone can send the
-selection and consume usage. The Cloud button discloses each permitted destination, billing
-and status, links to its results and identifies excluded providers on a partial opt-in.
+entire prefilled picker, including edits, clearing, retyping and Undo. With permission,
+opening alone can send the selection and consume usage. Only a picker opened with selected
+text and at least one cloud provider enabled has a status button beside the field. A neutral
+lock explains why the selection stays local. A neutral cloud shows allowed destinations and
+identifies excluded providers on a partial opt-in. Give both states accessible names and help.
+The selected-text privacy popover offers status, usage, result links and Search Settings.
+Escape dismisses this popover before clearing the query and preserves the caret. For typed
+searches, field help identifies enabled destinations before typing. Keep billing details in
+setup and provider help. Provider names are plain, noninteractive headings.
 Never send surrounding text, clipboard contents, history, the catalog or other recipient
 context. Disabling a provider, changing credentials or switching the ChatGPT account or
 model clears that provider’s sharing grant and invalidates its outstanding work and cache.
@@ -613,23 +621,27 @@ clause starts with “no” or “not” after a comma, as in “coffee, no tea�
 subject for local retrieval. Keep clauses beginning with “no longer” or “not only”.
 Preserve the full query for display, editing and any permitted cloud requests.
 
-“Group local results by source” shows Names & Keywords, MiniLM and E5 separately in that
-order when enabled. In either layout, put eligible cloud providers above local results in
-ChatGPT, OpenAI API and Anthropic API order. Cloud answers never vote in the local ranking.
+Local → Results defaults to Combined. By source shows Names & keywords, English suggestions
+and Multilingual suggestions in that order when enabled. In either layout, put eligible cloud
+providers above local results in ChatGPT, OpenAI API and Anthropic API order. Cloud answers never vote in the local ranking.
 Each provider starts with a fixed-height heading and one six-cell row. During the typing delay,
-show static, noninteractive skeletons. Once search starts, show Searching and pulse the row
-unless Reduce Motion is on. Replace that row in place with matches, an empty message or
-recovery actions. Preserve the field, pointer targets, local order, highlight and scroll position
+show static, noninteractive skeletons. Once search starts, expose the searching state to
+accessibility and pulse the row unless Reduce Motion is on. Replace that row in place with
+matches, an inline empty status or recovery actions. Sign In and Add Key open setup for
+the affected provider. Preserve the field, pointer targets, local order, highlight and scroll position
 when other providers finish. Deduplicate families within each section. The same family can
 recur across sections with distinct navigation identities and the same underlying selection.
 
-Omit numeric result counts from provider headings and the Cloud popover. For seven through
-twelve matches, show More in the heading. Activating More reveals the remaining matches
-directly below the first six and keeps the selected item. Less collapses that provider.
+Omit numeric result counts from provider headings and the selection privacy popover. For seven
+through twelve matches, show a neutral disclosure chevron beside the heading. Clicking a
+heading or the space next to it leaves the row and search caret unchanged. Click the
+chevron to reveal the remaining matches below the first six, keeping
+the selected item. Click it again to collapse that provider. Both actions preserve the
+insertion point for further editing.
 If the selected item is being hidden, select the same column in the first row. Expanding
 and collapsing leave other providers alone and never start a search. Reset disclosures on
-query change and dismissal. A Cloud link selects the first result of that provider without
-changing its expansion. Return does nothing while the requested section has no items.
+query change and dismissal. In the selection privacy popover, choosing a provider selects
+its first result without changing its expansion. Return does nothing while that section is empty.
 A new search or explicit navigation cancels a pending jump. Grouping changes neither dispatch
 nor transmitted input. Empty input shows the ordinary browser without provider sections.
 
@@ -957,18 +969,21 @@ picker; closing is idempotent across menu, popover-delegate and monitor callback
 
 ### Sidebar Settings and sticker management
 
-Settings uses a resizable native macOS sidebar with General, Search, Stickers, Genmoji and Accessibility
-panels. The sidebar is always visible, without a toggle toolbar item. General owns shortcut
-recording, selected-text prefill and a Clear Recent row with a trailing Clear button and confirmation.
+Settings uses a resizable native macOS sidebar with General, Search, Stickers and Genmoji.
+The sidebar is always visible, without a toggle toolbar item. General groups Keyboard shortcut,
+Search selected text and Default skin tone under Picker. Reset appears for a custom shortcut.
+Accessibility shows permission status and a link to System Settings in General.
+Recents has a trailing Clear button and confirmation that preserves saved items and favorites.
 Switching panels or leaving the window ends shortcut recording and resumes registration.
-Accessibility shows permission status and the system-settings link; it has no storage section.
 
 Settings → Stickers is a thumbnail gallery for saved images and photo stickers. Settings → Genmoji
 is a separate gallery for items saved through Create Genmoji or explicitly imported there as adaptive
 glyphs. Both use compact, frameless item galleries with 72-point artwork, centered titles, no type subtitles,
-and selection-only highlighting. A compact header contains flexible search with the same 256-character and raw-input bounds
-as the picker, Add Images or Create Genmoji,
-and an icon-only clipboard import control. Add Images has no ellipsis. The galleries have no footer.
+and selection-only highlighting. Empty collections center their available creation and import
+actions. Once populated, a compact header contains flexible search with the same 256-character
+and raw-input bounds as the picker, Add Images or Create Genmoji, and an icon-only clipboard
+import control. Clearing a filter keeps the field focused. Add Images has no ellipsis.
+The galleries have no footer.
 Copy, Rename, Favorite and confirmed Delete are available from item context menus. Delete on a selected
 tile uses the multiselection; on an unselected tile it targets only that item.
 Arrow, Shift-arrow and logical Command-C remain available with Caps Lock enabled.

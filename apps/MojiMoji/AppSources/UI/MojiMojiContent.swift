@@ -4,16 +4,23 @@ final class MojiMojiContent {
   struct Section: Identifiable {
     let id: String
     let title: String
-    let symbolName: String
     let items: [MojiMojiItem]
     var provider: EmojiSearchProvider?
     var isLoading = false
     var isPending = false
     var issue: EmojiSearchIssue?
-    var status: String? = nil
+    var message: String?
     var opensSettings = false
     var downloadsModel = false
     var cancelsModel = false
+
+    var showsNoResults: Bool {
+      !title.isEmpty && items.isEmpty && !isLoading && message == nil
+    }
+
+    var status: String? {
+      showsNoResults ? String(localized: .pickerNoResults) : message
+    }
   }
 
   struct Category: Identifiable {
@@ -99,8 +106,8 @@ final class MojiMojiContent {
     guard let query = EmojiSearchQuery.normalized(query) else {
       sections = [
         Section(
-          id: "search", title: "", symbolName: "magnifyingglass", items: [],
-          status: "Search is too long. Shorten it to 256 characters or fewer.")
+          id: "search", title: "", items: [],
+          message: "Search too long. Use up to \(EmojiSearchQuery.maximumCharacters) characters.")
       ]
       return
     }
@@ -110,12 +117,12 @@ final class MojiMojiContent {
       if enabledSearchProviders.isEmpty {
         let status =
           protectsSelectedText
-          ? "Selected text stays on this Mac. Enable a local search source or reopen the picker without a selection."
+          ? "Turn on local search or reopen without a selection."
           : "Search sources are turned off."
         sections = [
           Section(
-            id: "search", title: "", symbolName: "magnifyingglass", items: [],
-            status: status, opensSettings: true)
+            id: "search", title: "", items: [],
+            message: status, opensSettings: true)
         ]
         return
       }
@@ -214,11 +221,10 @@ final class MojiMojiContent {
           && result?.issue?.kind == .modelNotInstalled
         return Section(
           id: "provider:\(provider.rawValue)", title: provider.title,
-          symbolName: provider.isOnline ? "cloud" : "magnifyingglass",
           items: namespacedItems, provider: provider, isLoading: loading,
           isPending: provider.isOnline && loading && (result?.isPending ?? true),
           issue: result?.issue,
-          status: message ?? (namespacedItems.isEmpty && !loading ? "No results" : nil),
+          message: message,
           opensSettings: result?.issue?.recovery == .settings && !download,
           downloadsModel: download,
           cancelsModel: provider == .multilingual && canCancelMultilingualModel
@@ -262,13 +268,16 @@ final class MojiMojiContent {
         let suggestions =
           !hasStrongKeywords && imported.isEmpty && !mixedItems.isEmpty && hasPredictions
         if !mixedItems.isEmpty || pending || issues.isEmpty {
-          let title =
-            suggestions ? String(localized: "Suggestions") : (cloud.isEmpty ? "" : "On This Mac")
+          let title: String
+          if suggestions {
+            title = String(localized: "Suggestions")
+          } else {
+            title = cloud.isEmpty ? "" : String(localized: "Local")
+          }
           searchSections.append(
             Section(
-              id: "search", title: title, symbolName: "magnifyingglass", items: mixedItems,
-              isLoading: mixedItems.isEmpty && pending,
-              status: !cloud.isEmpty && mixedItems.isEmpty && !pending ? "No results" : nil))
+              id: "search", title: title, items: mixedItems,
+              isLoading: mixedItems.isEmpty && pending))
         }
         searchSections += issues.map { providerSection($0.provider) }
       }
@@ -283,7 +292,7 @@ final class MojiMojiContent {
     let catalogSections = (page == 1 ? catalog.symbolSections : catalog.sections)
       .map { section in
         Section(
-          id: section.id, title: String(localized: section.title), symbolName: section.symbolName,
+          id: section.id, title: String(localized: section.title),
           items: section.items.map {
             catalog.preferredItem($0, usageStore: usageStore, defaultSkinTone: defaultSkinTone)
           })
@@ -293,27 +302,27 @@ final class MojiMojiContent {
       return
     }
     var sections: [Section] = []
-    func append(_ id: String, _ title: String, _ symbol: String, _ selections: [EmojiSelection]) {
+    func append(_ id: String, _ title: String, _ selections: [EmojiSelection]) {
       let selections = selections.filter { allowsRichContent || $0.asset == nil }
       guard !selections.isEmpty else { return }
       sections.append(
         Section(
-          id: id, title: title, symbolName: symbol,
+          id: id, title: title,
           items: selections.map {
             MojiMojiItem(id: "\(id):\($0.id)", selection: $0, accessibilityLabel: $0.value)
           }))
     }
-    append("favorites", String(localized: "Favorites"), "star", usageStore.favorites)
+    append("favorites", String(localized: "Favorites"), usageStore.favorites)
     append(
-      "recent", String(localized: .pickerRecentSectionTitle), "clock",
+      "recent", String(localized: .pickerRecentSectionTitle),
       usageStore.suggestions().map(\.selection))
     let imports = allowsRichContent ? usageStore.availableImports : []
     append(
-      "imported", String(localized: "Stickers"), "face.smiling.inverse",
+      "imported", String(localized: "Stickers"),
       imports.filter { !usageStore.isGenmoji($0) }
     )
     append(
-      "genmoji", String(localized: "Genmoji"), "apple.intelligence",
+      "genmoji", String(localized: "Genmoji"),
       imports.filter(usageStore.isGenmoji))
     sections += catalogSections
     self.sections = sections

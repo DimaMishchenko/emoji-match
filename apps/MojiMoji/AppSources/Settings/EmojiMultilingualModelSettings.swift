@@ -3,30 +3,49 @@ import SwiftUI
 
 struct EmojiMultilingualModelSettings: View {
   let model: EmojiMultilingualModelStore?
+  @Binding var enabled: Bool
   let onRemove: () async throws -> Void
   @State private var removalError: String?
   @State private var removing = false
 
   var body: some View {
-    VStack(alignment: .leading, spacing: .ds.spacing.xs) {
-      HStack {
-        VStack(alignment: .leading) {
-          Text(EmojiSearchProvider.multilingual.title)
-          if let model {
-            detail(model)
-          } else {
-            Text(EmojiMultilingualModelFeedback.unavailableMessage)
-              .font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
+    HStack {
+      Text(EmojiSearchProvider.multilingual.sourceName)
+        .help(EmojiSearchProvider.multilingual.title)
+      Spacer()
+      if let model {
+        switch model.state {
+        case .notInstalled, .failed:
+          MultilingualDownloadButton(model: model, showInPicker: $enabled)
+        case .downloading(let progress):
+          ProgressView(value: progress)
+            .frame(width: 80)
+            .accessibilityLabel("Downloading multilingual suggestions")
+          Text(progress, format: .percent.precision(.fractionLength(0)))
+            .monospacedDigit()
+          cancelButton(model)
+        case .installing:
+          ProgressView("Installing…").controlSize(.small)
+          cancelButton(model)
+        case .checking, .cancelling:
+          ProgressView().controlSize(.small)
+            .accessibilityLabel(model.state == .checking ? "Checking model" : "Cancelling download")
+        case .ready:
+          Button("Remove", role: .destructive) {
+            removing = true
+            Task {
+              defer { removing = false }
+              do { try await onRemove() } catch { removalError = error.localizedDescription }
+            }
           }
+          .help("Remove the downloaded E5 model from this Mac.")
+          .disabled(removing)
+          Toggle(EmojiSearchProvider.multilingual.sourceName, isOn: $enabled)
+            .labelsHidden()
+            .disabled(removing)
         }
-        Spacer()
-        if let model { action(model) }
-      }
-      if let model, case .downloading(let progress) = model.state {
-        ProgressView(value: progress)
-      }
-      if let removalError {
-        Text(removalError).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
+      } else {
+        Text("Unavailable")
       }
     }
     .task {
@@ -34,49 +53,59 @@ struct EmojiMultilingualModelSettings: View {
         _ = try? await model.availableResourceDirectory(recheck: true)
       }
     }
-  }
-
-  private func detail(_ model: EmojiMultilingualModelStore) -> some View {
-    let text: String
-    switch model.state {
-    case .notInstalled: text = model.downloadSummary
-    case .checking: text = "Checking model…"
-    case .downloading(let progress):
-      text = "Downloading " + progress.formatted(.percent.precision(.fractionLength(0)))
-    case .installing: text = "Installing…"
-    case .cancelling: text = "Cancelling…"
-    case .ready: text = "Available offline"
-    case .failed(let message): text = message
+    .alert(
+      "Couldn’t remove the model",
+      isPresented: Binding(get: { removalError != nil }, set: { if !$0 { removalError = nil } })
+    ) {
+      Button("OK") { removalError = nil }
+    } message: {
+      Text(removalError ?? "")
     }
-    return Text(text).font(.ds.caption).foregroundStyle(Color.ds.textSecondary)
+    if case .failed(let reason) = model?.state {
+      Label(reason, systemImage: "exclamationmark.triangle")
+        .foregroundStyle(Color.ds.danger)
+        .fixedSize(horizontal: false, vertical: true)
+    }
   }
 
-  @ViewBuilder private func action(_ model: EmojiMultilingualModelStore) -> some View {
-    switch model.state {
-    case .notInstalled, .failed:
-      Button(model.state == .notInstalled ? "Download" : "Try Again") { model.startDownload() }
-        .help("Download E5 from GitHub without sending searches. " + model.downloadSummary)
-    case .downloading, .installing:
-      Button("Cancel") { Task { await model.cancel() } }
-    case .checking, .cancelling:
-      ProgressView().controlSize(.small)
-    case .ready:
-      Button("Remove", role: .destructive) {
-        removing = true
-        removalError = nil
-        Task {
-          defer { removing = false }
-          do { try await onRemove() } catch { removalError = error.localizedDescription }
+  private func cancelButton(_ model: EmojiMultilingualModelStore) -> some View {
+    Button("Cancel") { Task { await model.cancel() } }
+      .accessibilityLabel("Cancel multilingual download")
+  }
+}
+
+struct MultilingualDownloadButton: View {
+  let model: EmojiMultilingualModelStore
+  var showInPicker: Binding<Bool>?
+  @Environment(\.mojiMojiPresentation) private var presentation
+
+  var body: some View {
+    let size = (Double(model.downloadBytes) / 1_000_000).rounded().formatted() + " MB"
+    let help = "Download E5 from GitHub without sending searches. " + model.downloadSummary
+    let title = model.state == .notInstalled ? "Download \(size)" : "Retry Download"
+    Group {
+      if let showInPicker {
+        Menu(title) {
+          Toggle("Show Download in Picker", isOn: showInPicker)
+        } primaryAction: {
+          model.startDownload()
+        }
+      } else {
+        Button(title) {
+          model.startDownload()
+          presentation?.restoreSearchFocus()
         }
       }
-      .disabled(removing)
     }
+    .fixedSize()
+    .help(help)
+    .accessibilityHint(help)
   }
 }
 
 enum EmojiMultilingualModelFeedback {
   static let unavailableMessage =
-    "The multilingual language model is unavailable in this app version."
+    "Multilingual suggestions unavailable"
 
   static func canDownload(_ state: EmojiMultilingualModelStore.State?) -> Bool {
     switch state {
@@ -91,11 +120,11 @@ enum EmojiMultilingualModelFeedback {
     guard result.provider == .multilingual else { return result }
     switch state {
     case .ready?: return result
-    case .checking?: return progress("Checking language model…")
+    case .checking?: return progress("Checking…")
     case .downloading(let fraction)?:
-      return progress("Downloading language model… \(Int(min(1, max(0, fraction)) * 100))%")
-    case .installing?: return progress("Installing language model…")
-    case .cancelling?: return progress("Cancelling language model download…")
+      return progress("Downloading \(Int(min(1, max(0, fraction)) * 100))%")
+    case .installing?: return progress("Installing…")
+    case .cancelling?: return progress("Cancelling…")
     case .notInstalled?:
       let issue = EmojiSearchIssue(.modelNotInstalled)
       return .init(provider: .multilingual, matches: [], failure: issue.message, issue: issue)
