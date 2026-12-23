@@ -424,6 +424,31 @@ import Testing
     #expect(model.items == [item])
     #expect(store.suggestions().map(\.selection) == [item])
     #expect(!store.deleteImported(item))
+    #expect(!store.canDeleteImported(item))
+    #expect(store.failedDeletion == nil)
+    #expect(model.needsRecovery)
+  }
+
+  @Test func deferredFileCleanupIsNotADeletionFailure() async throws {
+    let context = try StickerContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let bytes = try pngBytes()
+    let item = try store.importImage(data: bytes, typeIdentifier: "public.png", description: "Tile")
+    let asset = context.library.appending(path: EmojiAssetFile.digest(bytes) + ".asset")
+    try FileManager.default.removeItem(at: asset)
+    try FileManager.default.createDirectory(at: asset, withIntermediateDirectories: false)
+    let model = StickerLibraryModel(store: store, copy: { _ in false })
+    #expect(model.delete([item]))
+    await store.waitForRefresh()
+    #expect(model.items.isEmpty)
+    #expect(model.errorMessage == nil)
+    #expect(store.hasPendingCleanup)
+    try FileManager.default.removeItem(at: asset)
+    model.refresh()
+    await store.waitForRefresh()
+    #expect(!store.hasPendingCleanup)
+    #expect(model.errorMessage == nil)
   }
 
   @Test func batchDeletionReportsMissingItemsWhileKeepingSuccessfulDeletion() throws {

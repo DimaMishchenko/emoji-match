@@ -129,6 +129,7 @@ final class EmojiLibraryStorage {
   @ObservationIgnored private var stamps: [String: EmojiAssetFile.Identity] = [:]
   @ObservationIgnored private var pending: [String: EmojiAssetFile.Identity] = [:]
   @ObservationIgnored private var preparation: Task<Void, Never>?
+  @ObservationIgnored private var cleanup: Task<Void, Never>?
   @ObservationIgnored private var generation: UInt = 0
 
   init(directory: URL, countLimit: Int, byteLimit: Int, preparesInBackground: Bool) {
@@ -297,6 +298,7 @@ final class EmojiLibraryStorage {
   /// Invalidate changed entries before the next picker can select them. Unchanged
   /// files need one metadata read each, with no decoding, hashing or UI publication.
   func refresh() {
+    resumeCleanup()
     var jobs: [PreviewJob] = []
     var removed = false
     for (id, file) in files {
@@ -334,7 +336,7 @@ final class EmojiLibraryStorage {
   }
 
   func waitForRefresh() async {
-    while let preparation { await preparation.value }
+    while let task = preparation ?? cleanup { await task.value }
   }
 
   private nonisolated struct PreviewJob: Sendable {
@@ -433,18 +435,23 @@ final class EmojiLibraryStorage {
   struct Deletion {
     var removedIDs: Set<String> = []
     var failures: [String] = []
-    var cleanupPending = false
 
-    var succeeded: Bool { failures.isEmpty && !cleanupPending }
+    var succeeded: Bool { failures.isEmpty }
   }
 
-  /// Commit removal and the last-copy cleanup intent together. A failed unlink
-  /// is recoverable on the next launch without deleting a reimported original.
+  func canDeleteImported(_ selection: EmojiSelection) -> Bool {
+    guard selection.asset != nil, containsOriginal(selection) else { return false }
+    do {
+      try requireWritableManifest()
+      return true
+    } catch { return false }
+  }
+
   func deleteImported(_ selections: [EmojiSelection]) -> Deletion {
     let requested = Set(selections)
-    let assets = manifest.assets.filter { requested.contains($0.selection) }
-    let ids = Set(assets.map(\.selection.id))
+    let ids = Set(requested.filter { $0.asset != nil && containsOriginal($0) }.map(\.id))
     guard !ids.isEmpty else { return Deletion(failures: requested.map(\.value)) }
+    let assets = manifest.assets.filter { ids.contains($0.selection.id) }
     var next = manifest
     next.assets.removeAll { ids.contains($0.selection.id) }
     next.favorites.removeAll { ids.contains($0.id) }
@@ -453,38 +460,48 @@ final class EmojiLibraryStorage {
     let lastCopies = Set(assets.map(\.digest)).subtracting(next.assets.map(\.digest))
     next.pendingDeletions.formUnion(lastCopies)
     do { try save(next) } catch { return Deletion(failures: requested.map(\.value)) }
+    var originals: [String: EmojiAssetFile.Identity] = [:]
+    for asset in assets where thumbnails[asset.selection.id] != nil {
+      originals[asset.digest] = stamps[asset.selection.id]
+    }
     for id in ids {
       files[id] = nil
       titles[id] = nil
       stamps[id] = nil
       thumbnails[id] = nil
     }
+    try? finishDeletion(lastCopies, originals: originals)
+    resumeCleanup()
     let failures = requested.filter { !ids.contains($0.id) }.map(\.value)
-    return Deletion(
-      removedIDs: ids, failures: failures, cleanupPending: !finishDeletion(lastCopies))
+    return Deletion(removedIDs: ids, failures: failures)
   }
 
-  func retryCleanup() -> Bool {
-    finishDeletion(manifest.pendingDeletions)
+  private func resumeCleanup() {
+    guard cleanup == nil, hasPendingCleanup, writable, !importing, !exporting else { return }
+    let digests = manifest.pendingDeletions
+    let files = Dictionary(uniqueKeysWithValues: digests.map { ($0, assetURL($0)) })
+    cleanup = Task { [weak self, byteLimit] in
+      let originals = await EmojiAssetFile.verifiedOriginals(files, byteLimit: byteLimit)
+      guard let self, !Task.isCancelled else { return }
+      self.cleanup = nil
+      try? self.finishDeletion(digests, originals: originals)
+    }
   }
 
-  private func finishDeletion(_ digests: Set<String>) -> Bool {
-    guard !digests.isEmpty else { return true }
-    do {
-      try requireWritableManifest()
-      var next = manifest
-      let inUse = Set(next.assets.map(\.digest))
-      for digest in digests
-      where next.pendingDeletions.contains(digest)
-        && EmojiAssetFile.isDigest(digest) && !inUse.contains(digest)
-      {
-        if EmojiLibraryRecovery.removeOriginal(assetURL(digest)) {
-          next.pendingDeletions.remove(digest)
-        }
-      }
-      if next.pendingDeletions != manifest.pendingDeletions { try save(next) }
-      return next.pendingDeletions.isDisjoint(with: digests)
-    } catch { return false }
+  private func finishDeletion(
+    _ digests: Set<String>, originals: [String: EmojiAssetFile.Identity]
+  )
+    throws
+  {
+    let pending = digests.intersection(manifest.pendingDeletions)
+    guard !pending.isEmpty else { return }
+    try requireWritableManifest()
+    var next = manifest
+    for digest in pending.subtracting(next.assets.map(\.digest))
+    where EmojiLibraryRecovery.removeOriginal(assetURL(digest), matching: originals[digest]) {
+      next.pendingDeletions.remove(digest)
+    }
+    if next.pendingDeletions != manifest.pendingDeletions { try save(next) }
   }
 
   func exportBackup(to parent: URL) async throws -> URL {
@@ -500,6 +517,8 @@ final class EmojiLibraryStorage {
     guard !importing else { throw LibraryError.importInProgress }
     guard !exporting else { throw EmojiLibraryRecovery.Failure.backupInProgress }
     let backup = try EmojiLibraryRecovery.preserve(directory)
+    cleanup?.cancel()
+    cleanup = nil
     generation &+= 1
     preparation?.cancel()
     preparation = nil

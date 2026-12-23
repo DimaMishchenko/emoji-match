@@ -1,11 +1,29 @@
 import AppKit
 import ApplicationServices
+import FoundationModels
 import ImagePlayground
 
 enum NativeGenmoji {
-  static var isAvailable: Bool {
-    NativePickerSupport.enabled && ImagePlaygroundViewController.isAvailable
-      && GenmojiCaptureSession.creatorAvailable
+  enum Availability {
+    case available, needsAppleIntelligence, unavailable
+  }
+
+  static var availability: Availability {
+    guard NativePickerSupport.enabled, GenmojiCaptureSession.creatorAvailable else {
+      return .unavailable
+    }
+    if SystemLanguageModel.default.availability == .unavailable(.appleIntelligenceNotEnabled) {
+      return .needsAppleIntelligence
+    }
+    return ImagePlaygroundViewController.isAvailable ? .available : .unavailable
+  }
+
+  static func openIntelligenceSettings() {
+    guard let url = URL(string: "x-apple.systempreferences:com.apple.Siri-Settings.extension")
+    else {
+      return
+    }
+    NSWorkspace.shared.open(url)
   }
 
   static func advanceCreator(prompt: String, owner: pid_t, isCurrent: () -> Bool) -> Bool {

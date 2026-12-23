@@ -106,6 +106,8 @@ Notes:
 - `localizations/<locale>.json` stores effective localized values for those logical IDs
 - there is no persisted all-locales `search-index.json`
 - search data is built at runtime from the locale files already on disk
+- after a lookup miss, retry reads from the resource directory for both nested and flattened
+  SwiftPM resources. Resolve real file paths even when the app or bundle name contains spaces.
 
 ## Locale Behavior
 

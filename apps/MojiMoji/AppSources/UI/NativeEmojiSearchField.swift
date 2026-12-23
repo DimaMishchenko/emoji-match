@@ -4,7 +4,6 @@ import SwiftUI
 struct NativeEmojiSearchField: NSViewRepresentable {
   @Environment(\.mojiMojiPresentation) private var presentation
   @Binding var text: String
-  let cloudDisclosure: String?
   let onFocusSearch: () -> Void
   let onKeyDown: (NSEvent, NSTextView) -> Bool
 
@@ -20,6 +19,7 @@ struct NativeEmojiSearchField: NSViewRepresentable {
     field.backgroundColor = .clear
     field.placeholderString = String(localized: .pickerSearchPlaceholder)
     field.setAccessibilityLabel(String(localized: .pickerSearchPlaceholder))
+    field.setAccessibilityHelp("Search up to \(EmojiSearchQuery.maximumCharacters) characters.")
     field.maximumRecents = 0
     field.sendsSearchStringImmediately = true
     field.sendsWholeSearchString = false
@@ -33,11 +33,6 @@ struct NativeEmojiSearchField: NSViewRepresentable {
 
   func updateNSView(_ field: NSSearchField, context: Context) {
     context.coordinator.parent = self
-    let help = cloudDisclosure ?? "Search up to \(EmojiSearchQuery.maximumCharacters) characters."
-    if field.toolTip != help {
-      field.toolTip = help
-      field.setAccessibilityHelp(help)
-    }
     if field.stringValue != text, (field.currentEditor() as? NSTextView)?.hasMarkedText() != true {
       field.stringValue = text
     }

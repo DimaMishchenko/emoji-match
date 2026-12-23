@@ -3,7 +3,7 @@ import Foundation
 actor ChatGPTPlan {
   private struct Connection {
     var revision = UUID()
-    var models: [ChatGPTModel] = []
+    var models: [CloudSearchModel] = []
     var blocked: EmojiSearchIssue?
     let gate = EmojiOnlineDispatchGate()
   }
@@ -27,13 +27,15 @@ actor ChatGPTPlan {
     connections[id] = nil
   }
 
-  func paused(_ id: UUID) -> Bool { connections[id]?.blocked?.kind == .planLimit }
+  func block(for id: UUID) -> EmojiSearchIssue.Kind? { connections[id]?.blocked?.kind }
+
+  func paused(_ id: UUID) -> Bool { block(for: id) == .planLimit }
 
   func resume(_ id: UUID) {
     if paused(id) { connections[id]?.blocked = nil }
   }
 
-  func models(for id: UUID, reload: Bool) async throws -> [ChatGPTModel] {
+  func models(for id: UUID, reload: Bool) async throws -> [CloudSearchModel] {
     try Task.checkCancellation()
     if reload {
       connections[id, default: Connection()].revision = UUID()
@@ -51,16 +53,19 @@ actor ChatGPTPlan {
   }
 
   func matches(
-    query: String, locale: String, accountID: UUID, model: String?
+    query: String, locale: String, accountID: UUID, model: String?,
+    speed: SearchResponseSpeed = .standard
   ) async throws -> [EmojiSearchMatch] {
     guard let input = try EmojiOnlineQuery.input(query, locale: locale) else { return [] }
     let current = try connection(for: accountID)
     let token = try await accounts.accessToken(for: accountID)
     let models = try await catalog(accountID, token: token, revision: current.revision)
-    guard let slug = model ?? models.first?.id, models.contains(where: { $0.id == slug })
+    guard let slug = model ?? CloudSearchModel.preferred(in: models)?.id,
+      let selected = models.first(where: { $0.id == slug })
     else { throw EmojiSearchIssue(.modelUnavailable) }
     let mapper = try EmojiCatalogMapping.apple.get()
-    let request = try ChatGPTInference.request(input: input, model: slug, accessToken: token)
+    let request = try ChatGPTInference.request(
+      input: input, model: selected, speed: speed, accessToken: token)
     try await current.gate.waitToDispatch(credential: accountID.uuidString)
     try check(accountID, revision: current.revision)
     do {
@@ -73,7 +78,8 @@ actor ChatGPTPlan {
     }
   }
 
-  private func catalog(_ id: UUID, token: String, revision: UUID) async throws -> [ChatGPTModel] {
+  private func catalog(_ id: UUID, token: String, revision: UUID) async throws -> [CloudSearchModel]
+  {
     try check(id, revision: revision)
     if let models = connections[id]?.models, !models.isEmpty { return models }
     do {

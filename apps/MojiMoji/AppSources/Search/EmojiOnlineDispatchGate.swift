@@ -8,7 +8,7 @@ actor EmojiOnlineDispatchGate {
 
   private var revision = UUID()
   private var credential: Data?
-  private var rejected = false
+  private var blocked: EmojiSearchIssue.Kind?
   private var pauseUntil: Date?
   private var nextDispatch: ContinuousClock.Instant?
   private let spacing: TimeInterval
@@ -34,14 +34,13 @@ actor EmojiOnlineDispatchGate {
     let digest = Data(SHA256.hash(data: Data(key.utf8)))
     if credential != digest {
       credential = digest
-      rejected = false
-      revision = UUID()
+      credentialsDidChange()
     }
     let admission = Admission(revision: revision)
     while true {
       try Task.checkCancellation()
       guard revision == admission.revision else { throw CancellationError() }
-      if rejected { throw EmojiSearchIssue(.rejectedCredential) }
+      if let blocked { throw EmojiSearchIssue(blocked) }
       let instant = now()
       if let pauseUntil, instant < pauseUntil {
         throw EmojiSearchIssue(.rateLimited, retryAt: pauseUntil)
@@ -57,17 +56,37 @@ actor EmojiOnlineDispatchGate {
   }
 
   func credentialsDidChange() {
-    rejected = false
+    blocked = nil
     revision = UUID()
   }
 
-  func record(_ response: HTTPURLResponse, admission: Admission) {
+  func block(for connection: EmojiSearchConnection) -> EmojiSearchIssue.Kind? {
+    guard credential?.base64EncodedString() == connection.identifier else { return nil }
+    return blocked
+  }
+
+  var isPausedForBilling: Bool { blocked?.requiresBillingReview == true }
+
+  func modelChanged(for connection: EmojiSearchConnection) {
+    guard block(for: connection) == .insufficientPermission else { return }
+    credentialsDidChange()
+  }
+
+  func resumeAfterBillingReview() {
+    if isPausedForBilling { credentialsDidChange() }
+  }
+
+  func record(_ issue: EmojiSearchIssue, admission: Admission) {
     guard admission.revision == revision else { return }
-    if [401, 403].contains(response.statusCode) { rejected = true }
-    if response.statusCode == 429 {
-      let instant = now()
-      let deadline = EmojiSearchRetryAfter.deadline(response: response, at: instant)
+    switch issue.kind {
+    case .rejectedCredential, .insufficientPermission:
+      blocked = issue.kind
+    case .quotaExceeded, .billingProblem:
+      if blocked == nil { blocked = issue.kind }
+    case .rateLimited:
+      let deadline = issue.retryAt ?? EmojiSearchRetryAfter.deadline(response: nil, at: now())
       pauseUntil = max(pauseUntil ?? deadline, deadline)
+    default: break
     }
   }
 }

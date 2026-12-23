@@ -180,6 +180,7 @@ import Testing
       }
       try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
       #expect(await store.delivery(for: item) == nil)
+      #expect(store.containsOriginal(item))
       store.refreshLibrary()
       #expect(!store.isAvailable(item))
       #expect(store.matchingImports("tile").isEmpty)
@@ -235,10 +236,13 @@ import Testing
     #expect(store.contains(delivery))
     let renamed = try store.renameImported(item, to: "Another name")
     #expect(!store.contains(delivery))
+    #expect(!store.containsOriginal(item))
+    #expect(store.containsOriginal(renamed))
     let replacement = try #require(await store.delivery(for: renamed))
     #expect(store.contains(replacement))
     #expect(store.deleteImported(renamed))
     #expect(!store.contains(replacement))
+    #expect(!store.containsOriginal(renamed))
   }
 
   @Test func previewsAndDeliveryRefuseSymlinksEvenWhenTheBytesMatch() async throws {
@@ -458,7 +462,7 @@ import Testing
     #expect(store.data(for: item) == nil)
   }
 
-  @Test func lastCopyCleanupFailureSurvivesRestartAndRetrySkipsForeignContents() throws {
+  @Test func lastCopyCleanupRetriesSilentlyAndSkipsForeignContents() async throws {
     let context = try LibraryContext()
     defer { context.cleanUp() }
     let store = context.store()
@@ -471,24 +475,56 @@ import Testing
     try FileManager.default.createDirectory(at: asset, withIntermediateDirectories: false)
     let unrelated = asset.appending(path: "notes")
     try Data("keep".utf8).write(to: unrelated)
-    #expect(!store.deleteImported(item))
-    #expect(store.libraryWarning != nil)
+    #expect(store.deleteImported(item))
+    await store.waitForRefresh()
+    #expect(store.failedDeletion == nil)
     #expect(store.hasPendingCleanup)
     #expect(store.importedSelections.isEmpty)
     #expect(store.favorites.isEmpty)
     #expect(store.suggestions().isEmpty)
     let restored = context.store()
+    await restored.waitForRefresh()
     #expect(restored.hasPendingCleanup)
-    #expect(!restored.retryCleanup())
     #expect(try Data(contentsOf: unrelated) == Data("keep".utf8))
     try FileManager.default.removeItem(at: asset)
+    let foreign = Data(repeating: 0, count: bytes.count)
+    try foreign.write(to: asset)
+    restored.refreshLibrary()
+    await restored.waitForRefresh()
+    #expect(restored.hasPendingCleanup)
+    #expect(try Data(contentsOf: asset) == foreign)
     try bytes.write(to: asset)
-    #expect(restored.retryCleanup())
+    let relaunched = context.store()
+    await relaunched.waitForRefresh()
+    #expect(!relaunched.hasPendingCleanup)
     #expect(!FileManager.default.fileExists(atPath: asset.path))
     #expect(!context.store().hasPendingCleanup)
   }
 
-  @Test func reimportWithdrawsPendingCleanupBeforeItCanDeleteRepairedData() throws {
+  @Test func cleanupNeverFollowsLinksAndRefreshReleasesOnlyTheOriginal() async throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let bytes = try imageBytes()
+    let item = try store.importImage(data: bytes, typeIdentifier: "public.png", description: "Tile")
+    let asset = context.directory.appending(path: EmojiAssetFile.digest(bytes) + ".asset")
+    let other = context.directory.appending(path: "other")
+    try FileManager.default.moveItem(at: asset, to: other)
+    try FileManager.default.createSymbolicLink(at: asset, withDestinationURL: other)
+    #expect(store.deleteImported(item))
+    await store.waitForRefresh()
+    #expect(store.hasPendingCleanup)
+    #expect(try FileManager.default.destinationOfSymbolicLink(atPath: asset.path) == other.path)
+    try FileManager.default.removeItem(at: asset)
+    try bytes.write(to: asset)
+    store.refreshLibrary()
+    await store.waitForRefresh()
+    #expect(!store.hasPendingCleanup)
+    #expect(!FileManager.default.fileExists(atPath: asset.path))
+    #expect(try Data(contentsOf: other) == bytes)
+  }
+
+  @Test func reimportWithdrawsPendingCleanupBeforeItCanDeleteRepairedData() async throws {
     let context = try LibraryContext()
     defer { context.cleanUp() }
     let store = context.store()
@@ -497,14 +533,68 @@ import Testing
     let asset = context.directory.appending(path: EmojiAssetFile.digest(bytes) + ".asset")
     try FileManager.default.removeItem(at: asset)
     try FileManager.default.createDirectory(at: asset, withIntermediateDirectories: false)
-    #expect(!store.deleteImported(item))
+    #expect(store.deleteImported(item))
     try FileManager.default.removeItem(at: asset)
     let repaired = try store.importImage(
       data: bytes, typeIdentifier: "public.png", description: "Tile")
     #expect(repaired == item)
     #expect(!store.hasPendingCleanup)
-    #expect(store.retryCleanup())
+    await store.waitForRefresh()
+    store.refreshLibrary()
+    await store.waitForRefresh()
     #expect(context.store().data(for: item) == bytes)
+  }
+
+  @Test func failedRemovalLeavesTheOriginalAndCanRetryWhenTheFolderBecomesWritable() throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let bytes = try imageBytes()
+    let item = try store.importImage(data: bytes, typeIdentifier: "public.png", description: "Tile")
+    store.record(item)
+    store.toggleFavorite(item)
+    try context.whileReadOnly {
+      #expect(!store.deleteImported(item))
+      #expect(store.failedDeletion == item)
+      #expect(store.favorites == [item])
+      #expect(store.suggestions().map(\.selection) == [item])
+      #expect(store.data(for: item) == bytes)
+      #expect(!store.hasPendingCleanup)
+    }
+    #expect(store.retryDeletion())
+    #expect(store.failedDeletion == nil)
+    #expect(store.importedSelections.isEmpty)
+    #expect(context.store().favorites.isEmpty)
+    #expect(context.store().suggestions().isEmpty)
+  }
+
+  @Test func deletionRetryExpiresOnRenameOrReimportEvenWithTheSameIdentifier() throws {
+    let context = try LibraryContext()
+    defer { context.cleanUp() }
+    let store = context.store()
+    let bytes = try imageBytes()
+    let item = try store.importImage(data: bytes, typeIdentifier: "public.png", description: "Tile")
+    try context.whileReadOnly {
+      #expect(!store.deleteImported(item))
+      #expect(store.failedDeletion == item)
+    }
+    let renamed = try store.renameImported(item, to: "Another title")
+    #expect(!store.canDeleteImported(item))
+    #expect(!store.deleteImported([item]).succeeded)
+    #expect(store.failedDeletion == nil)
+    #expect(!store.retryDeletion())
+    #expect(store.canDeleteImported(renamed))
+    try context.whileReadOnly {
+      #expect(!store.deleteImported(renamed))
+      #expect(store.failedDeletion != nil)
+    }
+    #expect(store.deleteImported([renamed]).succeeded)
+    let replacement = try store.importImage(
+      data: bytes, typeIdentifier: "public.png", description: "Another title")
+    #expect(replacement.id == item.id)
+    #expect(store.failedDeletion == nil)
+    #expect(!store.retryDeletion())
+    #expect(store.data(for: replacement) == bytes)
   }
 
   @Test func batchPublishesSuccessesOnceAndSkipsVerifiedDuplicates() async throws {
@@ -777,6 +867,13 @@ private struct LibraryContext {
   func cleanUp() {
     defaults.removePersistentDomain(forName: suite)
     try? FileManager.default.removeItem(at: directory)
+  }
+
+  func whileReadOnly(_ action: () -> Void) throws {
+    let manager = FileManager.default
+    try manager.setAttributes([.posixPermissions: 0o500], ofItemAtPath: directory.path)
+    defer { try? manager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path) }
+    action()
   }
 }
 

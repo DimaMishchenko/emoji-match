@@ -10,23 +10,19 @@ struct ChatGPTSearchSettings: View {
     if !model.accounts.isEmpty && !model.addingAccount { accountControls }
     if model.isConnecting {
       HStack {
-        ProgressView().controlSize(.small)
-        Text("Finish in your browser")
+        SearchSettingsProgress(title: "Finish in your browser")
         Spacer()
         Button("Cancel") { model.cancelAuthorization() }
           .keyboardShortcut(.cancelAction)
       }
     } else if model.isDisconnecting {
-      ProgressView("Signing out…").controlSize(.small)
+      SearchSettingsProgress(title: "Signing out…")
     } else {
-      if model.selected?.permitsInference == true && !model.addingAccount {
+      if !model.needsAuthorization && !model.addingAccount {
         modelControls
       } else if model.addingAccount || model.accounts.isEmpty || model.selected != nil {
-        Text(
-          model.selected?.isSignedIn == true && !model.addingAccount
-            ? "Allow plan access to search with ChatGPT." : EmojiSearchProvider.chatGPT.disclosure
-        )
-        .fixedSize(horizontal: false, vertical: true)
+        Text(authorizationPrompt)
+          .fixedSize(horizontal: false, vertical: true)
         HStack {
           Button(action: model.connect) {
             HStack(spacing: .ds.spacing.xs) {
@@ -53,76 +49,75 @@ struct ChatGPTSearchSettings: View {
     }
   }
 
+  private var authorizationPrompt: String {
+    if model.addingAccount || model.selected == nil {
+      return EmojiSearchProvider.chatGPT.disclosure
+    }
+    if model.accessIssue == .signIn || model.selected?.isSignedIn == false {
+      return "Sign in again to use ChatGPT search."
+    }
+    return "Allow plan access to search with ChatGPT."
+  }
+
   private var accountControls: some View {
-    HStack {
-      Text("Account")
-      Spacer()
-      Picker(
-        "Account",
-        selection: Binding(
-          get: { model.selected?.id },
-          set: { model.select($0) })
-      ) {
-        Text("Choose…").tag(UUID?.none)
-        ForEach(model.accounts) { profile in
-          Text(profile.label + (profile.isSignedIn ? "" : " (signed out)"))
-            .tag(Optional(profile.id))
+    CloudSettingMenu(title: "Account", value: model.selected?.label ?? "Choose…") {
+      ForEach(model.accounts) { profile in
+        Toggle(
+          profile.label + (profile.isSignedIn ? "" : " (signed out)"),
+          isOn: Binding(
+            get: { profile.id == model.selected?.id },
+            set: { if $0 { model.select(profile.id) } }))
+      }
+      Divider()
+      Button("Add Account…") { model.addingAccount = true }
+      if let selected = model.selected {
+        if selected.isSignedIn {
+          Button("Sign Out") { model.disconnect(selected.id, forget: false) }
+        }
+        Button("Remove Account", role: .destructive) {
+          model.disconnect(selected.id, forget: true)
         }
       }
-      .labelsHidden()
-      .frame(maxWidth: 230, alignment: .trailing)
-      .lineLimit(1)
-      .truncationMode(.middle)
-      Menu("Account options", systemImage: "ellipsis.circle") {
-        Button("Add Account…") { model.addingAccount = true }
-        if let selected = model.selected {
-          Divider()
-          if selected.isSignedIn {
-            Button("Sign Out") { model.disconnect(selected.id, forget: false) }
-          }
-          Button("Remove Account", role: .destructive) {
-            model.disconnect(selected.id, forget: true)
-          }
-        }
-      }
-      .labelStyle(.iconOnly)
-      .menuIndicator(.hidden)
-      .fixedSize()
-      .help("Add, sign out or remove an account")
     }
     .disabled(model.isBusy)
   }
 
+  private var selectedModel: CloudSearchModel? {
+    guard let id = settings.chatGPTModel else {
+      return CloudSearchModel.preferred(in: model.models)
+    }
+    return model.models.first { $0.id == id }
+  }
+
   @ViewBuilder private var modelControls: some View {
-    if model.isLoadingModels {
-      ProgressView("Loading models…").controlSize(.small)
-    } else if model.paused {
+    if model.paused {
+      Text("Check your ChatGPT usage. Resume when you have credits or your limit resets.")
+        .fixedSize(horizontal: false, vertical: true)
       Button("Resume Search") { model.loadModels(resume: true) }
+    } else if model.isLoadingModels {
+      SearchSettingsProgress(title: "Loading models…")
     } else if model.models.isEmpty {
-      HStack {
-        Button("Reload Models") { model.loadModels() }
-        Button("Sign In Again…", action: model.connect)
+      CloudModelRetry(message: model.modelLoadIssue ?? "Couldn’t load models.") {
+        model.loadModels()
       }
     } else {
-      HStack {
-        Text("Model")
-        Spacer()
-        Picker(
-          "Model",
-          selection: Binding(
-            get: { settings.chatGPTModel ?? model.models.first?.id ?? "" },
-            set: { settings.chatGPTModel = $0 })
-        ) {
-          if let slug = settings.chatGPTModel, !model.models.contains(where: { $0.id == slug }) {
-            Text("Unavailable").tag(slug)
+      CloudModelPicker(
+        models: model.models,
+        selected: selectedModel,
+        select: { settings.chatGPTModel = $0.id },
+        refresh: { model.loadModels() })
+      if let selected = selectedModel {
+        if settings.onlineProviders.contains(.chatGPT) {
+          CloudResponseSpeedPicker(
+            provider: .chatGPT, model: selected,
+            speed: Binding(
+              get: { settings.chatGPTSpeed },
+              set: { settings.setChatGPTSpeed($0, for: selected) }))
+        } else {
+          Button("Enable Search") {
+            if let connection = model.connection { settings.enable(connection) }
           }
-          ForEach(model.models) { Text($0.name).tag($0.id) }
         }
-        .labelsHidden()
-        .frame(maxWidth: 230, alignment: .trailing)
-        Button("Reload Models", systemImage: "arrow.clockwise") { model.loadModels() }
-          .labelStyle(.iconOnly)
-          .help("Reload available models")
       }
     }
   }

@@ -8,6 +8,23 @@ import Testing
 #endif
 
 @Suite struct EmojisTests {
+  @Test func bundledResourcesCanReturnAfterAMissInAnAppPathWithSpaces() throws {
+    let files = FileManager.default
+    let folder = files.temporaryDirectory.appending(path: "Emoji review \(UUID()).bundle")
+    try files.createDirectory(at: folder, withIntermediateDirectories: false)
+    defer { try? files.removeItem(at: folder) }
+    let bundle = try #require(Bundle(url: folder))
+    let resources = try #require(bundle.resourceURL)
+    let loader = BundleResourceLoader(bundle: bundle)
+    for path in ["emojis.json", "localizations/en.json"] {
+      #expect(throws: EmojisError.missingBundledResource(path)) { try loader.data(for: path) }
+      let contents = Data(path.utf8)
+      let name = (path as NSString).lastPathComponent
+      try contents.write(to: resources.appending(path: name))
+      #expect(try loader.data(for: path) == contents)
+    }
+  }
+
   #if canImport(CoreText)
     @Test func appleFilterSharesItsFontWorkAndSkipsCachedEntries() throws {
       final class CountingBackend: AppleEmojiSupportBackend {

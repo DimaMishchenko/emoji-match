@@ -64,7 +64,7 @@ struct EmojiSearchCredentials {
   nonisolated static func accepts(_ value: String, for provider: EmojiSearchProvider) -> Bool {
     guard accepts(value) else { return false }
     switch provider {
-    case .luna: return !value.hasPrefix("sk-ant-")
+    case .openAI: return !value.hasPrefix("sk-ant-")
     case .anthropic:
       return !["sk-proj-", "sk-svcacct-", "sk-admin-"].contains(where: value.hasPrefix)
     default: return false
@@ -132,84 +132,192 @@ nonisolated struct EmojiKeychain: Sendable {
 
 @Observable
 final class EmojiSearchCredentialModel {
+  enum KeyCheck {
+    case verified
+    case chooseModel([CloudSearchModel])
+  }
+
+  private(set) var draftModels: [CloudSearchModel] = []
+
   private(set) var isBusy = false
+  private(set) var isValidating = false
   private(set) var hasSavedKey = false
   private(set) var connection: EmojiSearchConnection?
-  private(set) var hasError = false
+  private(set) var readFailed = false
   private(set) var message: String?
+  private(set) var validationIssue: EmojiSearchIssue.Kind?
+  private(set) var blocked: EmojiSearchIssue.Kind?
+  var requiresNewKey: Bool { blocked == .rejectedCredential }
   private let credentials: EmojiSearchCredentials
+  private let gate: EmojiOnlineDispatchGate
+  private let validate: (String, EmojiSearchProvider, String?) async throws -> KeyCheck
 
-  init(credentials: EmojiSearchCredentials) {
+  init(
+    credentials: EmojiSearchCredentials,
+    gate: EmojiOnlineDispatchGate = EmojiOnlineDispatchGate(),
+    validate: @escaping (String, EmojiSearchProvider, String?) async throws -> KeyCheck
+  ) {
     self.credentials = credentials
+    self.gate = gate
+    self.validate = validate
   }
 
   func refresh(provider: EmojiSearchProvider) async {
     guard !isBusy else { return }
     isBusy = true
     defer { isBusy = false }
+    validationIssue = nil
     message = nil
-    hasError = false
     guard provider.usesAPIKey else {
+      readFailed = false
+      blocked = nil
       hasSavedKey = false
       connection = nil
       return
     }
     do {
       let key = try await credentials.read(provider)
+      let saved = key.flatMap { EmojiSearchConnection(apiKey: $0, provider: provider) }
+      let failure: EmojiSearchIssue.Kind?
+      if let saved {
+        failure = await gate.block(for: saved)
+      } else {
+        failure = key == nil ? nil : .rejectedCredential
+      }
       try Task.checkCancellation()
+      readFailed = false
       hasSavedKey = key != nil
-      connection = key.flatMap { EmojiSearchConnection(apiKey: $0, provider: provider) }
+      blocked = failure
+      connection = saved
     } catch is CancellationError {
       return
     } catch {
-      hasSavedKey = false
+      guard !Task.isCancelled else { return }
+      readFailed = true
+      blocked = nil
       connection = nil
-      hasError = true
-      message = "Couldn’t read the saved key from Keychain."
+      message = "Unlock your keychain and try again."
     }
   }
 
+  func clearDraftModels() {
+    draftModels = []
+  }
+
   @discardableResult
-  func save(_ key: String, provider: EmojiSearchProvider) async -> Bool {
+  func save(_ key: String, provider: EmojiSearchProvider, modelID: String? = nil) async -> Bool {
     let key = key.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !isBusy, provider.usesAPIKey, !key.isEmpty else { return false }
-    guard let saved = EmojiSearchConnection(apiKey: key, provider: provider) else {
-      hasError = true
-      message =
-        provider == .luna ? "Enter a valid OpenAI API key." : "Enter a valid Anthropic API key."
+    guard !isBusy, !readFailed, provider.usesAPIKey, !key.isEmpty, !Task.isCancelled else {
       return false
     }
+    validationIssue = nil
+    guard let saved = EmojiSearchConnection(apiKey: key, provider: provider) else {
+      message =
+        provider == .openAI ? "Enter a valid OpenAI API key." : "Enter a valid Anthropic API key."
+      return false
+    }
+    message = nil
     isBusy = true
+    isValidating = true
+    defer {
+      isBusy = false
+      isValidating = false
+    }
+    do {
+      let check = try await validate(key, provider, modelID)
+      try Task.checkCancellation()
+      if case .chooseModel(let choices) = check {
+        draftModels = choices
+        return false
+      }
+    } catch {
+      guard !Task.isCancelled, !(error is CancellationError) else { return false }
+      let issue = EmojiSearchIssue.from(error).kind
+      validationIssue = issue
+      message =
+        issue == .modelUnavailable && !draftModels.isEmpty
+        ? "Choose another model." : Self.validationMessage(for: provider, issue: issue)
+      return false
+    }
+    isValidating = false
     connection = nil
-    defer { isBusy = false }
     do {
       try await credentials.write(provider, key)
+      await gate.credentialsDidChange()
+      blocked = nil
       hasSavedKey = true
       connection = saved
-      hasError = false
-      message = "Key saved in Keychain."
+      clearDraftModels()
       return true
     } catch {
-      hasError = true
       message = "Couldn’t save the key in Keychain."
       return false
     }
+  }
+
+  static func validationMessage(
+    for provider: EmojiSearchProvider, issue: EmojiSearchIssue.Kind
+  ) -> String {
+    switch issue {
+    case .rejectedCredential:
+      "This key was rejected. Check it or try another key."
+    case .insufficientPermission:
+      provider == .openAI
+        ? "Use a key with access to Responses and token counting."
+        : "Use a key with access to Messages and token counting."
+    case .quotaExceeded:
+      "Check your API credits and spending limit, then try again."
+    case .billingProblem:
+      "Check your payment method, then try again."
+    case .modelUnavailable:
+      "This key can’t use the model. Try another key."
+    case .offline, .timedOut:
+      "Couldn’t check this key. Check your connection and try again."
+    case .rateLimited:
+      "Too many requests. Try again later."
+    default:
+      "Couldn’t verify this key. Try again later."
+    }
+  }
+
+  func selectModel(_ model: CloudSearchModel, settings: AppSettings) async {
+    guard !isBusy, let connection, settings.apiModel(for: connection)?.id != model.id else {
+      return
+    }
+    settings.selectAPIModel(model, for: connection)
+    guard settings.apiModel(for: connection)?.id == model.id, blocked == .insufficientPermission
+    else { return }
+    isBusy = true
+    defer { isBusy = false }
+    await gate.modelChanged(for: connection)
+    blocked = await gate.block(for: connection)
+    if blocked == nil { settings.pickerHints.clearRepairs(for: connection.provider) }
+  }
+
+  func resumeSearch() async {
+    guard !isBusy, blocked?.requiresBillingReview == true else { return }
+    isBusy = true
+    defer { isBusy = false }
+    await gate.resumeAfterBillingReview()
+    blocked = nil
   }
 
   @discardableResult
   func remove(provider: EmojiSearchProvider) async -> Bool {
     guard !isBusy, provider.usesAPIKey else { return false }
     isBusy = true
-    connection = nil
     defer { isBusy = false }
     do {
       try await credentials.write(provider, nil)
+      await gate.credentialsDidChange()
+      blocked = nil
       hasSavedKey = false
-      hasError = false
-      message = "Saved key removed."
+      connection = nil
+      validationIssue = nil
+      readFailed = false
+      message = nil
       return true
     } catch {
-      hasError = true
       message = "Couldn’t remove the saved key from Keychain."
       return false
     }

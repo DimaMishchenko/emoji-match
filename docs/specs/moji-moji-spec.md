@@ -247,22 +247,56 @@ Notes:
 
 ### Result States
 
-These are states within the main search flow, not separate top-level flows.
+Show ready results immediately. Eligible cloud connections reserve a row above local matches.
+Swap in successful replies in place. Drop empty and failed sections, including their spacing.
+Keep the grid scrollable and the field editable. A settled miss leaves a blank grid.
 
-- `AI loading`
-  - direct results may already be visible
-  - AI results are still loading
-  - each eligible cloud provider reserves one row above local matches as soon as the query is nonempty
-  - skeleton cells stay still during the typing delay and pulse during search unless Reduce Motion is on
+### Picker hints
 
-- `Scrollable results`
-  - the full-size picker displays the result grid immediately
-  - the user scrolls to inspect results beyond the viewport
+Use compact, individually dismissible hints above the category strip. A hint has a symbol,
+one short message and one action. Reclaim its full height on dismissal. Do not separate search
+sections with notices. Preserve the active search, selection, editing focus and access to the
+last row. Direct responses to a creation or library action take priority over search feedback.
+Pair suggestions with purple sparkles for cloud, a teal globe for languages or the Apple
+Intelligence symbol for Genmoji. Carry the corresponding symbol and tone into Search settings.
+Use amber for a recoverable pause and red for a failed operation. Name the affected connections
+and label each fix. Never rely on color alone. Use opaque hint fills with readable text, action
+and close controls in both appearances.
 
-- `No results`
-  - query returns no useful local match
-  - AI may still be loading, unavailable, or also fail to produce a useful suggestion
-  - launcher presents a clear no-results state with practical fallback actions
+- A previously connected ChatGPT account can request sign-in again, ask for plan consent
+  or report a plan usage limit. A saved API key can be rejected, lack endpoint access,
+  reach a spending limit or have a billing issue. Sign In, Review, Usage, Update and Billing
+  open the affected controls in Search settings once the window is active. A rejected key
+  focuses the replacement field on entry and after a rejected save. A permission failure
+  offers other eligible models and Manage Key. Two repairs stack. Three share
+  one Review action. Search settings name paused connections and offer a button for each fix.
+  Cancel leaves the repair available. Fixing or turning off one connection keeps the remaining
+  fixes visible. Dismissing the Settings instruction has no effect on provider state or picker
+  deadlines. Dismissing a picker repair pauses that
+  provider and action for 24 hours, across picker openings and restarts. A healthy reply
+  or changed account or credential clears its pause.
+- Only a settled miss without another repair can offer one Retry for a timed-out cloud search.
+  Retry only that query and provider. Leave offline, cooldown, refused, malformed, Keychain
+  and configuration failures quiet. Keep downloads, progress, storage and model errors in
+  Settings. No picker hint asks users to finish an abandoned setup.
+- After an error-free typed miss containing at least three letters, wait 800 ms after results
+  settle. Skip marked text and any picker opened with selected text, including subsequent
+  edits. Offer cloud search first if no provider is enabled. Respect explicit opt-out.
+  If that tip is ineligible or snoozed, offer offline languages only for a confidently
+  non-English query and a confirmed absent E5 model. Never stack these suggestions.
+  Set Up opens Search settings with a dismissible instruction above the relevant controls.
+  Explain how to sign in or add a key for cloud search, or how to download the model for
+  offline languages. Keep the guidance until action, dismissal or leaving the page. A normal
+  Settings visit has no extra hint. Opening Settings never sends a query, connects a provider
+  or starts a download. Keep progress next to its status on one line during installation.
+- Dismissal or Set Up pauses just that suggestion for 30 days each time. The other
+  suggestion may appear on the next eligible search, never as an immediate replacement.
+  Ignoring a suggestion pauses both for 24 hours. Persist only deadlines and provider,
+  action or suggestion identifiers in local preferences. Never persist search text.
+- A missing alias file leaves the standard index available. If loading all locales fails,
+  fall back to the catalog locale. On a remaining catalog or index failure, try again once
+  automatically per picker. Only show Retry for persistent failure with no usable items.
+  Retry reads the resources again without clearing the current query.
 
 ### Keyboard And Dismissal
 
@@ -305,13 +339,12 @@ Current implementation uses an invisible, nonactivating all-spaces anchor panel 
 screen-edge clamping, edge flipping, and outside-click dismissal. The anchor panel can accompany
 fullscreen apps and uses the native picker's observed window level.
 The picker opens directly at 320 × 480 points of content, matching native Genmoji creation for
-a seamless transition. The scrolling viewport is 386.5 points; the header, cell and footer sizes
-remain unchanged. There is no compact or expansion state.
+a seamless transition. The fixed header and category strip leave the remaining height for the
+scrolling grid. Hints occupy only their measured height. There is no compact or expansion state.
 The measured layout uses a 49.5-point header, 28-point search field, six emoji columns with a
 44-point row pitch, 32-point emoji artwork with a measured one-point baseline adjustment,
 and a 44-point category bar. Catalog section gaps are 14 points. Nonempty browse sections, including Recents and saved items,
-have visible, accessible headings. Combined results with strong local matches use the “Local”
-heading when cloud rows are present and omit it in a local-only search.
+have visible, accessible headings. Search results use “Local” only when there is also a cloud section.
 Static symbol glyphs use
 the adaptive text color rather than label color. The scroll content continues behind the material footer, with bottom
 content padding so final items can scroll fully clear of the controls.
@@ -383,9 +416,17 @@ for a known one. It never pumps the main run loop during lookup. A newer session
 The application and control/range are checked again after dismissal and before delivery.
 Automatic insertion requires a concrete unchanged numeric range. When selected text supplied
 prefill, compare its UTF-8 bytes and recheck the range. Opt-out never reads selection text for prefill.
-A missing or changed recipient offers explicit Copy. If another app took focus, the menu holds Copy
-Last Selection until the next opening, copy or discard without activating Moji Moji. Unicode uses
-PID-targeted Cmd-V. Rich selections prefer the recipient's unique, enabled primary Cmd-V menu command
+If automatic insertion is unavailable, offer Copy in a small nonactivating notice. Center
+post-dismissal notices horizontally in the picker’s last content frame, including after
+a drag. Place their center two thirds down the frame, 80 points below center at the
+standard height. Mirror the offset when the text anchor is above the picker. Use the
+lower position when an anchor is unavailable. A context action with the picker still open,
+a Settings action or a menu command uses an adjacent notice instead.
+Keep the notice on the relevant screen. Dismissing the offer leaves the clipboard unchanged.
+Clicking away preserves Copy Last Selection until the next opening, copy or discard.
+An unreadable original still in the library offers its Stickers or Genmoji page. Renamed,
+deleted or superseded selections invalidate delivery silently. Unicode uses PID-targeted
+Cmd-V. Rich selections prefer the recipient's unique, enabled primary Cmd-V menu command
 through AXPress. Discovery is shallow, bounded and independent of localized menu titles. Focus,
 control/range and clipboard ownership are revalidated after discovery immediately before the action.
 Unavailable discovery falls back to PID-targeted Cmd-V after another validation; a failed action or
@@ -407,8 +448,10 @@ callbacks cannot overwrite a newer copy. This delay is not a universal slow-read
 Snapshot capture rejects unreadable data, more than 512 items or 2,048 representations, and a
 cumulative payload over 32 MiB before clearing the board. An explicit Copy can replace an
 unsnapshotable board only after confirmation and a fresh ownership check. No saved data is written
-to disk. A restore failure retains the original, recreates the items on each retry and offers manual
-recovery in the menu. Retry after 100 ms, 500 ms and 2 s, and once at the one-minute expiry.
+to disk. A restore failure retains the original, recreates the items on each retry and offers
+manual recovery in the menu. Retry after 100 ms, 500 ms and 2 s, and once at the one-minute
+expiry. Show a restore error only if an explicit menu retry still fails while owned. Notify
+on a failed explicit copy only for a current request. A cancelled replacement stays quiet.
 Lose ownership on an external copy. Drain pending restoration during orderly quit and offer to cancel
 quit on failure. Forced termination or a continuously unavailable pasteboard cannot guarantee recovery.
 
@@ -424,10 +467,9 @@ quit on failure. Forced termination or a continuously unavailable pasteboard can
 These are support cases around the main flows.
 
 - `Accessibility permission missing`
-  - selected-text retrieval or insertion needs Accessibility support
-  - required permission is missing
-  - app explains degraded behavior and guides the user if needed
-  - core search should remain usable when possible
+  - Settings explains Accessibility and links to the system control
+  - if access is lost during use, skip automatic insertion and offer the ordinary Copy
+    fallback without a second permission-specific picker message
 
 - `Selected text unavailable`
   - user expects selected-text prefill
@@ -435,15 +477,12 @@ These are support cases around the main flows.
   - launcher opens with an empty query instead of failing
 
 - `Search source unavailable`
-  - a model is not installed or a provider fails, times out, or enters cooldown
-  - other enabled sources remain usable; typed recovery offers Settings, Retry, wait, or query editing
-
+  - keep working sources available and follow the [picker hint rules](#picker-hints)
 - `Insertion or paste failure`
-  - user confirms an emoji
-  - insertion into the current app fails or is unreliable in that context
-  - app handles the failure gracefully
-
-Exact fallback behavior remains open.
+  - offer an explicit copy if the original is still valid
+  - preserve the clipboard and any intervening copy
+  - require confirmation with Cancel as the default for explicit replacement of an unreadable
+    or oversized clipboard
 
 ### Settings And App Management Flows
 
@@ -461,8 +500,8 @@ recording; ending recording or losing the Settings window restores registration 
 setting. Settings show Accessibility permission status,
 link to its system settings, and clear recents without deleting favorites or saved items. The
 system picker remains available after Moji Moji quits and releases its shortcut. When creation
-is unavailable, importing copied Genmoji remains available. Search settings control individual
-local and cloud sources, grouping, cloud timing and selected-text sharing.
+is unavailable, importing copied Genmoji remains available. Search settings control the offline
+multilingual model and each cloud connection’s model and response speed. General controls selected-text prefill.
 
 #### Flow 9: First run
 
@@ -490,32 +529,47 @@ Finder direct input and generic plain/rich recipient capability detection remain
 
 ## Search Model
 
-Settings → Search separates Local from Cloud. Names & keywords, English suggestions
-(MiniLM) and Multilingual suggestions (E5) default on. Until E5 is installed, its download
-menu controls whether the picker offers the download. Installed models have independent
-switches. Every cloud provider, selected-text sharing, Fast mode and local grouping default
-off. Any combination of ChatGPT plan, OpenAI API and Anthropic API can run, including
-with all local sources disabled. Sign In and Add Key open setup with the destination and
-billing path. Initial setup enables search only after plan access or Save & Enable.
+Settings → Search separates Local from Cloud. Names, keywords and the bundled MiniLM
+encoder always run for eligible searches. Ignore old off preferences and omit these switches.
+Multilingual search (E5) has a switch only after installation and verification. Cloud
+providers default off. Local results always share one ranked list. Enable any combination of ChatGPT
+plan, OpenAI API and Anthropic API. Sign In and Add Key disclose selected text and edits.
+A new provider stays off until a selected ChatGPT account permits inference or the provider
+validates the API key and it is saved in Keychain. Closing setup or rejecting a new key leaves
+the provider off. A failed replacement retains the saved key.
+A confirmed missing key turns off only its provider. An expired ChatGPT session can reconnect.
 Manage opens connection-specific controls. Saved connections remain removable while inactive.
-Search speed appears when any cloud provider is enabled. The Cloud info button explains
-timing, usage and sharing. Disabled providers do no search work. Disabling Names & Keywords removes
-imported-title and symbol search. Empty-query browsing is independent of the switches.
+Manage refreshes models for the selected account or key on opening. Refresh Models in
+the menu repeats the lookup without a search. New compatible models appear automatically.
+Recommend GPT-6 Luna (Low cost) then GPT-6.2 Sol (More accurate) when listed. Preserve provider
+order for the rest. With no recommended model, use one plain list. ChatGPT prefers Luna,
+then Sol, then the first listed model. The OpenAI API default is Luna. The Anthropic default
+is Claude Haiku 5.5. If a key cannot use its default, require a choice before enabling an
+alternative. Bind saved model choices to that account or key. An unavailable selection
+asks for another model. A failed refresh preserves the selection. Manage shows Response speed
+only when the selected model on an enabled connection supports a choice.
+The Cloud info button explains sharing, plan usage and API charges. Disabled providers do no search work. Imported titles, symbol
+lookup and empty-query browsing remain available independently of optional sources.
 
 After the keyword index is ready, names, keywords, shortcodes and corrections appear
-synchronously. The trimmed query determines eligibility. With Names & Keywords enabled,
-a supported literal emoji or repetitions of it use only that source and retain the original
-tone or joined sequence. Otherwise, each enabled local encoder can answer the same input,
-regardless of language hypotheses or interface locale. MiniLM starts after 50 ms without an
-edit. E5 also waits 50 ms, or 150 ms when local results are already visible.
-After a confirmed missing installation, skip the E5 task
-until recheck or installation and keep the explicit download action available. The pinned `all-MiniLM-L6-v2` Core ML encoder and
+synchronously. The trimmed query determines eligibility. A supported literal emoji or
+repetitions of it use only Names & Keywords and retain the original tone or joined sequence.
+Otherwise, each enabled local encoder can answer the same input regardless of language
+hypotheses or interface locale. Both encoders use CPU-only inference to avoid a fatal GPU
+graph preparation error in Core ML. MiniLM starts after 50 ms without an edit. E5 also
+waits 50 ms, or 150 ms when local results are already visible. A picker opened during
+startup validation can use the installed model for its first query. Only E5 waits for
+the check. Inference requires a verified installation and the user's preference. A
+failed check never downloads anything or restarts other searches. After a confirmed
+missing installation, skip E5 until recheck or installation and keep Download available. The pinned `all-MiniLM-L6-v2` Core ML encoder and
 `multilingual-e5-small` with native SentencePiece/Unigram tokenization, `query: `/`passage: ` prefixes
 and normalized vectors each score all 1,932 canonical families. MiniLM and its licenses ship with
-the app for offline English search. E5 is optional: Settings explicitly downloads a roughly 235 MB
-ZIP from a GitHub release. The retained source and compiled installation use roughly 575 MB and
-work offline afterward. Downloading sends no query. Progress, Cancel, Remove and retry after failure
-are available. Missing E5 offers an explicit download action while other enabled sources remain usable. Active downloads expose cancellation in the picker and Settings.
+the app for offline English search. E5 is optional. Only Settings offers an explicit download
+of the roughly 235 MB GitHub release ZIP. The retained source and compiled installation use
+roughly 575 MB and work offline. Downloading sends no query. Only a verified installation
+can participate in search. Checking, downloading, cancelling and failure never enable E5.
+A successful installation enables it. Settings owns progress, Cancel, Remove, storage errors
+and Retry. Removal disables E5 and snoozes the offline suggestion for 30 days.
 `Resources/multilingual-download.json` pins the revision, archive bytes/SHA256 and exact extracted
 file inventory with per-file sizes/digests. Installation validates those identities, rejects unsafe
 or unexpected entries, compiles Core ML and validates before promotion. Before the transfer, check
@@ -543,34 +597,36 @@ model to reduce the tendency to repeat unrelated high-scoring symbols. Scores fr
 encoders are never compared as probabilities.
 
 Each enabled, permitted cloud provider waits 300 ms after the last edit and can make one
-inference request per uncached settled query. Fast mode shortens that delay to 120 ms for
-each provider. More pauses can trigger requests for partial input and increase costs. The
-setting keeps the same models, effort, transport, limits and billing. Provider requests run
-independently. Never retry inference automatically or switch the provider, account, model
+inference request per uncached settled query. Response speed never changes this delay.
+Show usage or cost in the speed menu. Standard requests no tier.
+ChatGPT offers Fast and Ultrafast only when advertised by the selected model. OpenAI API
+offers Fast for Luna and both faster tiers for Sol. Claude Haiku 5.5 uses Standard.
+Offer Fast on compatible Claude models such as Opus 5.5. Reset paid speed when
+disabling a provider or changing its account, model or key. Invalidate only the affected
+provider's work and keep rate limits and effort unchanged.
+Never retry inference automatically or switch the provider, account, model
 or billing path on failure. The [online search contract](../../apps/MojiMoji/Documentation/OnlineSearch.md)
 defines sign-in, model selection, Keychain storage, transport and recovery. A ChatGPT registration
-uses its own plan allowance or permitted credits. An OpenAI key uses GPT-6 Luna with separate
-API billing. An Anthropic key uses Claude Haiku 5.5 with Anthropic API billing.
+uses its own plan allowance or permitted credits. An API key uses the selected model
+with separate OpenAI or Anthropic billing.
 
-Only the trimmed query and locale are inference input. Selected text requires a second,
-default-off opt-in for each enabled connection. An unapproved provider gets no model for the
-entire prefilled picker, including edits, clearing, retyping and Undo. With permission,
-opening alone can send the selection and consume usage. Only a picker opened with selected
-text and at least one cloud provider enabled has a status button beside the field. A neutral
-lock explains why the selection stays local. A neutral cloud shows allowed destinations and
-identifies excluded providers on a partial opt-in. Give both states accessible names and help.
-The selected-text privacy popover offers status, usage, result links and Search Settings.
-Escape dismisses this popover before clearing the query and preserves the caret. For typed
-searches, field help identifies enabled destinations before typing. Keep billing details in
-setup and provider help. Provider names are plain, noninteractive headings.
-Never send surrounding text, clipboard contents, history, the catalog or other recipient
-context. Disabling a provider, changing credentials or switching the ChatGPT account or
-model clears that provider’s sharing grant and invalidates its outstanding work and cache.
-Other providers keep their permission and results. Bind each grant to the selected ChatGPT
-registration or a fingerprint of the exact API key. Verify an API grant against the credential
-used for dispatch. A key changed outside Settings also needs fresh consent. Missing, invalid
-or older single-provider configuration leaves cloud search off. A newly authorized connection
-requires a new picker. Closing prevents late work from restarting.
+Only the trimmed query and locale are inference input. Enabling a connection includes
+selected text and edits without a separate toggle or confirmation. With Search selected text
+on in General, opening the picker can send the selection and consume usage. Existing
+typed-only connections keep their previous scope until explicitly enabled again or
+reconnected. Editing, clearing, retyping and Undo cannot expand a picker's initial scope.
+Keep the same header for typed and prefilled queries. Provider names are noninteractive.
+Never send surrounding text, clipboard contents, history, the catalog or other recipient context.
+
+Bind selected-text access to a ChatGPT registration or a fingerprint of a verified API key.
+Disabling, switching credentials, changing account or changing model invalidates the affected
+provider's outstanding work and cache. Changing the model retains the same account's scope.
+A newly enabled connection, a verified replacement for an active key or a new permitted
+account selected on an active connection takes effect in the next picker. Verify the key
+identity before dispatch. Skip a failed Keychain read and recheck identity on the next search.
+A changed key outside Settings cannot receive selected text without explicit reactivation.
+Missing, invalid or older single-provider configuration leaves cloud search off. Closing
+prevents late work from restarting.
 
 Expect zero to twelve Unicode emoji sequences. An empty array is a valid no-match answer.
 A nonempty array without any recognizable sequence fails. Map known sequences to local families.
@@ -579,8 +635,11 @@ strings and deduplicate by family. Refusals, incomplete streams, invalid output 
 preserve other enabled results. Each API provider and each ChatGPT connection has its own admission
 state. Space inference starts at least one second apart across pickers and honor Retry-After
 seconds and HTTP dates, including waits beyond five minutes. Only an explicit retry or another
-user search can cause a new request. A ChatGPT usage limit pauses that connection and offers
-Manage usage and explicit resumption.
+user search can cause a new request. A ChatGPT usage limit pauses that registration.
+Usage opens ChatGPT usage management and explicit resumption. Confirmed API spend or
+payment blocks affect only that key and open its billing controls. Suppress further requests
+and reservations for a known authorization, billing or plan block in the same picker.
+Keep the service's dispatch gate intact across openings.
 
 Search input is capped at 256 extended grapheme clusters (Swift `Character` values), with
 additional bounds of 2,000 Unicode scalars and 8,000 UTF-8 bytes. All three limits apply to raw
@@ -600,7 +659,7 @@ before falling back to the selected range. IME marked text may temporarily excee
 composition, but is not dispatched. Committing composition applies the cap before the committed
 query reaches search. Limits never split a grapheme to use remaining scalar or byte capacity.
 
-When Names & Keywords is enabled a single supported emoji resolves locally without dispatch,
+A single supported emoji resolves locally without dispatch,
 including supported skin tones, joined sequences, optional presentation selectors and a run of
 identical copies of the same emoji. Different sequences stay distinct. Keep the
 catalog spelling and requested variant even when a different tone is preferred. Local titles
@@ -614,12 +673,11 @@ Strong lexical evidence, MiniLM and E5 each contribute one vote per family. If t
 strong lexical hits, partial matches can support candidates already proposed by a model.
 Rank agreement from multiple local sources by the sum of `1/(60+rank)`, breaking ties by lexical, MiniLM
 and E5 positions and then ID. When a strong keyword result covers every word of a multiword
-query, including an unfinished word or a complete correction, keep the lexical ranking in
-Combined even if both encoders propose additional families.
-By source still shows each encoder's suggestions. With other protected lexical leads, admit
+query, including an unfinished word or a complete correction, keep the lexical ranking
+even if both encoders propose additional families. With other protected lexical leads, admit
 additional model-only families only on agreement between the encoders. Otherwise interleave
-remaining suggestions by source rank. Append all remaining lexical candidates. Without a strong
-keyword or custom title, label mixed model results Suggestions. Apply tone preferences after merging.
+remaining suggestions by source rank. Append all remaining lexical candidates. Apply tone
+preferences after merging.
 Match a saved title at word boundaries for strong English queries. Allow the last word to
 continue while the user is typing a prefix. A completed keyword requires a whole word.
 An exact saved title keeps unrelated model guesses out of the mixed list. When the final
@@ -627,18 +685,23 @@ clause starts with “no” or “not” after a comma, as in “coffee, no tea�
 subject for local retrieval. Keep clauses beginning with “no longer” or “not only”.
 Preserve the full query for display, editing and any permitted cloud requests.
 
-Local → Results defaults to Combined. By source shows Names & keywords, English suggestions
-and Multilingual suggestions in that order when enabled. In either layout, put eligible cloud
-providers above local results in ChatGPT, OpenAI API and Anthropic API order. Cloud answers never vote in the local ranking.
-Each provider starts with a fixed-height heading and one six-cell row. During the typing delay,
-show static, noninteractive skeletons. Once search starts, expose the searching state to
-accessibility and pulse the row unless Reduce Motion is on. Replace that row in place with
-matches, an inline empty status or recovery actions. Sign In and Add Key open setup for
-the affected provider. Preserve the field, pointer targets, local order, highlight and scroll position
-when other providers finish. Deduplicate families within each section. The same family can
-recur across sections with distinct navigation identities and the same underlying selection.
+Use a single local list without labels for individual retrieval methods. Show “Local” only
+below a visible cloud section. Ignore older grouping preferences. Put eligible cloud providers
+above local results in ChatGPT, OpenAI API and Anthropic
+API order. Cloud answers never vote in the local ranking.
 
-Omit numeric result counts from provider headings and the selection privacy popover. For seven
+Each eligible cloud provider starts with a fixed-height heading and one six-cell row.
+Show six still, noninteractive symbols during the typing delay. On dispatch expose one
+accessible progress indicator per active provider. Sweep a subtle change in opacity over
+the first active row only. Leave shapes and positions fixed. Hand off to the next active row
+on completion. Keep all symbols still with Reduce Motion. Stop on edit or dismissal.
+Fill the row in place.
+Remove the whole section for an empty answer or failure. Preserve the field, pointer targets,
+local order, selected identity and scroll position through late hits. Local encoders never
+reserve empty rows. Deduplicate families within each section. The same family can recur
+across sections with distinct navigation identities and the same underlying selection.
+
+Omit numeric result counts from provider headings. For seven
 through twelve matches, show a neutral disclosure chevron beside the heading. Clicking a
 heading or the space next to it leaves the row and search caret unchanged. Click the
 chevron to reveal the remaining matches below the first six, keeping
@@ -646,10 +709,8 @@ the selected item. Click it again to collapse that provider. Both actions preser
 insertion point for further editing.
 If the selected item is being hidden, select the same column in the first row. Expanding
 and collapsing leave other providers alone and never start a search. Reset disclosures on
-query change and dismissal. In the selection privacy popover, choosing a provider selects
-its first result without changing its expansion. Return does nothing while that section is empty.
-A new search or explicit navigation cancels a pending jump. Grouping changes neither dispatch
-nor transmitted input. Empty input shows the ordinary browser without provider sections.
+query change and dismissal.
+Empty input shows the ordinary browser without provider sections.
 
 Local and online work run independently, with separate 64-key/five-minute per-picker memory caches.
 Query-and-locale identity, cancellation and generation checks reject stale results, including providers
@@ -658,10 +719,10 @@ all provider operations, drops cached answers and lexical keys, and clears both 
 query and vector. Online dispatch gates retain their cooldowns. Loaded local models are shared
 between pickers and released after five minutes without a picker. A single per-picker content snapshot supplies the visible highlight,
 arrow-key navigation and Return. Invalidate it on changes to the query, data, page, locale or
-source responses. Loading and owned failure messages stay accessible without exposing keys
-or raw server errors.
+source responses. Give loading, repair actions and dismissal accessible labels. Never
+expose keys or raw server errors.
 
-Provider switches, grouping and credentials come only from Settings and its Keychain namespace in
+Provider switches, response speeds and credentials come only from Settings and its Keychain namespace in
 both Debug and Release. Key-file overrides and search-result recording are not supported. Unit tests inject provider transports directly.
 
 A valid task-owned Debug `--verification-directory` isolates settings/history/library and credential
@@ -708,11 +769,13 @@ The initial clipboard capture remains on the main actor. A repeated validated fi
 preview. Duplicate bytes are reused. Valid reimport repairs a missing or damaged asset. Unavailable custom
 items remain visible for explicit deletion, and invalid bytes cannot be delivered. Deleting an
 imported item removes its local references and unreferenced bytes, never Apple's system original.
-Save batch deletions and their pending last-copy digests in one manifest write before attempting
-cleanup. Never recursively delete an unexpected folder, follow a link, or remove a shared file.
-Report incomplete cleanup in the picker and Settings. Offer an explicit retry across restart. A
-reimport withdraws the matching cleanup intent. Clearing recent usage preserves assets and
-favorites. Preserve unreadable history until the user explicitly confirms Clear History, then
+Save batch deletions and pending last-copy digests in one manifest write before attempting
+cleanup. Retry pending file removal automatically, including on a later launch. Never delete
+an unexpected folder, follow a link, remove a shared file or delete a replacement. Reimport
+withdraws the matching cleanup intent. If recording a picker deletion fails, offer Retry
+only for the same unchanged item. Dismissal, editing or closing the picker clears the offer.
+Clearing recent usage preserves assets and favorites. Preserve unreadable history until
+the user explicitly confirms Clear History, then
 remove that key and resume writing recents. GIF previews use AppKit animation unless
 Reduce Motion is enabled; original-format retention does not imply every host preserves animation.
 
@@ -730,9 +793,9 @@ multiple menus and stale callbacks. Larger multi-person sets and unavailable/mis
 runtime contracts use the accessible app-owned grid fallback.
 
 Search displays every ranked keyword match by default and searches imported descriptions. Visible
-items and keyboard navigation share one content model with separate occurrence IDs. Catalog/index
-failures show unavailable/retry states. The local baseline is deterministic multilingual keyword
-matching; bundled English MiniLM, optionally installed E5 and any enabled cloud providers augment it asynchronously. Custom, Favorites and Recent
+items and keyboard navigation share one content model with separate occurrence IDs.
+The local baseline is deterministic multilingual keyword matching. Bundled English MiniLM,
+optionally installed E5 and enabled cloud providers augment it asynchronously. Custom, Favorites and Recent
 sections augment the existing native-size grid.
 
 ### Baseline search
@@ -841,7 +904,7 @@ This gives:
 
 The Search Model contract above is authoritative. Names and keywords remain available locally.
 MiniLM and installed E5 can both answer the same query. Each cloud provider needs an explicit
-opt-in. Provider failures preserve other enabled sources and offer a recovery action.
+opt-in. Failed providers preserve other results. Surface only actionable [picker hints](#picker-hints).
 
 ### Selected text
 
@@ -933,9 +996,14 @@ This is a secondary feature and should not complicate the main insertion flow.
 
 ### Genmoji
 
-- Offer creation only when Image Playground and the creation-first entry are both available.
-  Otherwise retain manual import and browsing of saved glyphs. Optional catalog artwork, tone
-  menus and programmatic detachment each have independent runtime guards.
+- Require a rich-capable recipient, Image Playground availability and the runtime entry to
+  launch creation from the picker. With runtime support and confirmed Apple Intelligence
+  disablement, the creation button instead offers a dismissible system setup hint on demand.
+  Never infer this cause from general unavailability. Keep manual import and browsing of saved
+  originals available. Optional artwork, tone menus and detachment have independent guards.
+- If the system creator fails to open, offer Retry when the action is still current. When a
+  captured original cannot be saved, offer explicit Copy if it is valid. Do not register an
+  unsaved glyph as a library item or recent selection. Cancellation stays silent.
 - The header hosts `CPKGenmojiAnimationView` when its runtime contract is available. Each fresh
   presentation invokes Apple's `roll`, retaining its short, long and static choices. Query edits
   and hover do not restart it. The static asset is the actual held final animation frame, exported
@@ -1050,7 +1118,7 @@ Collection membership is persisted separately from payload type in optional libr
 Existing assets without this metadata remain in Stickers; adaptive format alone does not prove
 Genmoji origin. Reimporting an existing glyph through Genmoji moves it into that collection without
 changing its identity, bytes, favorites or history. Deletion also removes its collection membership.
-The status menu contains only Open Moji Moji, Settings and Quit. Imports
+The status menu contains Open Moji Moji, Settings, Quit and any pending clipboard recovery. Imports
 retain originals and do not count as use or paste into the last recipient. Import reports partial
 success, duplicate counts and actionable failures only when there are failures; successful imports
 do not show a status footer. Original image content determines file type, not the extension. New file imports use the filename

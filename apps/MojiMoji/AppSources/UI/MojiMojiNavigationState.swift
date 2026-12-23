@@ -9,20 +9,16 @@ enum MojiMojiNavigationDirection {
 
 struct MojiMojiNavigationState: Equatable, Sendable {
   private(set) var selectedItemID: String?
-  private(set) var pendingProvider: EmojiSearchProvider?
   private(set) var expandedProviders: Set<EmojiSearchProvider> = []
   private var preservesTarget = false
 
   mutating func update(for content: MojiMojiContent, newQuery: Bool, navigating: Bool) {
-    if newQuery { expandedProviders.removeAll() }
-    if !newQuery, let pendingProvider,
-      content.sections.contains(where: { $0.provider == pendingProvider })
-    {
-      selectProvider(pendingProvider, in: content)
-      return
-    }
-    pendingProvider = nil
     let layout = content.navigationLayout
+    if newQuery {
+      expandedProviders.removeAll()
+    } else if !expandedProviders.isEmpty {
+      expandedProviders.formIntersection(layout.additionalCloudRows.values)
+    }
     let keepsSelection = !newQuery && (navigating || preservesTarget)
     if keepsSelection {
       clampSelection(in: layout)
@@ -34,20 +30,11 @@ struct MojiMojiNavigationState: Equatable, Sendable {
       && (keepsSelection || content.hasLeadingMatch || layout.firstLocalItem == nil)
   }
 
-  mutating func selectProvider(_ provider: EmojiSearchProvider, in content: MojiMojiContent) {
-    guard let section = content.sections.first(where: { $0.provider == provider }) else { return }
-    selectedItemID = section.items.first?.id
-    pendingProvider = selectedItemID == nil ? provider : nil
-    preservesTarget = selectedItemID != nil
-  }
-
   mutating func selectItemID(_ selectedItemID: String?) {
-    pendingProvider = nil
     self.selectedItemID = selectedItemID
   }
 
   mutating func resetSelection(in layout: MojiMojiNavigationLayout) {
-    pendingProvider = nil
     selectedItemID = layout.items.first?.id
   }
 
@@ -56,7 +43,6 @@ struct MojiMojiNavigationState: Equatable, Sendable {
   }
 
   mutating func clampSelection(in layout: MojiMojiNavigationLayout) {
-    pendingProvider = nil
     guard let position = layout.position(of: selectedItemID) else {
       resetSelection(in: layout)
       return
@@ -87,7 +73,6 @@ struct MojiMojiNavigationState: Equatable, Sendable {
     _ direction: MojiMojiNavigationDirection,
     in layout: MojiMojiNavigationLayout
   ) -> Bool {
-    pendingProvider = nil
     guard let current = layout.position(of: selectedItemID) else {
       resetSelection(in: layout)
       return selectedItemID != nil
@@ -104,8 +89,7 @@ struct MojiMojiNavigationState: Equatable, Sendable {
   }
 
   func returnTargetID(in layout: MojiMojiNavigationLayout) -> String? {
-    guard pendingProvider == nil else { return nil }
-    return selectedItemID ?? defaultItem(in: layout)?.id
+    selectedItemID ?? defaultItem(in: layout)?.id
   }
 
   func resolvedSelection(in layout: MojiMojiNavigationLayout) -> EmojiSelection? {
@@ -137,7 +121,7 @@ struct MojiMojiNavigationLayout: Equatable, Sendable {
     var firstLocal: MojiMojiItem?
     for section in sections where !section.items.isEmpty {
       let sectionRows = Self.rows(for: section.items, columnCount: columnCount)
-      if let provider = section.provider, provider.isOnline {
+      if let provider = section.cloudProvider {
         for offset in sectionRows.indices.dropFirst() {
           additionalCloudRows[rows.count + offset] = provider
         }

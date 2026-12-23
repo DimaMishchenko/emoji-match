@@ -13,13 +13,14 @@ struct App: SwiftUI.App {
   @NSApplicationDelegateAdaptor(ClipboardLifecycle.self) private var clipboardLifecycle
   @State private var needsClipboardRecovery = false
   @State private var pendingCopy: EmojiSelection?
+  private let deliveryNotice = DeliveryNotice()
   @State private var settings: AppSettings
   private let launchAtLogin = LaunchAtLogin()
   private let shouldConfigureLoginItem: Bool
-  @State private var panel: NSPanel?
+  @State private var panel: MojiMojiPanel<MojiMojiView>?
   @State private var settingsWindow: NSWindow?
   @State private var settingsPage: MojiMojiSettingsView.Page? = .general
-  @State private var searchConnection: EmojiSearchProvider?
+  @State private var searchDestination: EmojiSearchSettingsDestination?
   @State private var sessionID = UUID()
   @State private var opening: Task<Void, Never>?
   @State private var genmojiCapture: GenmojiCaptureSession?
@@ -27,7 +28,6 @@ struct App: SwiftUI.App {
   private let usageStore: EmojiUsageStore
   private let systemShortcutMonitor = SystemShortcutMonitor()
   private let searchServices: EmojiSearchServices
-  private let multilingualModel: EmojiMultilingualModelStore?
   #if DEBUG
     @State private var didOpenVerificationWindow = false
     private var verificationLaunch: VerificationLaunch?
@@ -74,17 +74,17 @@ struct App: SwiftUI.App {
           let suite = AppIdentity.bundleID + ".verification." + directory.lastPathComponent
           let defaults = UserDefaults(suiteName: suite) ?? .standard
           shouldConfigureLoginItem = false
+          let model = try? EmojiMultilingualModelStore.live(
+            applicationSupportRoot: directory.appending(path: "models"))
           _settings = State(
             initialValue: AppSettings(
               defaults: defaults, prefix: "verification.settings",
-              credentialService: suite + ".search", credentialDirectory: directory))
+              credentialService: suite + ".search", credentialDirectory: directory,
+              multilingualModel: model))
           usageStore = EmojiUsageStore(
             defaults: defaults, storageKey: "verification.history",
             libraryDirectory: directory.appendingPathComponent("library"),
             preparesInBackground: true)
-          let model = try? EmojiMultilingualModelStore.live(
-            applicationSupportRoot: directory.appending(path: "models"))
-          multilingualModel = model
           searchServices = Self.makeSearchServices(model: model)
           return
         }
@@ -93,11 +93,10 @@ struct App: SwiftUI.App {
     let environment = ProcessInfo.processInfo.environment
     shouldConfigureLoginItem =
       environment["XCTestConfigurationFilePath"] == nil && environment["XCTestBundlePath"] == nil
-    _settings = State(initialValue: AppSettings())
     usageStore = EmojiUsageStore(preparesInBackground: true)
     let model = try? EmojiMultilingualModelStore.live(
       applicationSupportRoot: AppIdentity.applicationSupport.appending(path: "Models"))
-    multilingualModel = model
+    _settings = State(initialValue: AppSettings(multilingualModel: model))
     searchServices = Self.makeSearchServices(model: model)
   }
 
@@ -121,15 +120,17 @@ struct App: SwiftUI.App {
       if needsClipboardRecovery {
         Button("Retry Clipboard Restore") {
           if !TextPasteController.session.restorePendingClipboard() {
-            showError(
-              "Couldn’t Restore Clipboard",
-              detail: "Retry within one minute. Copying another item cancels recovery.")
+            deliveryNotice.prepareForMenu()
+            deliveryNotice.show(
+              "Couldn’t restore the clipboard", symbol: "doc.on.clipboard", tone: .error)
           }
         }
       }
       if let pendingCopy {
         Button("Copy Last Selection") {
-          copy(pendingCopy); self.pendingCopy = nil
+          deliveryNotice.prepareForMenu()
+          copy(pendingCopy)
+          self.pendingCopy = nil
         }
         Button("Discard Last Selection") { self.pendingCopy = nil }
       }
@@ -173,8 +174,8 @@ struct App: SwiftUI.App {
         PickerPerformance.mark("CatalogReady")
         await EmojiGlyph.prepareFirstPage()
       }
-      .onChange(of: settings.miniLMSearchEnabled) { _, enabled in
-        if !enabled { Task { await searchServices.releaseEnglishResources() } }
+      .task {
+        _ = try? await settings.multilingualModel?.availableResourceDirectory()
       }
       .onChange(of: settings.multilingualSearchEnabled) { _, enabled in
         if !enabled { Task { await searchServices.releaseMultilingualResources() } }
@@ -182,11 +183,15 @@ struct App: SwiftUI.App {
       .onChange(of: settings.openShortcut, initial: true) { _, shortcut in
         systemShortcutMonitor.shortcut = shortcut
       }
+      .onChange(of: pendingCopy.map { usageStore.containsOriginal($0) }) { _, exists in
+        if exists == false { pendingCopy = nil }
+      }
     }
     .menuBarExtraStyle(.menu)
   }
 
   private func openMojiMoji(queryOverride: String? = nil) {
+    deliveryNotice.dismiss()
     PickerPerformance.mark("Open")
     opening?.cancel()
     sessionID = UUID()
@@ -218,26 +223,32 @@ struct App: SwiftUI.App {
         captured == nil || captured?.application == initiatingApp
       else { return }
       PickerPerformance.mark("RecipientChecked")
+      let appKitAnchor = anchor.map {
+        MojiMojiPanelGeometry.appKitRect(
+          fromTopLeftRect: $0, primaryScreenHeight: NSScreen.screens.first?.frame.maxY ?? 0)
+      }
       presentPicker(
-        request: request, anchor: anchor, captured: captured, queryOverride: queryOverride)
+        request: request, appKitAnchor: appKitAnchor, captured: captured,
+        queryOverride: queryOverride)
     }
   }
 
   private func presentPicker(
-    request: UUID, anchor: CGRect?, captured: InsertionDestination?, queryOverride: String?
+    request: UUID, appKitAnchor: CGRect?, captured: InsertionDestination?, queryOverride: String?
   ) {
+    let recipient = captured?.application ?? NSWorkspace.shared.frontmostApplication
     let size = CGSize(
       width: EmojiPickerMetrics.contentWidth, height: EmojiPickerMetrics.expandedHeight)
     let initialQuery = queryOverride ?? captured?.selectedText ?? ""
     let prefilled = !initialQuery.isEmpty
-    let providers = settings.searchProviders(prefilled: prefilled)
     let searchModels = searchServices.models(settings: settings, prefilled: prefilled)
     let panel = MojiMojiPanel(
       contentSize: size,
-      onClose: {
+      onClose: { frame in
         PickerPerformance.mark("Closed")
         for source in searchModels { source.model.invalidate() }
         guard sessionID == request else { return }
+        deliveryNotice.prepare(.inPicker(frame, anchor: appKitAnchor), recipient: recipient)
         searchServices.endSession()
         searchStore.clearQuery()
         self.panel = nil
@@ -245,6 +256,7 @@ struct App: SwiftUI.App {
     ) { close in
       MojiMojiView(
         contentWidth: size.width,
+        settings: settings,
         searchStore: searchStore,
         usageStore: usageStore,
         onSubmit: { selection in
@@ -255,34 +267,32 @@ struct App: SwiftUI.App {
           guard request == sessionID else { return }
           close(); deliver(selection, to: captured)
         },
-        onCreateGenmoji: NativeGenmoji.isAvailable && captured?.allowsRichContent != false
-          ? { prompt in
-            guard request == sessionID else { return }
-            settingsWindow?.orderOut(nil)
-            close()
-            createGenmoji(
-              prompt: prompt, destination: captured,
-              appKitAnchor: anchor.map {
-                MojiMojiPanelGeometry.appKitRect(
-                  fromTopLeftRect: $0,
-                  primaryScreenHeight: NSScreen.screens.first?.frame.maxY ?? 0)
-              })
-          } : nil,
+        onCreateGenmoji: { prompt in
+          guard request == sessionID else { return }
+          settingsWindow?.orderOut(nil)
+          close()
+          createGenmoji(prompt: prompt, destination: captured, appKitAnchor: appKitAnchor)
+        },
         onClose: close,
         initialQuery: initialQuery,
         allowsRichContent: captured?.allowsRichContent ?? true,
         defaultSkinTone: settings.defaultSkinTone,
-        onCopySelection: copy,
-        enabledSearchProviders: providers, configuredCloudProviders: settings.onlineProviders,
-        groupSearchResultsByProvider: settings.groupSearchResultsByProvider,
-        searchModels: searchModels, multilingualModel: multilingualModel,
+        onCopySelection: { selection in
+          guard sessionID == request, let frame = self.panel?.pickerFrame else { return }
+          deliveryNotice.prepare(.beside(frame), recipient: recipient)
+          copy(selection)
+        },
+        searchModels: searchModels,
         onClearQuery: searchServices.clearQuery,
-        onOpenSearchSettings: { openSettings(page: .search, connection: $0) }
+        onOpenSettings: { page, destination in
+          guard request == sessionID else { return }
+          openSettings(page: page, destination: destination)
+        }
       )
     }
     self.panel = panel
     PickerPerformance.mark("PanelBuilt")
-    panel.show(anchorRect: anchor)
+    panel.show(appKitAnchor: appKitAnchor)
     PickerPerformance.mark("Shown")
   }
 
@@ -291,6 +301,9 @@ struct App: SwiftUI.App {
     onFinish: (() -> Void)? = nil
   ) {
     genmojiCapture?.cancel()
+    if onFinish != nil, let appKitAnchor {
+      deliveryNotice.prepare(.beside(appKitAnchor), recipient: .current)
+    }
     let request = sessionID
     let capture = GenmojiCaptureSession()
     genmojiCapture = capture
@@ -305,8 +318,30 @@ struct App: SwiftUI.App {
           deliver(selection, to: destination, afterGenmoji: true)
         }
       } catch {
-        showError("Couldn’t Save Genmoji", detail: error.localizedDescription)
-        onFinish?()
+        let full = error as? EmojiLibraryStorage.LibraryError == .quotaExceeded
+        let message = full ? "Library full. Genmoji wasn’t saved." : "Couldn’t save Genmoji"
+        Task {
+          let payload = await TextPasteController.Payload.prepare(unsaved: glyph)
+          await waitForCreatorToClose()
+          guard sessionID == request else { return }
+          _ = destination?.activatedForDelivery(afterGenmoji: true)
+          onFinish?()
+          guard let payload else {
+            deliveryNotice.show(message, symbol: "archivebox", tone: .error)
+            return
+          }
+          deliveryNotice.show(
+            message, symbol: "archivebox", actionTitle: "Copy",
+            action: {
+              guard sessionID == request else { return }
+              let write = TextPasteController.session.beginRequest()
+              if !copyToClipboard(payload, request: write, isCurrent: { sessionID == request }),
+                sessionID == request
+              {
+                showCopyFailure(for: write)
+              }
+            })
+        }
       }
     }
     capture.onCancel = {
@@ -315,14 +350,29 @@ struct App: SwiftUI.App {
       _ = destination?.activatedForDelivery(afterGenmoji: true)
       onFinish?()
     }
-    capture.onError = { _ in
+    capture.onError = { failure in
       guard sessionID == request else { return }
       genmojiCapture = nil
-      showError(
-        "Couldn’t Open Genmoji",
-        detail: "You can import a copied Genmoji in Settings → Genmoji.")
-      _ = destination?.activatedForDelivery(afterGenmoji: true)
-      onFinish?()
+      Task {
+        await waitForCreatorToClose()
+        guard sessionID == request else { return }
+        _ = destination?.activatedForDelivery(afterGenmoji: true)
+        onFinish?()
+        let text = "Couldn’t open Genmoji"
+        let symbol = "exclamationmark.triangle"
+        if failure == .creatorEntryUnavailable || failure == .prohibitedActivationPolicy {
+          deliveryNotice.show(text, symbol: symbol, tone: .error)
+          return
+        }
+        deliveryNotice.show(
+          text, symbol: symbol, tone: .error, actionTitle: "Retry",
+          action: {
+            guard sessionID == request else { return }
+            createGenmoji(
+              prompt: prompt, destination: destination, appKitAnchor: appKitAnchor,
+              onFinish: onFinish)
+          })
+      }
     }
     #if DEBUG
       capture.onDiagnostic = { diagnostic in
@@ -333,140 +383,166 @@ struct App: SwiftUI.App {
     capture.start(prompt: prompt, anchorRect: appKitAnchor)
   }
 
+  private func waitForCreatorToClose() async {
+    for _ in 0..<25 {
+      guard GenmojiCaptureSession.paletteIsFrontmost else { return }
+      do { try await Task.sleep(for: .milliseconds(20)) } catch { return }
+    }
+  }
+
   private func deliver(
     _ selection: EmojiSelection, to destination: InsertionDestination?, afterGenmoji: Bool = false
   ) {
     let request = sessionID
-    guard let destination, destination.initialSelectedRange != nil else {
-      offerCopy(
-        selection,
-        detail: AccessibilityPermission.isGranted
-          ? "Moji Moji couldn’t verify an editable selection. Copy the item and paste it where you want it."
-          : "Automatic insertion requires Accessibility access. You can copy this item without granting access."
-      )
-      return
-    }
-    guard selection.asset == nil || destination.allowsRichContent else {
-      offerCopy(selection, detail: "This field accepts text only.")
-      return
-    }
     let session = TextPasteController.session
     let write = session.beginRequest()
     PickerPerformance.mark("Delivery")
     Task {
-      if afterGenmoji {
-        for _ in 0..<25 {
-          guard sessionID == request, session.isPending(write),
-            GenmojiCaptureSession.paletteIsFrontmost
-          else { break }
-          do { try await Task.sleep(for: .milliseconds(20)) } catch { return }
-        }
-      }
-      if sessionID == request, session.isPending(write),
-        let destination = destination.activatedForDelivery(afterGenmoji: afterGenmoji)
-      {
-        PickerPerformance.mark("RecipientActivated")
-        let firstFocusTurn = ContinuousClock.now.advanced(by: .milliseconds(20))
-        if let delivery = await usageStore.delivery(for: selection),
-          sessionID == request, session.isPending(write),
-          let payload = await TextPasteController.Payload.prepare(selection, data: delivery.data)
-        {
-          var deadline = firstFocusTurn
-          for _ in 0..<25 {
-            do { try await Task.sleep(until: deadline, clock: .continuous) } catch { return }
-            guard sessionID == request else { return }
-            guard session.isPending(write), usageStore.contains(delivery) else { break }
-            let result = session.paste(
-              payload, to: destination, request: write, focusRestored: true,
-              isCurrent: { sessionID == request && usageStore.contains(delivery) })
-            if result == .dispatched {
-              usageStore.record(delivery)
-              return
-            }
-            guard result == .awaitingFocus, session.isPending(write),
-              sessionID == request, destination.restoreFocus()
-            else { break }
-            deadline = .now.advanced(by: .milliseconds(20))
-          }
-        }
-      }
-      guard sessionID == request, session.isLatest(write) else { return }
-      let foreground = NSWorkspace.shared.frontmostApplication?.processIdentifier
-      guard
-        foreground == destination.application.processIdentifier
-          || foreground == ProcessInfo.processInfo.processIdentifier
-      else {
-        // Never take focus back from a new recipient to display the fallback.
-        pendingCopy = selection
+      if afterGenmoji { await waitForCreatorToClose() }
+      guard sessionID == request, session.isPending(write) else { return }
+      let canInsert =
+        destination?.initialSelectedRange != nil
+        && (selection.asset == nil || destination?.allowsRichContent == true)
+      let recipient =
+        canInsert ? destination?.activatedForDelivery(afterGenmoji: afterGenmoji) : nil
+      if recipient != nil { PickerPerformance.mark("RecipientActivated") }
+      var deadline = ContinuousClock.now.advanced(by: .milliseconds(20))
+      guard let (delivery, payload) = await prepareDelivery(selection, request: write) else {
+        showUnavailableOriginal(selection, session: request, write: write)
         return
       }
-      let detail =
-        TextPasteController.session.couldNotPreserveClipboard
-        ? "Your clipboard is too large or could not be saved safely. It was left unchanged."
-        : "The original selection may have changed, or this app couldn’t accept the item."
-      offerCopy(selection, detail: detail)
+      guard sessionID == request else { return }
+      if !canInsert {
+        offerCopy(selection, reason: "Can’t insert here")
+        return
+      }
+      if let recipient {
+        for _ in 0..<25 {
+          do { try await Task.sleep(until: deadline, clock: .continuous) } catch { return }
+          guard sessionID == request, session.isPending(write), usageStore.contains(delivery) else {
+            return
+          }
+          let result = session.paste(
+            payload, to: recipient, request: write, focusRestored: true,
+            isCurrent: { sessionID == request && usageStore.contains(delivery) })
+          if result == .dispatched {
+            usageStore.record(delivery)
+            return
+          }
+          guard result == .awaitingFocus, session.isPending(write),
+            sessionID == request, recipient.restoreFocus()
+          else { break }
+          deadline = .now.advanced(by: .milliseconds(20))
+        }
+      }
+      guard sessionID == request, session.isUninterrupted(write), usageStore.contains(delivery)
+      else { return }
+      offerCopy(
+        selection,
+        reason: session.couldNotPreserveClipboard
+          ? "Couldn’t back up the clipboard" : "Couldn’t insert item")
     }
   }
 
-  private func offerCopy(_ selection: EmojiSelection, detail: String) {
-    let alert = NSAlert()
-    alert.messageText = "Couldn’t Insert Item"
-    alert.informativeText = detail
-    alert.addButton(withTitle: "Copy")
-    alert.addButton(withTitle: "Cancel")
-    NSApp.activate()
-    if alert.runModal() == .alertFirstButtonReturn { copy(selection) }
+  private func prepareDelivery(
+    _ selection: EmojiSelection, request: TextPasteController.Session.Request
+  ) async -> (EmojiUsageStore.Delivery, TextPasteController.Payload)? {
+    let session = TextPasteController.session
+    guard session.isPending(request), let delivery = await usageStore.delivery(for: selection),
+      session.isPending(request), usageStore.contains(delivery),
+      let payload = await TextPasteController.Payload.prepare(selection, data: delivery.data),
+      session.isPending(request), usageStore.contains(delivery)
+    else { return nil }
+    return (delivery, payload)
+  }
+
+  private func showUnavailableOriginal(
+    _ selection: EmojiSelection, session: UUID, write: TextPasteController.Session.Request
+  ) {
+    guard sessionID == session, TextPasteController.session.isPending(write),
+      selection.asset != nil, usageStore.containsOriginal(selection)
+    else { return }
+    usageStore.refreshLibrary()
+    let page: MojiMojiSettingsView.Page = usageStore.isGenmoji(selection) ? .genmoji : .stickers
+    deliveryNotice.show(
+      "Original unavailable", symbol: "exclamationmark.triangle", tone: .error,
+      actionTitle: page.rawValue + "…",
+      action: {
+        guard sessionID == session, usageStore.containsOriginal(selection) else { return }
+        openSettings(page: page)
+      })
+  }
+
+  private func offerCopy(_ selection: EmojiSelection, reason: String) {
+    let request = sessionID
+    deliveryNotice.show(
+      reason, symbol: "doc.on.doc", actionTitle: "Copy",
+      action: {
+        guard sessionID == request, usageStore.containsOriginal(selection) else { return }
+        copy(selection)
+      },
+      onLeave: {
+        guard sessionID == request, usageStore.containsOriginal(selection) else { return }
+        pendingCopy = selection
+      })
   }
 
   private func copy(_ selection: EmojiSelection) {
-    let request = TextPasteController.session.beginRequest()
+    let origin = sessionID
+    let write = TextPasteController.session.beginRequest()
     Task {
-      if !(await copyToClipboard(selection, request: request)),
-        TextPasteController.session.isLatest(request)
-      {
-        showError(
-          "Couldn’t Copy Item",
-          detail: "The clipboard or original item changed. Check the original and try again.")
+      guard let (delivery, payload) = await prepareDelivery(selection, request: write) else {
+        showUnavailableOriginal(selection, session: origin, write: write)
+        return
       }
+      let current = { sessionID == origin && usageStore.contains(delivery) }
+      guard !copyToClipboard(payload, request: write, isCurrent: current), current() else { return }
+      showCopyFailure(for: write)
     }
+  }
+
+  private func showCopyFailure(for request: TextPasteController.Session.Request) {
+    guard TextPasteController.session.isUninterrupted(request) else { return }
+    deliveryNotice.show("Couldn’t copy item", symbol: "doc.on.doc", tone: .error)
   }
 
   private func copyToClipboard(_ selection: EmojiSelection) async -> Bool {
     let session = TextPasteController.session
+    let origin = sessionID
     let request = session.beginRequest()
-    let copied = await copyToClipboard(selection, request: request)
-    return copied || !session.isLatest(request)
+    let current = { sessionID == origin && usageStore.containsOriginal(selection) }
+    guard let (_, payload) = await prepareDelivery(selection, request: request) else {
+      return !session.isUninterrupted(request) || !current()
+    }
+    return copyToClipboard(payload, request: request, isCurrent: current)
+      || !session.isUninterrupted(request) || !current()
   }
 
   private func copyToClipboard(
-    _ selection: EmojiSelection, request: TextPasteController.Session.Request
-  ) async -> Bool {
+    _ payload: TextPasteController.Payload, request: TextPasteController.Session.Request,
+    isCurrent: () -> Bool
+  ) -> Bool {
     let session = TextPasteController.session
-    guard session.isPending(request), let delivery = await usageStore.delivery(for: selection),
-      session.isPending(request),
-      let payload = await TextPasteController.Payload.prepare(selection, data: delivery.data),
-      usageStore.contains(delivery), session.isPending(request)
-    else { return false }
-    if session.copy(payload, request: request) { return true }
-    guard session.couldNotPreserveClipboard, session.isPending(request) else { return false }
+    guard isCurrent(), session.isPending(request) else { return false }
+    if session.copy(payload, request: request, isCurrent: isCurrent) { return true }
+    guard session.couldNotPreserveClipboard, isCurrent(), session.isPending(request) else {
+      return false
+    }
     let alert = NSAlert()
-    alert.messageText = "Replace Current Clipboard?"
-    alert.informativeText =
-      "Your clipboard is too large or couldn’t be read. Its contents cannot be restored if the copy fails."
+    alert.messageText = "Replace the Clipboard?"
+    alert.informativeText = "Your current clipboard can’t be restored if copying fails."
     alert.addButton(withTitle: "Cancel")
     alert.addButton(withTitle: "Replace Clipboard").hasDestructiveAction = true
     guard alert.runModal() == .alertSecondButtonReturn else { return true }
-    return usageStore.contains(delivery) && session.replaceClipboard(payload, request: request)
+    return session.replaceClipboard(payload, request: request, isCurrent: isCurrent)
   }
 
   private func openSettings(
-    page: MojiMojiSettingsView.Page? = nil, connection: EmojiSearchProvider? = nil
+    page: MojiMojiSettingsView.Page? = nil, destination: EmojiSearchSettingsDestination? = nil
   ) {
+    deliveryNotice.dismiss()
     opening?.cancel()
-    if let page {
-      settingsPage = page
-      searchConnection = connection
-    }
+    if let page { settingsPage = page }
     let initiatingApplication = NSWorkspace.shared.frontmostApplication
     sessionID = UUID()
     let request = sessionID
@@ -494,27 +570,26 @@ struct App: SwiftUI.App {
             if !recording { systemShortcutMonitor.shortcut = settings.openShortcut }
             systemShortcutMonitor.isSuspended = recording
           },
-          page: $settingsPage, searchConnection: $searchConnection,
+          page: $settingsPage, searchDestination: $searchDestination,
           library: StickerLibraryModel(
             store: usageStore,
             copy: copyToClipboard),
           genmojiLibrary: StickerLibraryModel(
             store: usageStore, collection: .genmoji,
             copy: copyToClipboard),
-          onCreateGenmoji: NativeGenmoji.isAvailable
-            ? { anchor in
-              sessionID = UUID()
-              createGenmoji(
-                prompt: "", destination: nil,
-                appKitAnchor: CGRect(
-                  x: anchor.midX, y: anchor.minY, width: 1, height: anchor.height),
-                onFinish: restoreSettingsAfterGenmoji)
-            } : nil,
-          onSearchCredentialsChanged: searchServices.credentialsDidChange,
-          multilingualModel: multilingualModel,
+          onCreateGenmoji: { anchor in
+            sessionID = UUID()
+            createGenmoji(
+              prompt: "", destination: nil,
+              appKitAnchor: CGRect(
+                x: anchor.midX, y: anchor.minY, width: 1, height: anchor.height),
+              onFinish: restoreSettingsAfterGenmoji)
+          },
+          searchServices: searchServices,
           onRemoveMultilingualModel: {
             await searchServices.releaseMultilingualResources()
-            try await multilingualModel?.remove()
+            try await settings.multilingualModel?.remove()
+            settings.pickerHints.snoozeRecommendation(.multilingual)
           }))
       window.center()
       settingsWindow = window
@@ -541,6 +616,7 @@ struct App: SwiftUI.App {
                 == ProcessInfo.processInfo.processIdentifier
             {
               window.makeKeyAndOrderFront(nil)
+              searchDestination = destination
               return
             }
             do { try await Task.sleep(for: .milliseconds(20)) } catch { return }
@@ -569,14 +645,6 @@ struct App: SwiftUI.App {
     }
   }
 
-  private func showError(_ title: String, detail: String) {
-    let alert = NSAlert()
-    alert.messageText = title
-    alert.informativeText = detail
-    alert.addButton(withTitle: "OK")
-    NSApp.activate()
-    alert.runModal()
-  }
 }
 
 private final class ClipboardLifecycle: NSObject, NSApplicationDelegate {

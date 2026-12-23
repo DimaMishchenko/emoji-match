@@ -8,33 +8,69 @@ struct EmojiOnlineDispatchGateTests {
   @Test func rejectedCredentialsStayBlockedUntilKeyActuallyChanges() async throws {
     let gate = EmojiOnlineDispatchGate(minimumSpacing: 0)
     let admission = try await gate.waitToDispatch(credential: "synthetic-a")
-    await gate.record(try response(401), admission: admission)
+    await gate.record(EmojiSearchIssue(.rejectedCredential), admission: admission)
     for _ in 0..<3 {
       await #expect(throws: EmojiSearchIssue(.rejectedCredential)) {
         try await gate.waitToDispatch(credential: "synthetic-a")
       }
     }
     let changed = try await gate.waitToDispatch(credential: "synthetic-b")
-    await gate.record(try response(403), admission: admission)
+    await gate.record(EmojiSearchIssue(.insufficientPermission), admission: admission)
     try await gate.waitToDispatch(credential: "synthetic-b")
-    await gate.record(try response(403), admission: changed)
-    await #expect(throws: EmojiSearchIssue(.rejectedCredential)) {
+    await gate.record(EmojiSearchIssue(.insufficientPermission), admission: changed)
+    await gate.resumeAfterBillingReview()
+    await #expect(throws: EmojiSearchIssue(.insufficientPermission)) {
       try await gate.waitToDispatch(credential: "synthetic-b")
     }
+  }
+
+  @Test(arguments: [EmojiSearchIssue.Kind.quotaExceeded, .billingProblem])
+  func billingPauseNeedsExplicitResumeOrAChangedKeyAndIgnoresStaleFailures(
+    _ kind: EmojiSearchIssue.Kind
+  ) async throws {
+    let clock = GateClock()
+    let gate = EmojiOnlineDispatchGate(minimumSpacing: 0, now: { clock.now })
+    let original = try await gate.waitToDispatch(credential: "original")
+    let quota = EmojiSearchIssue(kind)
+    await gate.record(quota, admission: original)
+    clock.advance(86_400)
+    #expect(await gate.isPausedForBilling)
+    await #expect(throws: quota) { try await gate.waitToDispatch(credential: "original") }
+    await gate.resumeAfterBillingReview()
+    await gate.record(quota, admission: original)
+    #expect(await gate.isPausedForBilling == false)
+    let fresh = try await gate.waitToDispatch(credential: "original")
+    await gate.record(quota, admission: fresh)
+    try await gate.waitToDispatch(credential: "replacement")
+    await gate.record(quota, admission: fresh)
+    #expect(await gate.isPausedForBilling == false)
+  }
+
+  @Test func quotaResumeDoesNotOverrideATemporaryRateLimit() async throws {
+    let clock = GateClock()
+    let gate = EmojiOnlineDispatchGate(minimumSpacing: 0, now: { clock.now })
+    let admission = try await gate.waitToDispatch(credential: "key")
+    let rateLimit = EmojiSearchIssue(.rateLimited, retryAt: clock.now.addingTimeInterval(60))
+    await gate.record(rateLimit, admission: admission)
+    await gate.record(EmojiSearchIssue(.quotaExceeded), admission: admission)
+    await gate.resumeAfterBillingReview()
+    await #expect(throws: rateLimit) { try await gate.waitToDispatch(credential: "key") }
+    clock.advance(60)
+    try await gate.waitToDispatch(credential: "key")
   }
 
   @Test func rateLimitHasNoRetryAndSurvivesPickerRecreation() async throws {
     let clock = GateClock()
     let gate = EmojiOnlineDispatchGate(minimumSpacing: 0, now: { clock.now })
     let admission = try await gate.waitToDispatch(credential: "synthetic-a")
-    await gate.record(try response(429, retryAfter: "3600"), admission: admission)
     let issue = EmojiSearchIssue(.rateLimited, retryAt: clock.now.addingTimeInterval(3600))
+    await gate.record(issue, admission: admission)
     await #expect(throws: issue) { try await gate.waitToDispatch(credential: "synthetic-a") }
     clock.advance(3599)
     await #expect(throws: issue) { try await gate.waitToDispatch(credential: "synthetic-a") }
     clock.advance(1)
     let later = try await gate.waitToDispatch(credential: "synthetic-a")
-    await gate.record(try response(429), admission: later)
+    await gate.record(EmojiSearchIssue(.rateLimited), admission: later)
     await #expect(throws: EmojiSearchIssue(.rateLimited, retryAt: clock.now.addingTimeInterval(60)))
     {
       try await gate.waitToDispatch(credential: "synthetic-a")
@@ -69,7 +105,7 @@ struct EmojiOnlineDispatchGateTests {
     let admission = try await gate.waitToDispatch(credential: "synthetic-a")
     let pending = Task { try await gate.waitToDispatch(credential: "synthetic-a") }
     try await waiter.waitForSuspension()
-    await gate.record(try response(401), admission: admission)
+    await gate.record(EmojiSearchIssue(.rejectedCredential), admission: admission)
     await waiter.resume()
     await #expect(throws: EmojiSearchIssue(.rejectedCredential)) { try await pending.value }
   }
@@ -77,7 +113,7 @@ struct EmojiOnlineDispatchGateTests {
   @Test func cancelledRequestCannotResetRejectionOfTheCurrentKey() async throws {
     let gate = EmojiOnlineDispatchGate(minimumSpacing: 0)
     let admission = try await gate.waitToDispatch(credential: "current")
-    await gate.record(try response(401), admission: admission)
+    await gate.record(EmojiSearchIssue(.rejectedCredential), admission: admission)
     let cancelled = Task {
       withUnsafeCurrentTask { $0?.cancel() }
       return try await gate.waitToDispatch(credential: "previous")
@@ -108,12 +144,13 @@ struct EmojiOnlineDispatchGateTests {
     let clock = GateClock()
     let gate = EmojiOnlineDispatchGate(minimumSpacing: 0, now: { clock.now })
     let old = try await gate.waitToDispatch(credential: "synthetic-a")
-    await gate.record(try response(401), admission: old)
+    await gate.record(EmojiSearchIssue(.rejectedCredential), admission: old)
     await gate.credentialsDidChange()
     let fresh = try await gate.waitToDispatch(credential: "synthetic-a")
-    await gate.record(try response(403), admission: old)
+    await gate.record(EmojiSearchIssue(.insufficientPermission), admission: old)
     try await gate.waitToDispatch(credential: "synthetic-a")
-    await gate.record(try response(429, retryAfter: "3600"), admission: fresh)
+    await gate.record(
+      EmojiSearchIssue(.rateLimited, retryAt: clock.now.addingTimeInterval(3600)), admission: fresh)
     await gate.credentialsDidChange()
     await #expect(
       throws: EmojiSearchIssue(.rateLimited, retryAt: clock.now.addingTimeInterval(3600))
@@ -144,13 +181,6 @@ struct EmojiOnlineDispatchGateTests {
     #expect(waits.withLock { $0.count } == 2)
   }
 
-  private func response(_ status: Int, retryAfter: String? = nil) throws -> HTTPURLResponse {
-    let url = try #require(URL(string: "https://example.invalid/"))
-    return try #require(
-      HTTPURLResponse(
-        url: url, statusCode: status,
-        httpVersion: nil, headerFields: retryAfter.map { ["Retry-After": $0] }))
-  }
 }
 
 nonisolated private final class GateClock: Sendable {

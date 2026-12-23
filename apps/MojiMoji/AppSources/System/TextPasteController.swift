@@ -28,6 +28,15 @@ enum TextPasteController {
       return await prepareImage(selection, data: data)
     }
 
+    @MainActor static func prepare(unsaved glyph: NSAdaptiveImageGlyph) async -> Self? {
+      let reference = EmojiAssetReference(
+        kind: .adaptiveGlyph, identifier: glyph.contentIdentifier,
+        typeIdentifier: NSAdaptiveImageGlyph.contentType.identifier)
+      let selection = EmojiSelection(
+        id: glyph.contentIdentifier, value: glyph.contentDescription, asset: reference)
+      return await prepare(selection, data: glyph.imageContent)
+    }
+
     @concurrent private static func prepareImage(
       _ selection: EmojiSelection, data: Data?
     ) async -> Self? {
@@ -194,8 +203,15 @@ enum TextPasteController {
 
     final class Request {
       fileprivate var changeCount: Int
+      fileprivate var startedWrite = false
 
       fileprivate init(changeCount: Int) { self.changeCount = changeCount }
+
+      fileprivate func takeOwnership(of board: NSPasteboard) -> Int {
+        startedWrite = true
+        changeCount = board.clearContents()
+        return changeCount
+      }
     }
 
     enum PasteResult {
@@ -219,8 +235,12 @@ enum TextPasteController {
       request === latestRequest && !Task.isCancelled
     }
 
-    func isPending(_ request: Request) -> Bool {
+    func isUninterrupted(_ request: Request) -> Bool {
       isLatest(request) && request.changeCount == dependencies.pasteboard.changeCount
+    }
+
+    func isPending(_ request: Request) -> Bool {
+      !request.startedWrite && isUninterrupted(request)
     }
 
     func paste(
@@ -267,24 +287,29 @@ enum TextPasteController {
       return .dispatched
     }
 
-    func copy(_ payload: Payload, request: Request) -> Bool {
+    func copy(
+      _ payload: Payload, request: Request, isCurrent: () -> Bool = { true }
+    ) -> Bool {
       guard !mutatingBoard, isPending(request), let item = payload.makeItem(), isPending(request),
-        beginWrite(item, request: request, isCurrent: { self.isLatest(request) }) != nil
+        beginWrite(item, request: request, isCurrent: { isCurrent() && self.isLatest(request) })
+          != nil
       else { return false }
       finish()
       return true
     }
 
     // Only the explicit, confirmed Copy action may replace an unsnapshotable clipboard.
-    func replaceClipboard(_ payload: Payload, request: Request) -> Bool {
+    func replaceClipboard(
+      _ payload: Payload, request: Request, isCurrent: () -> Bool = { true }
+    ) -> Bool {
       let board = dependencies.pasteboard
       guard !mutatingBoard, couldNotPreserveClipboard, transaction == nil, isPending(request),
-        let item = payload.makeItem(), isPending(request)
+        let item = payload.makeItem(), isCurrent(), isPending(request)
       else { return false }
       couldNotPreserveClipboard = false
       mutatingBoard = true
       defer { mutatingBoard = false }
-      let cleared = board.clearContents()
+      let cleared = request.takeOwnership(of: board)
       return dependencies.write(board, [item]) && board.changeCount == cleared
     }
 
@@ -330,7 +355,7 @@ enum TextPasteController {
       let wasRecovering = restorationFailed
       restorationFailed = false
       let token = UUID()
-      let cleared = board.clearContents()
+      let cleared = request.takeOwnership(of: board)
       transaction = Transaction(token: token, snapshot: snapshot, changeCount: cleared)
       guard dependencies.write(board, [item]) else {
         restoreOwned(token)

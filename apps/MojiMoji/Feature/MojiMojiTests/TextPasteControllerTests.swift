@@ -262,6 +262,43 @@ import Testing
     #expect(try Data(contentsOf: fixture) == bytes)
   }
 
+  @Test func unsavedGenmojiCanBeCopiedExplicitlyWithoutRecordingAnInsertion() async throws {
+    let suite = "UnsavedGenmoji.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+    let harness = PasteHarness()
+    defer {
+      harness.board.releaseGlobally()
+      defaults.removePersistentDomain(forName: suite)
+      try? FileManager.default.removeItem(at: directory)
+    }
+    let store = EmojiUsageStore(
+      defaults: defaults, storageKey: "test", libraryDirectory: directory, assetCountLimit: 0)
+    let (_, bytes) = try richSelection()
+    let glyph = NSAdaptiveImageGlyph(imageContent: bytes)
+    #expect(throws: EmojiLibraryStorage.LibraryError.quotaExceeded) {
+      try store.importAdaptiveGlyph(glyph, asGenmoji: true)
+    }
+    let payload = try #require(await TextPasteController.Payload.prepare(unsaved: glyph))
+    #expect(harness.board.string(forType: .string) == "original")
+
+    let stale = harness.session.beginRequest()
+    harness.board.clearContents()
+    #expect(harness.board.setString("external", forType: .string))
+    #expect(!harness.session.copy(payload, request: stale))
+    #expect(harness.board.string(forType: .string) == "external")
+
+    let requested = harness.session.beginRequest()
+    #expect(harness.session.copy(payload, request: requested))
+    #expect(harness.board.data(forType: .init("public.heic")) == bytes)
+    #expect(harness.board.data(forType: .rtfd) != nil)
+    #expect(harness.board.string(forType: .string) == nil)
+    #expect(harness.events.isEmpty)
+    #expect(harness.callbacks.isEmpty)
+    #expect(store.availableImports.isEmpty)
+    #expect(store.suggestions().isEmpty)
+  }
+
   @Test func nativeControlsNegotiateAdaptiveGlyphOrImageAttachment() throws {
     _ = NSApplication.shared
     let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
@@ -463,6 +500,35 @@ import Testing
     #expect(harness.events.isEmpty)
   }
 
+  @Test func failedCopyOwnsItsRollbackButCannotReuseTheRequest() throws {
+    let harness = PasteHarness()
+    defer { harness.board.releaseGlobally() }
+    let payload = try #require(TextPasteController.Payload(emoji, data: nil))
+    let write = harness.session.beginRequest()
+    harness.failNextWrite = true
+    #expect(!harness.session.copy(payload, request: write))
+    #expect(harness.session.isUninterrupted(write))
+    #expect(!harness.session.isPending(write))
+    #expect(!harness.session.copy(payload, request: write))
+    #expect(harness.board.string(forType: .string) == "original")
+    harness.board.clearContents()
+    #expect(harness.board.setString("other", forType: .string))
+    #expect(!harness.session.isUninterrupted(write))
+    #expect(harness.board.string(forType: .string) == "other")
+  }
+
+  @Test func invalidatedSelectionCannotReplaceTheClipboard() throws {
+    let harness = PasteHarness()
+    defer { harness.board.releaseGlobally() }
+    let payload = try #require(TextPasteController.Payload(emoji, data: nil))
+    let write = harness.session.beginRequest()
+    let originalCount = harness.board.changeCount
+    #expect(!harness.session.copy(payload, request: write, isCurrent: { false }))
+    #expect(!harness.session.couldNotPreserveClipboard)
+    #expect(harness.board.changeCount == originalCount)
+    #expect(harness.board.string(forType: .string) == "original")
+  }
+
   @Test func staleDestinationAfterWriteRollsBackWithoutPosting() throws {
     let harness = PasteHarness()
     defer { harness.board.releaseGlobally() }
@@ -520,6 +586,23 @@ import Testing
     #expect(harness.board.string(forType: .string) == "later")
   }
 
+  @Test func manualRestoreReportsARealFailureOnlyWhileItOwnsTheBoard() throws {
+    let harness = PasteHarness()
+    defer { harness.board.releaseGlobally() }
+    #expect(harness.session.paste(emoji, to: try destination()))
+    harness.writeFailuresRemaining = 2
+    harness.callbacks[0]()
+    #expect(harness.session.restorationFailed)
+    #expect(!harness.session.restorePendingClipboard())
+    #expect(harness.session.restorationFailed)
+    harness.board.clearContents()
+    #expect(harness.board.setString("other", forType: .string))
+    #expect(harness.session.restorePendingClipboard())
+    #expect(!harness.session.restorationFailed)
+    for callback in harness.callbacks { callback() }
+    #expect(harness.board.string(forType: .string) == "other")
+  }
+
   @Test func expirationAndOlderRetryNeverOverwriteAnotherOperation() throws {
     let harness = PasteHarness()
     defer { harness.board.releaseGlobally() }
@@ -545,14 +628,13 @@ import Testing
     #expect(!harness.session.paste(emoji, to: try destination()))
     #expect(harness.session.couldNotPreserveClipboard)
     let first = harness.session.beginRequest()
-    #expect(
-      !harness.session.copy(
-        try #require(TextPasteController.Payload(emoji, data: nil)), request: first))
+    let payload = try #require(TextPasteController.Payload(emoji, data: nil))
+    #expect(!harness.session.copy(payload, request: first))
+    #expect(!harness.session.replaceClipboard(payload, request: first, isCurrent: { false }))
     #expect(harness.board.changeCount == before)
     #expect(harness.board.string(forType: .string) == "original")
     harness.board.clearContents()
     #expect(harness.board.setString("new owner", forType: .string))
-    let payload = try #require(TextPasteController.Payload(emoji, data: nil))
     #expect(!harness.session.replaceClipboard(payload, request: first))
     #expect(harness.board.string(forType: .string) == "new owner")
     let latest = harness.session.beginRequest()

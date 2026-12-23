@@ -5,7 +5,7 @@ import Testing
 @testable import MojiMoji
 
 @MainActor @Suite struct EmojiMultilingualModelStoreTests {
-  private nonisolated struct Fixture: Sendable {
+  nonisolated struct Fixture: Sendable {
     let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
     let archive = Data("pinned archive".utf8)
     let files = [
@@ -47,6 +47,14 @@ import Testing
         })
     }
 
+    @MainActor func verifiedStore() async throws -> EmojiMultilingualModelStore {
+      try writeResources(to: installed)
+      let store = try EmojiMultilingualModelStore(
+        descriptor: descriptor, applicationSupportRoot: root, operations: operations)
+      _ = try await store.availableResourceDirectory()
+      return store
+    }
+
     func clean() { try? FileManager.default.removeItem(at: root) }
 
     func temporaryItems() throws -> [String] {
@@ -58,6 +66,43 @@ import Testing
     static func hash(_ data: Data) -> String {
       SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
+  }
+
+  @Test func multilingualSearchRequiresAVerifiedModelBeforeAndAfterDownload() async throws {
+    let fixture = Fixture()
+    defer { fixture.clean() }
+    let store = try EmojiMultilingualModelStore(
+      descriptor: fixture.descriptor, applicationSupportRoot: fixture.root,
+      operations: fixture.operations)
+    let suite = "MojiMoji.DownloadEligibility.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let settings = AppSettings(defaults: defaults, prefix: "settings", multilingualModel: store)
+    #expect(!settings.canRecommendMultilingual)
+    #expect(!settings.multilingualSearchEnabled)
+    _ = try? await store.availableResourceDirectory()
+    settings.multilingualSearchEnabled = true
+    #expect(settings.canRecommendMultilingual)
+    #expect(!settings.enabledSearchProviders.contains(.multilingual))
+    #expect(!settings.searchProviders(prefilled: false).contains(.multilingual))
+    settings.downloadMultilingualModel()
+    #expect(!settings.canRecommendMultilingual)
+    #expect(!settings.multilingualSearchEnabled)
+    #expect(!settings.searchProviders(prefilled: false).contains(.multilingual))
+    try await waitForCompletion(store)
+    #expect(settings.multilingualSearchEnabled)
+    settings.multilingualSearchEnabled = false
+    #expect(!settings.canRecommendMultilingual)
+    let reopened = AppSettings(defaults: defaults, prefix: "settings", multilingualModel: store)
+    #expect(!reopened.multilingualSearchEnabled)
+    try await store.remove()
+    #expect(!reopened.multilingualSearchEnabled)
+    #expect(reopened.canRecommendMultilingual)
+    reopened.downloadMultilingualModel()
+    try await waitForCompletion(store)
+    #expect(reopened.multilingualSearchEnabled)
+    try await store.remove()
+    #expect(!reopened.multilingualSearchEnabled)
   }
 
   private actor Gate {
@@ -76,6 +121,33 @@ import Testing
       continuation?.resume()
       continuation = nil
     }
+  }
+
+  @Test func validationKeepsOnlyOptedInMultilingualSearchPending() async throws {
+    let fixture = Fixture()
+    defer { fixture.clean() }
+    try fixture.writeResources(to: fixture.installed)
+    let gate = Gate()
+    var operations = fixture.operations
+    operations.validate = { _, _ in await gate.wait() }
+    let store = try EmojiMultilingualModelStore(
+      descriptor: fixture.descriptor, applicationSupportRoot: fixture.root, operations: operations)
+    let suite = "MojiMoji.Validation.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let settings = AppSettings(defaults: defaults, prefix: "settings", multilingualModel: store)
+    defaults.set(false, forKey: "settings.multilingualSearchEnabled")
+    let optedOut = AppSettings(defaults: defaults, prefix: "settings", multilingualModel: store)
+    let validation = Task { try await store.availableResourceDirectory() }
+    try await waitUntil { await gate.calls == 1 }
+    #expect(!settings.multilingualSearchEnabled)
+    #expect(settings.searchProviders(prefilled: false).contains(.multilingual))
+    #expect(!optedOut.searchProviders(prefilled: false).contains(.multilingual))
+    await gate.release()
+    _ = try await validation.value
+    #expect(settings.multilingualSearchEnabled)
+    #expect(!optedOut.multilingualSearchEnabled)
+    #expect(!optedOut.searchProviders(prefilled: false).contains(.multilingual))
   }
 
   private func waitUntil(_ predicate: () async -> Bool) async throws {

@@ -168,7 +168,7 @@ final class MojiMojiCloseButtonHost: NSView {
 final class MojiMojiPanel<Content: View>: NSPanel, NSPopoverDelegate {
   private let picker = NSPopover()
   private let presentation = MojiMojiPanelPresentation()
-  private let onClose: () -> Void
+  private let onClose: (CGRect) -> Void
   private var isClosing = false
   private var nativeDetachmentRequested = false
   private var outsideClickMonitor: Any?
@@ -176,7 +176,7 @@ final class MojiMojiPanel<Content: View>: NSPanel, NSPopoverDelegate {
 
   init(
     contentSize: CGSize,
-    onClose: @escaping () -> Void = {},
+    onClose: @escaping (CGRect) -> Void,
     @ViewBuilder content:
       @escaping (
         _ close: @escaping () -> Void
@@ -221,13 +221,10 @@ final class MojiMojiPanel<Content: View>: NSPanel, NSPopoverDelegate {
     picker.contentSize = contentSize
   }
 
-  func show(anchorRect: CGRect?) {
+  func show(appKitAnchor: CGRect?) {
     let rect: CGRect
-    if let anchorRect {
-      rect = MojiMojiPanelGeometry.appKitRect(
-        fromTopLeftRect: anchorRect,
-        primaryScreenHeight: NSScreen.screens.first?.frame.maxY ?? 0
-      )
+    if let appKitAnchor {
+      rect = appKitAnchor
     } else {
       let screen =
         NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) } ?? NSScreen.main
@@ -361,9 +358,17 @@ final class MojiMojiPanel<Content: View>: NSPanel, NSPopoverDelegate {
     close()
   }
 
+  var pickerFrame: CGRect {
+    guard let view = picker.contentViewController?.view, let window = view.window else {
+      return frame
+    }
+    return window.convertToScreen(view.convert(view.bounds, to: nil))
+  }
+
   override func close() {
     guard !isClosing else { return }
     isClosing = true
+    let closingFrame = pickerFrame
     presentation.resolveCloseButton = nil
     presentation.closeButtonHost?.stopReveal()
     if let outsideClickMonitor { NSEvent.removeMonitor(outsideClickMonitor) }
@@ -375,7 +380,7 @@ final class MojiMojiPanel<Content: View>: NSPanel, NSPopoverDelegate {
     // The closed grid must not lay itself out again while focus is returning.
     picker.contentViewController = nil
     super.close()
-    onClose()
+    onClose(closingFrame)
   }
 
   override var canBecomeKey: Bool { false }

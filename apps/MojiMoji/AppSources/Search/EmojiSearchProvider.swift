@@ -1,33 +1,55 @@
 import Foundation
 
+nonisolated enum SearchResponseSpeed: String, Codable, Sendable {
+  case standard, fast, ultrafast
+}
+
 nonisolated enum EmojiSearchProvider: String, CaseIterable, Identifiable, Sendable, Codable {
-  case lexical, miniLM, multilingual, chatGPT, luna, anthropic
+  case lexical, miniLM, multilingual, chatGPT
+  case openAI = "luna"
+  case anthropic
 
   static let local: [Self] = [.lexical, .miniLM, .multilingual]
-  static let online: [Self] = [.chatGPT, .luna, .anthropic]
+  static let online: [Self] = [.chatGPT, .openAI, .anthropic]
 
-  var usesAPIKey: Bool { self == .luna || self == .anthropic }
+  var usesAPIKey: Bool { self == .openAI || self == .anthropic }
   var isOnline: Bool { usesAPIKey || self == .chatGPT }
+
+  var shortName: String {
+    switch self {
+    case .chatGPT: "ChatGPT"
+    case .openAI: "OpenAI"
+    case .anthropic: "Anthropic"
+    default: sourceName
+    }
+  }
 
   var sourceName: String {
     switch self {
-    case .lexical: "Names & keywords"
-    case .miniLM: "English suggestions"
-    case .multilingual: "Multilingual suggestions"
+    case .lexical, .miniLM: "Local"
+    case .multilingual: "Multilingual search"
     case .chatGPT: "ChatGPT plan"
-    case .luna: "OpenAI API"
+    case .openAI: "OpenAI API"
     case .anthropic: "Anthropic API"
+    }
+  }
+
+  var apiBillingURL: URL? {
+    switch self {
+    case .openAI: URL(string: "https://platform.openai.com/account/billing/overview")
+    case .anthropic: URL(string: "https://platform.claude.com/spending/billing")
+    default: nil
     }
   }
 
   var disclosure: String {
     switch self {
     case .chatGPT:
-      "OpenAI receives your search and language. Searches use your ChatGPT plan or credits."
-    case .luna:
-      "OpenAI receives your search and language. GPT-6 Luna is billed separately from ChatGPT."
+      "ChatGPT receives your searches, selected text and edits."
+    case .openAI:
+      "OpenAI receives your searches, selected text and edits."
     case .anthropic:
-      "Anthropic receives your search and language. Claude Haiku 5.5 is billed separately from your Claude plan."
+      "Anthropic receives your searches, selected text and edits."
     default: ""
     }
   }
@@ -40,8 +62,7 @@ nonisolated enum EmojiSearchProvider: String, CaseIterable, Identifiable, Sendab
     case .miniLM: "MiniLM (English)"
     case .multilingual: "E5 (Multilingual)"
     case .chatGPT: "ChatGPT plan"
-    case .luna: "OpenAI API (Luna)"
-    case .anthropic: "Anthropic API (Haiku)"
+    case .openAI, .anthropic: sourceName
     }
   }
 }
@@ -50,10 +71,8 @@ nonisolated struct EmojiSearchProviderResult: Equatable, Sendable {
   let provider: EmojiSearchProvider
   let matches: [EmojiSearchMatch]
   var isLoading = false
-  var failure: String?
   var isPending = false
   var issue: EmojiSearchIssue?
-  var progressMessage: String?
 }
 
 struct EmojiSearchProviderModel: Identifiable {

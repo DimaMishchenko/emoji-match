@@ -8,10 +8,10 @@ struct EmojiSearchRoute: Sendable {
     self.query = EmojiSearchQuery.normalized(query) ?? ""
     if self.query.isEmpty {
       providers = []
-    } else if enabled.contains(.lexical), EmojiSearchStore.literal(for: self.query) != nil {
+    } else if EmojiSearchStore.literal(for: self.query) != nil {
       providers = [.lexical]
     } else {
-      providers = enabled
+      providers = enabled.union([.lexical])
     }
   }
 

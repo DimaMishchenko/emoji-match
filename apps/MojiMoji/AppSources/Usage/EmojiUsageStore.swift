@@ -38,7 +38,16 @@ final class EmojiUsageStore {
   var revision: UInt { historyRevision &+ library.revision }
   private let library: EmojiLibraryStorage
   private var historyWritable: Bool
-  var libraryWarning: String?
+  private var deletionFailure: (item: EmojiSelection, revision: UInt)?
+  var failedDeletion: EmojiSelection? {
+    get {
+      guard let deletionFailure, deletionFailure.revision == library.revision,
+        !needsLibraryRecovery
+      else { return nil }
+      return deletionFailure.item
+    }
+    set { deletionFailure = newValue.map { ($0, library.revision) } }
+  }
   var needsHistoryRecovery: Bool { !historyWritable }
   var needsLibraryRecovery: Bool { library.needsRecovery }
   var hasPendingCleanup: Bool { library.hasPendingCleanup }
@@ -107,8 +116,6 @@ final class EmojiUsageStore {
     defaults.removeObject(forKey: storageKey)
     historyWritable = true
   }
-
-  func retryCleanup() -> Bool { library.retryCleanup() }
 
   func exportBackup(to parent: URL) async throws -> URL {
     try await library.exportBackup(to: parent)
@@ -191,17 +198,23 @@ final class EmojiUsageStore {
     return renamed
   }
 
+  func canDeleteImported(_ selection: EmojiSelection) -> Bool {
+    library.canDeleteImported(selection)
+  }
+
+  @discardableResult
+  func retryDeletion() -> Bool {
+    guard let item = failedDeletion else { return false }
+    return deleteImported(item)
+  }
+
   @discardableResult
   func deleteImported(_ selection: EmojiSelection) -> Bool {
-    let result = deleteImported([selection])
-    if result.cleanupPending {
-      libraryWarning =
-        "This item was removed, but a file still needs cleanup. Open Stickers in Settings and choose Retry Cleanup."
-    } else if !result.succeeded {
-      libraryWarning =
-        "The item couldn’t be deleted. Check Stickers in Settings for recovery options."
-    }
-    return result.succeeded
+    failedDeletion = nil
+    guard canDeleteImported(selection) else { return false }
+    if deleteImported([selection]).succeeded { return true }
+    if canDeleteImported(selection) { failedDeletion = selection }
+    return false
   }
 
   func deleteImported(_ selections: [EmojiSelection]) -> EmojiLibraryStorage.Deletion {
@@ -233,9 +246,12 @@ final class EmojiUsageStore {
     return Delivery(selection, data: bytes)
   }
 
-  /// Asset preparation can outlive a rename, deletion or reset in another window.
+  func containsOriginal(_ selection: EmojiSelection) -> Bool {
+    library.containsOriginal(selection)
+  }
+
   func contains(_ delivery: Delivery) -> Bool {
-    library.containsOriginal(delivery.selection)
+    containsOriginal(delivery.selection)
   }
 
   func record(_ selection: EmojiSelection, at date: Date? = nil) {

@@ -430,17 +430,6 @@
         }
       }
     },
-    "pickerNoResults" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No results"
-          }
-        }
-      }
-    },
     "pickerRecentSectionTitle" : {
       "extractionState" : "manual",
       "localizations" : {

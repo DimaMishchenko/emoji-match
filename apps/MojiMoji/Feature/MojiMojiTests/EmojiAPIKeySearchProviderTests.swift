@@ -5,6 +5,169 @@ import Testing
 @testable import MojiMoji
 
 @Suite struct EmojiAPIKeySearchProviderTests {
+  @Test(arguments: [EmojiSearchProvider.openAI, .anthropic])
+  func validationOnlyCountsAFixedInputWithTheSelectedAPI(provider: EmojiSearchProvider) async throws
+  {
+    let counter = APIRequestCounter()
+    try await EmojiAPIKeySearchProvider.validate(key: "fixture", for: provider) { request in
+      await counter.increment()
+      #expect(request.httpMethod == "POST")
+      #expect(request.value(forHTTPHeaderField: "Content-Type") == "application/json")
+      #expect(request.timeoutInterval == 10)
+      let payload = try #require(request.httpBody)
+      let body = try #require(JSONSerialization.jsonObject(with: payload) as? [String: Any])
+      if provider == .openAI {
+        #expect(request.url?.absoluteString == "https://api.openai.com/v1/responses/input_tokens")
+        #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer fixture")
+        #expect(request.value(forHTTPHeaderField: "x-api-key") == nil)
+        #expect(body as? [String: String] == ["model": "gpt-6-luna", "input": "."])
+        return try OnlineHTTPFixture.response(
+          request, ["object": "response.input_tokens", "input_tokens": 4])
+      }
+      #expect(request.url?.absoluteString == "https://api.anthropic.com/v1/messages/count_tokens")
+      #expect(request.value(forHTTPHeaderField: "x-api-key") == "fixture")
+      #expect(request.value(forHTTPHeaderField: "anthropic-version") == "2026-10-21")
+      #expect(request.value(forHTTPHeaderField: "Authorization") == nil)
+      #expect(Set(body.keys) == ["model", "messages"])
+      #expect(body["model"] as? String == "claude-haiku-5-5")
+      #expect(body["messages"] as? [[String: String]] == [["role": "user", "content": "."]])
+      return try OnlineHTTPFixture.response(request, ["input_tokens": 6])
+    }
+    #expect(await counter.value == 1)
+  }
+
+  @Test func malformedAndMisroutedKeysAreRejectedWithoutDispatch() async throws {
+    let inputs: [(EmojiSearchProvider, String)] = [
+      (.openAI, ""), (.openAI, "sk-ant-fixture"), (.anthropic, "sk-proj-fixture"),
+      (.anthropic, "a\r\nb"), (.chatGPT, "fixture"), (.lexical, "fixture")
+    ]
+    for (provider, key) in inputs {
+      await #expect(throws: EmojiSearchIssue(.rejectedCredential)) {
+        try await EmojiAPIKeySearchProvider.validate(key: key, for: provider) { _ in
+          Issue.record("Unexpected dispatch")
+          throw CancellationError()
+        }
+      }
+    }
+  }
+
+  @Test func validationRequiresAGenuineTokenCountAndChecksCancellation() async throws {
+    let invalid: [[String: Any]] = [
+      ["input_tokens": 1],
+      ["object": "response.input_tokens", "input_tokens": -1],
+      ["object": "response.input_tokens", "input_tokens": true],
+      ["object": "response.input_tokens", "input_tokens": 1.5],
+      ["object": "response.input_tokens", "input_tokens": 2, "error": ["message": "private"]]
+    ]
+    for value in invalid {
+      let data = try JSONSerialization.data(withJSONObject: value)
+      await #expect(throws: EmojiSearchIssue(.malformedResponse)) {
+        try await EmojiAPIKeySearchProvider.validate(key: "fixture", for: .openAI) {
+          try response($0, data: data)
+        }
+      }
+    }
+    let task = Task {
+      try await EmojiAPIKeySearchProvider.validate(key: "fixture", for: .anthropic) { request in
+        withUnsafeCurrentTask { $0?.cancel() }
+        return try OnlineHTTPFixture.response(request, ["input_tokens": 6])
+      }
+    }
+    await #expect(throws: CancellationError.self) { try await task.value }
+  }
+
+  @Test func verificationDistinguishesKeyAccessAndServiceErrorsWithoutProviderText() async {
+    let cases: [(Int, EmojiSearchIssue.Kind)] = [
+      (401, .rejectedCredential), (403, .insufficientPermission), (404, .modelUnavailable),
+      (429, .rateLimited), (500, .unavailable)
+    ]
+    for (status, expected) in cases {
+      do {
+        try await EmojiAPIKeySearchProvider.validate(key: "fixture", for: .openAI) { request in
+          try OnlineHTTPFixture.response(
+            request, ["error": ["message": "private credit_balance_exhausted"]], status: status)
+        }
+        Issue.record("Expected an error")
+      } catch {
+        let issue = error as? EmojiSearchIssue
+        #expect(issue?.kind == expected)
+        #expect(issue?.diagnostic == nil)
+        #expect(!String(describing: error).contains("private"))
+      }
+    }
+    await #expect(throws: EmojiSearchIssue(.offline)) {
+      try await EmojiAPIKeySearchProvider.validate(key: "fixture", for: .anthropic) { _ in
+        throw URLError(.notConnectedToInternet)
+      }
+    }
+    await #expect(throws: EmojiSearchIssue(.timedOut)) {
+      try await EmojiAPIKeySearchProvider.validate(key: "fixture", for: .openAI) { _ in
+        throw URLError(.timedOut)
+      }
+    }
+  }
+
+  @Test(arguments: [
+    "credit_balance_exhausted", "organization_spend_limit_exceeded", "api_key_spend_limit_exceeded",
+    "project_spend_limit_exceeded", "organization_usage_limit_exceeded", "insufficient_quota"
+  ])
+  func confirmedOpenAIQuotaPausesSearchUntilManualResume(code: String) async throws {
+    let gate = EmojiOnlineDispatchGate(minimumSpacing: 0)
+    let counter = APIRequestCounter()
+    let source = EmojiAPIKeySearchProvider(
+      api: .openAI, apiKey: "fixture", mapper: try EmojiCatalogMapping.apple.get(),
+      transport: { request in
+        await counter.increment()
+        return try OnlineHTTPFixture.response(
+          request, ["error": ["code": code, "message": "private"]], status: 429)
+      }, gate: gate)
+    for query in ["cat", "dog"] {
+      await #expect(throws: EmojiSearchIssue(.quotaExceeded)) {
+        try await source.matches(for: query, localeIdentifier: "en")
+      }
+    }
+    #expect(await counter.value == 1)
+    #expect(await gate.isPausedForBilling)
+    await gate.resumeAfterBillingReview()
+    await #expect(throws: EmojiSearchIssue(.quotaExceeded)) {
+      try await source.matches(for: "coffee", localeIdentifier: "en")
+    }
+    #expect(await counter.value == 2)
+  }
+
+  @Test func quotaClassificationUsesProviderSpecificStructuredFields() async throws {
+    let cases: [(EmojiSearchProvider, Int, [String: Any], EmojiSearchIssue.Kind)] = [
+      (.openAI, 429, ["type": "insufficient_quota"], .quotaExceeded),
+      (.openAI, 429, ["code": "rate_limit_exceeded", "type": "insufficient_quota"], .rateLimited),
+      (.openAI, 400, ["code": "context_length_exceeded"], .unavailable),
+      (.openAI, 500, ["code": "insufficient_quota"], .unavailable),
+      (.openAI, 429, ["details": ["error_code": "enforced_spend_limit_reached"]], .rateLimited),
+      (.anthropic, 429, ["code": "insufficient_quota"], .rateLimited),
+      (.anthropic, 429, ["type": "rate_limit_error"], .rateLimited),
+      (
+        .anthropic, 429, ["details": ["error_code": "enforced_spend_limit_reached"]], .quotaExceeded
+      ),
+      (
+        .anthropic, 400, ["details": ["error_code": "enforced_spend_limit_reached"]], .quotaExceeded
+      ),
+      (.anthropic, 402, ["type": "billing_error"], .billingProblem),
+      (.anthropic, 400, ["message": "Your credit balance is too low."], .unavailable)
+    ]
+    for (provider, status, fields, expected) in cases {
+      let body = try JSONSerialization.data(withJSONObject: ["error": fields])
+      do {
+        try await EmojiAPIKeySearchProvider.validate(key: "fixture", for: provider) {
+          try response($0, data: body, status: status)
+        }
+        Issue.record("Expected an error")
+      } catch {
+        let issue = try #require(error as? EmojiSearchIssue)
+        #expect(issue.kind == expected)
+        #expect((issue.retryAt != nil) == (expected == .rateLimited))
+      }
+    }
+  }
+
   @Test func frozenRequestUsesOnlyQueryAndLocale() async throws {
     let provider = try provider { request in
       #expect(request.url?.absoluteString == "https://api.openai.com/v1/responses")
@@ -150,7 +313,7 @@ import Testing
   @Test func URLSessionConsumptionEnforcesDeclaredAndActualStreamingLimits() async throws {
     for path in ["declared", "streamed"] {
       let configuration = URLSessionConfiguration.ephemeral
-      configuration.protocolClasses = [LunaBoundedResponseProtocol.self]
+      configuration.protocolClasses = [APIBoundedResponseProtocol.self]
       let url = try #require(URL(string: "https://example.invalid/\(path)"))
       await #expect(throws: EmojiOnlineSearchError.responseTooLarge) {
         _ = try await EmojiOnlineHTTP.load(
@@ -197,7 +360,7 @@ import Testing
   }
 
   @Test func providerFailureMakesExactlyOneAttempt() async throws {
-    let counter = LunaRequestCounter()
+    let counter = APIRequestCounter()
     let provider = try provider { request in
       await counter.increment()
       return try response(request, data: Data("private data".utf8), status: 503)
@@ -266,7 +429,7 @@ nonisolated private func response(
   return (data, response)
 }
 
-private actor LunaRequestCounter {
+private actor APIRequestCounter {
   private(set) var value = 0
 
   func increment() {
@@ -274,7 +437,7 @@ private actor LunaRequestCounter {
   }
 }
 
-nonisolated private final class LunaBoundedResponseProtocol: URLProtocol, @unchecked Sendable {
+nonisolated private final class APIBoundedResponseProtocol: URLProtocol, @unchecked Sendable {
   override class func canInit(with request: URLRequest) -> Bool { true }
   override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 

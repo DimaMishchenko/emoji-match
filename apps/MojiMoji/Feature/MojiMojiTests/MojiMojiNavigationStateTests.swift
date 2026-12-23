@@ -10,7 +10,7 @@ import Testing
     let items = makeLayout(rowCounts: [count]).items
     let sections = [
       MojiMojiContent.Section(
-        id: "luna", title: "", items: items, provider: .luna)
+        id: "luna", title: "", items: items, cloudProvider: .openAI)
     ]
     let layout = MojiMojiNavigationLayout(sections: sections, columnCount: 6)
     #expect(layout.rows.count == (count > 6 ? 2 : 1))
@@ -22,7 +22,7 @@ import Testing
         let moved = state.move(.right, in: layout)
         #expect(moved)
       }
-      #expect(state.expandedProviders.contains(.luna) == (index >= 6))
+      #expect(state.expandedProviders.contains(.openAI) == (index >= 6))
       #expect(layout.isVisible(row: 0, expanding: state.expandedProviders))
       #expect(layout.isVisible(row: index / 6, expanding: state.expandedProviders))
       #expect(state.resolvedSelection(in: layout) == item.selection)
@@ -34,12 +34,12 @@ import Testing
     for item in items.dropLast().reversed() {
       let moved = state.move(.left, in: layout)
       #expect(moved)
-      #expect(state.expandedProviders.contains(.luna) == (count > 6))
+      #expect(state.expandedProviders.contains(.openAI) == (count > 6))
       #expect(state.resolvedSelection(in: layout) == item.selection)
     }
     let atStart = state.move(.left, in: layout)
     #expect(!atStart)
-    state.toggleExpansion(for: .luna, in: layout)
+    state.toggleExpansion(for: .openAI, in: layout)
     #expect(state.expandedProviders.isEmpty)
     #expect(state.selectedItemID == items.first?.id)
   }
@@ -47,15 +47,15 @@ import Testing
   @Test func collapsingMovesOnlyAHiddenSelectionToTheSameColumnAbove() {
     let items = makeLayout(rowCounts: [10]).items
     let layout = MojiMojiNavigationLayout(
-      sections: [.init(id: "luna", title: "", items: items, provider: .luna)],
+      sections: [.init(id: "luna", title: "", items: items, cloudProvider: .openAI)],
       columnCount: 6)
     var state = MojiMojiNavigationState()
     for (index, item) in items.enumerated() {
       state.selectItemID(items[index % 6].id)
-      state.toggleExpansion(for: .luna, in: layout)
+      state.toggleExpansion(for: .openAI, in: layout)
       #expect(state.selectedItemID == items[index % 6].id)
       state.selectItemID(item.id)
-      state.toggleExpansion(for: .luna, in: layout)
+      state.toggleExpansion(for: .openAI, in: layout)
       #expect(state.expandedProviders.isEmpty)
       #expect(state.selectedItemID == items[index % 6].id)
       #expect(state.resolvedSelection(in: layout) == items[index % 6].selection)
@@ -66,7 +66,7 @@ import Testing
     let rows = makeLayout(rowCounts: [9, 3]).rows
     let layout = MojiMojiNavigationLayout(
       sections: [
-        .init(id: "luna", title: "", items: rows[0], provider: .luna),
+        .init(id: "luna", title: "", items: rows[0], cloudProvider: .openAI),
         .init(id: "local", title: "", items: rows[1])
       ], columnCount: 6)
     var state = MojiMojiNavigationState()
@@ -75,7 +75,7 @@ import Testing
     state.selectItemID(rows[0][7].id)
     #expect(state.resolvedSelection(in: layout) == nil)
     state.clampSelection(in: layout)
-    #expect(state.expandedProviders == [.luna])
+    #expect(state.expandedProviders == [.openAI])
     #expect(state.resolvedSelection(in: layout) == rows[0][7].selection)
     state.selectItemID("removed")
     #expect(state.resolvedSelection(in: layout) == nil)
@@ -85,9 +85,9 @@ import Testing
     let rows = makeLayout(rowCounts: [10, 12, 8]).rows
     let sections = [
       MojiMojiContent.Section(
-        id: "plan", title: "", items: rows[0], provider: .chatGPT),
-      .init(id: "luna", title: "", items: [], provider: .luna, isLoading: true),
-      .init(id: "haiku", title: "", items: rows[1], provider: .anthropic),
+        id: "plan", title: "", items: rows[0], cloudProvider: .chatGPT),
+      .init(id: "luna", title: "", items: [], cloudProvider: .openAI, isLoading: true),
+      .init(id: "haiku", title: "", items: rows[1], cloudProvider: .anthropic),
       .init(id: "local", title: "", items: rows[2])
     ]
     let layout = MojiMojiNavigationLayout(sections: sections, columnCount: 6)
@@ -95,7 +95,7 @@ import Testing
     var state = MojiMojiNavigationState()
     state.selectItemID(rows[2][5].id)
     state.toggleExpansion(for: .chatGPT, in: layout)
-    state.toggleExpansion(for: .luna, in: layout)
+    state.toggleExpansion(for: .openAI, in: layout)
     #expect(state.selectedItemID == rows[2][5].id)
     #expect(state.expandedProviders == [.chatGPT])
     for (direction, expected) in [
@@ -123,7 +123,7 @@ import Testing
   @Test func verticalMovementAtTheBottomStopsBeforeCollapsedResults() {
     let items = makeLayout(rowCounts: [7]).items
     let layout = MojiMojiNavigationLayout(
-      sections: [.init(id: "plan", title: "", items: items, provider: .chatGPT)],
+      sections: [.init(id: "plan", title: "", items: items, cloudProvider: .chatGPT)],
       columnCount: 6)
     var state = MojiMojiNavigationState()
     state.selectItemID(items[5].id)

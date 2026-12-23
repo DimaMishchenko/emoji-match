@@ -163,7 +163,7 @@ actor EmojiMiniLMSearchProvider {
       throw Failure.invalidResources
     }
     let configuration = MLModelConfiguration()
-    configuration.computeUnits = .cpuAndGPU
+    configuration.computeUnits = .cpuOnly
     let compiled = resourceDirectory.appending(path: "MiniLM.mlmodelc")
     let model: MLModel
     if FileManager.default.fileExists(atPath: compiled.path) {

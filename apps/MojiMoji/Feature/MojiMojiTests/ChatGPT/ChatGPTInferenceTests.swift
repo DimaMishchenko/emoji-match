@@ -5,6 +5,83 @@ import Testing
 @testable import MojiMoji
 
 struct ChatGPTInferenceTests {
+  @Test func processingSpeedsFollowTheCurrentModelCatalog() async throws {
+    let choices = try await ChatGPTInference.models(accessToken: "fixture") { request in
+      try OnlineHTTPFixture.response(
+        request,
+        [
+          "models": [
+            [
+              "slug": "one", "display_name": "One", "visibility": "list",
+              "service_tiers": [["id": "ultrafast"], ["id": "priority"], ["id": "unsupported"]]
+            ],
+            [
+              "slug": "two", "display_name": "Two", "visibility": "list",
+              "service_tiers": [], "additional_speed_tiers": ["ultrafast"]
+            ],
+            [
+              "slug": "three", "display_name": "Three", "visibility": "list",
+              "additional_speed_tiers": ["fast", "fast"]
+            ],
+            ["slug": "four", "display_name": "Four", "visibility": "list"],
+            [
+              "slug": "five", "display_name": "Five", "visibility": "hide",
+              "service_tiers": [["id": "ultrafast"]]
+            ]
+          ]
+        ])
+    }
+    #expect(
+      choices.map(\.speeds) == [
+        [.standard, .fast, .ultrafast], [.standard], [.standard, .fast], [.standard]
+      ])
+    let first = try #require(choices.first)
+    let last = try #require(choices.last)
+    func tier(_ model: CloudSearchModel, speed: SearchResponseSpeed) throws -> String? {
+      let request = try ChatGPTInference.request(
+        input: "fruit", model: model, speed: speed, accessToken: "fixture")
+      let data = try #require(request.httpBody)
+      let body = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+      return body["service_tier"] as? String
+    }
+    #expect(try tier(first, speed: .standard) == nil)
+    #expect(try tier(first, speed: .fast) == "priority")
+    #expect(try tier(first, speed: .ultrafast) == "ultrafast")
+    #expect(try tier(last, speed: .ultrafast) == nil)
+    #expect(try tier(last, speed: .fast) == nil)
+  }
+
+  @Test(arguments: [true, false])
+  func planDispatchRechecksUltrafastSupport(advertised: Bool) async throws {
+    let fixture = try ChatGPTFixture()
+    let accounts = fixture.store()
+    let account = try await accounts.signIn(id: nil)
+    let plan = ChatGPTPlan(
+      accounts: accounts,
+      load: { request in
+        try OnlineHTTPFixture.response(
+          request,
+          [
+            "models": [
+              [
+                "slug": "fixture-sol", "display_name": "Sol", "visibility": "list",
+                "service_tiers": advertised ? [["id": "ultrafast"]] : []
+              ]
+            ]
+          ])
+      },
+      stream: { request in
+        let data = try #require(request.httpBody)
+        let body = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(body["model"] as? String == "fixture-sol")
+        #expect(body["service_tier"] as? String == (advertised ? "ultrafast" : nil))
+        return #"{"emojis":["🍋"]}"#
+      })
+    let matches = try await plan.matches(
+      query: "fruit", locale: "en", accountID: account.id, model: "fixture-sol", speed: .ultrafast)
+    #expect(matches.first?.value == "🍋")
+  }
+
   @Test func authorizedQueryUsesOnlyAccountModelsAndPublicStreamingContract() async throws {
     let fixture = try ChatGPTFixture()
     let accounts = fixture.store()
@@ -190,7 +267,7 @@ struct ChatGPTInferenceTests {
     for (code, expected) in cases {
       let issue = ChatGPTInference.failure(body: ["error": ["code": code, "message": "private"]])
       #expect(issue.kind == expected)
-      #expect(!issue.message.contains("private"))
+      #expect(!String(describing: issue).contains("private"))
     }
   }
 

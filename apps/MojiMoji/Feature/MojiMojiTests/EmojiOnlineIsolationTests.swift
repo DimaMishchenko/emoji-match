@@ -19,7 +19,7 @@ struct EmojiOnlineIsolationTests {
     let settings = AppSettings(defaults: defaults, prefix: "settings", chatGPT: plan)
     let model = ChatGPTSettingsModel(settings: settings)
     defer { model.cancel() }
-    settings.onlineProviders = [.anthropic]
+    settings.configureTestConnections([.anthropic])
 
     model.connect()
     model.closeConnectionSettings()
@@ -34,7 +34,7 @@ struct EmojiOnlineIsolationTests {
     try await waitForAccountChange(model)
     let registration = try #require(model.selected)
     #expect(model.needsSetup)
-    #expect(model.sharingConnection == nil)
+    #expect(model.connection == nil)
     #expect(settings.onlineProviders == [.anthropic])
     #expect(!settings.confirmedPlanUsage)
 
@@ -47,11 +47,10 @@ struct EmojiOnlineIsolationTests {
     #expect(!model.needsSetup)
     #expect(settings.chatGPTAccountID == registration.id)
     #expect(settings.onlineProviders == [.anthropic, .chatGPT])
-    #expect(!settings.sharesPrefill(with: .chatGPT))
+    #expect(settings.verifyPrefill(for: .chatGPT, connection: model.connection))
     #expect(settings.confirmedPlanUsage)
     #expect(fixture.state.withLock { $0.attempts.last?.requestConsent } == !failedExchange)
 
-    settings.grantPrefill(to: try #require(model.sharingConnection))
     model.disconnect(registration.id, forget: forget)
     try await waitForAccountChange(model)
     #expect(settings.onlineProviders == [.anthropic])
@@ -76,31 +75,81 @@ struct EmojiOnlineIsolationTests {
     let accounts = fixture.store()
     let account = try await accounts.signIn(id: nil)
     let plan = ChatGPTPlan(accounts: accounts, load: { try fixture.load($0) })
+    let prior = try JSONSerialization.data(withJSONObject: [
+      "enabled": ["chatGPT"], "accountID": account.id.uuidString, "sharing": [:]
+    ])
+    defaults.set(prior, forKey: "settings.onlineSearch")
     let settings = AppSettings(defaults: defaults, prefix: "settings", chatGPT: plan)
-    settings.selectChatGPTAccount(account.id)
-    settings.onlineProviders = [.chatGPT]
     let model = ChatGPTSettingsModel(settings: settings)
     defer { model.cancel() }
     await model.refresh()
-    let selected = try #require(model.sharingConnection)
+    let selected = try #require(model.connection)
     #expect(selected == EmojiSearchConnection(chatGPTAccount: account.id))
     model.addingAccount = true
-    #expect(model.sharingConnection == nil)
+    #expect(model.connection == nil)
     model.closeConnectionSettings()
     #expect(!model.addingAccount)
     #expect(!settings.sharesPrefill(with: .chatGPT))
-    #expect(model.sharingConnection == selected)
+    #expect(model.connection == selected)
+    fixture.state.withLock {
+      $0.clientID = "oaiapp_fixture_2"
+      $0.grantedPlan = false
+    }
+    model.addingAccount = true
+    model.connect()
+    try await waitForAccountChange(model)
+    #expect(settings.chatGPTAccountID == account.id)
+    #expect(!settings.sharesPrefill(with: .chatGPT))
+    #expect(settings.onlineProviders == [.chatGPT])
   }
 
-  @Test func keyReplacementBetweenEditsDropsCachedResultsAndRequiresANewGrant() async throws {
+  @Test func switchingRegistrationsBindsOnlyAnEnabledAndAuthorizedAccount() async throws {
+    let suite = "MojiMoji.AccountSwitch.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let fixture = try ChatGPTFixture()
+    let accounts = fixture.store()
+    let first = try await accounts.signIn(id: nil)
+    fixture.state.withLock { $0.clientID = "oaiapp_fixture_2" }
+    let second = try await accounts.signIn(id: nil)
+    fixture.state.withLock {
+      $0.clientID = "oaiapp_fixture_3"
+      $0.grantedPlan = false
+    }
+    let unavailable = try await accounts.signIn(id: nil)
+    let plan = ChatGPTPlan(accounts: accounts, load: { try fixture.load($0) })
+    let settings = AppSettings(defaults: defaults, prefix: "settings", chatGPT: plan)
+    let model = ChatGPTSettingsModel(settings: settings)
+    defer { model.cancel() }
+    await model.refresh()
+    model.select(first.id)
+    #expect(settings.onlineProviders.isEmpty)
+    let original = try #require(model.connection)
+    settings.enable(original)
+    settings.chatGPTModel = "fixture-balanced"
+    model.select(second.id)
+    #expect(settings.chatGPTModel == nil)
+    let replacement = try #require(model.connection)
+    #expect(replacement == EmojiSearchConnection(chatGPTAccount: second.id))
+    #expect(settings.verifyPrefill(for: .chatGPT, connection: replacement))
+    settings.enable(original)
+    #expect(settings.verifyPrefill(for: .chatGPT, connection: replacement))
+    model.select(unavailable.id)
+    #expect(settings.onlineProviders.isEmpty)
+    #expect(!settings.sharesPrefill(with: .chatGPT))
+    #expect(model.connection == nil)
+    model.select(first.id)
+    #expect(!settings.sharesPrefill(with: .chatGPT))
+    #expect(settings.onlineProviders.isEmpty)
+  }
+
+  @Test func keyReplacementBetweenEditsDropsCachedResultsAndRequiresReactivation() async throws {
     let suite = "MojiMoji.KeyReplacement.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     let initial = AppSettings(defaults: defaults, prefix: "settings")
-    initial.onlineProviders = [.luna]
-    initial.fastCloudSearch = true
-    let original = try #require(EmojiSearchConnection(apiKey: "original-key", provider: .luna))
-    initial.grantPrefill(to: original)
+    let original = try #require(EmojiSearchConnection(apiKey: "original-key", provider: .openAI))
+    initial.enable(original)
     let settings = AppSettings(defaults: defaults, prefix: "settings")
     let calls = Mutex<[String]>([])
     let services = EmojiSearchServices(
@@ -113,7 +162,7 @@ struct EmojiOnlineIsolationTests {
         calls.withLock { $0.isEmpty ? "original-key" : "replacement-key" }
       }, openAIGate: EmojiOnlineDispatchGate(minimumSpacing: 0))
     let model = try #require(
-      services.models(settings: settings, prefilled: true).first { $0.provider == .luna }?.model)
+      services.models(settings: settings, prefilled: true).first { $0.provider == .openAI }?.model)
     await model.request(query: "cat", localeIdentifier: "en")
     #expect(model.matches(for: "cat", localeIdentifier: "en").first?.value == "🐱")
     await model.request(query: "cats", localeIdentifier: "en")
@@ -123,12 +172,12 @@ struct EmojiOnlineIsolationTests {
     #expect(model.matches(for: "cat", localeIdentifier: "en").isEmpty)
     #expect(calls.withLock { $0 } == ["Bearer original-key"])
     let reopened = AppSettings(defaults: defaults, prefix: "settings")
-    #expect(!reopened.searchProviders(prefilled: true).contains(.luna))
+    #expect(!reopened.searchProviders(prefilled: true).contains(.openAI))
     let replacement = try #require(
-      EmojiSearchConnection(apiKey: "replacement-key", provider: .luna))
-    reopened.grantPrefill(to: replacement)
+      EmojiSearchConnection(apiKey: "replacement-key", provider: .openAI))
+    reopened.enable(replacement)
     let approved = try #require(
-      services.models(settings: reopened, prefilled: true).first { $0.provider == .luna }?.model)
+      services.models(settings: reopened, prefilled: true).first { $0.provider == .openAI }?.model)
     await approved.request(query: "cat", localeIdentifier: "en")
     #expect(calls.withLock { $0 } == ["Bearer original-key", "Bearer replacement-key"])
   }
@@ -156,13 +205,11 @@ struct EmojiOnlineIsolationTests {
     let settings = AppSettings(defaults: defaults, prefix: "settings", chatGPT: plan)
     settings.selectChatGPTAccount(account.id)
     settings.chatGPTModel = "fixture-balanced"
-    settings.onlineProviders = Set(EmojiSearchProvider.online)
-    settings.fastCloudSearch = true
-    settings.grantPrefill(to: EmojiSearchConnection(chatGPTAccount: account.id))
-    for provider in [EmojiSearchProvider.luna, .anthropic] {
+    settings.enable(EmojiSearchConnection(chatGPTAccount: account.id))
+    for provider in [EmojiSearchProvider.openAI, .anthropic] {
       let connection = try #require(
         EmojiSearchConnection(apiKey: "\(provider.rawValue)-key", provider: provider))
-      settings.grantPrefill(to: connection)
+      settings.enable(connection)
     }
     let services = EmojiSearchServices(
       transport: { request in
@@ -179,7 +226,7 @@ struct EmojiOnlineIsolationTests {
       }, readKey: { _, provider in "\(provider.rawValue)-key" })
     let sources = services.models(settings: settings, prefilled: true)
       .filter { $0.provider.isOnline }
-    #expect(sources.map(\.provider) == [.chatGPT, .luna, .anthropic])
+    #expect(sources.map(\.provider) == [.chatGPT, .openAI, .anthropic])
     let tasks = sources.map { source in
       Task { await source.model.request(query: "science", localeIdentifier: "en") }
     }
@@ -200,10 +247,10 @@ struct EmojiOnlineIsolationTests {
     }
     #expect(await paused.count == 3)
     #expect(firstResults() == ["🔬", "🧬", "👩‍🔬"])
-    settings.credentialsWillChange(for: .luna)
+    settings.credentialsWillChange(for: .openAI)
     #expect(firstResults() == ["🔬", nil, "👩‍🔬"])
     #expect(settings.sharesPrefill(with: .anthropic))
-    #expect(!settings.sharesPrefill(with: .luna))
+    #expect(!settings.sharesPrefill(with: .openAI))
     settings.selectChatGPTAccount(UUID())
     #expect(firstResults() == [nil, nil, "👩‍🔬"])
     #expect(!settings.sharesPrefill(with: .chatGPT))
@@ -223,7 +270,7 @@ struct EmojiOnlineIsolationTests {
       try? FileManager.default.removeItem(at: directory)
     }
     let keys = EmojiSearchCredentials.keychain(service: service)
-    try await keys.write(.luna, "openai-fixture")
+    try await keys.write(.openAI, "openai-fixture")
     try await keys.write(.anthropic, "anthropic-fixture")
     let signing = try ChatGPTFixture()
     let store = signing.store(storage: storage)
@@ -231,12 +278,12 @@ struct EmojiOnlineIsolationTests {
     signing.state.withLock { $0.clientID = "oaiapp_fixture_2" }
     let second = try await store.signIn(id: nil)
     #expect(try await keys.read(.chatGPT) == nil)
-    #expect(try await keys.read(.luna) == "openai-fixture")
+    #expect(try await keys.read(.openAI) == "openai-fixture")
     #expect(try await keys.read(.anthropic) == "anthropic-fixture")
-    try await keys.write(.luna, nil)
+    try await keys.write(.openAI, nil)
     let restart = signing.store(storage: storage)
     #expect(try await restart.accounts() == [first, second])
-    #expect(try await keys.read(.luna) == nil)
+    #expect(try await keys.read(.openAI) == nil)
     #expect(try await keys.read(.anthropic) == "anthropic-fixture")
     try await keys.write(.anthropic, nil)
     #expect(try await restart.disconnect(id: second.id, forget: true))
@@ -273,16 +320,23 @@ struct EmojiOnlineIsolationTests {
       },
       readKey: { _, provider in
         reads.append(provider)
-        return provider == .luna ? "openai-fixture" : "anthropic-fixture"
+        return provider == .openAI ? "openai-fixture" : "anthropic-fixture"
       })
-    for provider in [EmojiSearchProvider.luna, .chatGPT, .anthropic, .luna] {
-      settings.onlineProviders = [provider]
+    for provider in [EmojiSearchProvider.openAI, .chatGPT, .anthropic, .openAI] {
+      if provider == .chatGPT {
+        settings.configureTestConnections([])
+        settings.enable(EmojiSearchConnection(chatGPTAccount: UUID()))
+        #expect(!services.models(settings: settings).contains { $0.provider.isOnline })
+        continue
+      }
+      settings.configureTestConnections([])
+      let key = provider == .openAI ? "openai-fixture" : "anthropic-fixture"
+      settings.enable(try #require(EmojiSearchConnection(apiKey: key, provider: provider)))
       let sources = services.models(settings: settings).filter { $0.provider.isOnline }
       #expect(sources.map(\.provider) == [provider])
       let model = try #require(sources.first?.model)
       await model.request(query: "science", localeIdentifier: "en")
       switch provider {
-      case .chatGPT: #expect(model.issue?.kind == .signIn)
       case .anthropic:
         #expect(model.issue == nil)
         #expect(model.matches(for: "science", localeIdentifier: "en").first?.value == "👩‍🔬")
@@ -290,7 +344,7 @@ struct EmojiOnlineIsolationTests {
       }
     }
     #expect(calls.withLock { $0 } == ["api.openai.com", "api.anthropic.com"])
-    #expect(reads == [.luna, .anthropic, .luna])
+    #expect(reads == [.openAI, .anthropic, .openAI])
   }
 
   @Test(arguments: EmojiSearchProvider.online)
@@ -310,7 +364,7 @@ struct EmojiOnlineIsolationTests {
         return #"{"emojis":["☕"]}"#
       })
     let settings = AppSettings(defaults: defaults, prefix: "settings", chatGPT: plan)
-    settings.onlineProviders = [provider]
+    settings.configureTestConnections([provider])
     if provider == .chatGPT {
       let account = try await accounts.signIn(id: nil)
       settings.selectChatGPTAccount(account.id)
@@ -320,7 +374,7 @@ struct EmojiOnlineIsolationTests {
         await paused.block()
         return try OnlineHTTPFixture.response(request, EmojiAnthropicSearchTests.message())
       },
-      readKey: { _, _ in "fixture-only" })
+      readKey: { _, _ in "fixture-key" })
     let model = try #require(
       services.models(settings: settings).first { $0.provider == provider }?.model)
     let first = Task { await model.request(query: "coffee", localeIdentifier: "en") }
@@ -330,7 +384,7 @@ struct EmojiOnlineIsolationTests {
     }
     #expect(await paused.count == 1)
     #expect(model.isLoading)
-    settings.onlineProviders = [provider == .anthropic ? .luna : .anthropic]
+    settings.configureTestConnections([provider == .anthropic ? .openAI : .anthropic])
     #expect(!model.isLoading)
     await paused.release()
     await first.value

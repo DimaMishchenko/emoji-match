@@ -308,7 +308,7 @@ final class MojiMojiCell: NSView {
       .favorite)
     if item.id.hasPrefix("recent:") { add(String(localized: "Remove from Recents"), .recent) }
     if row.onCopy != nil { add(String(localized: "Copy"), .copy) }
-    if item.selection.asset != nil {
+    if usageStore.canDeleteImported(item.selection) {
       menu.addItem(.separator())
       add(String(localized: "Delete from Custom"), .delete)
     }

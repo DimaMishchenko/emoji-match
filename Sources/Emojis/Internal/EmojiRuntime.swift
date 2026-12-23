@@ -34,9 +34,12 @@ internal struct BundleResourceLoader: EmojiResourceLoading {
     }
 
     if let resourceRoot = bundle.resourceURL {
-      let fallbackURL = resourceRoot.appending(path: relativePath)
-      if FileManager.default.fileExists(atPath: fallbackURL.path()) {
-        return try Data(contentsOf: fallbackURL)
+      let paths = directory.isEmpty ? [fileName] : [relativePath, fileName]
+      for path in paths {
+        let url = resourceRoot.appending(path: path)
+        if FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) {
+          return try Data(contentsOf: url)
+        }
       }
     }
 

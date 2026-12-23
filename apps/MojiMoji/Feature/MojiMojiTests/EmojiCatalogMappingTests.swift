@@ -28,7 +28,7 @@ import Testing
     #expect(EmojiSearchStore.literal(for: "😀😃") == nil)
     #expect(EmojiSearchStore.literal(for: "🏿") == nil)
     #expect(EmojiSearchStore.literal(for: "👩‍🦄") == nil)
-    #expect(EmojiSearchRoute(enabled: [.luna], query: "☕").providers == [.luna])
+    #expect(EmojiSearchRoute(enabled: [.openAI], query: "☕").providers == [.lexical])
   }
 
   @Test func completeSequencesPreserveFamiliesAndOrder() throws {

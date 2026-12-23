@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 struct StickerLibrarySettingsView: View {
   @Bindable var model: StickerLibraryModel
   var onCreateGenmoji: ((CGRect) -> Void)? = nil
+  @State private var creation = NativeGenmoji.Availability.unavailable
   @State private var selectedIDs: Set<String> = []
   @State private var isImporting = false
   @State private var confirmsDeletion = false
@@ -55,7 +56,14 @@ struct StickerLibrarySettingsView: View {
         gallery.disabled(model.importing)
       }
     }
-    .onAppear { model.refresh() }
+    .onAppear {
+      model.refresh()
+      if model.collection == .genmoji { creation = NativeGenmoji.availability }
+    }
+    .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification))
+    { _ in
+      if model.collection == .genmoji { creation = NativeGenmoji.availability }
+    }
     .onChange(of: model.items.map(\.id)) { _, ids in
       selectedIDs.formIntersection(ids)
       if let focusedID, !ids.contains(focusedID) {
@@ -164,7 +172,9 @@ struct StickerLibrarySettingsView: View {
       if model.collection == .stickers {
         Button("Add Images") { isImporting = true }
           .fixedSize()
-      } else if let onCreateGenmoji {
+      } else if creation == .needsAppleIntelligence {
+        Button("Turn On Apple Intelligence…") { NativeGenmoji.openIntelligenceSettings() }
+      } else if creation == .available, let onCreateGenmoji {
         ScreenAnchoredButton(title: "Create Genmoji", action: onCreateGenmoji)
       }
       Button {
@@ -175,11 +185,11 @@ struct StickerLibrarySettingsView: View {
       .help("Import from Clipboard")
     }
     .controlSize(.regular)
-    .disabled(model.importing || model.needsRecovery)
+    .disabled(!canEdit)
   }
 
   @ViewBuilder private var recovery: some View {
-    if model.needsRecovery || model.hasPendingCleanup || model.backup != nil {
+    if model.needsRecovery || model.backup != nil {
       VStack(alignment: .leading, spacing: .ds.spacing.sm) {
         if model.needsRecovery {
           Label(
@@ -191,11 +201,6 @@ struct StickerLibrarySettingsView: View {
             if model.exporting { ProgressView().controlSize(.small) }
           }
           .disabled(model.exporting)
-        } else if model.hasPendingCleanup {
-          HStack {
-            Text("Some deleted items still have files on this Mac.")
-            Button("Retry Cleanup") { model.retryCleanup() }
-          }
         }
         if let backup = model.backup {
           Button("Show Backup in Finder") {
@@ -318,18 +323,18 @@ struct StickerLibrarySettingsView: View {
     .buttonStyle(.plain)
     .accessibilityLabel(item.value)
     .accessibilityAddTraits(selectedIDs.contains(item.id) ? .isSelected : [])
-    .accessibilityHint(
-      "Use the context menu to copy, rename, favorite, or delete. Use arrow keys to move between items."
-    )
+    .accessibilityHint("Use arrow keys to move between items or open the context menu for actions.")
     .contextMenu {
       Button("Copy") { Task { await model.copy(item) } }
-      Button("Rename…") { requestRename(item) }
-      Button(model.isFavorite(item) ? "Remove from Favorites" : "Add to Favorites") {
-        model.toggleFavorite(item)
-      }
-      Divider()
-      Button("Delete…", role: .destructive) {
-        requestDeletion(selectedIDs.contains(item.id) ? selectedItems : [item])
+      if canEdit {
+        Button("Rename…") { requestRename(item) }
+        Button(model.isFavorite(item) ? "Remove from Favorites" : "Add to Favorites") {
+          model.toggleFavorite(item)
+        }
+        Divider()
+        Button("Delete…", role: .destructive) {
+          requestDeletion(selectedIDs.contains(item.id) ? selectedItems : [item])
+        }
       }
     }
   }
@@ -367,8 +372,12 @@ struct StickerLibrarySettingsView: View {
     model.items.filter { selectedIDs.contains($0.id) }
   }
 
+  private var canEdit: Bool {
+    !model.needsRecovery && !model.importing && !model.exporting
+  }
+
   private func requestDeletion(_ items: [EmojiSelection]) {
-    guard !items.isEmpty else { return }
+    guard canEdit, !items.isEmpty else { return }
     pendingDeletion = items
     confirmsDeletion = true
   }

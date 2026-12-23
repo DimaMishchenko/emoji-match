@@ -105,6 +105,30 @@ nonisolated struct EmojiAssetFile: Sendable {
   }
 
   func data(matching expected: Identity? = nil) -> Data? {
+    Self.data(at: url, digest: digest, byteCount: byteCount, matching: expected)
+  }
+
+  @concurrent static func verifiedOriginals(
+    _ files: [String: URL], byteLimit: Int
+  ) async
+    -> [String: Identity]
+  {
+    var originals: [String: Identity] = [:]
+    for (digest, url) in files {
+      guard !Task.isCancelled else { break }
+      guard let identity = Identity.read(url), identity.size > 0, identity.size <= byteLimit,
+        data(at: url, digest: digest, byteCount: Int(identity.size), matching: identity) != nil
+      else { continue }
+      originals[digest] = identity
+    }
+    return originals
+  }
+
+  private static func data(
+    at url: URL, digest: String, byteCount: Int, matching expected: Identity?
+  )
+    -> Data?
+  {
     let fd = url.withUnsafeFileSystemRepresentation { path in
       guard let path else { return Int32(-1) }
       return open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK)
@@ -116,7 +140,7 @@ nonisolated struct EmojiAssetFile: Sendable {
     guard fstat(fd, &info) == 0, let before = Identity(info),
       before.size == byteCount, expected == nil || before == expected,
       let bytes = try? file.read(upToCount: byteCount + 1),
-      bytes.count == byteCount, Self.digest(bytes) == digest, identity == before
+      bytes.count == byteCount, Self.digest(bytes) == digest, Identity.read(url) == before
     else { return nil }
     return bytes
   }

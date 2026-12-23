@@ -162,8 +162,8 @@ nonisolated struct EmojiLibraryImport: Sendable {
   }
 
   func rollback() {
-    for (url, identity) in created where EmojiAssetFile.Identity.read(url) == identity {
-      _ = EmojiLibraryRecovery.removeOriginal(url)
+    for (url, identity) in created {
+      _ = EmojiLibraryRecovery.removeOriginal(url, matching: identity)
     }
   }
 }

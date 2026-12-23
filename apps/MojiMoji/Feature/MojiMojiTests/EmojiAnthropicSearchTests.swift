@@ -112,7 +112,7 @@ struct EmojiAnthropicSearchTests {
 
   @Test func HTTPFailuresNeverRetryAndDoNotExposeProviderText() async throws {
     let statuses: [(Int, EmojiSearchIssue.Kind)] = [
-      (401, .rejectedCredential), (403, .rejectedCredential), (404, .modelUnavailable),
+      (401, .rejectedCredential), (403, .insufficientPermission), (404, .modelUnavailable),
       (429, .rateLimited), (500, .unavailable), (529, .unavailable)
     ]
     for (status, kind) in statuses {
@@ -130,9 +130,9 @@ struct EmojiAnthropicSearchTests {
         _ = try await source.matches(for: "test", localeIdentifier: "en")
         Issue.record("Expected an API failure")
       } catch {
-        let issue = EmojiSearchIssue.from(error, fallbackMessage: "Failure")
+        let issue = EmojiSearchIssue.from(error)
         #expect(issue.kind == kind)
-        #expect(!issue.message.contains("private"))
+        #expect(!String(describing: issue).contains("private"))
         if status == 429 { #expect(issue.retryAt != nil) }
       }
       #expect(count.withLock { $0 } == 1)

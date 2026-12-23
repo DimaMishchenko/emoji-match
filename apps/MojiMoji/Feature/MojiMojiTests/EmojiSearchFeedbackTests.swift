@@ -4,141 +4,187 @@ import Testing
 @testable import MojiMoji
 
 struct EmojiSearchFeedbackTests {
-  @Test func localModelsDoNotDelayKeywordResults() throws {
+  @Test func localModelsDoNotDelayKeywordsOrReserveRows() throws {
     try withStore { store in
       let search = EmojiSearchStore()
-      for grouped in [false, true] {
-        let pending = EmojiSearchProviderResult(provider: .miniLM, matches: [], isPending: true)
-        let localOnly = MojiMojiContent(
-          query: "coffee", searchStore: search, usageStore: store,
-          enabledSearchProviders: [.miniLM],
-          groupSearchResultsByProvider: grouped, providerResults: [pending])
-        #expect(localOnly.sections.first?.isLoading == true)
-        #expect(localOnly.sections.first?.opensSettings == false)
-        let immediate = MojiMojiContent(
-          query: "coffee", searchStore: search, usageStore: store,
-          enabledSearchProviders: [.lexical, .miniLM],
-          groupSearchResultsByProvider: grouped, providerResults: [pending])
-        #expect(immediate.navigationLayout.items.first?.selection.value == "☕")
-        #expect(immediate.sections.count == (grouped ? 2 : 1))
+      let pending = EmojiSearchProviderResult(provider: .miniLM, matches: [], isPending: true)
+      let immediate = MojiMojiContent(
+        query: "coffee", searchStore: search, usageStore: store,
+        enabledSearchProviders: [.lexical, .miniLM],
+        providerResults: [pending])
+      #expect(immediate.navigationLayout.items.first?.selection.value == "☕")
+      #expect(immediate.sections.count == 1)
+    }
+  }
+
+  @Test func onlyPendingCloudWorkReservesSpace() throws {
+    try withStore { store in
+      for result in [
+        EmojiSearchProviderResult(provider: .openAI, matches: [], isPending: true),
+        EmojiSearchProviderResult(provider: .openAI, matches: [], isLoading: true)
+      ] {
+        let pending = content(store: store, results: [result])
+        #expect(pending.sections.count == 1)
+        #expect(pending.sections.first?.isLoading == true)
+        #expect(pending.sections.first?.isPending == result.isPending)
+        #expect(pending.navigationLayout.items.isEmpty)
       }
+      let empty = content(
+        store: store, results: [.init(provider: .openAI, matches: [])])
+      #expect(empty.sections.isEmpty)
     }
   }
 
-  @Test func pendingAndLoadingAreNotCompletedEmpty() throws {
-    try withStore { store in
-      for grouped in [false, true] {
-        for result in [
-          EmojiSearchProviderResult(provider: .luna, matches: [], isPending: true),
-          EmojiSearchProviderResult(provider: .luna, matches: [], isLoading: true)
-        ] {
-          let content = content(store: store, grouped: grouped, results: [result])
-          #expect(content.sections.first?.isLoading == true)
-          #expect(content.sections.first?.isPending == result.isPending)
-          #expect(content.sections.first?.status == nil)
-          #expect(content.navigationLayout.items.isEmpty)
-        }
-      }
-      let completed = content(
-        store: store, grouped: false,
-        results: [
-          .init(provider: .luna, matches: [])
-        ])
-      #expect(completed.sections.first?.status == "No results")
-      #expect(completed.sections.first?.isLoading == false)
+  @Test func pendingOrProtectedSearchNeverSuggestsSetup() {
+    let pending = EmojiSearchProviderResult(provider: .anthropic, matches: [], isPending: true)
+    let loading = EmojiSearchProviderResult(provider: .miniLM, matches: [], isLoading: true)
+    #expect(!feedback([pending]).canRecommend)
+    #expect(!feedback([loading]).canRecommend)
+    #expect(!feedback([], preparing: true).canRecommend)
+    #expect(!feedback([], hasMatches: true).canRecommend)
+    #expect(!feedback([], prefilled: true).canRecommend)
+    #expect(feedback([]).canRecommend)
+  }
+
+  @Test func silentFailuresDoNotBecomeRecommendations() {
+    for kind in [
+      EmojiSearchIssue.Kind.offline, .rateLimited, .malformedResponse, .unavailable,
+      .refusal, .modelUnavailable, .inputTooLong, .planRestricted, .planConfiguration,
+      .connectionStorage
+    ] {
+      let result = feedback([failure(.chatGPT, kind)])
+      #expect(result.repairs.isEmpty)
+      #expect(!result.canRecommend)
+    }
+    for provider in [EmojiSearchProvider.openAI, .anthropic] {
+      let result = feedback([failure(provider, .unreadableCredential)])
+      #expect(result.repairs.isEmpty)
+      #expect(!result.canRecommend)
+    }
+    for kind in [EmojiSearchIssue.Kind.modelNotInstalled, .modelUnavailable] {
+      let result = feedback([failure(.multilingual, kind)])
+      #expect(result.repairs.isEmpty)
+      #expect(!result.canRecommend)
     }
   }
 
-  @Test func protectedSelectionExplainsWhenNoLocalSourcesAreEnabled() throws {
+  @Test func connectionRepairsStayActionableWithoutHidingOtherSources() throws {
+    let answers = [failure(.chatGPT, .signIn), failure(.openAI, .rejectedCredential)]
+    let repairs = feedback(answers, hasMatches: true).repairs
+    #expect(repairs.map(\.action) == [.signIn, .updateKey])
+    #expect(repairs.map(\.provider) == [.chatGPT, .openAI])
+    #expect(PickerHint.connectionHints(repairs) == repairs.map(PickerHint.repair))
+    let three = feedback(answers + [failure(.anthropic, .quotaExceeded)]).repairs
+    #expect(PickerHint.connectionHints(three) == [.reviewConnections(three)])
     try withStore { store in
-      let content = MojiMojiContent(
-        query: "coffee", searchStore: EmojiSearchStore(), usageStore: store,
-        enabledSearchProviders: [], protectsSelectedText: true)
-      let section = try #require(content.sections.first)
-      #expect(section.status?.contains("without a selection") == true)
-      #expect(section.opensSettings)
-      #expect(section.items.isEmpty)
-    }
-  }
-
-  @Test func activeModelDownloadOffersOneCancellationActionInEitherLayout() throws {
-    try withStore { store in
-      let result = EmojiMultilingualModelFeedback.result(
-        .init(provider: .multilingual, matches: []), state: .downloading(progress: 0.5))
-      for grouped in [false, true] {
-        let content = MojiMojiContent(
-          query: "Ранкова кава", searchStore: EmojiSearchStore(), usageStore: store,
-          enabledSearchProviders: [.multilingual], groupSearchResultsByProvider: grouped,
-          providerResults: [result], canCancelMultilingualModel: true)
-        #expect(content.sections.filter(\.cancelsModel).count == 1)
-        #expect(content.sections.allSatisfy { !$0.downloadsModel })
-        #expect(content.sections.first?.status?.contains("50%") == true)
-      }
-    }
-  }
-
-  @Test func failuresDescribeTheirSourceAndOfferAccurateRecovery() throws {
-    try withStore { store in
-      let missing = EmojiSearchIssue(.missingCredential)
-      let result = EmojiSearchProviderResult(
-        provider: .luna, matches: [], failure: missing.message,
-        issue: missing)
-      let failed = MojiMojiContent(
-        query: "zzzzzz", searchStore: EmojiSearchStore(), usageStore: store,
-        enabledSearchProviders: [.luna], providerResults: [result])
-      #expect(failed.sections.first?.title.contains("Luna") == true)
-      #expect(failed.sections.first?.status?.contains("API key") == true)
-      #expect(failed.sections.first?.opensSettings == true)
-      let offline = EmojiSearchIssue(.offline)
-      let online = content(
-        store: store, grouped: true,
-        results: [
-          .init(provider: .luna, matches: [], failure: offline.message, issue: offline)
-        ])
-      #expect(online.sections.first?.title == EmojiSearchProvider.luna.title)
-      #expect(online.sections.first?.status == offline.message)
-      #expect(online.sections.first?.opensSettings == false)
-    }
-  }
-
-  @Test func configurationIsNotPresentedAsACompletedLookup() throws {
-    try withStore { store in
-      let off = MojiMojiContent(
-        query: "coffee", searchStore: EmojiSearchStore(), usageStore: store,
-        enabledSearchProviders: [])
-      #expect(off.sections.first?.status == "Search sources are turned off.")
-      #expect(off.sections.first?.opensSettings == true)
-
-    }
-  }
-
-  @Test func validResultsSurviveAnotherSourceFailure() throws {
-    try withStore { store in
-      let result = EmojiSearchMatch(id: "2615", value: "☕", score: 1, sourceURLs: [])
+      let valid = EmojiSearchMatch(id: "2615", value: "☕", score: 1, sourceURLs: [])
       let content = MojiMojiContent(
         query: "zzzzzz", searchStore: EmojiSearchStore(), usageStore: store,
-        enabledSearchProviders: [.miniLM, .luna],
-        providerResults: [
-          .init(provider: .miniLM, matches: [result]),
-          .init(provider: .luna, matches: [], failure: "Offline")
-        ])
+        enabledSearchProviders: [.miniLM, .openAI, .chatGPT],
+        providerResults: answers + [.init(provider: .miniLM, matches: [valid])])
       #expect(content.navigationLayout.items.map(\.selection.id) == ["2615"])
-      #expect(content.sections.first?.status == "Offline")
-      #expect(content.sections.last?.status == nil)
+      #expect(content.sections.map(\.title) == [""])
     }
   }
 
-  @Test func oversizedInputHasOneClearMessageWithoutSearching() throws {
-    try withStore { store in
-      let content = MojiMojiContent(
-        query: String(repeating: "a", count: 100_000),
-        searchStore: EmojiSearchStore(), usageStore: store,
-        enabledSearchProviders: Set(EmojiSearchProvider.allCases),
-        groupSearchResultsByProvider: true)
-      #expect(content.sections.count == 1)
-      #expect(content.sections.first?.status?.contains("too long") == true)
-      #expect(content.navigationLayout.items.isEmpty)
+  @Test func timeoutRetryIsOnlyOfferedForAnOtherwiseCompleteMiss() {
+    let timeout = failure(.chatGPT, .timedOut)
+    #expect(feedback([timeout]).repairs.map(\.action) == [.retry])
+    #expect(feedback([timeout, failure(.openAI, .timedOut)]).repairs.count == 1)
+    #expect(feedback([timeout], hasMatches: true).repairs.isEmpty)
+    #expect(feedback([timeout], preparing: true).repairs.isEmpty)
+    #expect(
+      feedback([timeout, .init(provider: .openAI, matches: [], isPending: true)]).repairs.isEmpty)
+    #expect(
+      feedback([timeout, failure(.openAI, .rejectedCredential)]).repairs.map(\.action) == [
+        .updateKey
+      ]
+    )
+    #expect(
+      feedback([failure(.chatGPT, .planLimit)], hasMatches: true).repairs.map(\.action) == [.usage])
+  }
+
+  @Test func ignoredSuggestionsShareOneDayWhileSnoozesAreIndependent() throws {
+    try withHistory { load, now in
+      let day: TimeInterval = 86_400
+      let first = load()
+      #expect(first.recommendation(cloud: true, multilingual: true, now: now) == .cloud)
+      first.didPresentRecommendation(now: now)
+      #expect(load().recommendation(cloud: true, multilingual: true, now: now + day - 1) == nil)
+      #expect(load().recommendation(cloud: true, multilingual: true, now: now + day) == .cloud)
+      load().snoozeRecommendation(.cloud, now: now)
+      #expect(load().recommendation(cloud: true, multilingual: false, now: now + 1) == nil)
+      #expect(load().recommendation(cloud: true, multilingual: true, now: now + 1) == .multilingual)
+      load().snoozeRecommendation(.multilingual, now: now + day)
+      #expect(
+        load().recommendation(cloud: true, multilingual: true, now: now + 30 * day - 1) == nil)
+      #expect(load().recommendation(cloud: true, multilingual: true, now: now + 30 * day) == .cloud)
+      load().snoozeRecommendation(.cloud, now: now + 30 * day)
+      #expect(
+        load().recommendation(cloud: true, multilingual: true, now: now + 31 * day) == .multilingual
+      )
+      #expect(load().recommendation(cloud: true, multilingual: true, now: now + 60 * day) == .cloud)
     }
+  }
+
+  @Test func repairsRequireAnActionForTheCorrectBillingPath() {
+    for provider in [EmojiSearchProvider.openAI, .anthropic] {
+      #expect(
+        feedback([failure(provider, .quotaExceeded)], hasMatches: true).repairs.map(\.action) == [
+          .quota
+        ])
+      #expect(
+        feedback([failure(provider, .insufficientPermission)]).repairs.map(\.action) == [.keyAccess]
+      )
+      #expect(feedback([failure(provider, .planLimit)]).repairs.isEmpty)
+      #expect(feedback([failure(provider, .rateLimited)]).repairs.isEmpty)
+    }
+    #expect(feedback([failure(.chatGPT, .quotaExceeded)]).repairs.isEmpty)
+    #expect(feedback([failure(.anthropic, .billingProblem)]).repairs.map(\.action) == [.billing])
+    #expect(feedback([failure(.openAI, .billingProblem)]).repairs.isEmpty)
+    #expect(feedback([failure(.chatGPT, .planPermission)]).repairs.map(\.action) == [.allowPlan])
+  }
+
+  @Test func repairsAreQuietPerConnectionUntilTomorrowOrRecovery() throws {
+    try withHistory { load, now in
+      let credentials = feedback([
+        failure(.openAI, .rejectedCredential), failure(.anthropic, .rejectedCredential)
+      ])
+      .repairs
+      let other = try #require(feedback([failure(.openAI, .quotaExceeded)]).repairs.first)
+      load().snooze([credentials[0]], now: now)
+      #expect(!load().isVisible(credentials[0], now: now + 86_399))
+      #expect(load().isVisible(credentials[1], now: now))
+      #expect(load().isVisible(other, now: now))
+      #expect(load().isVisible(credentials[0], now: now + 86_400))
+      load().snooze(credentials, now: now)
+      load().clearRepairs(for: .openAI)
+      #expect(load().isVisible(credentials[0], now: now))
+      #expect(!load().isVisible(credentials[1], now: now))
+    }
+  }
+
+  private func feedback(
+    _ answers: [EmojiSearchProviderResult], hasMatches: Bool = false,
+    preparing: Bool = false, prefilled: Bool = false
+  ) -> PickerSearchFeedback {
+    PickerSearchFeedback(
+      results: answers, hasMatches: hasMatches, preparing: preparing, prefilled: prefilled)
+  }
+
+  private func failure(
+    _ source: EmojiSearchProvider, _ kind: EmojiSearchIssue.Kind
+  ) -> EmojiSearchProviderResult {
+    .init(provider: source, matches: [], issue: .init(kind))
+  }
+
+  private func withHistory(_ operation: (() -> PickerHintHistory, Date) throws -> Void) throws {
+    let suite = "MojiMoji.HintHistory.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    try operation(
+      { PickerHintHistory(defaults: defaults, key: "history") }, Date(timeIntervalSince1970: 123456)
+    )
   }
 
   @Test func rawInputLimitsCoverWordsWhitespaceAndCombiningSequences() {
@@ -150,136 +196,14 @@ struct EmojiSearchFeedbackTests {
     #expect(EmojiSearchQuery.normalized("  coffee \n") == "coffee")
   }
 
-  @Test func multilingualInstallationStatesKeepProgressVisible() throws {
-    try withStore { store in
-      let original = EmojiSearchProviderResult(
-        provider: .multilingual, matches: [], failure: "Old failure",
-        issue: EmojiSearchIssue(.modelNotInstalled))
-      for state in [
-        EmojiMultilingualModelStore.State.checking, .downloading(progress: 0.42), .installing,
-        .cancelling
-      ] {
-        let result = EmojiMultilingualModelFeedback.result(original, state: state)
-        #expect(result.isLoading)
-        #expect(result.failure == nil)
-        #expect(result.issue == nil)
-        #expect(result.progressMessage != nil)
-        #expect(!EmojiMultilingualModelFeedback.canDownload(state))
-        for grouped in [false, true] {
-          let content = MojiMojiContent(
-            query: "Ранкова кава", searchStore: EmojiSearchStore(), usageStore: store,
-            enabledSearchProviders: [.multilingual], groupSearchResultsByProvider: grouped,
-            providerResults: [result], canDownloadMultilingualModel: false)
-          #expect(content.sections.first?.status == result.progressMessage)
-          #expect(content.sections.first?.downloadsModel == false)
-          #expect(content.sections.first?.opensSettings == false)
-          #expect(content.navigationLayout.items.isEmpty)
-        }
-      }
-    }
-  }
-
-  @Test func multilingualProgressPreservesCompletedOtherSourceResults() throws {
-    try withStore { store in
-      let progress = EmojiMultilingualModelFeedback.result(
-        .init(provider: .multilingual, matches: []), state: .downloading(progress: 0.25))
-      for grouped in [false, true] {
-        let content = MojiMojiContent(
-          query: "Ранкова кава", searchStore: EmojiSearchStore(), usageStore: store,
-          enabledSearchProviders: [.multilingual, .luna], groupSearchResultsByProvider: grouped,
-          providerResults: [
-            progress,
-            .init(
-              provider: .luna,
-              matches: [
-                .init(id: "2615", value: "☕", score: 1, sourceURLs: [])
-              ])
-          ])
-        #expect(content.navigationLayout.items.map(\.selection.id) == ["2615"])
-        #expect(content.sections.contains { $0.status == progress.progressMessage })
-        #expect(!content.sections.contains { $0.downloadsModel || $0.opensSettings })
-      }
-    }
-  }
-
-  @Test func multilingualDownloadRecoverySurvivesOtherSources() throws {
-    try withStore { store in
-      for state in [EmojiMultilingualModelStore.State.notInstalled, .failed("Install failed")] {
-        let missing = EmojiMultilingualModelFeedback.result(
-          .init(provider: .multilingual, matches: []), state: state)
-        #expect(EmojiMultilingualModelFeedback.canDownload(state))
-        for grouped in [false, true] {
-          for other in [
-            EmojiSearchProviderResult(provider: .luna, matches: [], isLoading: true),
-            .init(provider: .luna, matches: [], failure: "Offline"),
-            .init(
-              provider: .luna,
-              matches: [
-                .init(id: "2615", value: "☕", score: 1, sourceURLs: [])
-              ])
-          ] {
-            let content = MojiMojiContent(
-              query: "Ранкова кава", searchStore: EmojiSearchStore(), usageStore: store,
-              enabledSearchProviders: [.multilingual, .luna], groupSearchResultsByProvider: grouped,
-              providerResults: [other, missing], canDownloadMultilingualModel: true)
-            #expect(content.sections.filter(\.downloadsModel).count == 1)
-            #expect(content.sections.first(where: \.downloadsModel)?.opensSettings == false)
-            #expect(content.navigationLayout.items.count == other.matches.count)
-          }
-        }
-      }
-    }
-  }
-
-  @Test func unavailableModelAndUnrelatedProvidersKeepAccurateFeedback() {
-    let result = EmojiSearchProviderResult(provider: .multilingual, matches: [])
-    let unavailable = EmojiMultilingualModelFeedback.result(result, state: nil)
-    #expect(unavailable.failure == EmojiMultilingualModelFeedback.unavailableMessage)
-    #expect(!EmojiMultilingualModelFeedback.canDownload(nil))
-    #expect(unavailable.issue == nil)
-    let online = EmojiSearchProviderResult(provider: .luna, matches: [], failure: "Offline")
-    #expect(
-      EmojiMultilingualModelFeedback.result(online, state: .downloading(progress: 0.5)) == online)
-    #expect(EmojiMultilingualModelFeedback.result(result, state: .ready) == result)
-  }
-
-  @Test func readyRefreshIsLimitedToInstallationAndDoesNotDuplicateValidationSearch() {
-    let pending = EmojiSearchProviderResult(provider: .multilingual, matches: [], isPending: true)
-    let loading = EmojiSearchProviderResult(provider: .multilingual, matches: [], isLoading: true)
-    let completed = EmojiSearchProviderResult(provider: .multilingual, matches: [])
-    for result in [pending, loading, completed] {
-      #expect(
-        !EmojiMultilingualModelFeedback.shouldRefresh(
-          previous: .checking, current: .ready, result: result))
-      #expect(
-        EmojiMultilingualModelFeedback.shouldRefresh(
-          previous: .installing, current: .ready, result: result))
-      #expect(
-        !EmojiMultilingualModelFeedback.shouldRefresh(
-          previous: .ready, current: .ready, result: result))
-      #expect(
-        !EmojiMultilingualModelFeedback.shouldRefresh(
-          previous: .installing, current: .notInstalled, result: result))
-      #expect(
-        !EmojiMultilingualModelFeedback.shouldRefresh(
-          previous: .cancelling, current: .ready, result: result))
-    }
-    for provider in [EmojiSearchProvider.lexical, .miniLM, .luna] {
-      #expect(
-        !EmojiMultilingualModelFeedback.shouldRefresh(
-          previous: .installing, current: .ready,
-          result: .init(provider: provider, matches: [])))
-    }
-  }
-
   private func content(
-    store: EmojiUsageStore, grouped: Bool, results: [EmojiSearchProviderResult]
+    store: EmojiUsageStore, results: [EmojiSearchProviderResult]
   )
     -> MojiMojiContent
   {
     MojiMojiContent(
       query: "zzzzzz", searchStore: EmojiSearchStore(), usageStore: store,
-      enabledSearchProviders: [.luna], groupSearchResultsByProvider: grouped,
+      enabledSearchProviders: [.openAI],
       providerResults: results)
   }
 

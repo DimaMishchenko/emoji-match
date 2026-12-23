@@ -25,14 +25,12 @@ nonisolated enum EmojiLibraryRecovery {
     }
   }
 
-  /// Never recursively remove a path in the originals directory. Missing copies
-  /// count as cleaned up. A directory or link in place of a file needs attention.
-  static func removeOriginal(_ url: URL) -> Bool {
+  static func removeOriginal(_ url: URL, matching expected: EmojiAssetFile.Identity?) -> Bool {
     url.withUnsafeFileSystemRepresentation { path in
       guard let path else { return false }
       var info = stat()
       guard lstat(path, &info) == 0 else { return errno == ENOENT }
-      guard info.st_mode & S_IFMT == S_IFREG else { return false }
+      guard let expected, EmojiAssetFile.Identity(info) == expected else { return false }
       return unlink(path) == 0 || errno == ENOENT
     }
   }

@@ -1,17 +1,12 @@
 import Foundation
 
-nonisolated struct ChatGPTModel: Identifiable, Equatable, Sendable {
-  let id: String
-  let name: String
-}
-
 nonisolated enum ChatGPTInference {
   typealias Stream = @Sendable (URLRequest) async throws -> String
 
   static func models(
     accessToken: String, load: EmojiOnlineHTTP.Transport
   ) async throws
-    -> [ChatGPTModel]
+    -> [CloudSearchModel]
   {
     var request = try EmojiOnlineHTTP.request(ChatGPTAuthorization.resource + "/models")
     request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
@@ -25,29 +20,39 @@ nonisolated enum ChatGPTInference {
       throw EmojiOnlineSearchError.malformedResponse
     }
     var seen = Set<String>()
-    let choices = items.compactMap { item -> ChatGPTModel? in
+    let choices = items.compactMap { item -> CloudSearchModel? in
       guard item["visibility"] as? String == "list", let id = item["slug"] as? String,
         !id.isEmpty, let name = item["display_name"] as? String, !name.isEmpty,
         seen.insert(id).inserted
       else { return nil }
-      return ChatGPTModel(id: id, name: name)
+      let tiers: [String]
+      if let advertised = item["service_tiers"] {
+        tiers = (advertised as? [[String: Any]])?.compactMap { $0["id"] as? String } ?? []
+      } else {
+        tiers = item["additional_speed_tiers"] as? [String] ?? []
+      }
+      return CloudSearchModel(id: id, name: name, serviceTiers: tiers)
     }
     guard !choices.isEmpty else { throw EmojiSearchIssue(.modelUnavailable) }
     return choices
   }
 
-  static func request(input: String, model: String, accessToken: String) throws -> URLRequest {
+  static func request(
+    input: String, model: CloudSearchModel, speed: SearchResponseSpeed, accessToken: String
+  ) throws -> URLRequest {
     var request = try EmojiOnlineHTTP.request(
       ChatGPTAuthorization.resource + "/responses", method: "POST", timeout: 30)
     request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
     request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
-    request.httpBody = try JSONSerialization.data(withJSONObject: [
-      "model": model, "store": false, "stream": true,
+    var body: [String: Any] = [
+      "model": model.id, "store": false, "stream": true,
       "instructions": EmojiOnlineQuery.instructions
         + #" Respond only with a JSON object of the form {"emojis":["😀"]}. No markdown."#,
       "input": [["role": "user", "content": input]]
-    ])
+    ]
+    if let tier = model.serviceTier(for: speed) { body["service_tier"] = tier }
+    request.httpBody = try JSONSerialization.data(withJSONObject: body)
     return request
   }
 

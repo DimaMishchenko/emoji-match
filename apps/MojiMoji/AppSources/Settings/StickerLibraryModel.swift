@@ -16,7 +16,6 @@ final class StickerLibraryModel {
   var isRefreshing: Bool { store.isRefreshing }
   var needsRecovery: Bool { store.needsLibraryRecovery }
   var needsHistoryRecovery: Bool { store.needsHistoryRecovery }
-  var hasPendingCleanup: Bool { store.hasPendingCleanup }
   var exporting: Bool { store.exporting }
   var importing: Bool { store.importing }
   private(set) var backup: URL?
@@ -90,14 +89,6 @@ final class StickerLibraryModel {
     }
   }
 
-  func retryCleanup() {
-    clearError()
-    if !store.retryCleanup() {
-      errorMessage =
-        "Some copies couldn’t be removed. Check the library folder’s permissions and retry."
-    }
-  }
-
   func importClipboard() async {
     clearError()
     do {
@@ -130,18 +121,9 @@ final class StickerLibraryModel {
   func delete(_ selections: [EmojiSelection]) -> Bool {
     clearError()
     let result = store.deleteImported(selections)
-    var messages: [String] = []
     if !result.failures.isEmpty {
-      messages.append(
-        "Could not delete \(result.failures.sorted().joined(separator: ", ")). Check that the local library is writable, refresh, and try again."
-      )
+      errorMessage = "Couldn’t remove \(result.failures.sorted().joined(separator: ", "))."
     }
-    if result.cleanupPending {
-      messages.append(
-        "Items were removed from the library, but some files still need cleanup. Choose Retry Cleanup."
-      )
-    }
-    if !messages.isEmpty { errorMessage = messages.joined(separator: "\n") }
     return result.succeeded
   }
 

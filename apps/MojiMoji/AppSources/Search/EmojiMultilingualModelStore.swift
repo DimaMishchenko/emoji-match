@@ -122,7 +122,7 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
   @ObservationIgnored private var generation = UUID()
   @ObservationIgnored private var removing = false
   @ObservationIgnored private var readyDirectory: URL?
-  @ObservationIgnored private(set) var confirmedAbsent = false
+  private(set) var confirmedAbsent = false
 
   init(
     descriptor: EmojiMultilingualDownloadDescriptor, applicationSupportRoot: URL,
@@ -234,7 +234,7 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
     return try await task.value
   }
 
-  func startDownload() {
+  func startDownload(onInstalled: @escaping () -> Void = {}) {
     guard operation == nil, !removing else { return }
     let token = UUID()
     generation = token
@@ -264,6 +264,7 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
         guard generation == token else { throw CancellationError() }
         readyDirectory = directory
         state = .ready
+        onInstalled()
         operation = nil
         return directory
       } catch {

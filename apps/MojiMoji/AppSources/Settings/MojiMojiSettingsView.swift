@@ -35,13 +35,12 @@ struct MojiMojiSettingsView: View {
   }
 
   @Binding var page: Page?
-  @Binding var searchConnection: EmojiSearchProvider?
+  @Binding var searchDestination: EmojiSearchSettingsDestination?
   @State private var confirmsClearHistory = false
   let library: StickerLibraryModel
   let genmojiLibrary: StickerLibraryModel
   let onCreateGenmoji: ((CGRect) -> Void)?
-  let onSearchCredentialsChanged: (EmojiSearchProvider) async -> Void
-  var multilingualModel: EmojiMultilingualModelStore? = nil
+  let searchServices: EmojiSearchServices
   let onRemoveMultilingualModel: () async throws -> Void
 
   var body: some View {
@@ -60,9 +59,8 @@ struct MojiMojiSettingsView: View {
         case .general: generalSettings
         case .search:
           EmojiSearchSettingsView(
-            settings: settings, connection: $searchConnection,
-            onCredentialsChanged: onSearchCredentialsChanged,
-            multilingualModel: multilingualModel,
+            settings: settings, destination: $searchDestination,
+            searchServices: searchServices,
             onRemoveMultilingualModel: onRemoveMultilingualModel)
         case .stickers: StickerLibrarySettingsView(model: library)
         case .genmoji:
@@ -111,7 +109,9 @@ struct MojiMojiSettingsView: View {
             .foregroundStyle(Color.ds.danger)
         }
         Toggle("Search selected text", isOn: $settings.prefillSelectedText)
-          .help("Start a search with the text selected when you open the picker.")
+          .help(
+            "Open the picker with your selection. Cloud providers can receive the text and edits."
+          )
         Picker("Default skin tone", selection: $settings.defaultSkinTone) {
           ForEach(DefaultSkinTone.allCases) { tone in
             Text(tone.hand).tag(tone).accessibilityLabel(tone.label)

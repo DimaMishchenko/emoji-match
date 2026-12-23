@@ -22,7 +22,7 @@ final class EmojiAsyncSearchModel {
   private var phase = Phase.idle
   var isLoading: Bool { phase != .idle }
   private(set) var invalidated = false
-  private(set) var failure: String?
+  private var connectionIssue: EmojiSearchIssue?
   private(set) var issue: EmojiSearchIssue?
   private var visibleKey: Key?
   private var visibleMatches: [EmojiSearchMatch] = []
@@ -31,7 +31,6 @@ final class EmojiAsyncSearchModel {
   @ObservationIgnored private var operation: Task<[EmojiSearchMatch], Error>?
   @ObservationIgnored private var cache: [Key: CacheEntry] = [:]
   @ObservationIgnored private var recency: [Key] = []
-  private let failureMessage: String
   private let search: @Sendable (String, String) async throws -> [EmojiSearchMatch]
   private let debounce: Duration
   private let provider: EmojiSearchProvider?
@@ -43,14 +42,12 @@ final class EmojiAsyncSearchModel {
     search: @escaping @Sendable (String, String) async throws -> [EmojiSearchMatch],
     debounce: Duration = .milliseconds(300),
     provider: EmojiSearchProvider? = nil,
-    failureMessage: String = "Online search is unavailable. Local results are still available.",
     cacheCapacity: Int = 64,
     cacheTTL: Duration = .seconds(300),
     now: @escaping () -> ContinuousClock.Instant = { ContinuousClock.now }
   ) {
     self.search = search
     self.provider = provider
-    self.failureMessage = failureMessage
     self.debounce = max(.zero, debounce)
     self.cacheCapacity = max(0, cacheCapacity)
     self.cacheTTL = max(.zero, cacheTTL)
@@ -69,7 +66,6 @@ final class EmojiAsyncSearchModel {
     cancel()
     guard EmojiSearchQuery.accepts(query) else {
       issue = EmojiSearchIssue(.inputTooLong)
-      failure = issue?.message
       return
     }
     let key = Key(query: query, localeIdentifier: localeIdentifier)
@@ -80,6 +76,10 @@ final class EmojiAsyncSearchModel {
     let id = requestID
     if let provider, let route, !route.allows(provider, for: key.query) { return }
     visibleKey = key
+    if let connectionIssue {
+      issue = connectionIssue
+      return
+    }
     if let cached = cachedMatches(for: key) {
       visibleMatches = cached
       return
@@ -115,8 +115,9 @@ final class EmojiAsyncSearchModel {
         phase = .idle
         operation = nil
         if !(error is CancellationError) {
-          issue = EmojiSearchIssue.from(error, fallbackMessage: failureMessage)
-          failure = issue?.message
+          let failure = EmojiSearchIssue.from(error)
+          if provider?.isOnline == true && failure.blocksConnection { connectionIssue = failure }
+          issue = failure
         }
       }
     } onCancel: {
@@ -130,7 +131,7 @@ final class EmojiAsyncSearchModel {
 
   func retry(query: String, localeIdentifier: String, route: EmojiSearchRoute) async {
     guard !invalidated, visibleKey == Key(query: query, localeIdentifier: localeIdentifier),
-      let issue, issue.recovery == .retry || issue.recovery == .wait,
+      let issue, issue.kind == .timedOut,
       issue.retryAt.map({ $0 <= Date() }) ?? true
     else { return }
     await request(query: query, localeIdentifier: localeIdentifier, route: route)
@@ -153,16 +154,20 @@ final class EmojiAsyncSearchModel {
     guard !key.query.isEmpty else {
       return EmojiSearchProviderResult(provider: provider, matches: [])
     }
+    if let connectionIssue {
+      return EmojiSearchProviderResult(provider: provider, matches: [], issue: connectionIssue)
+    }
     guard visibleKey == key else {
       return EmojiSearchProviderResult(provider: provider, matches: [], isPending: true)
     }
     return EmojiSearchProviderResult(
       provider: provider, matches: visibleMatches, isLoading: phase == .searching,
-      failure: failure, isPending: phase == .waiting, issue: issue)
+      isPending: phase == .waiting, issue: issue)
   }
 
   func invalidate() {
     invalidated = true
+    connectionIssue = nil
     clear()
   }
 
@@ -185,7 +190,6 @@ final class EmojiAsyncSearchModel {
     visibleKey = nil
     visibleMatches = []
     phase = .idle
-    failure = nil
     issue = nil
   }
 

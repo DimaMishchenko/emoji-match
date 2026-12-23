@@ -5,20 +5,20 @@ import SwiftUI
 
 struct MojiMojiView: View {
   let contentWidth: CGFloat
+  let settings: AppSettings
   let searchStore: EmojiSearchStore
   let usageStore: EmojiUsageStore
   let onSubmit: (EmojiSelection) -> Void
   let onSelectEmoji: (EmojiSelection) -> Void
-  let onCreateGenmoji: ((String) -> Void)?
+  let onCreateGenmoji: (String) -> Void
+  let creation: NativeGenmoji.Availability
   let defaultSkinTone: DefaultSkinTone
   let allowsRichContent: Bool
   let onClose: () -> Void
   let onCopySelection: ((EmojiSelection) -> Void)?
-  let onOpenSearchSettings: ((EmojiSearchProvider?) -> Void)?
+  let onOpenSettings: (MojiMojiSettingsView.Page, EmojiSearchSettingsDestination?) -> Void
   let onClearQuery: (() -> Void)?
   let prefilled: Bool
-  let multilingualModel: EmojiMultilingualModelStore?
-  @State private var multilingualRefresh: Task<Void, Never>?
 
   @State private var query = ""
   @FocusState private var isGridFocused: Bool
@@ -27,20 +27,18 @@ struct MojiMojiView: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.locale) private var locale
   let enabledSearchProviders: Set<EmojiSearchProvider>
-  let configuredCloudProviders: Set<EmojiSearchProvider>
-  let groupSearchResultsByProvider: Bool
   @State private var searchModels: [EmojiSearchProviderModel]
   @State private var route: EmojiSearchRoute
-  @State private var jumpToProvider: EmojiSearchProvider?
-  @State private var showingSelectionPrivacy = false
-  private var availableProviders: Set<EmojiSearchProvider> {
-    enabledSearchProviders.subtracting(
-      searchModels.compactMap {
-        $0.model.invalidated ? $0.provider : nil
-      })
-  }
+  @State private var showsIntelligenceSetup = false
+  @State private var recommendation: PickerRecommendation?
+  @State private var retriedResources = false
   private var eligibleProviders: Set<EmojiSearchProvider> {
-    route.providers.intersection(availableProviders)
+    var providers = route.providers
+    for source in searchModels where source.model.invalidated { providers.remove(source.provider) }
+    if !settings.multilingualSearchEnabled && !settings.awaitsMultilingualValidation {
+      providers.remove(.multilingual)
+    }
+    return providers
   }
   @State private var searchRevision = 0
   @State private var gridNavigationActive = false
@@ -51,25 +49,24 @@ struct MojiMojiView: View {
 
   init(
     contentWidth: CGFloat,
+    settings: AppSettings,
     searchStore: EmojiSearchStore,
     usageStore: EmojiUsageStore,
     onSubmit: @escaping (EmojiSelection) -> Void,
     onSelectEmoji: @escaping (EmojiSelection) -> Void,
-    onCreateGenmoji: ((String) -> Void)?,
+    onCreateGenmoji: @escaping (String) -> Void,
     onClose: @escaping () -> Void,
     initialQuery: String = "",
     allowsRichContent: Bool = true,
     defaultSkinTone: DefaultSkinTone = .yellow,
     onCopySelection: ((EmojiSelection) -> Void)? = nil,
-    enabledSearchProviders: Set<EmojiSearchProvider> = [.lexical],
-    configuredCloudProviders: Set<EmojiSearchProvider> = [],
-    groupSearchResultsByProvider: Bool = false,
     searchModels: [EmojiSearchProviderModel] = [],
-    multilingualModel: EmojiMultilingualModelStore? = nil,
     onClearQuery: (() -> Void)? = nil,
-    onOpenSearchSettings: ((EmojiSearchProvider?) -> Void)? = nil
+    onOpenSettings: @escaping (MojiMojiSettingsView.Page, EmojiSearchSettingsDestination?) -> Void
   ) {
     let initialQuery = EmojiSearchQuery.limited(initialQuery)
+    self.settings = settings
+    self.creation = allowsRichContent ? NativeGenmoji.availability : .unavailable
     self.defaultSkinTone = defaultSkinTone
     self.allowsRichContent = allowsRichContent
     self.contentWidth = contentWidth
@@ -83,12 +80,9 @@ struct MojiMojiView: View {
     self._query = State(initialValue: initialQuery)
     self.prefilled = !initialQuery.isEmpty
     self.onClearQuery = onClearQuery
-    self.enabledSearchProviders = enabledSearchProviders
-    self.configuredCloudProviders = configuredCloudProviders
-    self.groupSearchResultsByProvider = groupSearchResultsByProvider
+    self.enabledSearchProviders = settings.searchProviders(prefilled: prefilled)
     self._searchModels = State(initialValue: searchModels)
-    self.onOpenSearchSettings = onOpenSearchSettings
-    self.multilingualModel = multilingualModel
+    self.onOpenSettings = onOpenSettings
     self._route = State(
       initialValue: EmojiSearchRoute(
         enabled: enabledSearchProviders, query: initialQuery))
@@ -97,12 +91,18 @@ struct MojiMojiView: View {
   var body: some View {
     let results = providerResults
     let content = content(for: results)
+    let hasMatches = content.sections.contains { !$0.items.isEmpty }
+    let feedback = PickerSearchFeedback(
+      results: results, hasMatches: hasMatches, preparing: searchStore.isPreparing,
+      prefilled: prefilled)
+    let canOffer =
+      feedback.canRecommend && !needsReload && !showsIntelligenceSetup
+      && usageStore.failedDeletion == nil && !query.isEmpty
 
     ZStack(alignment: .top) {
       BrowserView(
         contentWidth: contentWidth,
         horizontalContentInset: EmojiPickerMetrics.gridHorizontalInset,
-        searchStore: searchStore,
         usageStore: usageStore,
         searchQuery: query,
         selectedItemID: selectedItemID(in: content),
@@ -125,10 +125,10 @@ struct MojiMojiView: View {
         onSelectEmoji: onSelectEmoji,
         onCopySelection: onCopySelection,
         content: content,
-        onOpenSearchSettings: onOpenSearchSettings,
-        multilingualModel: multilingualModel,
-        onRetry: retry,
-        jumpToProvider: $jumpToProvider,
+        footer: PickerFooter(
+          hints: hints(for: feedback, hasMatches: hasMatches),
+          onAction: perform, onDismiss: dismiss
+        ),
         categoryPage: $categoryPage,
         variantRequestID: $variantRequestID
       )
@@ -154,22 +154,29 @@ struct MojiMojiView: View {
       .padding(.top, EmojiPickerMetrics.topBarHeight)
       .frame(height: EmojiPickerMetrics.expandedHeight)
 
-      topBar(results)
+      topBar
     }
     .frame(
       width: contentWidth,
       height: EmojiPickerMetrics.expandedHeight,
       alignment: .top
     )
-    .alert(
-      "Library Needs Attention",
-      isPresented: Binding(
-        get: { usageStore.libraryWarning != nil },
-        set: { if !$0 { usageStore.libraryWarning = nil } })
-    ) {
-      Button("OK") { usageStore.libraryWarning = nil }
-    } message: {
-      Text(usageStore.libraryWarning ?? "")
+    .onChange(of: needsReload, initial: true) { _, failed in
+      guard failed, !retriedResources else { return }
+      retriedResources = true
+      reloadResources()
+    }
+    .task(id: canOffer ? searchRevision : nil) {
+      recommendation = nil
+      if canOffer { await offerRecommendation() }
+    }
+    .onChange(of: results) { _, answers in
+      for answer in answers
+      where answer.provider.isOnline && !answer.isPending && !answer.isLoading
+        && answer.issue == nil
+      {
+        settings.pickerHints.clearRepairs(for: answer.provider)
+      }
     }
     .onChange(of: isGridFocused) { _, focused in
       guard focused else { return }
@@ -180,9 +187,6 @@ struct MojiMojiView: View {
       } else {
         gridNavigationActive = true
       }
-    }
-    .onChange(of: showingSelectionPrivacy) { _, presented in
-      if !presented { presentation?.restoreSearchFocus() }
     }
     .onChange(of: ObjectIdentifier(content), initial: true) { _, _ in
       navigation.update(for: content, newQuery: false, navigating: gridNavigationActive)
@@ -202,10 +206,7 @@ struct MojiMojiView: View {
       await withTaskGroup(of: Void.self) { group in
         for source in searchModels {
           let model = source.model
-          let missing =
-            source.provider == .multilingual
-            && (multilingualModel?.confirmedAbsent ?? true)
-          if eligible.contains(source.provider) && !missing {
+          if eligible.contains(source.provider) {
             group.addTask { @MainActor in
               guard !Task.isCancelled, self.query == query, locale.identifier == localeIdentifier
               else { return }
@@ -219,16 +220,10 @@ struct MojiMojiView: View {
         }
       }
     }
-    .onChange(of: multilingualModel?.state) { previous, current in
-      refreshMultilingualModel(previous: previous, current: current)
-    }
-    .onChange(of: locale.identifier) { _, _ in
-      multilingualRefresh?.cancel()
-      multilingualRefresh = nil
-    }
     .onDisappear {
       cancelSearches(clear: true)
       contentCache.clear()
+      usageStore.failedDeletion = nil
     }
   }
 
@@ -242,41 +237,24 @@ struct MojiMojiView: View {
     return navigation.returnTargetID(in: content.navigationLayout)
   }
 
-  private func topBar(_ results: [EmojiSearchProviderResult]) -> some View {
-    let privacy = EmojiSearchPrivacy(
-      prefilled: prefilled, configured: configuredCloudProviders,
-      allowed: availableProviders.intersection(EmojiSearchProvider.online))
-    return HStack(spacing: EmojiPickerMetrics.headerControlSpacing) {
+  private var topBar: some View {
+    HStack(spacing: EmojiPickerMetrics.headerControlSpacing) {
       NativeEmojiSearchField(
         text: Binding(get: { query }, set: updateQuery),
-        cloudDisclosure: privacy.allowed.isEmpty ? nil : privacy.summary,
         onFocusSearch: { gridNavigationActive = false }, onKeyDown: handleSearchKey
       )
       .controlSize(.large)
       .frame(maxWidth: .infinity)
       .frame(height: EmojiPickerMetrics.searchHeight)
       .glassEffect(.regular.tint(.black.opacity(0.075)), in: Capsule())
-      if prefilled && !configuredCloudProviders.isEmpty {
-        EmojiSearchPrivacyButton(
-          isPresented: $showingSelectionPrivacy, search: privacy, results: results,
-          onShowResults: { provider in
-            navigation.selectProvider(provider, in: currentContent)
-            gridNavigationActive = true
-            jumpToProvider = provider
-          }, onOpenSettings: onOpenSearchSettings)
-      }
-      if query.count >= 224 {
-        Text("\(query.count)/\(EmojiSearchQuery.maximumCharacters)")
-          .font(.ds.caption)
-          .monospacedDigit()
-          .foregroundStyle(Color.ds.textSecondary)
-          .fixedSize()
-          .accessibilityLabel(
-            "\(query.count) of \(EmojiSearchQuery.maximumCharacters) characters")
-      }
-      if allowsRichContent, let onCreateGenmoji {
+      if creation != .unavailable {
         Button {
-          onCreateGenmoji(query.trimmingCharacters(in: .whitespacesAndNewlines))
+          if creation == .needsAppleIntelligence {
+            showsIntelligenceSetup = true
+            presentation?.restoreSearchFocus()
+          } else {
+            onCreateGenmoji(query.trimmingCharacters(in: .whitespacesAndNewlines))
+          }
         } label: {
           GenmojiButtonArtwork().offset(y: -1)
             .frame(width: EmojiPickerMetrics.actionSize, height: EmojiPickerMetrics.actionSize)
@@ -316,6 +294,89 @@ struct MojiMojiView: View {
     }
   }
 
+  private var needsReload: Bool {
+    EmojiBrowserCatalog.shared.loadError != nil
+      || (!query.isEmpty && searchStore.loadError != nil)
+  }
+
+  private func reloadResources() {
+    let catalog = EmojiBrowserCatalog.shared
+    if catalog.loadError != nil { catalog.reload() }
+    if searchStore.loadError != nil { searchStore.reload() }
+  }
+
+  private func hints(for feedback: PickerSearchFeedback, hasMatches: Bool) -> [PickerHint] {
+    if usageStore.failedDeletion != nil { return [.retryDeletion] }
+    if showsIntelligenceSetup { return [.genmoji] }
+    if needsReload && retriedResources && !hasMatches && !searchStore.isPreparing {
+      return [.reload]
+    }
+    let repairs = feedback.repairs.filter { settings.pickerHints.isVisible($0) }
+    if !repairs.isEmpty { return PickerHint.connectionHints(repairs) }
+    if feedback.canRecommend, let recommendation { return [.recommendation(recommendation)] }
+    return []
+  }
+
+  private func offerRecommendation() async {
+    guard !query.isEmpty, !isComposing,
+      query.lazy.filter(\.isLetter).prefix(3).count == 3,
+      let tip = settings.pickerHints.recommendation(
+        cloud: settings.canRecommendCloud,
+        multilingual: settings.canRecommendMultilingual)
+    else { return }
+    do { try await Task.sleep(for: .milliseconds(800)) } catch { return }
+    if tip == .multilingual {
+      guard await PickerRecommendation.isMultilingualQuery(query) else { return }
+    }
+    guard !Task.isCancelled, !isComposing else { return }
+    recommendation = tip
+    settings.pickerHints.didPresentRecommendation()
+  }
+
+  private func dismiss(_ hint: PickerHint) {
+    switch hint {
+    case .recommendation(let tip):
+      settings.pickerHints.snoozeRecommendation(tip)
+      recommendation = nil
+    case .reviewConnections(let repairs):
+      settings.pickerHints.snooze(repairs)
+    case .repair(let repair):
+      settings.pickerHints.snooze([repair])
+    case .genmoji:
+      showsIntelligenceSetup = false
+    case .retryDeletion:
+      usageStore.failedDeletion = nil
+    case .reload: break
+    }
+    presentation?.restoreSearchFocus()
+  }
+
+  private func perform(_ hint: PickerHint) {
+    switch hint {
+    case .recommendation(let tip):
+      settings.pickerHints.snoozeRecommendation(tip)
+      onOpenSettings(.search, tip == .cloud ? .cloud : .multilingual)
+    case .reviewConnections(let repairs):
+      onOpenSettings(.search, .repairs(repairs))
+    case .repair(let repair):
+      if repair.action == .retry {
+        retry(repair.provider)
+        presentation?.restoreSearchFocus()
+      } else {
+        onOpenSettings(.search, .repairs([repair]))
+      }
+    case .genmoji:
+      onClose()
+      NativeGenmoji.openIntelligenceSettings()
+    case .retryDeletion:
+      usageStore.retryDeletion()
+      presentation?.restoreSearchFocus()
+    case .reload:
+      reloadResources()
+      presentation?.restoreSearchFocus()
+    }
+  }
+
   private func retry(_ provider: EmojiSearchProvider) {
     guard eligibleProviders.contains(provider),
       let source = searchModels.first(where: { $0.provider == provider })
@@ -332,7 +393,9 @@ struct MojiMojiView: View {
   private func updateQuery(_ value: String) {
     let value = EmojiSearchQuery.limited(value)
     guard query != value else { return }
-    showingSelectionPrivacy = false
+    showsIntelligenceSetup = false
+    recommendation = nil
+    usageStore.failedDeletion = nil
     PickerPerformance.mark("Edit")
     // A rapid edit and Undo can coalesce into the same visible string. A new
     // task must replace the requests cancelled by the intervening edit.
@@ -345,7 +408,6 @@ struct MojiMojiView: View {
     }
     route = EmojiSearchRoute(enabled: enabledSearchProviders, query: value)
     query = value
-    jumpToProvider = nil
     gridNavigationActive = false
     navigation.update(for: currentContent, newQuery: true, navigating: false)
     PickerPerformance.mark("LocalResults")
@@ -408,26 +470,13 @@ struct MojiMojiView: View {
       query: query, page: categoryPage,
       indexRevision: searchStore.revision, preparing: searchStore.isPreparing,
       catalogRevision: catalog.revision, libraryRevision: usageStore.revision,
-      localeIdentifier: locale.identifier, providers: eligibleProviders, responses: providerResults,
-      canDownload: EmojiMultilingualModelFeedback.canDownload(multilingualModel?.state),
-      canCancel: canCancelMultilingualModel,
-      grouped: groupSearchResultsByProvider)
+      localeIdentifier: locale.identifier, providers: eligibleProviders, responses: providerResults)
     return contentCache.snapshot(for: key) {
       MojiMojiContent(
         query: query, searchStore: searchStore, usageStore: usageStore, catalog: catalog,
         page: categoryPage, allowsRichContent: allowsRichContent, defaultSkinTone: defaultSkinTone,
         enabledSearchProviders: eligibleProviders,
-        protectsSelectedText: prefilled && !configuredCloudProviders.isEmpty,
-        groupSearchResultsByProvider: groupSearchResultsByProvider,
-        providerResults: key.responses,
-        canDownloadMultilingualModel: key.canDownload, canCancelMultilingualModel: key.canCancel)
-    }
-  }
-
-  private var canCancelMultilingualModel: Bool {
-    switch multilingualModel?.state {
-    case .downloading?, .installing?: true
-    default: false
+        providerResults: key.responses)
     }
   }
 
@@ -436,40 +485,12 @@ struct MojiMojiView: View {
     let active = eligibleProviders
     return searchModels.compactMap { source in
       guard active.contains(source.provider) else { return nil }
-      let result = source.model.result(
+      return source.model.result(
         for: query, localeIdentifier: locale.identifier, provider: source.provider)
-      guard source.provider == .multilingual else { return result }
-      return EmojiMultilingualModelFeedback.result(result, state: multilingualModel?.state)
-    }
-  }
-
-  private func refreshMultilingualModel(
-    previous: EmojiMultilingualModelStore.State?, current: EmojiMultilingualModelStore.State?
-  ) {
-    guard eligibleProviders.contains(.multilingual),
-      EmojiSearchQuery.normalized(query)?.isEmpty == false,
-      let source = searchModels.first(where: { $0.provider == .multilingual })
-    else { return }
-    let query = query
-    let localeIdentifier = locale.identifier
-    let result = source.model.result(
-      for: query, localeIdentifier: localeIdentifier, provider: .multilingual)
-    guard
-      EmojiMultilingualModelFeedback.shouldRefresh(
-        previous: previous, current: current, result: result)
-    else { return }
-    multilingualRefresh?.cancel()
-    multilingualRefresh = Task { @MainActor in
-      guard !Task.isCancelled, self.query == query, locale.identifier == localeIdentifier,
-        eligibleProviders.contains(.multilingual), multilingualModel?.state == .ready
-      else { return }
-      await source.model.request(query: query, localeIdentifier: localeIdentifier, route: route)
     }
   }
 
   private func cancelSearches(clear: Bool = false) {
-    multilingualRefresh?.cancel()
-    multilingualRefresh = nil
     for source in searchModels {
       if clear { source.model.clear() } else { source.model.cancel() }
     }
@@ -492,9 +513,7 @@ struct MojiMojiView: View {
 
   private func escape() -> KeyPress.Result {
     guard !isComposing else { return .ignored }
-    if showingSelectionPrivacy {
-      showingSelectionPrivacy = false
-    } else if query.isEmpty {
+    if query.isEmpty {
       onClose()
     } else {
       updateQuery("")
@@ -568,12 +587,14 @@ struct MojiMojiView: View {
       .frame(height: .ds.spacing.xs)
     MojiMojiView(
       contentWidth: EmojiPickerMetrics.contentWidth,
+      settings: AppSettings(),
       searchStore: EmojiSearchStore(),
       usageStore: EmojiUsageStore(),
       onSubmit: { _ in },
       onSelectEmoji: { _ in },
       onCreateGenmoji: { _ in },
-      onClose: {}
+      onClose: {},
+      onOpenSettings: { _, _ in }
     )
     .frame(width: EmojiPickerMetrics.contentWidth, height: EmojiPickerMetrics.expandedHeight)
   }

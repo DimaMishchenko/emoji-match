@@ -54,9 +54,10 @@ import Testing
   @Test func cloudSnapshotsDistinguishTypingFromSearchingAndCachedResults() async throws {
     let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
-      search: { try await provider.search($0, $1) }, debounce: .milliseconds(300), provider: .luna)
+      search: { try await provider.search($0, $1) }, debounce: .milliseconds(300), provider: .openAI
+    )
     func snapshot() -> EmojiSearchProviderResult {
-      model.result(for: "cat", localeIdentifier: "en", provider: .luna)
+      model.result(for: "cat", localeIdentifier: "en", provider: .openAI)
     }
     let waiting = Task { await model.request(query: "cat", localeIdentifier: "en") }
     try await waitUntil { model.isLoading }
@@ -86,7 +87,7 @@ import Testing
     try await Task.sleep(for: .milliseconds(60))
     #expect(await provider.calls.isEmpty)
     #expect(!model.isLoading)
-    #expect(model.failure == nil)
+    #expect(model.issue == nil)
     #expect(model.matches(for: "first", localeIdentifier: "en").isEmpty)
 
     let settled = Task { await model.request(query: "ordinary cat", localeIdentifier: "en") }
@@ -109,7 +110,7 @@ import Testing
     await provider.complete(0, with: .success([Self.dog]))
     await old.value
     #expect(model.matches(for: "new", localeIdentifier: "en") == [Self.cat])
-    #expect(model.failure == nil)
+    #expect(model.issue == nil)
     #expect(!model.isLoading)
 
     let retry = Task { await model.request(query: "old", localeIdentifier: "en") }
@@ -129,13 +130,13 @@ import Testing
     await provider.complete(0, with: .failure(SearchFixtureError.privateServerBody))
     await old.value
     #expect(model.isLoading)
-    #expect(model.failure == nil)
+    #expect(model.issue == nil)
     await provider.complete(1, with: .success([Self.cat]))
     await current.value
-    #expect(model.failure == nil)
+    #expect(model.issue == nil)
   }
 
-  @Test func currentFailureUsesOwnedMessageAndOldFailureCannotOverwriteIt() async throws {
+  @Test func currentFailureUsesOwnedIssueAndOldFailureCannotOverwriteIt() async throws {
     let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
       search: { try await provider.search($0, $1) }, debounce: .zero)
@@ -145,14 +146,14 @@ import Testing
     try await provider.waitForCalls(2)
     await provider.complete(1, with: .failure(SearchFixtureError.privateServerBody))
     await current.value
-    #expect(model.failure == "Online search is unavailable. Local results are still available.")
+    #expect(model.issue?.kind == .unavailable)
     #expect(!model.isLoading)
     #expect(model.matches(for: "current", localeIdentifier: "en").isEmpty)
     await provider.complete(0, with: .failure(CancellationError()))
     await old.value
-    #expect(model.failure == "Online search is unavailable. Local results are still available.")
+    #expect(model.issue?.kind == .unavailable)
     await model.request(query: "", localeIdentifier: "en")
-    #expect(model.failure == nil)
+    #expect(model.issue == nil)
   }
 
   @Test func cachePreservesFullPhraseLocaleAndUsesBoundedLeastRecentEntries() async {
@@ -210,24 +211,23 @@ import Testing
   @Test func providerSnapshotsHideStaleLoadingAndFailureAsWellAsMatches() async throws {
     let provider = SearchProviderFixture()
     let model = EmojiAsyncSearchModel(
-      search: { try await provider.search($0, $1) }, debounce: .zero,
-      failureMessage: "Provider failed")
+      search: { try await provider.search($0, $1) }, debounce: .zero)
     let pending = Task { await model.request(query: "cat", localeIdentifier: "en") }
     try await provider.waitForCalls(1)
-    #expect(model.result(for: "cat", localeIdentifier: "en", provider: .luna).isLoading)
+    #expect(model.result(for: "cat", localeIdentifier: "en", provider: .openAI).isLoading)
     for (query, locale) in [("dog", "en"), ("cat", "fr"), ("", "en")] {
       #expect(
-        model.result(for: query, localeIdentifier: locale, provider: .luna)
-          == EmojiSearchProviderResult(provider: .luna, matches: [], isPending: !query.isEmpty))
+        model.result(for: query, localeIdentifier: locale, provider: .openAI)
+          == EmojiSearchProviderResult(provider: .openAI, matches: [], isPending: !query.isEmpty))
     }
     await provider.complete(0, with: .failure(SearchFixtureError.privateServerBody))
     await pending.value
     #expect(
-      model.result(for: "cat", localeIdentifier: "en", provider: .luna).failure
-        == "Provider failed")
-    #expect(model.result(for: "dog", localeIdentifier: "en", provider: .luna).failure == nil)
+      model.result(for: "cat", localeIdentifier: "en", provider: .openAI).issue?.kind
+        == .unavailable)
+    #expect(model.result(for: "dog", localeIdentifier: "en", provider: .openAI).issue == nil)
     model.cancel()
-    #expect(model.result(for: "cat", localeIdentifier: "en", provider: .luna).failure == nil)
+    #expect(model.result(for: "cat", localeIdentifier: "en", provider: .openAI).issue == nil)
   }
 
   @Test func dismissRejectsPendingResultsAndRetainsUsefulCache() async throws {
@@ -246,7 +246,7 @@ import Testing
     await provider.complete(1, with: .success([Self.dog]))
     await pending.value
     #expect(model.matches(for: "pending", localeIdentifier: "en").isEmpty)
-    #expect(model.failure == nil)
+    #expect(model.issue == nil)
     await model.request(query: "cached", localeIdentifier: "en")
     #expect(model.matches(for: "cached", localeIdentifier: "en") == [Self.cat])
     #expect(await provider.calls.count == 2)
@@ -262,7 +262,7 @@ import Testing
     try await waitUntil { !model.isLoading }
     await provider.complete(0, with: .failure(SearchFixtureError.privateServerBody))
     await pending.value
-    #expect(model.failure == nil)
+    #expect(model.issue == nil)
     #expect(model.matches(for: "cat", localeIdentifier: "en").isEmpty)
   }
 
@@ -273,7 +273,6 @@ import Testing
     await model.request(query: "cat", localeIdentifier: "en")
     await model.request(query: String(repeating: " ", count: 2001) + "cat", localeIdentifier: "en")
     #expect(model.issue == EmojiSearchIssue(.inputTooLong))
-    #expect(model.failure == model.issue?.message)
     #expect(!model.isLoading)
     #expect(await recorder.calls.count == 1)
     #expect(model.matches(for: "cat", localeIdentifier: "en").isEmpty)
@@ -297,20 +296,18 @@ import Testing
     await provider.complete(0, with: .failure(EmojiSearchIssue(.rejectedCredential)))
     await old.value
     #expect(model.issue == expected)
-    #expect(model.failure == expected.message)
-    #expect(model.result(for: "new", localeIdentifier: "en", provider: .luna).issue == expected)
-    #expect(!model.result(for: "new", localeIdentifier: "en", provider: .luna).isPending)
-    #expect(model.result(for: "old", localeIdentifier: "en", provider: .luna).isPending)
-    #expect(model.result(for: "old", localeIdentifier: "en", provider: .luna).issue == nil)
+    #expect(model.result(for: "new", localeIdentifier: "en", provider: .openAI).issue == expected)
+    #expect(!model.result(for: "new", localeIdentifier: "en", provider: .openAI).isPending)
+    #expect(model.result(for: "old", localeIdentifier: "en", provider: .openAI).isPending)
+    #expect(model.result(for: "old", localeIdentifier: "en", provider: .openAI).issue == nil)
     model.cancel()
     #expect(model.issue == nil)
-    #expect(model.failure == nil)
   }
 
-  @Test func providerIssuesMapToOwnedMessagesAndUnknownErrorsUseInjectedFallback() async {
+  @Test func providerIssuesMapToOwnedKindsAndDiscardUnknownErrors() async {
     let cases: [(any Error, EmojiSearchIssue.Kind)] = [
       (EmojiOnlineSearchError.httpStatus(401), .rejectedCredential),
-      (EmojiOnlineSearchError.httpStatus(403), .rejectedCredential),
+      (EmojiOnlineSearchError.httpStatus(403), .insufficientPermission),
       (EmojiOnlineSearchError.httpStatus(404), .modelUnavailable),
       (EmojiOnlineSearchError.timedOut, .timedOut),
       (EmojiOnlineSearchError.offline, .offline),
@@ -322,13 +319,54 @@ import Testing
       let model = EmojiAsyncSearchModel(search: { _, _ in throw error }, debounce: .zero)
       await model.request(query: "cat", localeIdentifier: "en")
       #expect(model.issue?.kind == kind)
-      #expect(model.failure == EmojiSearchIssue(kind).message)
     }
     let model = EmojiAsyncSearchModel(
-      search: { _, _ in throw SearchFixtureError.privateServerBody }, debounce: .zero,
-      failureMessage: "Owned fallback")
+      search: { _, _ in throw SearchFixtureError.privateServerBody }, debounce: .zero)
     await model.request(query: "cat", localeIdentifier: "en")
-    #expect(model.issue?.message == "Owned fallback")
+    #expect(model.issue == EmojiSearchIssue(.unavailable))
+  }
+
+  @Test(arguments: [
+    EmojiSearchIssue.Kind.signIn, .rejectedCredential, .insufficientPermission,
+    .quotaExceeded, .billingProblem, .planPermission, .planLimit, .planRestricted,
+    .planConfiguration
+  ])
+  func blockedConnectionSkipsNewRowsAndRequestsForThisPicker(kind: EmojiSearchIssue.Kind) async {
+    let recorder = SearchRecorder(result: [])
+    let model = EmojiAsyncSearchModel(
+      search: { query, locale in
+        _ = await recorder.search(query, locale)
+        throw EmojiSearchIssue(kind)
+      }, debounce: .zero, provider: .chatGPT)
+    await model.request(query: "fruit", localeIdentifier: "en")
+    model.cancel()
+    let snapshot = model.result(for: "tea", localeIdentifier: "en", provider: .chatGPT)
+    #expect(!snapshot.isPending && !snapshot.isLoading)
+    #expect(snapshot.issue?.kind == kind)
+    #expect(model.result(for: "", localeIdentifier: "en", provider: .chatGPT).issue == nil)
+    model.clear()
+    await model.request(query: "tea", localeIdentifier: "en")
+    #expect(model.issue?.kind == kind)
+    #expect(await recorder.calls.count == 1)
+    model.invalidate()
+    #expect(model.result(for: "tea", localeIdentifier: "en", provider: .chatGPT).issue == nil)
+  }
+
+  @Test(arguments: [
+    EmojiSearchIssue.Kind.offline, .timedOut, .rateLimited, .unavailable, .unreadableCredential
+  ])
+  func transientFailureAllowsTheNextQuery(kind: EmojiSearchIssue.Kind) async {
+    let model = EmojiAsyncSearchModel(
+      search: { query, _ in
+        if query == "first" { throw EmojiSearchIssue(kind) }
+        return [Self.cat]
+      }, debounce: .zero, provider: .openAI)
+    await model.request(query: "first", localeIdentifier: "en")
+    #expect(model.issue?.kind == kind)
+    #expect(model.result(for: "cat", localeIdentifier: "en", provider: .openAI).isPending)
+    await model.request(query: "cat", localeIdentifier: "en")
+    #expect(model.issue == nil)
+    #expect(model.matches(for: "cat", localeIdentifier: "en") == [Self.cat])
   }
 
   private static let cat = EmojiSearchMatch(id: "1F408", value: "🐈", score: 0.9, sourceURLs: [])
