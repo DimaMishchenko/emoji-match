@@ -181,7 +181,7 @@ internal struct EmojiCatalog: Sendable {
         try resolveLocaleIdentifiers(
           requestedLocales: locales,
           metadata: metadata,
-          available: localizationIndex.availableLocaleIdentifiers
+          localizationIndex: localizationIndex
         )
       }
 
@@ -272,14 +272,9 @@ internal struct EmojiCatalog: Sendable {
   internal func resolveLocaleIdentifiers(
     requestedLocales: [Locale],
     metadata: Metadata,
-    available: [String]
+    localizationIndex: BundledLocalizationIndex
   ) throws -> [String] {
     var resolved: [String] = []
-    let localizationIndex = BundledLocalizationIndex(
-      defaultLocaleIdentifier: metadata.defaultLocaleIdentifier,
-      availableLocaleIdentifiers: available
-    )
-
     for locale in requestedLocales {
       let identifier = try resolveLocaleIdentifier(
         requested: locale,

@@ -1,43 +1,13 @@
-## Code Style
+# Moji Moji
 
-Use built-in `swift-format` as the source of truth for code style and linting.
-
-- Configuration file: `.swift-format` at repository root.
-- Run lint on code changes:
-  `swift format lint Sources Tests apps -r -p`
-- Auto-format where possible:
-  `swift format Sources Tests apps -r -p -i`
-- Fix all the reported issues.
-
-## Tooling
-
-Repository structure:
-
-- The root package is SwiftPM-based and is the source of truth for shared packages and tests.
-- Only put reusable cross-app modules in `Package.swift`. App-specific modules and tests must live
-  under `apps/` and be modeled with Tuist/local targets instead of SwiftPM targets.
-- App code lives under `apps/` and is managed through Tuist manifests.
-- Tuist generates the workspace/projects used for app builds and runs. Regenerate when Tuist
-  manifests, package dependencies, target structure, or buildable folder membership changes. Do not
-  regenerate for source-only edits inside existing buildable folders.
-  Regenerate with:
-  `tuist generate --no-open`
-
-Use the `swift` CLI for SwiftPM package workflows at the repository root, including `swift build`, `swift test`, and other package-oriented commands.
-
-Use the `xcodebuildmcp` CLI by default for Xcode, Tuist workspace, simulator, device, and other Apple-platform app workflows in this repository.
-
-- Before falling back from `xcodebuildmcp`, verify that the needed workflow is unavailable or insufficient in the installed CLI, not just absent from the currently exposed agent tool surface.
-
-Fallback order for `xcodebuildmcp`-driven workflows:
-
-- Fall back to `xcodebuild` when the `xcodebuildmcp` CLI is unavailable or insufficient.
-- When using `xcodebuild` directly, pipe output through `xcbeautify`.
-
-## Specs And Contracts
-
-If a change modifies behavior, public API, generation rules, file formats, or invariants, update the corresponding spec or contract document in the same logic change.
-
-## Temporary State Hygiene
-
-Tests and tools that create temporary files or directories must clean them up automatically.
+- Keep shared modules in the root Swift package. App code and tests belong in `apps/MojiMoji`.
+  Edit Tuist manifests and regenerate for dependency, target or buildable-folder changes.
+- Use native SwiftUI controls and local `DesignSystem` tokens. App targets default to MainActor.
+- Express behavior in code and focused tests. Keep app tests to logic, storage and transport.
+  Check UI changes in the running app with an isolated profile and a disposable recipient.
+- Update the [feature map](apps/MojiMoji/Documentation/FeatureMap.md) only when you add, remove
+  or rename a feature or change how users reach it. Keep entries short.
+- Run `scripts/check`. Use `scripts/check --full` for model changes and `scripts/check-emoji-data`
+  for catalog generation changes. See the [README](README.md) for app schemes and isolation limits.
+- Use fakes for cloud requests. Keep paid calls and changes to system settings explicit.
+  Clean up your temporary files and processes. Report what you verified and any gaps.

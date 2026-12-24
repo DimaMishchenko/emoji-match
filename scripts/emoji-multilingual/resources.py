@@ -91,6 +91,15 @@ def inventory(source):
     return manifest['revision'], files
 
 
+def verify(source, descriptor_path):
+    descriptor = json.loads(descriptor_path.read_text())
+    validate_descriptor(descriptor)
+    revision, files = inventory(source)
+    require(revision == descriptor['modelRevision'] and files == descriptor['files'],
+            'Resource inventory does not match the download descriptor')
+    return len(files)
+
+
 def pack(source, output, descriptor, url):
     revision, files = inventory(source)
     validate_url(url)
@@ -200,8 +209,11 @@ def fetch(descriptor_path, destination):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Prepare or fetch the pinned multilingual model asset')
+    parser = argparse.ArgumentParser(description='Pack, fetch or verify the pinned multilingual model')
     commands = parser.add_subparsers(dest='command', required=True)
+    check = commands.add_parser('verify')
+    check.add_argument('--source', type=Path, default=SOURCE)
+    check.add_argument('--descriptor', type=Path, default=DESCRIPTOR)
     prepare = commands.add_parser('pack')
     prepare.add_argument('--source', type=Path, default=SOURCE)
     prepare.add_argument('--output', type=Path, required=True)
@@ -211,7 +223,9 @@ def main():
     download.add_argument('--descriptor', type=Path, default=DESCRIPTOR)
     download.add_argument('--destination', type=Path, default=SOURCE)
     args = parser.parse_args()
-    if args.command == 'pack':
+    if args.command == 'verify':
+        print(f'Verified {verify(args.source, args.descriptor)} pinned E5 files')
+    elif args.command == 'pack':
         value = pack(args.source, args.output, args.descriptor, args.url)
         print(json.dumps({key: value[key] for key in ['bytes', 'sha256', 'url']}, indent=2))
     else:

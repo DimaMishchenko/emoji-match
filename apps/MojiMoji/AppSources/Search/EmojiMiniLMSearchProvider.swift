@@ -17,7 +17,6 @@ actor EmojiMiniLMSearchProvider {
     let model: MLModel
     let tokenizer: EmojiMiniLMTokenizer
     let catalog: [Entry]
-    let indexByID: [String: Int]
     let matrix: [Float]
   }
 
@@ -25,13 +24,12 @@ actor EmojiMiniLMSearchProvider {
   private var resources: Resources?
   private var lastEmbedding: EmojiModelInference.Embedding?
 
-  init(resourceDirectory: URL) throws {
+  init(resourceDirectory: URL) {
     self.resourceDirectory = resourceDirectory
   }
 
   func matches(
-    for query: String, localeIdentifier: String,
-    ranking: EmojiModelInference.Ranking = .suggestions
+    for query: String, ranking: EmojiModelInference.Ranking = .suggestions
   ) async throws -> [EmojiSearchMatch] {
     try Task.checkCancellation()
     guard EmojiSearchInput.accepts(query) else { throw Failure.invalidInput }
@@ -49,50 +47,8 @@ actor EmojiMiniLMSearchProvider {
       .map { index in
         let entry = resources.catalog[index]
         return EmojiSearchMatch(
-          id: entry.id, value: entry.value, score: Double(scores[index]), sourceURLs: [])
+          id: entry.id, value: entry.value, score: Double(scores[index]))
       }
-  }
-
-  func rankedIDs(for query: String, candidateIDs: [String]) async throws -> [String] {
-    try Task.checkCancellation()
-    guard EmojiSearchInput.accepts(query) else { throw Failure.invalidInput }
-    guard !candidateIDs.isEmpty else { return [] }
-    var seen = Set<String>()
-    var candidates: [String] = []
-    for id in candidateIDs {
-      try Task.checkCancellation()
-      if seen.insert(id).inserted { candidates.append(id) }
-    }
-    guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-      try Task.checkCancellation()
-      return candidates
-    }
-    let resources: Resources
-    do {
-      resources = try loadResources()
-    } catch {
-      try Task.checkCancellation()
-      throw Failure.invalidResources
-    }
-    var indices: [Int] = []
-    for id in candidates {
-      try Task.checkCancellation()
-      guard let index = resources.indexByID[id] else { throw Failure.invalidResources }
-      indices.append(index)
-    }
-    let vector = try embedding(for: query)
-    let scores = EmojiModelInference.scores(matrix: resources.matrix, vector: vector)
-    let candidateScores = indices.map { scores[$0] }
-    return try Self.rankedCandidateIndices(for: candidateScores).map { candidates[$0] }
-  }
-
-  static func rankedCandidateIndices(for scores: [Float]) throws -> [Int] {
-    try Task.checkCancellation()
-    let indices = scores.indices.sorted {
-      scores[$0] == scores[$1] ? $0 < $1 : scores[$0] > scores[$1]
-    }
-    try Task.checkCancellation()
-    return indices
   }
 
   func embedding(for query: String) throws -> [Float] {
@@ -180,8 +136,6 @@ actor EmojiMiniLMSearchProvider {
     try Task.checkCancellation()
     let loaded = Resources(
       model: model, tokenizer: tokenizer, catalog: catalog,
-      indexByID: Dictionary(
-        uniqueKeysWithValues: catalog.enumerated().map { ($0.element.id, $0.offset) }),
       matrix: matrix)
     resources = loaded
     return loaded

@@ -113,14 +113,9 @@ internal enum CLDRReleaseResolver {
       throw ValidationError("Unable to resolve CLDR annotation locale directories.")
     }
 
-    return
-      entries
-      .compactMap { entry in
-        guard entry["type"] as? String == "dir" else {
-          return nil
-        }
-        return entry["name"] as? String
-      }
-      .sorted()
+    return entries.compactMap { entry in
+      guard entry["type"] as? String == "dir" else { return nil }
+      return entry["name"] as? String
+    }
   }
 }

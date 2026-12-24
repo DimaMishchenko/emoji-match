@@ -91,11 +91,8 @@ struct InsertionDestination {
   private let dependencies: Dependencies
   private var waitingForReportedFocus = false
 
-  static func capture(includeSelectedText: Bool = true) -> Self? {
-    capture(includeSelectedText: includeSelectedText, dependencies: .live)
-  }
-
-  static func capture(includeSelectedText: Bool = true, dependencies: Dependencies) -> Self? {
+  static func capture(includeSelectedText: Bool = true, dependencies: Dependencies = .live) -> Self?
+  {
     guard let application = dependencies.frontmostApplication(),
       application.processIdentifier != dependencies.ownProcessIdentifier,
       dependencies.isAlive(application),

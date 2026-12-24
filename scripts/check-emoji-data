@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+argparse.ArgumentParser(
+    description="Fetch the pinned Unicode and CLDR sources and compare the regenerated catalog."
+).parse_args()
+
+root = Path(__file__).resolve().parents[1]
+catalog = root / "Sources/Emojis/Resources"
+metadata = json.loads((catalog / "metadata.json").read_text())
+unicode_version = metadata["unicodeEmojiVersion"]
+locales = metadata["availableLocaleIdentifiers"]
+cldr_tags = {
+    match[1] for source in metadata["sourceFiles"]
+    if (match := re.search(r"/cldr-json/refs/tags/([^/]+)/", source["url"]))
+}
+if len(cldr_tags) != 1:
+    raise SystemExit("Expected one CLDR tag in metadata.json source URLs")
+cldr_tag = cldr_tags.pop()
+
+with tempfile.TemporaryDirectory(prefix="emoji-data-") as directory:
+    for name in ("metadata.json", "Unicode-LICENSE.txt"):
+        shutil.copyfile(catalog / name, Path(directory) / name)
+    command = [
+        "swift", "run", "--force-resolved-versions", "emoji", "fetch", "pinned",
+        "--unicode-version", unicode_version,
+        "--cldr-tag", cldr_tag,
+        "--default-locale", metadata["defaultLocaleIdentifier"],
+        "--locales", ",".join(locales),
+        "--output-root", directory,
+    ]
+    result = subprocess.run(command, cwd=root, stdout=subprocess.DEVNULL)
+    if result.returncode:
+        raise SystemExit(result.returncode)
+    comparison = subprocess.run(["diff", "-qr", catalog, directory])
+    if comparison.returncode:
+        raise SystemExit(comparison.returncode)
+    print(f"Verified Unicode Emoji {unicode_version} and CLDR {cldr_tag} for {len(locales)} locales.")

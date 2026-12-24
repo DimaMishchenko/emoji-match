@@ -54,7 +54,7 @@ nonisolated struct EmojiCatalogMapping: Sendable {
 
   func match(for sequence: String) -> EmojiSearchMatch? {
     guard let family = (exact[sequence] ?? aliases[sequence])?.family else { return nil }
-    return EmojiSearchMatch(id: family.id, value: family.value, score: 1, sourceURLs: [])
+    return EmojiSearchMatch(id: family.id, value: family.value, score: 1)
   }
 
   /// Be forgiving of an extra presentation selector on pasted single pictographs such
@@ -79,7 +79,7 @@ nonisolated struct EmojiCatalogMapping: Sendable {
       guard let match = match(for: sequence), seen.insert(match.id).inserted else { continue }
       result.append(
         EmojiSearchMatch(
-          id: match.id, value: match.value, score: 1 / Double(index + 1), sourceURLs: []))
+          id: match.id, value: match.value, score: 1 / Double(index + 1)))
       if result.count == limit { break }
     }
     return result

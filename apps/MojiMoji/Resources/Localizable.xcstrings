@@ -122,17 +122,6 @@
         }
       }
     },
-    "Emoji unavailable" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Emoji unavailable"
-          }
-        }
-      }
-    },
     "Favorites" : {
       "extractionState" : "manual",
       "localizations" : {

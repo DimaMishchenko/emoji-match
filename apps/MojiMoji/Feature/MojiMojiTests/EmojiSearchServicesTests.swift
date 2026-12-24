@@ -62,9 +62,9 @@ struct EmojiSearchServicesTests {
     await model.request(query: query, localeIdentifier: "en-US")
     #expect(model.issue == nil)
     let matches = model.matches(for: query, localeIdentifier: "en-US")
-    let direct = try EmojiMultilingualSearchProvider(
+    let direct = EmojiMultilingualSearchProvider(
       resourceDirectory: Self.multilingualResources)
-    let expected = try await direct.matches(for: query, localeIdentifier: "uk")
+    let expected = try await direct.matches(for: query)
     #expect(matches == expected)
     #expect(!matches.isEmpty)
   }
@@ -83,7 +83,7 @@ struct EmojiSearchServicesTests {
     let matches = local.matches(for: "A paper kite, in a breeze!", localeIdentifier: "en")
     #expect(!matches.isEmpty)
     #expect(matches.first?.id == "1FA81")
-    #expect(matches.allSatisfy { $0.score.isFinite && $0.sourceURLs.isEmpty })
+    #expect(matches.allSatisfy { $0.score.isFinite })
     #expect(Set(matches.map(\.id)).count == matches.count)
     await local.request(query: "A paper kite, in a breeze!", localeIdentifier: "en")
     #expect(local.matches(for: "A paper kite, in a breeze!", localeIdentifier: "en") == matches)

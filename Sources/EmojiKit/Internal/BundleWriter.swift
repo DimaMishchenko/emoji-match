@@ -2,12 +2,6 @@ import ArgumentParser
 import Foundation
 
 internal struct BundleWriter {
-  private let fileManager: FileManager
-
-  internal init(fileManager: FileManager = .default) {
-    self.fileManager = fileManager
-  }
-
   internal func write(
     bundle: GeneratedBundle,
     paths: CLIOutputPaths,
@@ -65,7 +59,7 @@ internal struct BundleWriter {
       return true
     }
 
-    guard fileManager.fileExists(atPath: path) else {
+    guard FileManager.default.fileExists(atPath: path) else {
       return true
     }
 
@@ -74,7 +68,7 @@ internal struct BundleWriter {
 
   private func writeAtomically(data: Data, to path: String) throws {
     let url = URL(fileURLWithPath: path)
-    try fileManager.createDirectory(
+    try FileManager.default.createDirectory(
       at: url.deletingLastPathComponent(),
       withIntermediateDirectories: true
     )
@@ -87,7 +81,6 @@ internal struct BundleWriter {
     }
 
     var data = try encoder.encode(value)
-    // Keep generated JSON newline-terminated so diffs stay stable and git-friendly.
     if data.last != 0x0A {
       data.append(0x0A)
     }

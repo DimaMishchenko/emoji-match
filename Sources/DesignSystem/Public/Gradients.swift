@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// Predefined gradient presets for shared visual treatments.
 public struct Gradients {
-  /// A soft multi-stop gradient inspired by the Apple Intelligence mark.
   public var intelligence: Gradient {
     .init(
       stops: [
@@ -17,11 +15,9 @@ public struct Gradients {
     )
   }
 
-  /// Creates the gradient preset collection.
   public init() {}
 }
 
 extension Gradient {
-  /// Shared predefined design-system gradients.
   public static var ds: Gradients { .init() }
 }

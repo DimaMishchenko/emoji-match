@@ -369,8 +369,8 @@ import Testing
     #expect(model.matches(for: "cat", localeIdentifier: "en") == [Self.cat])
   }
 
-  private static let cat = EmojiSearchMatch(id: "1F408", value: "🐈", score: 0.9, sourceURLs: [])
-  private static let dog = EmojiSearchMatch(id: "1F415", value: "🐕", score: 0.8, sourceURLs: [])
+  private static let cat = EmojiSearchMatch(id: "1F408", value: "🐈", score: 0.9)
+  private static let dog = EmojiSearchMatch(id: "1F415", value: "🐕", score: 0.8)
 
   private func waitUntil(_ condition: () -> Bool) async throws {
     let deadline = ContinuousClock.now + .seconds(2)

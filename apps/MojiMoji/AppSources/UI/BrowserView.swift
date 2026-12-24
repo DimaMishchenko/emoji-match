@@ -33,40 +33,6 @@ struct BrowserView: View {
   @State private var scrolledAwayFromTop = false
   @State private var manuallyScrolled = false
 
-  init(
-    contentWidth: CGFloat = EmojiPickerMetrics.contentWidth,
-    horizontalContentInset: CGFloat = .ds.spacing.xs,
-    usageStore: EmojiUsageStore,
-    searchQuery: String,
-    selectedItemID: String? = nil,
-    expandedProviders: Set<EmojiSearchProvider>,
-    onToggleExpansion: @escaping (EmojiSearchProvider) -> Void,
-    followsSelection: Bool,
-    onSelectItemID: @escaping (String) -> Void,
-    onSelectEmoji: @escaping (EmojiSelection) -> Void,
-    onCopySelection: ((EmojiSelection) -> Void)? = nil,
-    content: MojiMojiContent,
-    footer: PickerFooter,
-    categoryPage: Binding<Int> = .constant(0),
-    variantRequestID: Binding<String?> = .constant(nil)
-  ) {
-    self.contentWidth = contentWidth
-    self.horizontalContentInset = horizontalContentInset
-    self.usageStore = usageStore
-    self.searchQuery = searchQuery
-    self.selectedItemID = selectedItemID
-    self.expandedProviders = expandedProviders
-    self.onToggleExpansion = onToggleExpansion
-    self.followsSelection = followsSelection
-    self.onSelectItemID = onSelectItemID
-    self.onSelectEmoji = onSelectEmoji
-    self.onCopySelection = onCopySelection
-    self.footer = footer
-    self._categoryPage = categoryPage
-    self._variantRequestID = variantRequestID
-    self.content = content
-  }
-
   var body: some View {
     ScrollViewReader { proxy in
       ScrollView(.vertical, showsIndicators: false) {

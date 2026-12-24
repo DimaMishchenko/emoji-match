@@ -57,10 +57,10 @@ import Testing
       providers: [
         .init(
           provider: .miniLM,
-          matches: [.init(id: "scientist", value: "👩‍🔬", score: 0.7, sourceURLs: [])]),
+          matches: [.init(id: "scientist", value: "👩‍🔬", score: 0.7)]),
         .init(
           provider: .multilingual,
-          matches: [.init(id: "scientist", value: "👩🏿‍🔬", score: 2, sourceURLs: [])])
+          matches: [.init(id: "scientist", value: "👩🏿‍🔬", score: 2)])
       ])
     #expect(result == ["scientist"])
   }
@@ -139,7 +139,7 @@ import Testing
 }
 
 nonisolated private func match(
-  _ id: String, score: Double = 1, urls: [URL] = []
+  _ id: String, score: Double = 1
 ) -> EmojiSearchMatch {
-  EmojiSearchMatch(id: id, value: id, score: score, sourceURLs: urls)
+  EmojiSearchMatch(id: id, value: id, score: score)
 }

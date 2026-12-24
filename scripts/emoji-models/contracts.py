@@ -6,8 +6,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DESCRIPTOR_SHA256 = 'c27e62acb4473c6de09b681c345d6528a8fc0025ace974024b1949e77950b73b'
-
-
 LEXICAL_SHA256 = 'fdd260e968d5878511e453a346869c3f66df65298c7efb84e62658f9c4455f2a'
 
 
@@ -76,6 +74,11 @@ if __name__ == '__main__':
     for directory, prefix, manifest_name in [('MiniLM', '', 'manifest.json'), ('Multilingual', 'multilingual-', 'multilingual-manifest.json')]:
         resources = ROOT / 'apps/MojiMoji' / ('Resources' if directory == 'MiniLM' else 'ModelResources') / directory
         manifest = json.loads((resources / manifest_name).read_text())
+        if directory == 'MiniLM':
+            for name, expected in manifest['files'].items():
+                require(hashlib.sha256((resources / name).read_bytes()).hexdigest() == expected,
+                        f'MiniLM resource changed: {name}')
+            print(f"Verified {len(manifest['files'])} bundled MiniLM files")
         require(manifest['descriptorSHA256'] == DESCRIPTOR_SHA256, f'{directory} descriptor mismatch')
         require(manifest['count'] == len(rows) and manifest['dimensions'] == 384,
                 f'{directory} dimensions changed')

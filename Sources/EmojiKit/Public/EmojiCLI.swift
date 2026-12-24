@@ -9,9 +9,7 @@ struct EmojiCLI: AsyncParsableCommand {
   )
 }
 
-/// Public entrypoint for the emoji command-line interface.
 public enum EmojiKitCLI {
-  /// Runs the emoji command-line interface.
   public static func main() async {
     await EmojiCLI.main()
   }
@@ -68,7 +66,7 @@ struct FetchLatestCommand: AsyncParsableCommand {
 
   mutating func run() async throws {
     let generator = EmojiGenerator()
-    let paths = try CLIOutputPaths(
+    let paths = CLIOutputPaths(
       outputRoot: outputRoot,
       metadataPath: metadataPath,
       emojisPath: emojisPath,
@@ -127,7 +125,7 @@ struct FetchPinnedCommand: AsyncParsableCommand {
       unicodeEmojiVersion: unicodeVersion,
       cldrVersion: CLDRReleaseResolver.version(fromTag: cldrTag),
       cldrTag: cldrTag)
-    let paths = try CLIOutputPaths(
+    let paths = CLIOutputPaths(
       outputRoot: outputRoot, metadataPath: nil, emojisPath: nil, localizationsPath: nil)
     let summary = try await EmojiGenerator()
       .fetch(
@@ -147,7 +145,7 @@ struct LocalesLatestCommand: AsyncParsableCommand {
     let dataLoader = EmojiDataLoader()
     let release = try await dataLoader.fetchLatestRelease()
     let locales = try await dataLoader.fetchAvailableLocales(release: release)
-    for locale in locales.sorted() {
+    for locale in locales {
       print(locale)
     }
   }

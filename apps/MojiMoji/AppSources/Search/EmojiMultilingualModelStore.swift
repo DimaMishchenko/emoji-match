@@ -149,25 +149,13 @@ nonisolated struct EmojiMultilingualDownloadDescriptor: Codable, Sendable, Equat
     }
   }
 
-  static func live(
-    bundle: Bundle = .main, applicationSupportRoot: URL? = nil
-  ) throws -> EmojiMultilingualModelStore {
-    #if DEBUG
-      guard applicationSupportRoot != nil else { throw Failure.invalidDescriptor }
-    #endif
+  static func live(applicationSupportRoot root: URL) throws -> EmojiMultilingualModelStore {
+    let bundle = Bundle.main
     guard
       let name = bundle.object(forInfoDictionaryKey: "EmojiMultilingualDownloadDescriptor")
         as? String,
       let descriptorURL = bundle.url(forResource: name, withExtension: "json")
     else { throw Failure.invalidDescriptor }
-    let root =
-      try applicationSupportRoot
-      ?? FileManager.default
-      .url(
-        for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true
-      )
-      .appending(path: bundle.bundleIdentifier ?? "MojiMoji", directoryHint: .isDirectory)
-      .appending(path: "Models", directoryHint: .isDirectory)
     let store = try Self(descriptorURL: descriptorURL, applicationSupportRoot: root)
     Task.detached(priority: .utility) { EmojiMultilingualStaging.reclaim(in: root) }
     return store

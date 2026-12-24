@@ -148,7 +148,7 @@ final class EmojiSearchStore {
   }
 
   nonisolated private static func loadIndex() throws -> EmojiKeywordIndex {
-    let curatedAliases = (try? EmojiAliasLoader().load()) ?? [:]
+    let curatedAliases = (try? EmojiAliasLoader.load()) ?? [:]
     let displayEmojis = try EmojiCatalogMapping.appleEmojis().filter { $0.group != .component }
     let displayNamesByID = Dictionary(
       uniqueKeysWithValues: displayEmojis.map { emoji in
@@ -183,18 +183,13 @@ final class EmojiSearchStore {
 }
 
 nonisolated private final class EmojiAliasLoader {
-  private let bundle: Bundle
-
-  init(bundle: Bundle = Bundle(for: EmojiSearchBundleToken.self)) {
-    self.bundle = bundle
-  }
-
   private struct CuratedAliases: Decodable {
     let provenance: String
     let aliases: [String: [String]]
   }
 
-  func load() throws -> [String: [String]] {
+  static func load() throws -> [String: [String]] {
+    let bundle = Bundle(for: EmojiAliasLoader.self)
     guard let url = bundle.url(forResource: "emoji-search-aliases", withExtension: "json") else {
       throw CocoaError(.fileNoSuchFile)
     }
@@ -203,5 +198,3 @@ nonisolated private final class EmojiAliasLoader {
     return decoded.aliases
   }
 }
-
-nonisolated private final class EmojiSearchBundleToken {}

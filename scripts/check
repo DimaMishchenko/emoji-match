@@ -1,0 +1,34 @@
+#!/bin/zsh
+set -euo pipefail
+cd "${0:A:h:h}"
+
+if (( $# > 1 )) || [[ $# == 1 && $1 != --full ]]; then
+  print -u2 'Usage: scripts/check [--full]'
+  exit 2
+fi
+
+if [[ ${1:-} == --full ]]; then
+  if [[ ! -d apps/MojiMoji/ModelResources/Multilingual/Multilingual.mlpackage ]]; then
+    print -u2 'Restore E5 first with python3 -B scripts/emoji-multilingual/resources.py fetch'
+    exit 1
+  fi
+  python3 -B scripts/emoji-multilingual/resources.py verify
+fi
+
+swift format lint --strict Package.swift Workspace.swift Sources Tests apps scripts -r -p
+swift test --force-resolved-versions
+python3 -B -m unittest discover -s benchmark
+python3 -B -m unittest discover -s scripts/emoji-multilingual
+python3 -B scripts/emoji-models/contracts.py
+
+if [[ ${1:-} == --full ]]; then
+  work=$(mktemp -d "${TMPDIR:-/tmp}/emoji-models.XXXXXX")
+  trap 'rm -rf "$work"' EXIT
+  search=apps/MojiMoji/AppSources/Search
+  swiftc -parse-as-library -default-isolation MainActor -enable-upcoming-feature NonisolatedNonsendingByDefault \
+    -module-cache-path "$work/module-cache" \
+    "$search"/Emoji{MiniLM,Multilingual}{SearchProvider,Tokenizer}.swift \
+    "$search"/Emoji{SearchMatch,SearchInput,ModelInference,ModelResourceValidation}.swift \
+    scripts/emoji-models/NativeCheck.swift -o "$work/native-check"
+  "$work/native-check" "$work"
+fi

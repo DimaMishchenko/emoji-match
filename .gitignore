@@ -15,18 +15,13 @@ DerivedData/
 .swiftpm/
 Packages/
 Package.resolved
+!/Package.resolved
 
 # Tuist
 Tuist/.build/
 Derived/
 *.xcodeproj
 *.xcworkspace
-
-# Fastlane
-fastlane/report.xml
-fastlane/Preview.html
-fastlane/screenshots/**/*.png
-fastlane/test_output/
 
 # Codex
 .codex/config.toml

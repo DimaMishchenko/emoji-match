@@ -259,10 +259,6 @@ struct App: SwiftUI.App {
         settings: settings,
         searchStore: searchStore,
         usageStore: usageStore,
-        onSubmit: { selection in
-          guard request == sessionID else { return }
-          close(); deliver(selection, to: captured)
-        },
         onSelectEmoji: { selection in
           guard request == sessionID else { return }
           close(); deliver(selection, to: captured)

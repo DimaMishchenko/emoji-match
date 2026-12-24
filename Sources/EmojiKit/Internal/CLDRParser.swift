@@ -2,19 +2,6 @@ import ArgumentParser
 import Foundation
 
 internal struct CLDRParser {
-  internal static func availableLocales(from data: Data) throws -> [String] {
-    let object = try JSONSerialization.jsonObject(with: data)
-    guard
-      let dictionary = object as? [String: Any],
-      let availableLocales = dictionary["availableLocales"] as? [String: Any],
-      let full = availableLocales["full"] as? [String]
-    else {
-      throw ValidationError("Unsupported availableLocales.json format.")
-    }
-
-    return full.sorted()
-  }
-
   internal static func parseLocalization(
     data: Data,
     locale: String

@@ -101,7 +101,7 @@ private let liveTestsEnabled = ProcessInfo.processInfo.environment["EMOJIKIT_LIV
       try? fileManager.removeItem(at: outputRoot)
     }
 
-    let paths = try CLIOutputPaths(
+    let paths = CLIOutputPaths(
       outputRoot: outputRoot.path,
       metadataPath: nil,
       emojisPath: nil,

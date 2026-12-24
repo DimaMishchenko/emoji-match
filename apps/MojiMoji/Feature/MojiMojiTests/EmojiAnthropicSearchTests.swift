@@ -47,7 +47,6 @@ struct EmojiAnthropicSearchTests {
     }
     let results = try await source.matches(for: "наука & \"test\"", localeIdentifier: "uk_UA")
     #expect(results.map(\.value) == ["👩‍🔬", "🧪", "🇺🇦"])
-    #expect(results.allSatisfy { $0.sourceURLs.isEmpty })
   }
 
   @Test(arguments: [0, 7, 12])

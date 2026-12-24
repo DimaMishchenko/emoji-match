@@ -3,14 +3,9 @@ import Foundation
 
 internal struct EmojiGenerator {
   private let dataLoader: EmojiDataLoader
-  private let fileManager: FileManager
 
-  internal init(
-    dataLoader: EmojiDataLoader = EmojiDataLoader(),
-    fileManager: FileManager = .default
-  ) {
+  internal init(dataLoader: EmojiDataLoader = EmojiDataLoader()) {
     self.dataLoader = dataLoader
-    self.fileManager = fileManager
   }
 
   internal func fetchLatest(
@@ -51,6 +46,7 @@ internal struct EmojiGenerator {
     let unicodeFiles = try await dataLoader.fetchUnicodeSourceFiles(release: release)
     let emojiTest = try requiredFile(named: "emoji-test.txt", in: unicodeFiles)
     let baseEmojis = try UnicodeEmojiParser.parseEmojiTest(emojiTest.data)
+      .sorted { $0.sortOrder < $1.sortOrder }
 
     let localizations = try await generateLocalizations(
       locales: selectedLocales,
@@ -59,16 +55,10 @@ internal struct EmojiGenerator {
     )
     try validate(baseEmojis: baseEmojis, localizations: localizations, defaultLocale: defaultLocale)
 
-    let sourceFiles =
-      unicodeFiles.map {
-        GeneratedMetadata.SourceFile(name: $0.name, url: $0.url.absoluteString, sha256: $0.sha256)
-      }
-      + localizations.values
-      .flatMap(\.sourceFiles)
+    let sourceFiles = (unicodeFiles + localizations.values.flatMap(\.sourceFiles))
       .map {
         GeneratedMetadata.SourceFile(name: $0.name, url: $0.url.absoluteString, sha256: $0.sha256)
       }
-
     var seenURLs = Set<String>()
     let sortedSourceFiles = sourceFiles.sorted { ($0.url, $0.name) < ($1.url, $1.name) }
       .filter { seenURLs.insert($0.url).inserted }
@@ -84,24 +74,15 @@ internal struct EmojiGenerator {
         availableLocaleIdentifiers: selectedLocales,
         sourceFiles: sortedSourceFiles
       ),
-      emojis: baseEmojis.sorted { $0.sortOrder < $1.sortOrder },
+      emojis: baseEmojis,
       localizations: Dictionary(
         uniqueKeysWithValues: localizations.map { key, value in
-          (
-            key,
-            GeneratedLocalizationFile(
-              localeIdentifier: key,
-              entries: value.entries.sorted { $0.key < $1.key }
-                .reduce(into: [:]) { result, pair in
-                  result[pair.key] = pair.value
-                }
-            )
-          )
+          (key, GeneratedLocalizationFile(localeIdentifier: key, entries: value.entries))
         }
       )
     )
 
-    return try BundleWriter(fileManager: fileManager)
+    return try BundleWriter()
       .write(
         bundle: bundle,
         paths: paths,
@@ -147,7 +128,6 @@ internal struct EmojiGenerator {
   ) async throws
     -> [String: (entries: [String: GeneratedLocalizationEntry], sourceFiles: [EmojiDataFile])]
   {
-    let sortedEmojis = emojis.sorted { $0.sortOrder < $1.sortOrder }
     var results:
       [String: (entries: [String: GeneratedLocalizationEntry], sourceFiles: [EmojiDataFile])] = [:]
     var directByLocale: [String: [String: GeneratedLocalizationEntry]] = [:]
@@ -178,7 +158,7 @@ internal struct EmojiGenerator {
     }
 
     var englishEntries: [String: GeneratedLocalizationEntry] = [:]
-    for emoji in sortedEmojis {
+    for emoji in emojis {
       englishEntries[emoji.id] = try effectiveLocalization(
         for: emoji,
         locale: "en",
@@ -192,7 +172,7 @@ internal struct EmojiGenerator {
     for locale in locales where locale != "en" {
       let chain = [locale] + Self.parentLocales(for: locale)
       var entries: [String: GeneratedLocalizationEntry] = [:]
-      for emoji in sortedEmojis {
+      for emoji in emojis {
         var fallback = englishEntries[emoji.id]
         for source in chain.reversed() {
           fallback = try effectiveLocalization(
@@ -205,34 +185,6 @@ internal struct EmojiGenerator {
     }
 
     return results
-  }
-
-  internal func mergeLocalizations(
-    direct: [String: GeneratedLocalizationEntry],
-    derived: [String: GeneratedLocalizationEntry],
-    locale: String,
-    emojiIDs: Set<String>
-  ) throws -> [String: GeneratedLocalizationEntry] {
-    var merged: [String: GeneratedLocalizationEntry] = [:]
-
-    for emojiID in emojiIDs.sorted() {
-      let directEntry = localizationEntry(for: emojiID, in: direct)
-      let derivedEntry = localizationEntry(for: emojiID, in: derived)
-
-      let name = directEntry?.name.isEmpty == false ? directEntry?.name : derivedEntry?.name
-      let tokensSource = directEntry?.searchTokens.isEmpty == false ? directEntry : derivedEntry
-
-      guard let name, !name.isEmpty, let tokens = tokensSource?.searchTokens, !tokens.isEmpty else {
-        throw ValidationError("Missing localization values for \(emojiID) in locale \(locale)")
-      }
-
-      merged[emojiID] = GeneratedLocalizationEntry(
-        name: name,
-        searchTokens: stableDeduplicatedTokens(tokens + [name])
-      )
-    }
-
-    return merged
   }
 
   internal func effectiveLocalization(

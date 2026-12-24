@@ -92,20 +92,17 @@ final class EmojiSearchServices {
     idleRelease = nil
     let enabled = settings.searchProviders(prefilled: prefilled)
     return EmojiSearchProvider.allCases.compactMap { provider in
-      guard enabled.contains(provider), provider != .lexical else {
-        return nil
-      }
+      guard enabled.contains(provider) else { return nil }
       let model: EmojiAsyncSearchModel
       switch provider {
       case .lexical:
         return nil
       case .miniLM, .multilingual:
         model = EmojiAsyncSearchModel(
-          search: { [localSearch] query, locale in
+          search: { [localSearch] query, _ in
             do {
               return try await localSearch.matches(
-                for: EmojiSearchNormalization.localModelInput(query),
-                localeIdentifier: locale, provider: provider)
+                for: EmojiSearchNormalization.localModelInput(query), provider: provider)
             } catch {
               try Task.checkCancellation()
               if error is CancellationError { throw error }
@@ -220,7 +217,7 @@ private actor SemanticProviderCache {
   }
 
   func matches(
-    for query: String, localeIdentifier: String, provider source: EmojiSearchProvider
+    for query: String, provider source: EmojiSearchProvider
   ) async throws -> [EmojiSearchMatch] {
     try Task.checkCancellation()
     guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return [] }
@@ -228,17 +225,17 @@ private actor SemanticProviderCache {
       if multilingual == nil {
         let directory = try await multilingualResourceDirectory()
         try Task.checkCancellation()
-        multilingual = try EmojiMultilingualSearchProvider(resourceDirectory: directory)
+        multilingual = EmojiMultilingualSearchProvider(resourceDirectory: directory)
       }
       guard let multilingual else { throw ModelError.missingResources }
-      return try await multilingual.matches(for: query, localeIdentifier: localeIdentifier)
+      return try await multilingual.matches(for: query)
     }
     if provider == nil {
       guard let resourceDirectory else { throw ModelError.missingResources }
-      provider = try EmojiMiniLMSearchProvider(resourceDirectory: resourceDirectory)
+      provider = EmojiMiniLMSearchProvider(resourceDirectory: resourceDirectory)
     }
     guard let provider else { throw ModelError.missingResources }
-    return try await provider.matches(for: query, localeIdentifier: localeIdentifier)
+    return try await provider.matches(for: query)
   }
 
   private enum ModelError: Error {

@@ -70,7 +70,7 @@ import Testing
     ])
     let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: directory) }
-    let paths = try CLIOutputPaths(
+    let paths = CLIOutputPaths(
       outputRoot: directory.path, metadataPath: nil, emojisPath: nil, localizationsPath: nil)
     let generator = EmojiGenerator(dataLoader: EmojiDataLoader(httpClient: client))
     let first = try await generator.fetch(
@@ -88,7 +88,7 @@ import Testing
     #expect(metadata.sourceFiles.count == 2)
     #expect(metadata.sourceFiles.allSatisfy { $0.sha256.count == 64 })
     let dryRoot = directory.appending(path: "dry-run")
-    let dryPaths = try CLIOutputPaths(
+    let dryPaths = CLIOutputPaths(
       outputRoot: dryRoot.path, metadataPath: nil, emojisPath: nil, localizationsPath: nil)
     _ = try await generator.fetch(
       release: release, paths: dryPaths, localeSelection: .explicit(["en"]), defaultLocale: "en",
@@ -105,14 +105,14 @@ import Testing
     #expect(try LocaleSelection(argument: "cs,de") == .explicit(["en", "cs", "de"]))
   }
 
-  @Test func outputPathsUseRootAndOverrides() throws {
-    let derived = try CLIOutputPaths(
+  @Test func outputPathsUseRootAndOverrides() {
+    let derived = CLIOutputPaths(
       outputRoot: "/tmp/out",
       metadataPath: nil,
       emojisPath: nil,
       localizationsPath: nil
     )
-    let overridden = try CLIOutputPaths(
+    let overridden = CLIOutputPaths(
       outputRoot: "/tmp/out",
       metadataPath: "/tmp/custom/meta.json",
       emojisPath: "/tmp/custom/emojis.json",
@@ -223,20 +223,6 @@ import Testing
       )
 
     #expect(String(decoding: data, as: UTF8.self).contains(#""id":"1F44D-1F3FB""#))
-  }
-
-  @Test func parseAvailableLocalesFixture() throws {
-    let fixture = """
-      {
-        "availableLocales": {
-          "full": ["de", "en", "cs"]
-        }
-      }
-      """
-
-    let locales = try CLDRParser.availableLocales(from: Data(fixture.utf8))
-
-    #expect(locales == ["cs", "de", "en"])
   }
 
   @Test func parseLocalizationFixture() throws {
@@ -406,18 +392,20 @@ import Testing
 
   @Test func annotationsMatchWithoutSelectorsWhileExactFormsWin() throws {
     let generator = EmojiGenerator()
-    let entries = try generator.mergeLocalizations(
-      direct: [
-        "1F575-200D-2642": .init(name: "detective", searchTokens: ["inspecteur"]),
-        "2764": .init(name: "cœur", searchTokens: ["amour"]),
-        "2764-FE0F": .init(name: "cœur rouge", searchTokens: ["rouge"])
-      ],
-      derived: ["2708": .init(name: "avion", searchTokens: ["vol"])],
-      locale: "fr", emojiIDs: ["1F575-FE0F-200D-2642-FE0F", "2764-FE0F", "2708-FE0F"])
-    #expect(entries["1F575-FE0F-200D-2642-FE0F"]?.name == "detective")
-    #expect(entries["2764-FE0F"]?.name == "cœur rouge")
-    #expect(entries["2708-FE0F"]?.searchTokens == ["vol", "avion"])
-    #expect(entries["2708"] == nil)
+    let direct = [
+      "1F575-200D-2642": GeneratedLocalizationEntry(
+        name: "detective", searchTokens: ["inspecteur"]),
+      "2764": GeneratedLocalizationEntry(name: "cœur", searchTokens: ["amour"]),
+      "2764-FE0F": GeneratedLocalizationEntry(name: "cœur rouge", searchTokens: ["rouge"])
+    ]
+    func french(_ id: String, _ value: String) throws -> GeneratedLocalizationEntry {
+      try generator.effectiveLocalization(
+        for: emoji(id, value), locale: "fr", direct: direct,
+        derived: ["2708": .init(name: "avion", searchTokens: ["vol"])], fallback: nil)
+    }
+    #expect(try french("1F575-FE0F-200D-2642-FE0F", "🕵️‍♂️").name == "detective")
+    #expect(try french("2764-FE0F", "❤️").name == "cœur rouge")
+    #expect(try french("2708-FE0F", "✈️").searchTokens == ["vol", "avion"])
   }
 
   @Test func mexicanSpanishUsesRegionalThenLanguageFallback() {
@@ -432,14 +420,16 @@ import Testing
       "0023": GeneratedLocalizationEntry(name: "hash sign", searchTokens: ["hash", "sign"])
     ]
 
-    let merged = try generator.mergeLocalizations(
-      direct: direct,
-      derived: [:],
-      locale: "en",
-      emojiIDs: ["0023-FE0F-20E3"]
-    )
+    let entry = try generator.effectiveLocalization(
+      for: emoji("0023-FE0F-20E3", "#️⃣"), locale: "en", direct: direct, derived: [:],
+      fallback: nil)
+    #expect(entry.name == "hash sign")
+  }
 
-    #expect(merged["0023-FE0F-20E3"]?.name == "hash sign")
+  private func emoji(_ id: String, _ value: String) -> GeneratedBaseEmoji {
+    GeneratedBaseEmoji(
+      id: id, value: value, group: "fixture", subgroup: "fixture", unicodeVersion: "1.0",
+      sortOrder: 1, fallbackName: "fallback")
   }
 
   @Test func effectiveLocalizationFallsBackToEnglish() throws {
@@ -510,7 +500,7 @@ import Testing
     let directory = URL(fileURLWithPath: NSTemporaryDirectory())
       .appendingPathComponent(UUID().uuidString, isDirectory: true)
     defer { try? FileManager.default.removeItem(at: directory) }
-    let paths = try CLIOutputPaths(
+    let paths = CLIOutputPaths(
       outputRoot: directory.path,
       metadataPath: nil,
       emojisPath: nil,

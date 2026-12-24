@@ -28,13 +28,12 @@ actor EmojiMultilingualSearchProvider {
   private var lastEmbedding: EmojiModelInference.Embedding?
   private var prefixBias: [Float]?
 
-  init(resourceDirectory: URL) throws {
+  init(resourceDirectory: URL) {
     self.resourceDirectory = resourceDirectory
   }
 
   func matches(
-    for query: String, localeIdentifier: String,
-    ranking: EmojiModelInference.Ranking = .suggestions
+    for query: String, ranking: EmojiModelInference.Ranking = .suggestions
   ) async throws -> [EmojiSearchMatch] {
     try Task.checkCancellation()
     guard EmojiSearchInput.accepts(query) else { throw Failure.invalidInput }
@@ -60,7 +59,7 @@ actor EmojiMultilingualSearchProvider {
       .map { index in
         let entry = resources.catalog[index]
         return EmojiSearchMatch(
-          id: entry.id, value: entry.value, score: Double(scores[index]), sourceURLs: [])
+          id: entry.id, value: entry.value, score: Double(scores[index]))
       }
   }
 

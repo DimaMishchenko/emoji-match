@@ -13,7 +13,7 @@ internal struct CLIOutputPaths: Equatable {
     metadataPath: String?,
     emojisPath: String?,
     localizationsPath: String?
-  ) throws {
+  ) {
     let root = outputRoot ?? Self.defaultOutputRoot
     self.metadataPath = metadataPath ?? "\(root)/metadata.json"
     self.emojisPath = emojisPath ?? "\(root)/emojis.json"

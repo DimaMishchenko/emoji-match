@@ -16,34 +16,6 @@ resources = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(resources)
 
 
-class ImplementationTests(unittest.TestCase):
-    def test_inventory_requires_current_paths_and_contents(self):
-        from finalize_manifest import verify_implementation
-        original = {'source': 'a', 'test': 'b'}
-        verify_implementation(original, dict(original))
-        for changed in [{'source': 'a'}, {**original, 'new': 'c'}, {**original, 'test': 'changed'}]:
-            with self.assertRaises(ValueError):
-                verify_implementation(original, changed)
-
-    def test_current_implementation_hashes_leave_export_unchanged(self):
-        import finalize_manifest
-        with tempfile.TemporaryDirectory() as directory:
-            current = Path(directory) / 'implementation-files.json'
-            source = Path(directory) / 'archive'
-            source.mkdir()
-            manifest = source / 'multilingual-manifest.json'
-            manifest.write_bytes(b'original')
-            with patch.object(finalize_manifest, 'CURRENT', current), \
-                    patch.object(finalize_manifest, 'SOURCE', source), \
-                    patch.object(finalize_manifest, 'verify_pinned_resources') as verified, \
-                    patch.object(finalize_manifest, 'implementation_files', return_value={'source': 'a'}), \
-                    patch('sys.argv', ['finalize_manifest.py']):
-                finalize_manifest.main()
-            verified.assert_called_once_with()
-            self.assertEqual(json.loads(current.read_text()), {'source': 'a'})
-            self.assertEqual(manifest.read_bytes(), b'original')
-
-
 class ResourceTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory(prefix='emoji-resource-tests-')
@@ -99,6 +71,17 @@ class ResourceTests(unittest.TestCase):
         resources.unpack(self.archive, self.destination, self.value)
         resources.unpack(self.archive, self.destination, self.value)
         self.assertEqual(resources.inventory(self.destination), resources.inventory(self.source))
+
+    def test_verify_checks_the_release_inventory_without_rewriting_it(self):
+        manifest = self.source / 'multilingual-manifest.json'
+        original = manifest.read_bytes()
+        resources.verify(self.source, self.descriptor)
+        self.assertEqual(manifest.read_bytes(), original)
+        self.value['files'][manifest.name]['sha256'] = '0' * 64
+        self.descriptor.write_text(json.dumps(self.value))
+        with self.assertRaisesRegex(ValueError, 'inventory'):
+            resources.verify(self.source, self.descriptor)
+        self.assertEqual(manifest.read_bytes(), original)
 
     def test_builder_filename_subset_rejects_unicode_controls_and_case_aliases(self):
         for name in ['modèle.bin', 'line\nbreak.bin', 'MODEL.BIN']:

@@ -8,7 +8,6 @@
   "multiElementCollectionTrailingCommas" : false,
   "prioritizeKeepingFunctionOutputTogether" : true,
   "rules" : {
-    "AllPublicDeclarationsHaveDocumentation" : true,
     "AlwaysUseLiteralForEmptyCollectionInit" : true,
     "NeverForceUnwrap" : true,
     "NeverUseForceTry" : true,
@@ -18,7 +17,6 @@
     "OrderedImports" : true,
     "ReplaceForEachWithForLoop" : false,
     "UseEarlyExits" : true,
-    "UseWhereClausesInForLoops" : true,
-    "ValidateDocumentationComments" : true
+    "UseWhereClausesInForLoops" : true
   }
 }

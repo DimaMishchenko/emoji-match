@@ -2,13 +2,10 @@ import hashlib
 import importlib.metadata
 import json
 import os
-import subprocess
-from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'apps/MojiMoji/ModelResources/Multilingual'
-REVISION = '614241f622f53c4eeff9890bdc4f31cfecc418b3'
+from resources import REVISION, ROOT, SOURCE as OUT, digest, inventory
+
 sys.path.insert(0, str(ROOT / 'scripts/emoji-models'))
 from contracts import checked_snapshot, descriptor_bytes, descriptors as canonical_descriptors, snapshot_argument
 args = snapshot_argument('Offline Multilingual conversion using verified pinned source files').parse_args()
@@ -96,8 +93,21 @@ with torch.no_grad():
         print(locale, repr(query[:60]), error, score_error, top.tolist(), actual_top.tolist(), flush=True)
 (OUT / 'multilingual-parity.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2) + '\n')
 assert all(r['coreMLMaxAbsoluteError'] < 0.0001 and r['coreMLMaxScoreError'] < 0.0001 and r['topIDs'] == r['coreMLTopIDs'] for r in rows), 'float16 parity failed'
-manifest = {'schema': 1, 'repository': 'intfloat/multilingual-e5-small', 'revision': REVISION, 'sourceFiles': {str(p.relative_to(SNAPSHOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(SNAPSHOT.rglob('*')) if p.is_file() and 'onnx' not in p.parts}, 'license': 'MIT', 'dimensions': 384, 'count': 1932, 'maxTokens': 512, 'precision': 'float16 embedding gathers, float32 encoder/pooling/output/index', 'computeUnits': 'cpuOnly', 'queryPrefix': 'query: ', 'passagePrefix': 'passage: ', 'pooling': 'attention-mask mean, L2 normalization', 'index': 'little-endian row-major Float32 normalized vectors in canonical catalog order', 'score': 'cosine similarity, not a probability', 'tieBreak': 'canonical catalog order', 'descriptorSHA256': hashlib.sha256(descriptor_data).hexdigest(), 'parityTolerance': {'vectorMaxAbsolute': 0.0001, 'scoreMaxAbsolute': 0.0001, 'top6Exact': True}, 'packages': {name: importlib.metadata.version(name) for name in ['coremltools', 'torch', 'transformers', 'tokenizers', 'numpy']}, 'implementationFiles': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted([*ROOT.glob('apps/MojiMoji/AppSources/Search/EmojiMultilingual*.swift'), *ROOT.glob('scripts/emoji-multilingual/*.py'), ROOT / 'scripts/emoji-multilingual/requirements.txt'])}, 'files': {str(p.relative_to(OUT)): {'sha256': hashlib.sha256(p.read_bytes()).hexdigest(), 'bytes': p.stat().st_size} for p in sorted(OUT.rglob('*')) if p.is_file() and p.name != 'multilingual-manifest.json'}}
+implementation = [
+    *ROOT.glob('apps/MojiMoji/AppSources/Search/EmojiMultilingual*.swift'),
+    *ROOT.glob('apps/MojiMoji/AppSources/Search/EmojiModel*.swift'),
+    ROOT / 'apps/MojiMoji/AppSources/Search/EmojiSearchInput.swift',
+    ROOT / 'apps/MojiMoji/AppSources/Search/EmojiSearchMatch.swift',
+    *ROOT.glob('apps/MojiMoji/Feature/MojiMojiTests/EmojiMultilingual*.swift'),
+    *ROOT.glob('scripts/emoji-multilingual/*.py'),
+    *ROOT.glob('scripts/emoji-multilingual/*.swift'),
+    *ROOT.glob('scripts/emoji-multilingual/*.sh'),
+    *ROOT.glob('scripts/emoji-models/*.py'),
+    *ROOT.glob('scripts/emoji-models/*.swift'),
+    ROOT / 'scripts/emoji-models/requirements.txt',
+    ROOT / 'scripts/check',
+]
+manifest = {'schema': 1, 'repository': 'intfloat/multilingual-e5-small', 'revision': REVISION, 'sourceFiles': {str(p.relative_to(SNAPSHOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(SNAPSHOT.rglob('*')) if p.is_file() and 'onnx' not in p.parts}, 'license': 'MIT', 'dimensions': 384, 'count': 1932, 'maxTokens': 512, 'precision': 'float16 embedding gathers, float32 encoder/pooling/output/index', 'computeUnits': 'cpuOnly', 'queryPrefix': 'query: ', 'passagePrefix': 'passage: ', 'pooling': 'attention-mask mean, L2 normalization', 'index': 'little-endian row-major Float32 normalized vectors in canonical catalog order', 'score': 'cosine similarity, not a probability', 'tieBreak': 'canonical catalog order', 'descriptorSHA256': hashlib.sha256(descriptor_data).hexdigest(), 'parityTolerance': {'vectorMaxAbsolute': 0.0001, 'scoreMaxAbsolute': 0.0001, 'top6Exact': True}, 'packages': {name: importlib.metadata.version(name) for name in ['coremltools', 'torch', 'transformers', 'tokenizers', 'numpy']}, 'implementationFiles': {str(p.relative_to(ROOT)): digest(p) for p in sorted(implementation)}, 'files': {str(p.relative_to(OUT)): {'sha256': hashlib.sha256(p.read_bytes()).hexdigest(), 'bytes': p.stat().st_size} for p in sorted(OUT.rglob('*')) if p.is_file() and p.name != 'multilingual-manifest.json'}}
 (OUT / 'multilingual-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+inventory(OUT)
 print(json.dumps({'exportReloadMaximumError': max(r['coreMLMaxAbsoluteError'] for r in rows), 'indexShape': list(matrix.shape), 'resourceBytes': sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file())}, indent=2))
-
-subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/emoji-multilingual/finalize_manifest.py'), '--export'], check=True)

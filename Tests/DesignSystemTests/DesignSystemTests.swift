@@ -13,7 +13,7 @@ import Testing
 
 @Suite struct DesignSystemTests {
   @Test func primaryMutationRecomputesReadableForeground() {
-    let colors = makeColors()
+    let colors = Colors()
 
     colors.primary = .indigo
     #expect(colorComponents(colors.onPrimary) == whiteComponents)
@@ -23,7 +23,7 @@ import Testing
   }
 
   @Test func observingPrimaryInvalidatesWhenPrimaryChanges() {
-    let colors = makeColors()
+    let colors = Colors()
     let changes = Mutex(0)
 
     withObservationTracking {
@@ -38,7 +38,7 @@ import Testing
   }
 
   @Test func observingOnPrimaryInvalidatesWhenPrimaryChanges() {
-    let colors = makeColors()
+    let colors = Colors()
     let changes = Mutex(0)
 
     withObservationTracking {
@@ -53,7 +53,7 @@ import Testing
   }
 
   @Test func observingUnrelatedTokenDoesNotInvalidateWhenPrimaryChanges() {
-    let colors = makeColors()
+    let colors = Colors()
     let changes = Mutex(0)
 
     withObservationTracking {
@@ -66,27 +66,6 @@ import Testing
 
     #expect(changes.withLock(\.self) == 0)
   }
-}
-
-private func makeColors() -> Colors {
-  Colors(
-    primary: .blue,
-    success: .green,
-    warning: .orange,
-    danger: .red,
-    info: .cyan,
-    background: .white,
-    surface: .gray.opacity(0.1),
-    surfaceElevated: .gray.opacity(0.2),
-    separator: .gray.opacity(0.3),
-    overlay: .black.opacity(0.16),
-    textPrimary: .black,
-    textSecondary: .gray,
-    textTertiary: .gray.opacity(0.7),
-    link: .blue,
-    disabled: .gray.opacity(0.5),
-    placeholder: .gray.opacity(0.7)
-  )
 }
 
 private let whiteComponents = ColorComponents(red: 1, green: 1, blue: 1)

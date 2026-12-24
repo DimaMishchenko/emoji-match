@@ -1,119 +1,24 @@
 # Moji Moji feature map
 
-Inventory of implemented macOS capabilities, independent of a test framework. Stable IDs identify
-entry points and observable acceptance outcomes; inclusion does not claim verification on every
-recipient app or macOS version. The [working spec](../../../docs/specs/moji-moji-spec.md) also
-contains planned behavior; this map describes the implemented app.
-
-For functional changes, select affected IDs and dependent flows, then follow
-[real-app verification](Verification.md). Update changed entries in the same change, preserving IDs.
-These are current acceptance instructions, not a verification report.
-
-## Opening and presentation
-
-Owners: [app composition](../AppSources/App.swift),
-[shortcut monitor](../AppSources/System/SystemShortcutMonitor.swift),
-[destination capture](../AppSources/System/InsertionDestination.swift),
-[anchor resolution](../Feature/AccessibilitySupport/Sources/Public/TextAnchorResolver.swift).
-
-| ID | Capability / entry point | Observable outcome |
-| --- | --- | --- |
-| OPEN-01 | Menu bar → Open Moji Moji; configured global shortcut | The menu bar item identifies the app as Moji Moji. The smiling magnifier changes to a warning triangle when shortcut registration fails, clipboard recovery is needed or a selection awaits manual copying. The menu exposes the error or recovery actions. Open Moji Moji shows one picker with search ready for typing; repeated opening replaces the prior session and captures the intended recipient. Verify shortcut takeover and restoration through the actual system path. An app switch during the asynchronous anchor lookup cancels that opening. An empty picker must accept typing without an initial click, including when private APIs are disabled. |
-| OPEN-02 | Open with selected text · General → Search selected text | Prefill uses only a complete accessible selection within the input limits. Otherwise open empty. Leave the recipient unchanged. Keep the same field for all searches. Enabling a cloud connection includes selected text and edits for that exact account or key. Typing-only connections keep their previous scope until explicitly enabled again or reconnected. Editing, clearing, retyping and Undo cannot expand a picker's scope. Disabling, removing or externally replacing a credential stops access to selections. Changing the model on the same account or key cancels outstanding work without changing that scope. |
-| OPEN-03 | Open at a text anchor or without an available anchor | Anchored presentation follows the resolved text location; missing anchors use the fallback panel. Dragging the top strip or the native header background detaches/moves the picker; the detached header moves the same native circled Close button into a vertically centered slot while search animates aside, without swapping icons. The same circled control is laid out against the actual search field before a short fade-in; Reduce Motion skips the fade. Control placement recovers after host/window migration, and native held-drag tracking shows no default-position X. Both paths remain searchable and dismissible. Ready geometry is used immediately. Missing geometry has bounded retries without spinning the run loop. Anchoring uses numeric ranges, character counts and geometry only. Secure fields expose their bounds alone. |
-
-Presentation owners: [panel](../AppSources/UI/MojiMojiPanel.swift),
-[picker/header](../AppSources/UI/MojiMojiView.swift),
-[metrics](../AppSources/UI/EmojiPickerMetrics.swift).
-
-## Finding and choosing
-
-Owners: [browser](../AppSources/UI/BrowserView.swift),
-[content](../AppSources/UI/MojiMojiContent.swift),
-[catalog](../AppSources/UI/MojiMojiItem.swift),
-[picker keyboard handling](../AppSources/UI/MojiMojiView.swift),
-[row navigation and disclosure](../AppSources/UI/MojiMojiNavigationState.swift),
-[search field](../AppSources/UI/NativeEmojiSearchField.swift),
-[source eligibility](../AppSources/Search/EmojiSearchRoute.swift),
-[local ranking](../AppSources/Search/EmojiSearchFusion.swift),
-[picker hints](../AppSources/UI/PickerFooter.swift) and
-[hint history](../AppSources/Search/PickerHintHistory.swift).
-
-| ID | Capability / entry point | Observable outcome |
-| --- | --- | --- |
-| FIND-01 | Empty-query browser → category buttons and page controls | Catalog, Recents, Favorites and available custom content have visible, accessible section headings (including Genmoji) and remain browsable; changing category/page shows the corresponding items and keeps selection valid. Unavailable originals stay in Settings. A glyph saved to Stickers appears there in browsing too. Unavailable or changed files are excluded immediately on refresh. Validated additions appear as background preview preparation completes. Search and browsing share one localized catalog. Symbols use Unicode names without presentation selectors. When system categories are unavailable, browse the bundled catalog without the optional symbol page. |
-| FIND-02 | Type/edit/clear a search query | Names & Keywords includes every matching family. Latin word starts and whole words match anywhere in names, keywords and reviewed aliases. Both `gree` and `green` find 🍵 and ✅, then `green tea` narrows to 🍵. Whole phrases retain literal matches inside longer names. Complete matches and corrections suppress stray partials. Specific subgroups avoid unrelated parent-group items. Full group and subgroup labels include all members. Exact ideographs avoid unrelated compounds. A word in a name or reviewed phrase precedes a loose tag when a name matches. Unfinished words allow prefix matches in saved titles and symbol names. Completed names require whole symbol terms. A search for cat puts 🐈, 🐱 and 🐈‍⬛ first and excludes word fragments such as “category”. Bundled multilingual names/keywords, derived shortcodes and maintained aliases produce source-aware local results. Complete bounded typo and transposition matches precede partial matches. Categories remain weak evidence and cannot suppress stronger authoritative corrections. Changing the query resets selection appropriately. Leave a miss empty and editable. Load the standard index without missing curated aliases. Fall back to the catalog language if the full locale index fails. Retry a remaining catalog or index failure once automatically. Offer a small Retry only for persistent failure with no usable items. Clearing returns to browsing. During cold start the field accepts edits while local search prepares. The current query resolves when the index becomes available. Closing clears its cached lookup. A supported literal, including a tone or joined sequence, keeps its own identity ahead of matching titles and tone preferences. Local search focuses on the subject in conversational or quoted requests and simple exclusions such as “coffee, no tea”. Whole name tokens resolve keyword ties. A strong English match excludes saved titles with only a substring match. An exact saved title suppresses unrelated model guesses in the mixed list. Identical repeated emoji select the literal, with different sequences kept distinct. Joined emoji stay intact next to words. Selector sequences use localized CLDR names, including Mexican Spanish regional and language fallback. |
-| FIND-03 | Search/grid → arrows, Return, Escape | Down at the end of search enters the first ready row. Vertical arrows skip empty, pending and failed rows, preserving the visible column where possible. Moving forward from the sixth cloud match reveals any additional results below and selects the seventh. Moving back to the sixth keeps the extra row open. Only providers with more than six families show a chevron. It expands or collapses a provider and preserves the caret for further editing. Keyboard navigation keeps the selected cloud provider’s heading in view. Return submits the highlighted result. Escape clears a nonempty query before closing an empty-query picker. Normal text editing and marked-text composition retain their keyboard behavior. Nonempty search highlights the Return target. Each row reuses rendered catalog emoji at the current display scale and keeps individual accessible buttons. A press or context-menu action ignores a replacement item if the ranking changes. An authoritative or navigated choice survives late results while present. Passive changes to the highlight do not animate a second scroll after an edit. |
-| FIND-04 | Supported item → variants by hold/context menu or Space during grid navigation | Available skin-tone/combined variants can be selected or cancelled. Choosing inserts the chosen variant and saves its preference for subsequent browsing. Only variant-bearing cells create an anchor when requested. Full tone lists and their labels are prepared on demand. Keyboard and pointer choices fall back to app-owned controls when the system menu is unavailable. |
-| FIND-05 | Settings → Search → Local and Cloud · Type, edit and clear | Names & Keywords appears immediately once prepared. MiniLM and installed E5 can answer the same query. During startup only E5 waits for its installation check. Each starts after 50 ms without editing, except E5 waits 150 ms when local results are visible. Missing E5 requires a manual download. Literal emoji use Names & Keywords alone. Local ranking keeps a fully matched multiword query focused on keyword results even when both encoders propose extra items. Other strong keyword matches can gain suggestions when both encoders agree. Merge local matches into one list. Show “Local” only beneath a cloud section. Reserve six still placeholders per eligible cloud connection in ChatGPT, OpenAI API and Anthropic API order. A subtle change in opacity moves across six stationary shapes on the first actively searching row. Keep all other rows still and honor Reduce Motion. Fill the same row on success. Remove empty and failed sections without gaps. Keep local ranks, caret, selected identity and scroll position stable through late hits. Provider names are static. Only the chevron expands results beyond six, with independent disclosure per provider. Collapse moves a hidden selection to the same column above. Reset disclosures on edit and dismissal without extra requests. Repairs and occasional recommendations share the footer above the category strip. On a settled typed miss, suggest unconfigured cloud search before offline languages. Set Up opens Search with a dismissible suggestion above the relevant controls. Match the picker’s sparkles for cloud and globe for languages. Use amber for a paused connection and name the affected providers. Keep the instruction until action, dismissal or leaving the page. Dismissal or setup snoozes just that suggestion for 30 days. Follow the [hint rules](../../../docs/specs/moji-moji-spec.md#picker-hints) for priority, deep links and persistence. Each cloud provider uses the model chosen in Manage. A missing model must never cause a silent switch. Each cloud provider waits 300 ms after the last edit, regardless of response speed. Each local encoder suggests up to 18 families and each cloud source up to 12. Names & Keywords has no result cap. No padding. The same family can recur in separately navigable sections. Unapproved sources do no work. Clear and dismissal cancel all requests and drop cached queries and last embeddings. Each model caches 64 answers for five minutes per picker. Idle resources release after five minutes. Requests and feedback stay bound to the query, locale and connection. Preserve IME editing and replacement ranges within the 256-character, 2,000-scalar and 8,000-byte limits. |
-
-Variant owners: [cell actions](../AppSources/UI/MojiMojiCell.swift),
-[native variants](../AppSources/UI/NativeEmojiVariants.swift),
-[skin-tone menu](../AppSources/UI/NativeSkinToneMenu.swift).
-
-## Insertion and clipboard
-
-Owners: [delivery coordination](../AppSources/App.swift),
-[destination](../AppSources/System/InsertionDestination.swift),
-[recipient policy](../AppSources/System/RecipientContentPolicy.swift),
-[paste/copy transactions](../AppSources/System/TextPasteController.swift),
-[delivery notice](../AppSources/System/DeliveryNotice.swift),
-[rich paste command](../AppSources/System/RecipientPasteCommand.swift).
-
-| ID | Capability / entry point | Observable outcome |
-| --- | --- | --- |
-| SEND-01 | Choose Unicode emoji by click or Return | Picker closes and the captured, still-valid recipient receives the exact emoji at its intended selection/caret. Invalid or changed destinations do not receive a stale insertion. Observe recipient content; posted events alone do not prove consumption. A missing numeric range or different prefilled bytes disables automatic paste. For a missing or invalid insertion point, including lost access, offer Copy in a nonactivating notice horizontally centered two thirds down the last picker frame, even after dragging. Mirror this to one third down if the text anchor is above the picker. Leaving the recipient moves recovery to Copy Last Selection in the menu. |
-| SEND-02 | Choose imported sticker or adaptive glyph for a rich recipient | A compatible recipient receives the intended inline image/glyph rather than its title or a file path. Identified Terminal, web-search fields and inputs explicitly exposing source-code textual context offer Unicode-only content; unknown recipients remain eligible, without a compatibility guarantee. Failed delivery remains distinguishable from successful insertion. Image validation and conversion keep the main thread free. A rename or deletion during preparation cancels the stale delivery. If an original still in the manifest is unreadable, offer its Stickers or Genmoji page. |
-| SEND-03 | Item context menu/Settings → Copy; automatic paste restoration | Explicit Copy leaves the selected payload on the clipboard. Automatic paste restores the prior snapshot only while it owns the clipboard; an intervening copy survives. Failed writes/delivery do not silently replace unrelated clipboard contents. Oversize or unreadable boards block automatic paste. Explicit replacement needs confirmation with Cancel as the default. Report only a current failed copy or an explicit restore retry that still fails. Use the picker’s former position on dismissal, or place the notice beside an open picker, Settings action or menu. A failed restore retries while owned, exposes a one-minute menu recovery, and is retried on Quit. A newer selection or intervening copy also wins during image conversion. |
-
-Image transport owner: [inline sticker conversion](../AppSources/System/InlineStickerImage.swift).
-Native fields can temporarily report their window as focused while the picker is open. Restoration
-may reassert the captured writable field only in the same window with a concrete, unchanged selection;
-another field, window or application prevents recovery. Full destination validation still precedes
-clipboard mutation. Verify both an empty native search field and ordinary document editors.
-Finder fields, plain TextEdit and unknown rich editors need recipient-specific checks; a successful
-rich TextEdit fixture or model test does not establish those outcomes. Record unverified or blocked
-recipients explicitly rather than treating unknown policy assessment as confirmed rich support.
-
-## Local library and history
-
-Owners: [usage store](../AppSources/Usage/EmojiUsageStore.swift),
-[library storage](../AppSources/Usage/EmojiLibraryStorage.swift),
-[import decoding](../AppSources/System/RichContentImport.swift),
-[library model](../AppSources/Settings/StickerLibraryModel.swift),
-[library Settings](../AppSources/Settings/StickerLibrarySettingsView.swift).
-
-| ID | Capability / entry point | Observable outcome |
-| --- | --- | --- |
-| LIB-01 | Settings → Stickers → Add Images / Import from Clipboard; Genmoji → Import from Clipboard | Empty collections offer their import and creation actions in the center. Supported originals are copied into the local library; partial failures report imported, duplicate and failed counts with recovery guidance; successful imports do not add status chrome. Genmoji accepts original adaptive glyphs, with ordinary images directed to Stickers. Imported file titles omit the extension by default; originals remain untouched. Damaged metadata pauses edits. Export Backup copies metadata and originals outside the library. Confirming Reset Library preserves the whole previous folder and keeps recent Unicode entries. A batch shows import progress and publishes successful entries together in input order. Reimport of an unchanged file retains its preview. |
-| LIB-02 | Settings → Stickers/Genmoji → search and select | Separate collections show compact frameless 72-point previews with titles. Search, mouse selection, Command multiselection, arrow/Shift-arrow navigation and context-menu Copy/Rename/Favorite/Delete operate on the intended items; there is no gallery footer. Delete on a selected tile applies to the multiselection; otherwise it applies only to that tile. Missing originals are visible. Search appears once populated, shares the picker’s input limits and keeps focus after clearing a filter. The gallery indicates background checks, reuses unchanged thumbnails and keeps large animations as still previews without changing originals. |
-| LIB-03 | Library item → Rename | Nonempty names update the displayed/searchable title while preserving asset identity, favorites and history references. Cancelling or an invalid name does not change the item. |
-| LIB-04 | Picker/library item → favorite, remove from Recents, delete custom item | Favorites update across picker and Settings. Removing a recent preserves its saved original; deleting a saved asset removes its library/favorite/history references. Settings confirms deletion. Retry a failed picker deletion only against the same unchanged item. Persist and automatically retry cleanup of unreferenced files, including after relaunch. Shared files and reimports are protected. |
-| LIB-05 | Successful delivery; General → Recents → Clear; restart | Usage is recorded after a paste operation is accepted for dispatch, without claiming recipient consumption. Local recents/preferences/favorites/library survive restart; confirmed Clear Recents removes history while retaining saved items and favorites. Pasting a saved item verifies it off the main thread once per attempt. Usage reuses that verified payload. Unreadable history is preserved until confirmed clearing, which resumes recording. |
-
-## Genmoji and Settings
-
-Owners: [native Genmoji](../AppSources/Genmoji/NativeGenmoji.swift),
-[Genmoji capture](../AppSources/Genmoji/GenmojiCaptureSession.swift),
-[app routing](../AppSources/App.swift),
-[Settings](../AppSources/Settings/MojiMojiSettingsView.swift),
-[launch at login](../AppSources/System/LaunchAtLogin.swift),
-[screen anchor button](../AppSources/Settings/ScreenAnchoredButton.swift).
-
-| ID | Capability / entry point | Observable outcome |
-| --- | --- | --- |
-| SET-04 | Menu bar → Settings, including an inactive or minimized Settings window | After menu tracking ends, Settings becomes the active key/front window. The title follows the selected page. The sidebar has the accessibility label Moji Moji. Superseded requests, closure or an intervening app switch prevent delayed focus stealing. The Genmoji sidebar uses Apple Intelligence artwork. |
-| GEN-01 | Eligible picker → Genmoji button | Available native creation opens with the current query/anchor and the same 320×480 content size as the picker. Picker-origin creation hides owned Settings before activation so a background Settings window does not come forward. A captured original is saved and delivered to the captured recipient. Returning from the creator can reactivate an inactive editor such as T3 Code when it reports no focused element, the original writable field, window and range are unchanged and Moji Moji still owns the foreground. Allow a brief delay for the system palette and the editor to release and report focus. Never write focus on this path. Recheck writability and selection after clipboard capture and before dispatch. A changed target prevents stale insertion. Cancellation or error restores the appropriate focus without inserting stale content. Hide creation for Unicode-only destinations and unavailable runtime support. When Apple Intelligence is confirmed off, clicking the button offers System Settings in the footer. Otherwise require Image Playground availability. A failed launch can offer Retry near the original action. If saving fails, offer explicit Copy of a valid captured glyph without creating a library or Recents entry. Bound prompt retries and stop polling after capture or cancellation. |
-| GEN-02 | Settings → Genmoji → Create Genmoji | Label has no ellipsis. Each click supplies the current AppKit button rectangle, including after moving/resizing Settings. The popover arrow aligns with the button’s horizontal center; Settings stays visible, capture updates its library without pasting into another app, and cancellation/failure leaves Settings usable. Keep manual glyph import available when system creation is absent. Link to system setup only when Apple Intelligence is confirmed off. |
-| SET-01 | Settings → General → Keyboard shortcut and Search selected text | Valid modified shortcuts and prefill preference persist. Recording suspends the global trigger, stops on cancellation/focus loss/navigation, and reports invalid or failed registration; Cancel appears while recording. Reset appears for a custom shortcut and restores the default. A conflicting new binding tries the previous shortcut and updates the saved value only if rollback succeeds. |
-| SET-05 | Settings → Search → Local and Cloud | Names, keywords and the bundled MiniLM model stay available even when old preferences turned them off. All local matches share a single ranking. Only Multilingual search (E5) needs a download. Cloud providers and paid speed options default off. Enable any combination in [Online Search](OnlineSearch.md). Search settings show Sign In or Add Key for a new connection. Activate only after a selected account permits inference or an explicit save verifies a key with token counting and stores it in Keychain. Failed or cancelled checks preserve an existing connection. Missing credentials automatically clear their enable setting. ChatGPT uses browser sign-in, explicit permission and account-specific models. Manage usage opens ChatGPT settings. The Account menu includes Add Account, Sign Out (keep registration) and Remove Account (forget registration). Signing out or removing the selected account turns that provider off. OpenAI and Anthropic API keys have independent billing and secure setup sheets. Manage Key offers replacement and removal. Keys stay in this Mac’s Keychain. Replacing a key preserves the enabled state. Removing it turns that provider off. Inactive connections remain removable. Setup explains that searches include selected text and edits. One switch controls each connected provider. There is no separate sharing setting. A draft cannot authorize a connection. Unrecognized or older single-provider settings keep cloud search off. Manage refreshes the connected account or key’s model list. Recommend GPT-6 Luna (Low cost) first and GPT-6.2 Sol (More accurate) second when available. Keep other choices in provider order, with a single list for Claude. Default to Luna for ChatGPT and OpenAI and Haiku 5.5 for Anthropic. Keep explicitly selected models across launches. A missing selection offers another choice, a failed refresh preserves the selection and a denied model can be changed without replacing the key. Manage shows Response speed only when the selected model supports a choice. Explain higher usage or cost alongside the available speeds. A model or account change, key replacement or disabling resets the affected paid choice. Cloud info explains sharing and billing. Only Settings offers the E5 ~235 MB GitHub ZIP download, progress, Cancel, Remove and retry after failure. The E5 switch appears after installation passes validation. Its source plus compiled resources occupy ~575 MB and work offline after installation. Downloading sends no query; a pinned descriptor validates archive and exact file identities. One provider failure preserves other enabled sources. A single repair opens its connection. Grouped repairs show guidance and named actions on each affected row. Cancelling leaves the fix available. Resolving or disabling one connection keeps the other actions available. A timeout can offer Retry on an otherwise empty search. Per-provider and per-registration gates retain cooldowns across picker presentations. Rejected keys require recovery. Usage opens ChatGPT usage recovery. Confirmed API limits and payment failures open that key’s billing controls. Each pause ends independently with explicit resumption or a changed connection. An out-of-space warning preserves the previous model. Reopening Search checks for newly available files. Launch or retry reclaims abandoned staging while skipping active downloads. |
-| SET-03 | Settings → General → Default skin tone | Six hand choices persist: yellow plus five skin tones. Browse/search use supported supplied variants of the same emoji structure. Explicit per-emoji choices, including yellow, override the default; favorites/recents retain exact sequences. |
-| SET-02 | Settings → General → Accessibility → System Settings | Granted/not-granted status reflects access when returning to the app. The action opens the correct macOS permission pane; denial/unavailable focused text remains distinguishable from verified positioning/insertion. |
-| SET-06 | First launch · Settings → General → Launch at login | Request registration once if there’s no login item. Launch into the menu bar. The switch reflects the actual login item and changes it without quitting. Respect opt-outs in the app or macOS across launches. Refresh on return to General or app activation. Explain how to allow background activity when approval is required. Offer Login Items when approval is needed, the service is unavailable or a change fails. |
-
-## Acceptance dimensions
-
-Apply relevant dimensions to the affected IDs: light/dark appearance, Reduce Motion, accessible
-labels and keyboard focus, long titles, resizing, permission state, cold/warm launch, and local
-storage/import failures. Nonactivating picker behavior may leave the recipient frontmost while
-Moji Moji owns search input; frontmost application alone is not a focus failure.
+| Feature | How to get there |
+| --- | --- |
+| Open the picker | Control-Command-Space (default) or menu bar → Open Moji Moji |
+| Search | Type in the picker or select text before opening it |
+| Browse | Clear search for Favorites, Recent and categories. Click › for symbols. |
+| More cloud results | Click the chevron beside a provider |
+| Insert | Click an item or use the arrow keys and Return |
+| Skin tones and variants | Hold an emoji, right-click → Variants…, or press Space in the grid |
+| Copy or favorite | Right-click an item → Copy or Add to Favorites |
+| Copy after a failed paste | Copy in the notice or menu bar → Copy Last Selection |
+| Create Genmoji | Picker → button beside search, or Settings → Genmoji → Create Genmoji |
+| Open Settings | Menu bar → Settings… |
+| Shortcut, selected text, skin tone | Settings → General → Picker |
+| Launch at login | Settings → General → Launch at login |
+| Allow insertion | Settings → General → Accessibility → System Settings… |
+| Clear history | Settings → General → Recents → Clear… |
+| Multilingual search | Settings → Search → Local → Multilingual search → Download |
+| Cloud search | Settings → Search → Cloud → ChatGPT plan, OpenAI API or Anthropic API |
+| Choose a cloud model | Settings → Search → Cloud → Manage… → Model |
+| Add stickers | Settings → Stickers → Add Images |
+| Import from the clipboard | Settings → Stickers or Genmoji → Import from Clipboard |
+| Rename or delete saved items | Settings → Stickers or Genmoji → right-click an item |

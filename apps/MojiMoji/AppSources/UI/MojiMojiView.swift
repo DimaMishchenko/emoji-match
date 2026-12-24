@@ -8,7 +8,6 @@ struct MojiMojiView: View {
   let settings: AppSettings
   let searchStore: EmojiSearchStore
   let usageStore: EmojiUsageStore
-  let onSubmit: (EmojiSelection) -> Void
   let onSelectEmoji: (EmojiSelection) -> Void
   let onCreateGenmoji: (String) -> Void
   let creation: NativeGenmoji.Availability
@@ -52,7 +51,6 @@ struct MojiMojiView: View {
     settings: AppSettings,
     searchStore: EmojiSearchStore,
     usageStore: EmojiUsageStore,
-    onSubmit: @escaping (EmojiSelection) -> Void,
     onSelectEmoji: @escaping (EmojiSelection) -> Void,
     onCreateGenmoji: @escaping (String) -> Void,
     onClose: @escaping () -> Void,
@@ -72,7 +70,6 @@ struct MojiMojiView: View {
     self.contentWidth = contentWidth
     self.searchStore = searchStore
     self.usageStore = usageStore
-    self.onSubmit = onSubmit
     self.onSelectEmoji = onSelectEmoji
     self.onCreateGenmoji = onCreateGenmoji
     self.onClose = onClose
@@ -459,7 +456,7 @@ struct MojiMojiView: View {
     guard let selection = navigation.resolvedSelection(in: currentLayout) else { return }
 
     PickerPerformance.mark("Submit")
-    onSubmit(selection)
+    onSelectEmoji(selection)
   }
 
   private var currentContent: MojiMojiContent { content(for: providerResults) }
@@ -590,7 +587,6 @@ struct MojiMojiView: View {
       settings: AppSettings(),
       searchStore: EmojiSearchStore(),
       usageStore: EmojiUsageStore(),
-      onSubmit: { _ in },
       onSelectEmoji: { _ in },
       onCreateGenmoji: { _ in },
       onClose: {},

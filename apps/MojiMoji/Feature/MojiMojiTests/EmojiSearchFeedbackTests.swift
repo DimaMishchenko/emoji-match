@@ -77,7 +77,7 @@ struct EmojiSearchFeedbackTests {
     let three = feedback(answers + [failure(.anthropic, .quotaExceeded)]).repairs
     #expect(PickerHint.connectionHints(three) == [.reviewConnections(three)])
     try withStore { store in
-      let valid = EmojiSearchMatch(id: "2615", value: "☕", score: 1, sourceURLs: [])
+      let valid = EmojiSearchMatch(id: "2615", value: "☕", score: 1)
       let content = MojiMojiContent(
         query: "zzzzzz", searchStore: EmojiSearchStore(), usageStore: store,
         enabledSearchProviders: [.miniLM, .openAI, .chatGPT],

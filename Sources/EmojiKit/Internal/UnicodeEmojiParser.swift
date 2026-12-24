@@ -64,10 +64,7 @@ internal struct UnicodeEmojiParser {
       let status = fields[1].trimmingCharacters(in: .whitespaces)
       guard status == "fully-qualified" || status == "component" else { continue }
       let right = rawLine[rawLine.index(after: hashIndex)...]
-      let scalars = left.split(separator: ";")[0]
-        .split(separator: " ")
-        .map(String.init)
-        .filter { !$0.isEmpty }
+      let scalars = fields[0].split(separator: " ").map(String.init)
 
       let rightParts = String(right).components(separatedBy: .whitespaces).filter { !$0.isEmpty }
       guard rightParts.count >= 3 else {

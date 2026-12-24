@@ -1,5 +1,5 @@
 {
-  "provenance": "Moji Moji maintainers, authored product synonyms; no external shortcode dataset. See docs/emoji-data-maintenance.md.",
+  "provenance": "Product synonyms authored by Moji Moji maintainers.",
   "aliases": {
     "2615": ["coffee", "cafe", "caffeine", "espresso", "кава", "coffee break"],
     "2705": ["green check", "green checkmark", "done", "completed", "approved", "accepted", "looks good"],

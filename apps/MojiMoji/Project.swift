@@ -117,8 +117,5 @@ let project = Project(
         ]
       )
     )
-  ],
-  additionalFiles: [
-    .glob(pattern: "Feature/**/README.md")
   ]
 )

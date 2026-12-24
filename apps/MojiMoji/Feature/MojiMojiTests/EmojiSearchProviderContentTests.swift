@@ -657,7 +657,7 @@ import Testing
       provider: provider,
       matches: ids.enumerated()
         .map { index, id in
-          EmojiSearchMatch(id: id, value: "", score: 1 / Double(index + 1), sourceURLs: [])
+          EmojiSearchMatch(id: id, value: "", score: 1 / Double(index + 1))
         })
   }
 

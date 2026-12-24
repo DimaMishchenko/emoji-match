@@ -39,7 +39,6 @@ import Testing
     ])
     #expect(matches.map(\.value) == ["👩‍🔬", "🇺🇦", "👨‍👩‍👧‍👦", "❤️", "👨‍🔬"])
     #expect(matches.map(\.score) == [0.5, 0.25, 0.2, 1.0 / 6, 0.125])
-    #expect(matches.allSatisfy { $0.sourceURLs.isEmpty })
     #expect(
       matches.allSatisfy { match in
         emojis.contains { $0.id.rawValue == match.id && $0.value == match.value }
