@@ -53,20 +53,22 @@ nonisolated struct EmojiCatalogMapping: Sendable {
   }
 
   func match(for sequence: String) -> EmojiSearchMatch? {
-    guard let family = (exact[sequence] ?? aliases[sequence])?.family else { return nil }
+    guard let family = entry(for: sequence)?.family else { return nil }
     return EmojiSearchMatch(id: family.id, value: family.value, score: 1)
   }
 
-  /// Be forgiving of an extra presentation selector on pasted single pictographs such
-  /// as ☕️. The provider parser still requires a catalog sequence or its defined forms.
   func literal(for sequence: String) -> EmojiSearchResult? {
+    entry(for: sequence)?.literal
+  }
+
+  private func entry(for sequence: String) -> Entry? {
     guard sequence.count == 1 else { return nil }
-    if let entry = exact[sequence] ?? aliases[sequence] { return entry.literal }
+    if let entry = exact[sequence] ?? aliases[sequence] { return entry }
     let scalars = sequence.unicodeScalars
     guard scalars.count == 2, let first = scalars.first, first.properties.isEmoji,
       scalars.last == "\u{FE0E}" || scalars.last == "\u{FE0F}"
     else { return nil }
-    return exact[String(first)]?.literal
+    return exact[String(first)]
   }
 
   func matches(

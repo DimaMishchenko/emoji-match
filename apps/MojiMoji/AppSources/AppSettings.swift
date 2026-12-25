@@ -43,14 +43,37 @@ final class AppSettings {
       keyCode: UInt32(kVK_Space), carbonModifiers: UInt32(cmdKey | controlKey)
     )
 
-    var label: String {
-      [(controlKey, "⌃"), (optionKey, "⌥"), (shiftKey, "⇧"), (cmdKey, "⌘")]
-        .filter { carbonModifiers & UInt32($0.0) != 0 }.map(\.1).joined() + displayKey
+    var keycaps: [String] {
+      Self.modifiers.filter { carbonModifiers & UInt32($0.1) != 0 }.map(\.2) + [displayKey]
     }
+
+    var label: String { keycaps.joined() }
   }
 
   private let defaults: UserDefaults
   private let prefix: String
+  private(set) var isReplayingOnboarding = false
+  var onboarding: OnboardingProgress {
+    didSet {
+      guard !isReplayingOnboarding, onboarding != oldValue,
+        let data = try? JSONEncoder().encode(onboarding)
+      else { return }
+      defaults.set(data, forKey: prefix + ".onboarding.v1")
+    }
+  }
+
+  func beginOnboardingReplay() {
+    guard onboarding.isFinished else { return }
+    isReplayingOnboarding = true
+    onboarding = OnboardingProgress()
+  }
+
+  func endOnboardingReplay() {
+    guard isReplayingOnboarding else { return }
+    onboarding.finish()
+    isReplayingOnboarding = false
+  }
+
   var registrationError: String?
   var openShortcut: Shortcut {
     didSet {
@@ -217,6 +240,11 @@ final class AppSettings {
     online = updated
   }
 
+  func keepSearchLocal() {
+    guard onlineProviders.isEmpty else { return }
+    online.disabledByUser = true
+  }
+
   var canRecommendCloud: Bool {
     onlineProviders.isEmpty && online.disabledByUser != true
   }
@@ -245,7 +273,11 @@ final class AppSettings {
       let current = apiChoice(for: connection)?.model ?? apiModel(for: connection)
     else { return }
     if let listed = models.first(where: { $0.id == current.id }) {
-      if listed != apiModel(for: connection) { selectAPIModel(listed, for: connection) }
+      if apiModel(for: connection) == nil || listed.name != current.name
+        || listed.supportsLowEffort != current.supportsLowEffort
+      {
+        selectAPIModel(listed, for: connection)
+      }
     } else {
       var choices = online.apiChoices ?? [:]
       choices[key] = APIChoice(keyID: connection.identifier, model: current, unavailable: true)
@@ -356,8 +388,14 @@ final class AppSettings {
   }
 
   var confirmedPlanUsage: Bool {
-    get { defaults.bool(forKey: prefix + ".confirmedPlanUsage") }
-    set { defaults.set(newValue, forKey: prefix + ".confirmedPlanUsage") }
+    get {
+      guard let id = chatGPTAccountID else { return false }
+      return defaults.bool(forKey: prefix + ".confirmedPlanUsage." + id.uuidString)
+    }
+    set {
+      guard let id = chatGPTAccountID else { return }
+      defaults.set(newValue, forKey: prefix + ".confirmedPlanUsage." + id.uuidString)
+    }
   }
 
   var enabledSearchProviders: Set<EmojiSearchProvider> {
@@ -386,6 +424,7 @@ final class AppSettings {
     self.defaults = defaults
     self.prefix = prefix
     pickerHints = PickerHintHistory(defaults: defaults, key: prefix + ".pickerHints")
+    onboarding = .load(defaults.data(forKey: prefix + ".onboarding.v1"))
     unconfirmedChatGPTSignOut = defaults.bool(forKey: prefix + ".unconfirmedChatGPTSignOut")
     let service = credentialService ?? prefix + ".search"
     self.searchCredentialService = service

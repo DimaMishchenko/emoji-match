@@ -15,7 +15,7 @@ struct MojiMojiView: View {
   let allowsRichContent: Bool
   let onClose: () -> Void
   let onCopySelection: ((EmojiSelection) -> Void)?
-  let onOpenSettings: (MojiMojiSettingsView.Page, EmojiSearchSettingsDestination?) -> Void
+  let onOpenSettings: ((MojiMojiSettingsView.Page, EmojiSearchSettingsDestination?) -> Void)?
   let onClearQuery: (() -> Void)?
   let prefilled: Bool
 
@@ -60,7 +60,7 @@ struct MojiMojiView: View {
     onCopySelection: ((EmojiSelection) -> Void)? = nil,
     searchModels: [EmojiSearchProviderModel] = [],
     onClearQuery: (() -> Void)? = nil,
-    onOpenSettings: @escaping (MojiMojiSettingsView.Page, EmojiSearchSettingsDestination?) -> Void
+    onOpenSettings: ((MojiMojiSettingsView.Page, EmojiSearchSettingsDestination?) -> Void)?
   ) {
     let initialQuery = EmojiSearchQuery.limited(initialQuery)
     self.settings = settings
@@ -77,7 +77,7 @@ struct MojiMojiView: View {
     self._query = State(initialValue: initialQuery)
     self.prefilled = !initialQuery.isEmpty
     self.onClearQuery = onClearQuery
-    self.enabledSearchProviders = settings.searchProviders(prefilled: prefilled)
+    self.enabledSearchProviders = Set(searchModels.map(\.provider)).union([.lexical])
     self._searchModels = State(initialValue: searchModels)
     self.onOpenSettings = onOpenSettings
     self._route = State(
@@ -93,7 +93,7 @@ struct MojiMojiView: View {
       results: results, hasMatches: hasMatches, preparing: searchStore.isPreparing,
       prefilled: prefilled)
     let canOffer =
-      feedback.canRecommend && !needsReload && !showsIntelligenceSetup
+      onOpenSettings != nil && feedback.canRecommend && !needsReload && !showsIntelligenceSetup
       && usageStore.failedDeletion == nil && !query.isEmpty
 
     ZStack(alignment: .top) {
@@ -308,6 +308,7 @@ struct MojiMojiView: View {
     if needsReload && retriedResources && !hasMatches && !searchStore.isPreparing {
       return [.reload]
     }
+    guard onOpenSettings != nil else { return [] }
     let repairs = feedback.repairs.filter { settings.pickerHints.isVisible($0) }
     if !repairs.isEmpty { return PickerHint.connectionHints(repairs) }
     if feedback.canRecommend, let recommendation { return [.recommendation(recommendation)] }
@@ -352,15 +353,15 @@ struct MojiMojiView: View {
     switch hint {
     case .recommendation(let tip):
       settings.pickerHints.snoozeRecommendation(tip)
-      onOpenSettings(.search, tip == .cloud ? .cloud : .multilingual)
+      onOpenSettings?(.search, tip == .cloud ? .cloud : .multilingual)
     case .reviewConnections(let repairs):
-      onOpenSettings(.search, .repairs(repairs))
+      onOpenSettings?(.search, .repairs(repairs))
     case .repair(let repair):
       if repair.action == .retry {
         retry(repair.provider)
         presentation?.restoreSearchFocus()
       } else {
-        onOpenSettings(.search, .repairs([repair]))
+        onOpenSettings?(.search, .repairs([repair]))
       }
     case .genmoji:
       onClose()

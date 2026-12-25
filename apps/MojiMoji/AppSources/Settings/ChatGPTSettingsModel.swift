@@ -12,15 +12,15 @@ final class ChatGPTSettingsModel {
   private(set) var isConnecting = false
   private(set) var isDisconnecting = false
   private(set) var isLoadingModels = false
-  private(set) var paused = false
-  private(set) var accessIssue: EmojiSearchIssue.Kind?
-  var needsAuthorization: Bool { needsSetup || accessIssue != nil }
+  private(set) var recovery: ChatGPTPlan.Recovery?
+  var needsAuthorization: Bool { needsSetup || recovery == .signIn || recovery == .allowPlan }
   var showConfirmation = false
   var addingAccount = false
   @ObservationIgnored private var authorization: Task<Void, Never>?
   @ObservationIgnored private var modelLoad: Task<Void, Never>?
   @ObservationIgnored private var revision = UUID()
   @ObservationIgnored private var managing = false
+  @ObservationIgnored private var pendingPlanUsage: EmojiSearchConnection?
 
   init(settings: AppSettings) { self.settings = settings }
 
@@ -39,16 +39,18 @@ final class ChatGPTSettingsModel {
       let profiles = try await plan.accounts.accounts()
       guard revision == current, !Task.isCancelled else { return }
       accounts = profiles
+      if let pendingPlanUsage, pendingPlanUsage != connection { dismissPlanUsage() }
       if settings.onlineProviders.contains(.chatGPT), selected == nil {
         settings.disable(.chatGPT, userInitiated: false)
         settings.selectChatGPTAccount(nil)
       } else if managing {
         loadModels()
       } else if let selected {
-        let issue = await plan.block(for: selected.id)
+        let currentRecovery = await plan.recovery(for: selected.id)
         guard revision == current, !Task.isCancelled else { return }
-        paused = issue == .planLimit
-        accessIssue = issue == .signIn || issue == .planPermission ? issue : nil
+        recovery = currentRecovery
+      } else {
+        recovery = nil
       }
     } catch {
       guard revision == current, !Task.isCancelled else { return }
@@ -61,12 +63,37 @@ final class ChatGPTSettingsModel {
       let account = accounts.first(where: { $0.id == id })
     else { return }
     addingAccount = false
+    dismissPlanUsage()
     if !account.permitsInference { settings.disable(.chatGPT, userInitiated: false) }
     settings.selectChatGPTAccount(account.id)
+    recovery = nil
     if settings.onlineProviders.contains(.chatGPT) {
-      settings.enable(EmojiSearchConnection(chatGPTAccount: account.id))
+      enable(EmojiSearchConnection(chatGPTAccount: account.id))
     }
     loadModels()
+  }
+
+  func enable(_ ready: EmojiSearchConnection) {
+    guard ready == connection else { return }
+    if settings.confirmedPlanUsage {
+      settings.enable(ready)
+    } else {
+      settings.disable(.chatGPT, userInitiated: false)
+      pendingPlanUsage = ready
+      showConfirmation = true
+    }
+  }
+
+  func acknowledgePlanUsage() {
+    defer { dismissPlanUsage() }
+    guard let pendingPlanUsage, pendingPlanUsage == connection else { return }
+    settings.confirmedPlanUsage = true
+    settings.enable(pendingPlanUsage)
+  }
+
+  private func dismissPlanUsage() {
+    pendingPlanUsage = nil
+    showConfirmation = false
   }
 
   func cancelAuthorization() {
@@ -80,6 +107,7 @@ final class ChatGPTSettingsModel {
   }
 
   func closeConnectionSettings() {
+    dismissPlanUsage()
     managing = false
     addingAccount = false
     if isConnecting {
@@ -103,27 +131,31 @@ final class ChatGPTSettingsModel {
     message = nil
     modelLoadIssue = nil
     models = []
-    paused = false
+    recovery = nil
   }
 
   func connect() {
     let enabled = settings.onlineProviders.contains(.chatGPT)
     guard !isBusy else { return }
+    dismissPlanUsage()
     let account = addingAccount ? nil : selected
     let requestConsent =
       account?.isSignedIn == true
-      && (account?.permitsInference == false || accessIssue == .planPermission)
+      && (account?.permitsInference == false || recovery == .allowPlan)
     cancel()
     if account != nil { settings.credentialsWillChange(for: .chatGPT) }
     isConnecting = true
     let current = revision
     authorization = Task {
-      var reloadModels = false
+      var authorizedConnection: EmojiSearchConnection?
       defer {
         if revision == current {
           isConnecting = false
           authorization = nil
-          if reloadModels { loadModels() }
+          if let authorizedConnection {
+            enable(authorizedConnection)
+            if enabled || managing { loadModels() }
+          }
         }
       }
       do {
@@ -154,15 +186,10 @@ final class ChatGPTSettingsModel {
           }
           return
         }
-        accessIssue = nil
+        recovery = nil
         settings.credentialsWillChange(for: .chatGPT)
         settings.selectChatGPTAccount(authorized.id)
-        settings.enable(EmojiSearchConnection(chatGPTAccount: authorized.id))
-        reloadModels = enabled
-        if !settings.confirmedPlanUsage {
-          showConfirmation = true
-          settings.confirmedPlanUsage = true
-        }
+        authorizedConnection = EmojiSearchConnection(chatGPTAccount: authorized.id)
       } catch {
         guard revision == current, !Task.isCancelled else { return }
         let profiles = try? await plan.accounts.accounts()
@@ -180,6 +207,7 @@ final class ChatGPTSettingsModel {
 
   func disconnect(_ id: UUID, forget: Bool) {
     guard !isBusy else { return }
+    dismissPlanUsage()
     cancel()
     isDisconnecting = true
     let removingSelection = settings.chatGPTAccountID == id
@@ -208,8 +236,7 @@ final class ChatGPTSettingsModel {
     let current = UUID()
     revision = current
     models = []
-    paused = false
-    accessIssue = nil
+    recovery = nil
     message = nil
     modelLoadIssue = nil
     isLoadingModels = false
@@ -218,10 +245,13 @@ final class ChatGPTSettingsModel {
     else { return }
     isLoadingModels = true
     modelLoad = Task {
+      guard !Task.isCancelled, revision == current else { return }
       if resume { await plan.resume(account.id) }
       do {
         let choices = try await plan.models(for: account.id, reload: reload)
+        let currentRecovery = await plan.recovery(for: account.id)
         guard revision == current, !Task.isCancelled else { return }
+        recovery = currentRecovery
         models = choices
         if let slug = settings.chatGPTModel, let choice = choices.first(where: { $0.id == slug }),
           !choice.speeds.contains(settings.chatGPTSpeed)
@@ -229,11 +259,9 @@ final class ChatGPTSettingsModel {
           settings.setChatGPTSpeed(.standard, for: choice)
         }
       } catch {
-        let limited = await plan.paused(account.id)
         guard revision == current, !Task.isCancelled else { return }
-        paused = limited
         let issue = EmojiSearchIssue.from(error)
-        if issue.kind == .signIn || issue.kind == .planPermission { accessIssue = issue.kind }
+        recovery = ChatGPTPlan.Recovery(issue: issue.kind)
         modelLoadIssue =
           switch issue.kind {
           case .signIn, .planPermission, .planLimit: nil

@@ -2,6 +2,52 @@ import AppKit
 import Carbon.HIToolbox
 import Foundation
 
+extension AppSettings.Shortcut {
+  static let modifiers: [(NSEvent.ModifierFlags, Int, String)] = [
+    (.control, controlKey, "⌃"), (.option, optionKey, "⌥"), (.shift, shiftKey, "⇧"),
+    (.command, cmdKey, "⌘")
+  ]
+
+  var isCloseOrQuitCommand: Bool {
+    carbonModifiers == UInt32(cmdKey) && (displayKey == "W" || displayKey == "Q")
+  }
+
+  static func recorded(from event: NSEvent) -> Self? {
+    let flags = event.modifierFlags
+    guard !flags.intersection([.command, .control, .option]).isEmpty else { return nil }
+    let keys = modifiers.filter { flags.contains($0.0) }
+    let name: String
+    switch Int(event.keyCode) {
+    case kVK_Space: name = "Space"
+    case kVK_Return, kVK_ANSI_KeypadEnter: name = "Return"
+    case kVK_Tab: name = "Tab"
+    case kVK_Delete: name = "⌫"
+    case kVK_ForwardDelete: name = "⌦"
+    case kVK_LeftArrow: name = "←"
+    case kVK_RightArrow: name = "→"
+    case kVK_DownArrow: name = "↓"
+    case kVK_UpArrow: name = "↑"
+    default:
+      guard let character = event.charactersIgnoringModifiers?.first else { return nil }
+      if let value = character.unicodeScalars.first?.value,
+        (UInt32(NSF1FunctionKey)...UInt32(NSF35FunctionKey)).contains(value)
+      {
+        name = "F\(value - UInt32(NSF1FunctionKey) + 1)"
+      } else {
+        guard !character.isWhitespace,
+          character.unicodeScalars.allSatisfy({
+            ![.control, .format, .privateUse].contains($0.properties.generalCategory)
+          })
+        else { return nil }
+        name = character.uppercased()
+      }
+    }
+    return Self(
+      keyCode: UInt32(event.keyCode), carbonModifiers: keys.reduce(0) { $0 | UInt32($1.1) },
+      displayKey: name)
+  }
+}
+
 final class SystemShortcutMonitor {
   var onRegistrationChanged: ((String?) -> Void)?
   var onShortcutRestored: ((AppSettings.Shortcut) -> Void)?
@@ -14,6 +60,7 @@ final class SystemShortcutMonitor {
   }
   private var eventHandler: EventHandlerRef?
   private var hotKey: EventHotKeyRef?
+  var isRegistered: Bool { hotKey != nil }
   private var isStarted = false
   private var onKeyDown: (() -> Void)?
   private var requested = AppSettings.Shortcut.defaultOpen

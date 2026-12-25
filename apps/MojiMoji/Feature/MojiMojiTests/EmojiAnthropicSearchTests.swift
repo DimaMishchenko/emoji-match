@@ -49,6 +49,26 @@ struct EmojiAnthropicSearchTests {
     #expect(results.map(\.value) == ["👩‍🔬", "🧪", "🇺🇦"])
   }
 
+  @Test func staleFastSelectionNeverRequestsPremiumProcessing() async throws {
+    let model = CloudSearchModel(
+      id: "claude-fable-5-2", name: "Claude Fable 5.2", serviceTiers: ["fast"])
+    let provider = EmojiAPIKeySearchProvider(
+      api: .anthropic, apiKey: "fixture-only", mapper: try EmojiCatalogMapping.apple.get(),
+      model: model, speed: .fast,
+      transport: { request in
+        let data = try #require(request.httpBody)
+        let body = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(body["model"] as? String == model.id)
+        #expect(body["speed"] == nil)
+        #expect(body["service_tier"] == nil)
+        var message = Self.message()
+        message["model"] = model.id
+        return try OnlineHTTPFixture.response(request, message)
+      })
+    let matches = try await provider.matches(for: "science", localeIdentifier: "en")
+    #expect(!matches.isEmpty)
+  }
+
   @Test(arguments: [0, 7, 12])
   func messagesAcceptEmptyAndBroadResultsWithoutArraySchemaBounds(count: Int) async throws {
     let values = "🍎🍏🍊🍋🍌🍉🍇🍓🍒🍍🥝🍑".prefix(count).map(String.init)

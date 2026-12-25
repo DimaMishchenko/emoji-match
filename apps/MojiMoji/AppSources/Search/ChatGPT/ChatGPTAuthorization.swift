@@ -37,6 +37,8 @@ nonisolated struct ChatGPTAuthorization: Sendable {
   static let dynamicClient = "dynamic_agent_client"
   static let path = "/auth/callback"
   static let usageURL = URL(string: "https://chatgpt.com/settings/usage")
+  static let usageGuidance =
+    "In ChatGPT Usage, turn on plan usage for Moji Moji or check your limits."
 
   let hostID: String
   let clientID: String?

@@ -36,19 +36,21 @@ struct CloudModelPicker: View {
   var choosingForSetup = false
 
   var body: some View {
-    let recommended = CloudSearchModel.recommended(in: models)
-    let other = models.filter { $0.recommendation == nil }
+    let groups = CloudModelGroups(models, selectedID: selected?.id)
     let missing = selected == nil && !choosingForSetup
     CloudSettingMenu(
       title: missing ? "Model unavailable" : "Model", value: selected?.name ?? "Choose…"
     ) {
-      if recommended.isEmpty {
-        choices(other)
+      if groups.recommended.isEmpty {
+        choices(groups.other)
       } else {
-        Section("Recommended") { choices(recommended) }
-        if !other.isEmpty {
-          Section("Other models") { choices(other) }
+        Section("Recommended") { choices(groups.recommended, recommended: true) }
+        if !groups.other.isEmpty {
+          Section("Other models") { choices(groups.other) }
         }
+      }
+      if !groups.older.isEmpty {
+        Menu("Older models") { choices(groups.older) }
       }
       if let refresh {
         Divider()
@@ -57,9 +59,10 @@ struct CloudModelPicker: View {
     }
   }
 
-  private func choices(_ choices: [CloudSearchModel]) -> some View {
+  private func choices(_ choices: [CloudSearchModel], recommended: Bool = false) -> some View {
     ForEach(choices) { model in
-      let title = model.name + (model.recommendation.map { " · " + $0 } ?? "")
+      let label = recommended ? model.recommendation : nil
+      let title = model.name + (label.map { " · " + $0 } ?? "")
       Toggle(
         title,
         isOn: Binding(

@@ -150,7 +150,6 @@ nonisolated struct EmojiAPIKeySearchProvider: Sendable {
         "messages": [["role": "user", "content": input]], "output_config": config
       ]
       if model.id == CloudSearchModel.haiku { body["thinking"] = ["type": "disabled"] }
-      body["speed"] = model.serviceTier(for: speed)
     }
     let request = try api.request(key: apiKey, model: model.id, validating: false, body: body)
     let admission = try await gate?.waitToDispatch(credential: apiKey)

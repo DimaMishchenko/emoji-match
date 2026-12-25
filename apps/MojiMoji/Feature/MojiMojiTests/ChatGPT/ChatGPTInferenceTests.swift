@@ -219,8 +219,8 @@ struct ChatGPTInferenceTests {
         try await plan.matches(query: query, locale: "en", accountID: account.id, model: nil)
       }
     }
-    #expect(await plan.paused(account.id))
-    #expect(!(await plan.paused(other.id)))
+    #expect(await plan.recovery(for: account.id) == .reviewUsage)
+    #expect(await plan.recovery(for: other.id) == nil)
     let results = try await plan.matches(
       query: "cat", locale: "en", accountID: other.id, model: nil)
     #expect(results.first?.value == "🐈")
@@ -229,8 +229,15 @@ struct ChatGPTInferenceTests {
         "Bearer access-oaiapp_fixture_1-0", "Bearer access-oaiapp_fixture_2-0"
       ])
     await plan.resume(account.id)
-    #expect(!(await plan.paused(account.id)))
+    #expect(await plan.recovery(for: account.id) == .retryPending)
+    _ = try await plan.models(for: account.id, reload: true)
+    #expect(await plan.recovery(for: account.id) == .retryPending)
     #expect(attempts.withLock { $0.count } == 2)
+    await #expect(throws: EmojiSearchIssue(.planLimit)) {
+      try await plan.matches(query: "coffee", locale: "en", accountID: account.id, model: nil)
+    }
+    #expect(await plan.recovery(for: account.id) == .reviewUsage)
+    #expect(await plan.recovery(for: other.id) == nil)
   }
 
   @Test func malformedModelCatalogAndMissingGrantCannotTriggerInference() async throws {
@@ -251,6 +258,29 @@ struct ChatGPTInferenceTests {
     await #expect(throws: EmojiSearchIssue(.signIn)) {
       try await plan.matches(query: "coffee", locale: "en", accountID: UUID(), model: nil)
     }
+  }
+
+  @Test func invalidatedRefreshRequiresSignInAndCannotBeResumedAsUsage() async throws {
+    let fixture = try ChatGPTFixture()
+    let accounts = fixture.store()
+    let account = try await accounts.signIn(id: nil)
+    fixture.state.withLock {
+      $0.now.addTimeInterval(3601)
+      $0.tokenFailure = "refresh_token_invalidated"
+    }
+    let plan = ChatGPTPlan(
+      accounts: accounts, load: { try fixture.load($0) },
+      stream: { _ in
+        Issue.record("A disconnected account cannot search")
+        throw CancellationError()
+      })
+    await #expect(throws: EmojiSearchIssue(.signIn)) {
+      try await plan.matches(query: "cat", locale: "en", accountID: account.id, model: nil)
+    }
+    #expect(await plan.recovery(for: account.id) == .signIn)
+    await plan.resume(account.id)
+    #expect(await plan.recovery(for: account.id) == .signIn)
+    #expect(try await accounts.accounts().first?.isSignedIn == false)
   }
 
   @Test func machineReadableErrorsHaveSafeActionsWithoutProviderDetails() {

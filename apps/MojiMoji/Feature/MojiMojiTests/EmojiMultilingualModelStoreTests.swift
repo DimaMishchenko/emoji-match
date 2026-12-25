@@ -294,8 +294,11 @@ import Testing
     let store = try EmojiMultilingualModelStore(
       descriptor: fixture.descriptor, applicationSupportRoot: fixture.root,
       operations: fixture.operations)
-    store.startDownload()
+    var installations = 0
+    store.startDownload { installations += 1 }
+    #expect(installations == 0)
     try await waitForCompletion(store)
+    #expect(installations == 1)
     #expect(store.state == .ready)
     #expect(try await store.availableResourceDirectory().path == fixture.installed.path)
     #expect(try fixture.temporaryItems().isEmpty)
@@ -363,7 +366,7 @@ import Testing
     operations.install = { _, _, _ in Issue.record("Unverified archive reached extraction") }
     let store = try EmojiMultilingualModelStore(
       descriptor: fixture.descriptor, applicationSupportRoot: fixture.root, operations: operations)
-    store.startDownload()
+    store.startDownload { Issue.record("An invalid download cannot enable the model.") }
     try await waitForCompletion(store)
     #expect(
       store.state
@@ -439,7 +442,7 @@ import Testing
     let store = try EmojiMultilingualModelStore(
       descriptor: fixture.descriptor, applicationSupportRoot: fixture.root, operations: operations)
     _ = try await store.availableResourceDirectory()
-    store.startDownload()
+    store.startDownload { Issue.record("A cancelled download cannot enable the model.") }
     try await waitUntil { await gate.calls == 1 }
     let cancellation = Task { await store.cancel() }
     await Task.yield()

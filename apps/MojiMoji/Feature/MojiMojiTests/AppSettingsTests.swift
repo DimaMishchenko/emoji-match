@@ -1,3 +1,4 @@
+import Carbon.HIToolbox
 import Foundation
 import Testing
 
@@ -17,6 +18,18 @@ struct AppSettingsTests {
     let library = directory.deletingLastPathComponent()
     #expect(library.lastPathComponent == "Library")
     #expect(library.deletingLastPathComponent().lastPathComponent == identifier)
+  }
+
+  @Test func recordingPreservesCloseAndQuitWithoutBlockingOtherShortcuts() {
+    func command(_ key: Int, _ displayKey: String, with extra: Int = 0) -> AppSettings.Shortcut {
+      .init(keyCode: UInt32(key), carbonModifiers: UInt32(cmdKey | extra), displayKey: displayKey)
+    }
+    #expect(command(kVK_ANSI_W, "W").isCloseOrQuitCommand)
+    #expect(command(kVK_ANSI_Q, "Q").isCloseOrQuitCommand)
+    #expect(!command(kVK_ANSI_W, "W", with: optionKey).isCloseOrQuitCommand)
+    #expect(!command(kVK_ANSI_Q, "Q", with: controlKey).isCloseOrQuitCommand)
+    #expect(!command(kVK_ANSI_U, "U").isCloseOrQuitCommand)
+    #expect(!AppSettings.Shortcut.defaultOpen.isCloseOrQuitCommand)
   }
 
   @Test func shortcutConflictRollsBackOnlyToAnAvailablePreviousBinding() {
@@ -185,11 +198,16 @@ struct AppSettingsTests {
       let initial = AppSettings(defaults: defaults, prefix: "settings")
       #expect(!initial.confirmedPlanUsage)
       #expect(!initial.unconfirmedChatGPTSignOut)
+      let first = UUID()
+      initial.selectChatGPTAccount(first)
       initial.confirmedPlanUsage = true
       initial.unconfirmedChatGPTSignOut = true
       let reopened = AppSettings(defaults: defaults, prefix: "settings")
       #expect(reopened.confirmedPlanUsage)
       #expect(reopened.unconfirmedChatGPTSignOut)
+      reopened.selectChatGPTAccount(UUID())
+      #expect(!reopened.confirmedPlanUsage)
+      reopened.selectChatGPTAccount(first)
       reopened.unconfirmedChatGPTSignOut = false
       let dismissed = AppSettings(defaults: defaults, prefix: "settings")
       #expect(!dismissed.unconfirmedChatGPTSignOut)
@@ -285,6 +303,32 @@ struct AppSettingsTests {
       let updated = try #require(defaults.data(forKey: "settings.onlineSearch"))
       let stored = try #require(JSONSerialization.jsonObject(with: updated) as? [String: Any])
       #expect(stored[field] == nil)
+    }
+  }
+
+  @Test(arguments: ["claude-fable-5-2", "claude-mythos-5-2", "claude-opus-5-5"])
+  func savedAnthropicFastRestoresAtStandardWithoutLosingTheModelOrGrant(modelID: String) throws {
+    try withDefaults { defaults in
+      let key = try #require(EmojiSearchConnection(apiKey: "fixture", provider: .anthropic))
+      let choice: [String: Any] = [
+        "keyID": key.identifier, "modelID": modelID, "name": modelID,
+        "lowEffort": true, "speed": "fast", "unavailable": false
+      ]
+      let saved: [String: Any] = [
+        "enabled": ["anthropic"], "sharing": ["anthropic": key.identifier],
+        "apiChoices": ["anthropic": choice]
+      ]
+      defaults.set(
+        try JSONSerialization.data(withJSONObject: saved), forKey: "settings.onlineSearch")
+      let settings = AppSettings(defaults: defaults, prefix: "settings")
+      let model = try #require(settings.apiModel(for: key))
+      #expect(model.id == modelID)
+      #expect(model.supportsLowEffort)
+      #expect(model.speeds == [.standard])
+      #expect(settings.apiSpeed(for: key) == .standard)
+      #expect(settings.verifyPrefill(for: .anthropic, connection: key))
+      settings.setAPISpeed(.fast, for: key)
+      #expect(settings.apiSpeed(for: key) == .standard)
     }
   }
 

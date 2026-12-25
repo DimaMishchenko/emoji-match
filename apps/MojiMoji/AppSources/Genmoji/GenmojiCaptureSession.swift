@@ -1,3 +1,4 @@
+import AccessibilitySupport
 import AppKit
 import Darwin
 
@@ -181,7 +182,7 @@ final class GenmojiCaptureSession: NSObject, NSTextViewDelegate {
 
   private func watchPresentation(token: UUID) async {
     let started = ContinuousClock.now
-    var monitor = GenmojiMonitor(canPrefill: !prompt.isEmpty && AXIsProcessTrusted())
+    var monitor = GenmojiMonitor(canPrefill: !prompt.isEmpty && AccessibilityPermission.isGranted)
     var previous: GenmojiMonitor.Window?
     while !Task.isCancelled {
       do { try await Task.sleep(for: monitor.delay, tolerance: .milliseconds(10)) } catch { return }

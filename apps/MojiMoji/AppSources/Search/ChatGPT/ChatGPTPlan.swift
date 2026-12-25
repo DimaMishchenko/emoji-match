@@ -1,10 +1,24 @@
 import Foundation
 
 actor ChatGPTPlan {
+  enum Recovery: Sendable {
+    case signIn, allowPlan, reviewUsage, retryPending
+
+    init?(issue: EmojiSearchIssue.Kind) {
+      switch issue {
+      case .signIn: self = .signIn
+      case .planPermission: self = .allowPlan
+      case .planLimit: self = .reviewUsage
+      default: return nil
+      }
+    }
+  }
+
   private struct Connection {
     var revision = UUID()
     var models: [CloudSearchModel] = []
     var blocked: EmojiSearchIssue?
+    var awaitingSearch = false
     let gate = EmojiOnlineDispatchGate()
   }
 
@@ -27,12 +41,18 @@ actor ChatGPTPlan {
     connections[id] = nil
   }
 
-  func block(for id: UUID) -> EmojiSearchIssue.Kind? { connections[id]?.blocked?.kind }
-
-  func paused(_ id: UUID) -> Bool { block(for: id) == .planLimit }
+  func recovery(for id: UUID) -> Recovery? {
+    guard let connection = connections[id] else { return nil }
+    if let issue = connection.blocked, let recovery = Recovery(issue: issue.kind) {
+      return recovery
+    }
+    return connection.awaitingSearch ? .retryPending : nil
+  }
 
   func resume(_ id: UUID) {
-    if paused(id) { connections[id]?.blocked = nil }
+    guard connections[id]?.blocked?.kind == .planLimit else { return }
+    connections[id]?.blocked = nil
+    connections[id]?.awaitingSearch = true
   }
 
   func models(for id: UUID, reload: Bool) async throws -> [CloudSearchModel] {
@@ -48,7 +68,7 @@ actor ChatGPTPlan {
     }
     let connection = try connection(for: id)
     if !connection.models.isEmpty { return connection.models }
-    let token = try await accounts.accessToken(for: id)
+    let token = try await accessToken(for: id, revision: connection.revision)
     return try await catalog(id, token: token, revision: connection.revision)
   }
 
@@ -58,7 +78,7 @@ actor ChatGPTPlan {
   ) async throws -> [EmojiSearchMatch] {
     guard let input = try EmojiOnlineQuery.input(query, locale: locale) else { return [] }
     let current = try connection(for: accountID)
-    let token = try await accounts.accessToken(for: accountID)
+    let token = try await accessToken(for: accountID, revision: current.revision)
     let models = try await catalog(accountID, token: token, revision: current.revision)
     guard let slug = model ?? CloudSearchModel.preferred(in: models)?.id,
       let selected = models.first(where: { $0.id == slug })
@@ -71,9 +91,22 @@ actor ChatGPTPlan {
     do {
       let text = try await stream(request)
       try check(accountID, revision: current.revision)
-      return try EmojiOnlineQuery.matches(text, mapper: mapper)
+      let matches = try EmojiOnlineQuery.matches(text, mapper: mapper)
+      connections[accountID]?.awaitingSearch = false
+      return matches
     } catch let issue as EmojiSearchIssue {
       record(issue, id: accountID, revision: current.revision)
+      throw issue
+    }
+  }
+
+  private func accessToken(for id: UUID, revision: UUID) async throws -> String {
+    do {
+      return try await accounts.accessToken(for: id)
+    } catch let issue as EmojiSearchIssue {
+      if issue.kind == .signIn || issue.kind == .planPermission {
+        record(issue, id: id, revision: revision)
+      }
       throw issue
     }
   }

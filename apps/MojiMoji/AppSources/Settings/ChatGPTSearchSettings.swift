@@ -4,7 +4,6 @@ import SwiftUI
 struct ChatGPTSearchSettings: View {
   @Bindable var settings: AppSettings
   @Bindable var model: ChatGPTSettingsModel
-  @Environment(\.colorScheme) private var colorScheme
 
   var body: some View {
     if !model.accounts.isEmpty && !model.addingAccount { accountControls }
@@ -21,21 +20,14 @@ struct ChatGPTSearchSettings: View {
       if !model.needsAuthorization && !model.addingAccount {
         modelControls
       } else if model.addingAccount || model.accounts.isEmpty || model.selected != nil {
-        Text(authorizationPrompt)
+        if let authorizationPrompt {
+          Text(authorizationPrompt)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        Text(EmojiSearchProvider.chatGPT.disclosure)
           .fixedSize(horizontal: false, vertical: true)
         HStack {
-          Button(action: model.connect) {
-            HStack(spacing: .ds.spacing.xs) {
-              Image("ChatGPTMark").accessibilityHidden(true)
-              Text("Continue with ChatGPT").fontWeight(.medium)
-            }
-            .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
-            .padding(.horizontal, .ds.spacing.md)
-            .padding(.vertical, .ds.spacing.sm)
-            .background(colorScheme == .dark ? Color.white : Color.black, in: Capsule())
-          }
-          .buttonStyle(.plain)
-          .help("Sign in with OpenAI. Your connection is saved in Keychain on this Mac.")
+          ChatGPTContinueButton(action: model.connect)
           if model.addingAccount {
             Button("Cancel") { model.addingAccount = false }
               .keyboardShortcut(.cancelAction)
@@ -49,14 +41,12 @@ struct ChatGPTSearchSettings: View {
     }
   }
 
-  private var authorizationPrompt: String {
-    if model.addingAccount || model.selected == nil {
-      return EmojiSearchProvider.chatGPT.disclosure
-    }
-    if model.accessIssue == .signIn || model.selected?.isSignedIn == false {
+  private var authorizationPrompt: String? {
+    guard !model.addingAccount, model.selected != nil else { return nil }
+    if model.recovery == .signIn || model.selected?.isSignedIn == false {
       return "Sign in again to use ChatGPT search."
     }
-    return "Allow plan access to search with ChatGPT."
+    return "Allow Moji Moji to use your ChatGPT plan for search."
   }
 
   private var accountControls: some View {
@@ -90,10 +80,17 @@ struct ChatGPTSearchSettings: View {
   }
 
   @ViewBuilder private var modelControls: some View {
-    if model.paused {
-      Text("Check your ChatGPT usage. Resume when you have credits or your limit resets.")
+    if model.recovery == .reviewUsage {
+      Text(ChatGPTAuthorization.usageGuidance)
         .fixedSize(horizontal: false, vertical: true)
-      Button("Resume Search") { model.loadModels(resume: true) }
+      HStack {
+        if let url = ChatGPTAuthorization.usageURL {
+          Link("Manage usage", destination: url)
+            .buttonStyle(.borderedProminent)
+            .tint(Color.ds.primary)
+        }
+        Button("Retry on Next Search") { model.loadModels(resume: true) }
+      }
     } else if model.isLoadingModels {
       SearchSettingsProgress(title: "Loading models…")
     } else if model.models.isEmpty {
@@ -101,6 +98,10 @@ struct ChatGPTSearchSettings: View {
         model.loadModels()
       }
     } else {
+      if model.recovery == .retryPending {
+        Text("Your next search will check ChatGPT access.")
+          .fixedSize(horizontal: false, vertical: true)
+      }
       CloudModelPicker(
         models: model.models,
         selected: selectedModel,
@@ -114,11 +115,37 @@ struct ChatGPTSearchSettings: View {
               get: { settings.chatGPTSpeed },
               set: { settings.setChatGPTSpeed($0, for: selected) }))
         } else {
+          Text(EmojiSearchProvider.chatGPT.disclosure)
+            .fixedSize(horizontal: false, vertical: true)
           Button("Enable Search") {
-            if let connection = model.connection { settings.enable(connection) }
+            if let connection = model.connection { model.enable(connection) }
           }
         }
       }
     }
+  }
+}
+
+struct ChatGPTContinueButton: View {
+  var minimumWidth: CGFloat?
+  let action: () -> Void
+  @Environment(\.colorScheme) private var colorScheme
+
+  var body: some View {
+    Button(action: action) {
+      HStack(spacing: .ds.spacing.xs) {
+        Image("ChatGPTMark").accessibilityHidden(true)
+        Text("Continue with ChatGPT").fontWeight(.medium)
+      }
+      .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
+      .padding(.horizontal, .ds.spacing.md)
+      .padding(.vertical, .ds.spacing.sm)
+      .frame(minWidth: minimumWidth)
+      .background(colorScheme == .dark ? Color.white : Color.black, in: Capsule())
+      .contentShape(Capsule())
+    }
+    .buttonStyle(.plain)
+    .help("Sign in with OpenAI. Your connection is saved in Keychain on this Mac.")
+    .accessibilityHint(EmojiSearchProvider.chatGPT.disclosure)
   }
 }

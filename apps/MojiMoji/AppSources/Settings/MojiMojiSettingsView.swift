@@ -2,20 +2,22 @@ import AccessibilitySupport
 import AppKit
 import Carbon.HIToolbox
 import DesignSystem
-import ServiceManagement
 import SwiftUI
 
 struct MojiMojiSettingsView: View {
   static let windowIdentifier = NSUserInterfaceItemIdentifier("MojiMoji.Settings")
   @Bindable var settings: AppSettings
-  @Bindable var launchAtLogin: LaunchAtLogin
+  let launchAtLogin: LaunchAtLogin
+  let restoreAccess: (() -> Void)?
+  let replayOnboarding: () -> Void
   let clearHistory: () -> Void
   let setShortcutRecording: (Bool) -> Void
   @State private var recording = false
   @State private var keyboardMonitor: Any?
   @State private var shortcutError: String?
   @State private var recordingWindowNumber: Int?
-  @State private var hasAccessibility = AccessibilityPermission.isGranted
+  @State private var accessibilityStatus = AccessibilityPermission.status
+  @State private var failedToOpenAccessibility = false
 
   enum Page: String, CaseIterable, Identifiable {
     case general = "General"
@@ -83,10 +85,7 @@ struct MojiMojiSettingsView: View {
       NotificationCenter.default.publisher(for: NSApplication.willResignActiveNotification)
     ) { _ in stopRecording() }
     .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification))
-    { _ in
-      hasAccessibility = AccessibilityPermission.isGranted
-      launchAtLogin.refresh()
-    }
+    { _ in refreshSystemSettings() }
   }
 
   private var generalSettings: some View {
@@ -120,17 +119,47 @@ struct MojiMojiSettingsView: View {
         .pickerStyle(.segmented)
       }
       Section {
-        launchAtLoginRow
+        Toggle(
+          "Launch at login",
+          isOn: Binding(get: { launchAtLogin.isEnabled }, set: launchAtLogin.setEnabled)
+        )
+        .disabled(!launchAtLogin.canRegister)
+        .help("Start Moji Moji when you log in to your Mac.")
+        if launchAtLogin.needsApproval {
+          LabeledContent("Approval required") {
+            Button("Open Login Items…", action: launchAtLogin.openLoginItems)
+          }
+        } else if let error = launchAtLogin.errorMessage {
+          Label(error, systemImage: "exclamationmark.triangle")
+            .foregroundStyle(Color.ds.danger)
+        }
         LabeledContent("Accessibility") {
-          Image(systemName: hasAccessibility ? "checkmark.circle.fill" : "exclamationmark.circle")
-            .foregroundStyle(hasAccessibility ? Color.ds.success : Color.ds.textPrimary)
-            .accessibilityHidden(true)
-          Text(hasAccessibility ? "Allowed" : "Not allowed")
+          Image(
+            systemName: accessibilityStatus == .granted
+              ? "checkmark.circle.fill" : "exclamationmark.circle"
+          )
+          .foregroundStyle(
+            accessibilityStatus == .granted ? Color.ds.success : Color.ds.textPrimary
+          )
+          .accessibilityHidden(true)
+          Text(accessibilityStatusText)
             .foregroundStyle(Color.ds.textPrimary)
-          Button("System Settings…", action: openAccessibilitySettings)
+          if #available(macOS 27.3, *), accessibilityStatus != .granted, let restoreAccess {
+            Button("Restore Access…", action: restoreAccess)
+          } else {
+            Button("System Settings…") {
+              failedToOpenAccessibility = !AccessibilitySettings.open()
+            }
             .accessibilityLabel("Open Accessibility Settings")
+          }
         }
         .help("Accessibility lets Moji Moji open at the cursor and insert emoji in other apps.")
+        if failedToOpenAccessibility {
+          Label(
+            "Open Privacy & Security in System Settings.", systemImage: "exclamationmark.triangle"
+          )
+          .foregroundStyle(Color.ds.danger)
+        }
         if library.needsHistoryRecovery {
           Label(
             "Clear unreadable history to save recents again.",
@@ -140,9 +169,18 @@ struct MojiMojiSettingsView: View {
           Button("Clear…") { confirmsClearHistory = true }
             .accessibilityLabel("Clear Recents")
         }
+        LabeledContent("Onboarding") {
+          Button("Replay…") {
+            stopRecording()
+            replayOnboarding()
+          }
+          .accessibilityLabel("Replay onboarding")
+          .help("Run setup again with your current settings.")
+        }
       }
     }
     .formStyle(.grouped)
+    .onAppear(perform: refreshSystemSettings)
     .confirmationDialog(
       "Clear recents?", isPresented: $confirmsClearHistory, titleVisibility: .visible
     ) {
@@ -152,42 +190,18 @@ struct MojiMojiSettingsView: View {
     }
   }
 
-  private var launchAtLoginRow: some View {
-    Group {
-      switch launchAtLogin.status {
-      case .enabled, .notRegistered, .notFound:
-        Toggle("Launch at login", isOn: $launchAtLogin.isEnabled)
-          .help("Open Moji Moji in the menu bar when you log in to your Mac.")
-        if launchAtLogin.changeFailed {
-          LabeledContent("Couldn’t update the login item.") { loginItemsButton }
-        }
-      default:
-        LabeledContent {
-          loginItemsButton
-        } label: {
-          Text("Launch at login")
-          if launchAtLogin.status == .requiresApproval {
-            Text("Allow Moji Moji to run in the background in System Settings.")
-          } else {
-            Text("Unavailable")
-          }
-        }
-      }
+  private var accessibilityStatusText: String {
+    switch accessibilityStatus {
+    case .granted: "Allowed"
+    case .limited: "Limited"
+    case .notGranted: "Not allowed"
     }
-    .onAppear { launchAtLogin.refresh() }
   }
 
-  private var loginItemsButton: some View {
-    Button("Login Items…", action: SMAppService.openSystemSettingsLoginItems)
-      .accessibilityLabel("Open Login Items Settings")
-  }
-
-  private func openAccessibilitySettings() {
-    if let url = URL(
-      string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
-    {
-      NSWorkspace.shared.open(url)
-    }
+  private func refreshSystemSettings() {
+    accessibilityStatus = AccessibilityPermission.status
+    if accessibilityStatus == .granted { failedToOpenAccessibility = false }
+    launchAtLogin.refresh()
   }
 
   private func startRecording() {
@@ -197,23 +211,15 @@ struct MojiMojiSettingsView: View {
     setShortcutRecording(true)
     keyboardMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
       if event.keyCode == UInt16(kVK_Escape) { stopRecording(); return nil }
-      let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
-      guard !flags.intersection([.command, .control, .option]).isEmpty else {
+      guard let shortcut = AppSettings.Shortcut.recorded(from: event) else {
         shortcutError = "Include Command, Control or Option."
         return nil
       }
-      var modifiers: UInt32 = 0
-      for (flag, carbon) in [
-        (NSEvent.ModifierFlags.command, cmdKey), (.control, controlKey), (.option, optionKey),
-        (.shift, shiftKey)
-      ] where flags.contains(flag) {
-        modifiers |= UInt32(carbon)
+      if shortcut.isCloseOrQuitCommand {
+        stopRecording()
+        return event
       }
-      let key =
-        event.keyCode == UInt16(kVK_Space)
-        ? "Space" : (event.charactersIgnoringModifiers?.uppercased() ?? "Key \(event.keyCode)")
-      settings.openShortcut = .init(
-        keyCode: UInt32(event.keyCode), carbonModifiers: modifiers, displayKey: key)
+      settings.openShortcut = shortcut
       stopRecording()
       return nil
     }

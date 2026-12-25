@@ -65,9 +65,7 @@ enum PickerHint: Hashable {
       case .billing:
         return ("Check Anthropic billing", "creditcard", .warning, repair.action.title)
       case .usage:
-        return (
-          "ChatGPT limit reached", "gauge.with.dots.needle.67percent", .warning, repair.action.title
-        )
+        return ("ChatGPT search paused", "pause.circle", .warning, repair.action.title)
       case .retry:
         return ("\(name) timed out", "clock.arrow.circlepath", .warning, repair.action.title)
       }

@@ -70,6 +70,7 @@ struct EmojiSearchSettingsView: View {
           }
         }
     }
+    .planUsageNotice(chatGPT, active: connection == nil)
     .sheet(item: $connection) { provider in
       connectionSettings(provider)
     }
@@ -220,7 +221,11 @@ struct EmojiSearchSettingsView: View {
               } else if let ready = provider == .chatGPT
                 ? chatGPT.connection : keyModel(provider).connection
               {
-                settings.enable(ready)
+                if provider == .chatGPT {
+                  chatGPT.enable(ready)
+                } else {
+                  settings.enable(ready)
+                }
               } else {
                 connection = provider
               }
@@ -249,9 +254,9 @@ struct EmojiSearchSettingsView: View {
       }
     }
     if provider == .chatGPT {
-      if chatGPT.paused { return "Check Usage…" }
-      if chatGPT.accessIssue == .planPermission { return "Allow Plan Access…" }
-      if chatGPT.accessIssue == .signIn { return "Sign In Again…" }
+      if chatGPT.recovery == .reviewUsage { return "Check Usage…" }
+      if chatGPT.recovery == .allowPlan { return "Allow Plan Access…" }
+      if chatGPT.recovery == .signIn { return "Sign In Again…" }
     } else {
       let model = keyModel(provider)
       if model.requiresNewKey { return "Replace Key…" }
@@ -266,7 +271,7 @@ struct EmojiSearchSettingsView: View {
     guard case .repairs(let pending) = guidance else { return }
     if settings.onlineProviders.contains(provider) {
       if provider == .chatGPT {
-        guard !chatGPT.needsAuthorization, !chatGPT.paused else { return }
+        guard !chatGPT.needsAuthorization, chatGPT.recovery == nil else { return }
       } else {
         let model = keyModel(provider)
         guard !model.readFailed, model.blocked == nil else { return }
@@ -296,18 +301,14 @@ struct EmojiSearchSettingsView: View {
       completeRepair(for: provider)
       if provider == .chatGPT { chatGPT.closeConnectionSettings() }
     }
-    .alert("ChatGPT search is on", isPresented: $chatGPT.showConfirmation) {
-      Button("Got it") {}
-    } message: {
-      Text("Searches use your ChatGPT plan or credits.")
-    }
+    .planUsageNotice(chatGPT, active: provider == .chatGPT)
   }
 
   @ViewBuilder private var chatGPTSettings: some View {
     ChatGPTSearchSettings(settings: settings, model: chatGPT)
     if !chatGPT.needsAuthorization && !chatGPT.addingAccount { Divider() }
     HStack {
-      if !chatGPT.needsAuthorization, !chatGPT.addingAccount,
+      if !chatGPT.needsAuthorization, !chatGPT.addingAccount, chatGPT.recovery != .reviewUsage,
         let usage = ChatGPTAuthorization.usageURL
       {
         Link("Manage usage", destination: usage)
@@ -333,14 +334,15 @@ struct EmojiSearchSettingsView: View {
 
 }
 
-private extension EmojiSearchCredentialModel {
-  func refreshConnection(_ provider: EmojiSearchProvider, settings: AppSettings) async {
-    await refresh(provider: provider)
-    guard !Task.isCancelled, !isBusy, !readFailed else { return }
-    if !hasSavedKey {
-      settings.disable(provider, userInitiated: false)
-    } else {
-      settings.verifyPrefill(for: provider, connection: connection)
+private extension View {
+  func planUsageNotice(_ model: ChatGPTSettingsModel, active: Bool) -> some View {
+    @Bindable var chatGPT = model
+    return alert(
+      "Use your ChatGPT plan", isPresented: active ? $chatGPT.showConfirmation : .constant(false)
+    ) {
+      Button("Got it", action: chatGPT.acknowledgePlanUsage)
+    } message: {
+      Text("\(EmojiSearchProvider.chatGPT.disclosure) Cloud searches count toward your plan.")
     }
   }
 }
@@ -393,6 +395,9 @@ private struct APIKeySettings: View {
               draftModel = nil
               model.clearDraftModels()
             }
+          if let credits = OnboardingAPI(provider)?.creditsURL {
+            Link("You may have free API credits", destination: credits)
+          }
           if !model.draftModels.isEmpty {
             CloudModelPicker(
               models: model.draftModels, selected: draftModel, select: { draftModel = $0 },

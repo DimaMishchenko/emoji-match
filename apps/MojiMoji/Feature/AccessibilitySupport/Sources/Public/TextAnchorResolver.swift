@@ -7,7 +7,8 @@ public enum TextAnchorResolver {
 
   /// Read an available caret immediately. Only retry misses while the original app owns focus.
   public static func anchorRect() async -> CGRect? {
-    guard AXIsProcessTrusted(), let target = NSWorkspace.shared.frontmostApplication else {
+    guard AccessibilityPermission.isGranted, let target = NSWorkspace.shared.frontmostApplication
+    else {
       return nil
     }
     let fresh = warmup.prepare(target)

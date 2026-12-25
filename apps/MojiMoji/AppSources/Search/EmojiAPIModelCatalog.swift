@@ -78,13 +78,22 @@ nonisolated extension EmojiAPIKeySearchProvider.API {
     let id = item.id
     guard accepts(id), item.lifecycle != "retired" else { return nil }
     switch self {
-    case .openAI: return CloudSearchModel(apiID: id, name: openAIName(id))
+    case .openAI:
+      var model = CloudSearchModel(apiID: id, name: openAIName(id))
+      model.retiring = item.shutdownDate != nil
+      return model
     case .anthropic:
       guard item.capabilities?.structuredOutputs?.supported != false else { return nil }
       let name = item.displayName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-      return CloudSearchModel(
-        apiID: id, name: name.isEmpty ? id : name,
-        lowEffort: item.capabilities?.effort?.low?.supported ?? (id == CloudSearchModel.haiku))
+      let supportsLow =
+        item.capabilities?.effort?.low?.supported
+        ?? (id == CloudSearchModel.haiku || id == CloudSearchModel.sonnet)
+      var model = CloudSearchModel(
+        apiID: id, name: name.isEmpty ? id : name, lowEffort: supportsLow)
+      model.line = item.line
+      model.released = item.createdAt.flatMap { try? Date($0, strategy: .iso8601) }
+      model.retiring = item.lifecycle == "deprecated"
+      return model
     }
   }
 
@@ -108,6 +117,9 @@ private nonisolated struct ModelPage: Decodable {
     let id: String
     let displayName: String?
     let lifecycle: String?
+    let line: String?
+    let createdAt: String?
+    let shutdownDate: String?
     let capabilities: Capabilities?
   }
 

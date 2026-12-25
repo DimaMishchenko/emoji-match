@@ -196,10 +196,15 @@ struct BrowserView: View {
       onToggleExpansion(provider)
       presentation?.restoreSearchFocus()
     } label: {
-      Image(systemName: expanded ? "chevron.up" : "chevron.down")
-        .font(.ds.body.weight(.semibold))
-        .frame(width: EmojiPickerMetrics.emojiCellSize, height: EmojiPickerMetrics.actionSize)
-        .contentShape(Rectangle())
+      HStack(spacing: .ds.spacing.xxs) {
+        Text(expanded ? "Less" : "More")
+        Image(systemName: expanded ? "chevron.down" : "chevron.forward")
+          .font(.ds.caption2.weight(.bold))
+      }
+      .fixedSize()
+      .frame(minWidth: EmojiPickerMetrics.emojiCellSize, alignment: .trailing)
+      .frame(height: EmojiPickerMetrics.actionSize)
+      .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
     .accessibilityLabel(label)

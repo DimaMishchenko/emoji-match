@@ -3,7 +3,9 @@
 # Moji Moji
 
 Press **Control-Command-Space**, type what you mean and press **Return** to insert an emoji on Mac.
-The app adds itself to login items on first launch. Change this in **Settings → General → Launch at login**.
+On first launch, grant full Accessibility access and choose whether to launch at login.
+Resume [setup](apps/MojiMoji/Documentation/Onboarding.md) from the menu bar at any time before you finish.
+To replay it later, open Settings → General and click Replay next to Onboarding.
 
 [Feature map](apps/MojiMoji/Documentation/FeatureMap.md)
 

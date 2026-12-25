@@ -87,12 +87,14 @@ final class EmojiSearchServices {
     }
   }
 
-  func models(settings: AppSettings, prefilled: Bool = false) -> [EmojiSearchProviderModel] {
+  func models(
+    settings: AppSettings, prefilled: Bool = false, localOnly: Bool = false
+  ) -> [EmojiSearchProviderModel] {
     idleRelease?.cancel()
     idleRelease = nil
     let enabled = settings.searchProviders(prefilled: prefilled)
     return EmojiSearchProvider.allCases.compactMap { provider in
-      guard enabled.contains(provider) else { return nil }
+      guard enabled.contains(provider), !localOnly || !provider.isOnline else { return nil }
       let model: EmojiAsyncSearchModel
       switch provider {
       case .lexical:

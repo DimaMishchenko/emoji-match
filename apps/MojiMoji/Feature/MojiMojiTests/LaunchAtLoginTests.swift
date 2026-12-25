@@ -6,119 +6,231 @@ import Testing
 
 struct LaunchAtLoginTests {
   @Test(arguments: [SMAppService.Status.notFound, .notRegistered])
-  func firstLaunchRegistersAMissingLoginItemOnlyOnce(status: SMAppService.Status) throws {
+  func firstChecklistSuggestsLaunchUntilContinueAndRespectsLaterOptOut(
+    status: SMAppService.Status
+  ) throws {
     try withDefaults { defaults in
-      let service = LoginItem()
-      service.status = status
-      let first = LaunchAtLogin(service: service)
-      first.applyDefault(in: defaults)
-      #expect(first.isEnabled)
-      #expect(service.requests == [true])
-
-      first.isEnabled = false
-      first.applyDefault(in: defaults)
-      let reopened = LaunchAtLogin(service: service)
-      reopened.applyDefault(in: defaults)
-      #expect(!reopened.isEnabled)
-      #expect(service.requests == [true, false])
-
-      reopened.isEnabled = true
-      let restarted = LaunchAtLogin(service: service)
-      restarted.applyDefault(in: defaults)
-      #expect(restarted.isEnabled)
-      #expect(service.requests == [true, false, true])
+      let items = LoginItems()
+      items.status = status
+      let login = LaunchAtLogin(defaults: defaults, service: items.service)
+      #expect(login.canRegister)
+      #expect(login.setupSelection)
+      #expect(!login.isEnabled)
+      #expect(items.changes.isEmpty)
+      #expect(login.enableByDefaultIfNeeded())
+      #expect(login.enableByDefaultIfNeeded())
+      #expect(login.isEnabled)
+      login.setEnabled(false)
+      let restored = LaunchAtLogin(defaults: defaults, service: items.service)
+      #expect(!restored.setupSelection)
+      restored.enableByDefaultIfNeeded()
+      #expect(!restored.isEnabled)
+      #expect(items.changes == [true, false])
     }
   }
 
-  @Test(arguments: [SMAppService.Status.enabled, .requiresApproval])
-  func preservesExistingStatusAndLaterSystemRemoval(status: SMAppService.Status) throws {
+  @Test func turningOffTheProposedDefaultSurvivesQuittingBeforeContinue() throws {
     try withDefaults { defaults in
-      let service = LoginItem()
-      service.status = status
-      let model = LaunchAtLogin(service: service)
-      model.applyDefault(in: defaults)
-      #expect(model.status == status)
-      #expect(model.isEnabled == (status == .enabled))
-      service.status = .notFound
-      model.refresh()
-      #expect(model.status == .notFound)
-      #expect(!model.isEnabled)
-      let reopened = LaunchAtLogin(service: service)
-      reopened.applyDefault(in: defaults)
-      #expect(!reopened.isEnabled)
-      #expect(service.requests.isEmpty)
+      let items = LoginItems()
+      let login = LaunchAtLogin(defaults: defaults, service: items.service)
+      login.setSetupSelection(false)
+      #expect(!login.setupSelection)
+      let restored = LaunchAtLogin(defaults: defaults, service: items.service)
+      #expect(!restored.setupSelection)
+      #expect(restored.enableByDefaultIfNeeded())
+      #expect(items.changes.isEmpty)
+      #expect(!restored.isEnabled)
     }
   }
 
-  @Test func reflectsApprovalAndRevocationWithoutRegisteringAgain() throws {
+  @Test func setupEditsWaitForConfirmationEvenWithAnExistingRegistration() throws {
     try withDefaults { defaults in
-      let service = LoginItem()
-      service.requiresApproval = true
-      let model = LaunchAtLogin(service: service)
-      model.applyDefault(in: defaults)
-      #expect(model.status == .requiresApproval)
-      #expect(!model.isEnabled)
-      #expect(!model.changeFailed)
-      service.status = .enabled
-      model.refresh()
-      #expect(model.isEnabled)
-      service.status = .requiresApproval
-      model.refresh()
-      #expect(!model.isEnabled)
-      #expect(service.requests == [true])
+      let items = LoginItems()
+      items.status = .enabled
+      let login = LaunchAtLogin(defaults: defaults, service: items.service)
+      login.setSetupSelection(false)
+      #expect(!login.setupSelection)
+      #expect(login.isEnabled)
+      let restored = LaunchAtLogin(defaults: defaults, service: items.service)
+      #expect(!restored.setupSelection)
+      #expect(items.changes.isEmpty)
+      #expect(restored.enableByDefaultIfNeeded())
+      #expect(items.changes == [false])
+      restored.setSetupSelection(true)
+      let optedIn = LaunchAtLogin(defaults: defaults, service: items.service)
+      #expect(optedIn.setupSelection)
+      #expect(!optedIn.isEnabled)
+      #expect(optedIn.enableByDefaultIfNeeded())
+      #expect(items.changes == [false, true])
     }
   }
 
-  @Test func failuresKeepSystemStateAndAllowAnExplicitRetry() throws {
+  @Test func aSystemDenialOverridesTheProposalWhileTheChecklistIsOpen() throws {
     try withDefaults { defaults in
-      let service = LoginItem()
-      service.fails = true
-      let model = LaunchAtLogin(service: service)
-      model.applyDefault(in: defaults)
-      model.refresh()
-      #expect(model.changeFailed)
-      #expect(!model.isEnabled)
-      LaunchAtLogin(service: service).applyDefault(in: defaults)
-      #expect(service.requests == [true])
-
-      service.fails = false
-      model.isEnabled = true
-      #expect(model.isEnabled)
-      #expect(!model.changeFailed)
-      service.fails = true
-      model.isEnabled = false
-      #expect(model.isEnabled)
-      #expect(model.changeFailed)
-      service.status = .notRegistered
-      model.refresh()
-      #expect(!model.isEnabled)
-      #expect(!model.changeFailed)
+      let items = LoginItems()
+      let login = LaunchAtLogin(defaults: defaults, service: items.service)
+      #expect(login.setupSelection)
+      items.status = .requiresApproval
+      #expect(login.enableByDefaultIfNeeded())
+      #expect(!login.setupSelection)
+      #expect(!login.canRegister)
+      #expect(items.changes.isEmpty)
+      #expect(items.visits == 0)
     }
   }
 
-  private func withDefaults(_ body: (UserDefaults) -> Void) throws {
+  @Test func systemChangesTakePrecedenceOnReturn() throws {
+    try withDefaults { defaults in
+      let items = LoginItems()
+      items.status = .enabled
+      let login = LaunchAtLogin(defaults: defaults, service: items.service)
+      login.enableByDefaultIfNeeded()
+      #expect(login.isEnabled)
+      items.status = .requiresApproval
+      login.refresh()
+      #expect(!login.isEnabled)
+      #expect(login.needsApproval)
+      #expect(items.visits == 0)
+      login.setEnabled(true)
+      #expect(items.visits == 1)
+      #expect(!login.isEnabled)
+      items.status = .enabled
+      login.refresh()
+      #expect(login.isEnabled)
+      #expect(!login.needsApproval)
+      items.status = .notRegistered
+      launchAfterReopening(defaults, items)
+      #expect(items.changes.isEmpty)
+    }
+  }
+
+  @Test func approvalRequiredOnFirstLaunchDoesNotTriggerRegistration() throws {
+    try withDefaults { defaults in
+      let items = LoginItems()
+      items.status = .requiresApproval
+      let login = LaunchAtLogin(defaults: defaults, service: items.service)
+      #expect(!login.canRegister)
+      login.setSetupSelection(true)
+      #expect(!login.setupSelection)
+      login.enableByDefaultIfNeeded()
+      #expect(!login.isEnabled)
+      #expect(login.needsApproval)
+      #expect(login.errorMessage == nil)
+      #expect(items.visits == 0)
+      #expect(items.changes.isEmpty)
+    }
+  }
+
+  @Test(arguments: [SMAppService.Status.notFound, .notRegistered, .enabled, .requiresApproval])
+  func existingLoginPreferenceSurvivesFirstSetup(status: SMAppService.Status) throws {
+    try withDefaults { defaults in
+      defaults.set(true, forKey: AppIdentity.bundleID + ".settings.didConfigureLaunchAtLogin")
+      let items = LoginItems()
+      items.status = status
+      let login = LaunchAtLogin(defaults: defaults, service: items.service)
+      #expect(login.setupSelection == (status == .enabled))
+      #expect(login.enableByDefaultIfNeeded())
+      #expect(items.changes.isEmpty)
+      if status == .notRegistered {
+        login.setSetupSelection(true)
+        #expect(login.enableByDefaultIfNeeded())
+        #expect(items.changes == [true])
+      }
+    }
+  }
+
+  @Test func registrationThatRequiresApprovalTracksTheSystemDecision() throws {
+    try withDefaults { defaults in
+      let items = LoginItems()
+      items.requiresApproval = true
+      let login = LaunchAtLogin(defaults: defaults, service: items.service)
+      #expect(!login.enableByDefaultIfNeeded())
+      #expect(!login.isEnabled)
+      #expect(login.needsApproval)
+      #expect(login.errorMessage == nil)
+      items.status = .enabled
+      login.refresh()
+      #expect(login.isEnabled)
+      items.status = .requiresApproval
+      login.refresh()
+      #expect(!login.isEnabled)
+      #expect(items.changes == [true])
+    }
+  }
+
+  @Test func failedRegistrationRequiresDeliberateRetryAndNeverInventsAChange() throws {
+    try withDefaults { defaults in
+      let items = LoginItems()
+      items.fails = true
+      let login = LaunchAtLogin(defaults: defaults, service: items.service)
+      #expect(!login.enableByDefaultIfNeeded())
+      #expect(!login.isEnabled)
+      #expect(login.errorMessage != nil)
+      #expect(login.enableByDefaultIfNeeded())
+      launchAfterReopening(defaults, items)
+      #expect(items.changes == [true])
+      items.fails = false
+      login.setEnabled(true)
+      #expect(login.isEnabled)
+      #expect(login.errorMessage == nil)
+      items.fails = true
+      login.setEnabled(false)
+      #expect(login.isEnabled)
+      #expect(login.errorMessage != nil)
+      items.status = .notRegistered
+      login.refresh()
+      #expect(!login.isEnabled)
+      #expect(login.errorMessage == nil)
+    }
+  }
+
+  #if DEBUG
+    @Test func verificationLoginPreferenceStaysInItsOwnSuite() throws {
+      try withDefaults { defaults in
+        let login = LaunchAtLogin(verificationDefaults: defaults)
+        login.enableByDefaultIfNeeded()
+        #expect(LaunchAtLogin(verificationDefaults: defaults).isEnabled)
+        try withDefaults { other in
+          #expect(!LaunchAtLogin(verificationDefaults: other).isEnabled)
+        }
+        login.setEnabled(false)
+        let restored = LaunchAtLogin(verificationDefaults: defaults)
+        restored.enableByDefaultIfNeeded()
+        #expect(!restored.isEnabled)
+      }
+    }
+  #endif
+
+  private func launchAfterReopening(_ defaults: UserDefaults, _ items: LoginItems) {
+    let restored = LaunchAtLogin(defaults: defaults, service: items.service)
+    restored.enableByDefaultIfNeeded()
+    #expect(!restored.isEnabled)
+  }
+
+  private func withDefaults(_ body: (UserDefaults) throws -> Void) throws {
     let suite = "MojiMoji.LaunchAtLoginTests.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    body(defaults)
+    try body(defaults)
   }
 
-  private final class LoginItem: LoginItemService {
+  private final class LoginItems {
     var status = SMAppService.Status.notRegistered
-    var requests: [Bool] = []
-    var requiresApproval = false
+    var changes: [Bool] = []
+    var visits = 0
     var fails = false
+    var requiresApproval = false
 
-    func register() throws {
-      requests.append(true)
-      if fails { throw CocoaError(.featureUnsupported) }
-      status = requiresApproval ? .requiresApproval : .enabled
-    }
-
-    func unregister() throws {
-      requests.append(false)
-      if fails { throw CocoaError(.featureUnsupported) }
-      status = .notRegistered
+    var service: LaunchAtLogin.Service {
+      .init(
+        status: { self.status },
+        setEnabled: { enabled in
+          self.changes.append(enabled)
+          if self.fails { throw CocoaError(.fileWriteNoPermission) }
+          self.status =
+            enabled ? (self.requiresApproval ? .requiresApproval : .enabled) : .notRegistered
+        },
+        openLoginItems: { self.visits += 1 })
     }
   }
 }

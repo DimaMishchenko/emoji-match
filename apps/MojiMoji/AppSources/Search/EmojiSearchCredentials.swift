@@ -194,14 +194,31 @@ final class EmojiSearchCredentialModel {
     } catch {
       guard !Task.isCancelled else { return }
       readFailed = true
+      hasSavedKey = false
       blocked = nil
       connection = nil
       message = "Unlock your keychain and try again."
     }
   }
 
+  @discardableResult
+  func refreshConnection(_ provider: EmojiSearchProvider, settings: AppSettings) async -> Bool {
+    guard !isBusy else { return false }
+    await refresh(provider: provider)
+    guard !Task.isCancelled, !readFailed else { return false }
+    guard hasSavedKey else {
+      settings.disable(provider, userInitiated: false)
+      return false
+    }
+    return settings.verifyPrefill(for: provider, connection: connection)
+  }
+
   func clearDraftModels() {
     draftModels = []
+    if validationIssue != nil {
+      validationIssue = nil
+      message = nil
+    }
   }
 
   @discardableResult

@@ -4,9 +4,10 @@ nonisolated struct CloudSearchModel: Identifiable, Equatable, Sendable {
   static let luna = "gpt-6-luna"
   static let sol = "gpt-6.2-sol"
   static let haiku = "claude-haiku-5-5"
+  static let sonnet = "claude-sonnet-5-6"
 
   static func recommended(in models: [Self]) -> [Self] {
-    [luna, sol].compactMap { id in models.first { $0.id == id } }
+    [luna, sol, haiku, sonnet].compactMap { id in models.first { $0.id == id } }
   }
 
   static func preferred(in models: [Self]) -> Self? {
@@ -15,8 +16,8 @@ nonisolated struct CloudSearchModel: Identifiable, Equatable, Sendable {
 
   var recommendation: String? {
     switch id {
-    case Self.luna: "Low cost"
-    case Self.sol: "More accurate"
+    case Self.luna, Self.haiku: "Low cost"
+    case Self.sol, Self.sonnet: "More accurate"
     default: nil
     }
   }
@@ -25,6 +26,9 @@ nonisolated struct CloudSearchModel: Identifiable, Equatable, Sendable {
   let name: String
   private let serviceTiers: Set<String>
   let supportsLowEffort: Bool
+  var line: String?
+  var released: Date?
+  var retiring = false
 
   init(id: String, name: String, serviceTiers: [String] = [], supportsLowEffort: Bool = false) {
     self.id = id
@@ -38,8 +42,7 @@ nonisolated struct CloudSearchModel: Identifiable, Equatable, Sendable {
     switch apiID {
     case Self.sol, "gpt-6.2-astra", "gpt-6-astra", "gpt-6.1-sol":
       tiers = ["fast", "ultrafast"]
-    case Self.luna, "gpt-6.1-terra", "gpt-6.3-astra",
-      "claude-fable-5-2", "claude-mythos-5-2", "claude-opus-5-5":
+    case Self.luna, "gpt-6.1-terra", "gpt-6.3-astra":
       tiers = ["fast"]
     default: tiers = []
     }

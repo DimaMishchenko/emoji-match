@@ -49,12 +49,31 @@ import Testing
   @Test func rejectsComponentsCompositionsAndUnknownSequences() throws {
     let mapper = EmojiCatalogMapping(
       emojis: try Emojis.fetch(locale: Locale(identifier: "en"), filter: .none))
-    for sequence in ["", "🏻", "🏿", "🦰", "🦱", "🇺", "😀😃", " 👩‍🔬", "👩‍🦄", "😀️", ":heart:", "heart"] {
+    let inventedFlag =
+      "🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E0062}\u{E0063}\u{E006E}\u{E0077}\u{E007F}"
+    for sequence in [
+      "", "🏻", "🏿", "🦰", "🦱", "🇺", "😀😃", " 👩‍🔬", "👩‍🦄", "😀\u{FE0F}\u{FE0F}",
+      "A\u{FE0F}", "🏿\u{FE0F}", inventedFlag, ":heart:", "heart"
+    ] {
       #expect(mapper.match(for: sequence) == nil)
     }
     #expect(mapper.matches(for: ["😀", "😃"], limit: 1).map(\.value) == ["😀"])
     #expect(mapper.matches(for: ["😀"], limit: 0).isEmpty)
     #expect(mapper.matches(for: ["😀"], limit: -1).isEmpty)
+  }
+
+  @Test func singlePictographsIgnoreOneExtraPresentationSelector() throws {
+    let mapper = try EmojiCatalogMapping.apple.get()
+    let values = ["😀", "👽", "🚑", "☕"]
+    for glyph in values {
+      for selector in ["\u{FE0E}", "\u{FE0F}"] {
+        #expect(mapper.match(for: glyph + selector)?.value == glyph)
+        #expect(mapper.literal(for: glyph + selector)?.value == glyph)
+      }
+    }
+    let matches = mapper.matches(for: ["👽\u{FE0F}", "👽", "🚑\u{FE0F}"])
+    #expect(matches.map(\.value) == ["👽", "🚑"])
+    #expect(matches.map(\.score) == [1, 1.0 / 3])
   }
 
   @Test func onlineLimitCountsDistinctCatalogFamiliesInProviderOrder() throws {

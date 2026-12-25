@@ -5,6 +5,7 @@ public enum TextInputFocusResolver {
   /// Use the returned element for insertion capture as well as input classification.
   /// Returns nil for ambiguous ownership or focus without an identifiable text input.
   public static func focusedElement(inApplication processIdentifier: pid_t) -> AXUIElement? {
+    guard AccessibilityPermission.isGranted else { return nil }
     let application = AXUIElementCreateApplication(processIdentifier)
     var value: CFTypeRef?
     guard
