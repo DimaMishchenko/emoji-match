@@ -25,8 +25,13 @@ def digest(content):
     return hashlib.sha256(content).hexdigest()
 
 
+def read_bytes(path):
+    content = path.read_bytes()
+    return gzip.decompress(content) if path.suffix == ".gz" else content
+
+
 def checked(path, expected):
-    content = gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()
+    content = read_bytes(path)
     require(digest(content) == expected, f"Unexpected evidence in {path.name}")
     return content.decode("utf-8")
 
@@ -85,8 +90,8 @@ def nonnegative(n):
     return type(n) is int and n >= 0
 
 
-def charge(tokens, rates):
-    require(isinstance(tokens, dict) and isinstance(rates, dict) and tokens.keys() == rates.keys() == set(RATE_KEYS),
+def charge(tokens, rates, keys=RATE_KEYS):
+    require(isinstance(tokens, dict) and isinstance(rates, dict) and tokens.keys() == rates.keys() == set(keys),
             "Unexpected token categories")
     require(all(map(nonnegative, tokens.values())) and all(map(nonnegative, rates.values())), "Invalid usage or rate")
     return sum(tokens[k] * rate for k, rate in rates.items())
@@ -117,7 +122,7 @@ def unique_keys(pairs):
 
 
 def read_run(study, path):
-    content = path.read_bytes()
+    content = read_bytes(path)
     lines = content.splitlines()
     require(lines, "Empty journal")
     header = json.loads(lines[0], object_pairs_hook=unique_keys)
@@ -131,6 +136,12 @@ def read_run(study, path):
             and name.lstrip()[:1] not in ("", "=", "+", "-", "@"), "Invalid setting name")
     metadata = dict(system=key, name=name)
     cloud = header.get("openai")
+    anthropic = header.get("anthropic")
+    require(cloud is None or anthropic is None, "Conflicting providers")
+    if anthropic is not None:
+        require(anthropic["model"] == key and anthropic["speed"] == "standard", "Unexpected Anthropic setting")
+        metadata["anthropic"] = {k: anthropic[k] for k in ("model", "effort", "speed", "thinking", "version",
+                                                          "rates_nusd", "started_utc")}
     if cloud is not None:
         metadata["openai"] = {k: cloud[k] for k in ("model", "effort", "tier", "rates_nusd", "max_nusd", "started_utc")}
         reserve = reservation(cloud, study.run)
@@ -149,6 +160,12 @@ def read_run(study, path):
             revision = verify_service(cloud, row["model"], row["tier"], revision)
             require(cost == charge(row["tokens"], cloud["rates_nusd"]) <= reserve, "Journal charge mismatch")
             check_budget(spent, reserve, cloud["max_nusd"])
+        if anthropic is not None:
+            require(row["model"] == key and row["tier"] == row["speed"] == "standard",
+                    "Unexpected Anthropic response")
+            require(status != "ok" or row["stop_reason"] == "end_turn", "Incomplete Anthropic response")
+            require(cost == charge(row["tokens"], anthropic["rates_nusd"], ("input", "output")) > 0,
+                    "Journal charge mismatch")
         spent += cost
         if case == "warmup":
             require(not measured and status == "ok", "Unexpected warm-up")
@@ -158,7 +175,8 @@ def read_run(study, path):
         measured[case] = dict(system=key, id=case, status=status, items=items, elapsed_ns=elapsed,
                               cost_nusd=cost, phase="new")
     require(measured.keys() == {c["id"] for c in study.cases}, "Expected every search exactly once")
-    require(len(warmups) == len(WARMUPS) or (cloud is None and not warmups), "Incomplete warm-ups")
+    require(len(warmups) == len(WARMUPS) or (cloud is None and anthropic is None and not warmups),
+            "Incomplete warm-ups")
     metadata.update(warmups=len(warmups), warmup_nusd=sum(warmups), total_nusd=spent, journal_sha256=digest(content))
     if cloud is not None:
         metadata["openai"]["revision"] = revision

@@ -1,3 +1,5 @@
+import csv
+import gzip
 import io
 import json
 import sys
@@ -11,7 +13,7 @@ from unittest.mock import patch
 
 import benchmark
 import run
-from evidence import DATA, checked, load, read_run
+from evidence import DATA, checked, load, read_bytes, read_run
 
 
 def config(study, budget="1"):
@@ -37,6 +39,44 @@ class RunTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.file = Path(temp.name) / "new.jsonl"
+
+    def test_anthropic_replay_preserves_scores_charges_and_failed_responses(self):
+        paths = sorted((DATA / "anthropic").glob("*.jsonl.gz"))
+        result = benchmark.compare(self.study, paths)
+        self.assertEqual(set(result["added"]), {
+            "claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-6", "claude-fable-5-2",
+        })
+        self.assertEqual(sum(m["total_nusd"] for m in result["added"].values()), 1_839_445_300)
+        self.assertEqual(sum(r["failures"] for r in result["scores"] if r["system"] in result["added"]), 3)
+        self.assertEqual(benchmark.csv_bytes(result["scores"]),
+                         (DATA.parent / "results" / "with-anthropic.csv").read_bytes())
+
+    def test_anthropic_rejects_mismatched_response_billing_and_provider(self):
+        lines = read_bytes(DATA / "anthropic" / "claude-sonnet-5-6.jsonl.gz").splitlines()
+        for index, change in [(1, dict(model="other")), (1, dict(tier="priority")), (1, dict(speed="fast")),
+                              (1, dict(cost_nusd=0)), (1, dict(stop_reason="max_tokens")), (0, dict(openai={}))]:
+            with self.subTest(change=change):
+                copy = lines.copy()
+                copy[index] = json.dumps({**json.loads(copy[index]), **change}).encode()
+                self.file.write_bytes(b"\n".join(copy))
+                with self.assertRaises(ValueError):
+                    read_run(self.study, self.file)
+
+    def test_anthropic_picker_estimates_use_all_billed_searches(self):
+        with gzip.open(DATA / "anthropic-picker.csv.gz", "rt", encoding="utf-8") as file:
+            rows = list(csv.DictReader(file))
+        expected = {"claude-haiku-5-5": (5, 1), "claude-sonnet-5-6": (129, 2)}
+        self.assertEqual({r["system"] for r in rows}, expected.keys())
+        for model, (cents, rejected) in expected.items():
+            path = DATA / "anthropic" / (model + ".jsonl.gz")
+            prices = read_run(self.study, path)[0]["anthropic"]["rates_nusd"]
+            calls = [r for r in rows if r["system"] == model]
+            self.assertEqual([r["id"] for r in calls], [i for i, _ in benchmark.schedule(self.study) if i != "warmup"])
+            self.assertEqual(sum(r["result"] != "ok" for r in calls), rejected)
+            for r in calls:
+                self.assertEqual(int(r["cost_nusd"]), int(r["input_tokens"]) * prices["input"]
+                                 + int(r["output_tokens"]) * prices["output"])
+            self.assertEqual(round(sum(int(r["cost_nusd"]) for r in calls) / len(calls) / 10000), cents)
 
     def test_dry_run_never_connects(self):
         argv = ["run.py", "--model", "test-model", "--tier", "default", "--effort", "low",

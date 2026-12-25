@@ -19,6 +19,44 @@ python3 -B -m unittest discover
 discounts were chosen later. The intervals reflect case selection only. Four replies discarded
 by the original Unicode validator have [replacement records](data/replacements.jsonl).
 
+## Anthropic comparison · December 25, 2026
+
+The [extended results](results/with-anthropic.csv) keep the four Claude releases shown in
+the [main model menu](../apps/MojiMoji/AppSources/Search/CloudModelGroups.swift) for the test
+key, with no saved selection. Releases under Older models are excluded. Replay the
+[standard-speed journals](data/anthropic) alongside the nine OpenAI settings and three
+local search methods from the `benchmark` directory.
+
+```sh
+python3 -B benchmark.py data/anthropic/*.jsonl.gz
+```
+
+| Model | Score / 100 | USD per 1,000 | Median response |
+| --- | ---: | ---: | ---: |
+| Claude Haiku 5.5 | 61.81 | $0.052 | 1.13 s |
+| Claude Sonnet 5.6 | 87.46 | $1.29 | 0.91 s |
+| Claude Opus 5.6 | 84.87 | $2.22 | 1.20 s |
+| Claude Fable 5.2 | 82.72 | $4.23 | 2.49 s |
+
+Use Haiku for low cost and Sonnet for accuracy. Sonnet led Haiku by 25.65 points
+(paired 95% interval 19.12–32.46). Its smaller lead over Opus was inconclusive
+(−0.49–5.88), and Sonnet cost less. Prices use recorded tokens at
+[Anthropic's standard rates](https://platform.claude.com/docs/en/about-claude/pricing).
+Divide the CSV's `cost_per_10000` by ten for the comparison above.
+
+The Messages API used version `2026-10-21`, the same prompt, locale, order and output budget
+as the frozen panel, low effort where supported, and disabled thinking for Haiku 5.5.
+The client enforced the six-item bound after generation. Each model ran serially with
+at least one second between starts. Models ran concurrently, so timing includes network
+and service load. Scores and unit costs exclude four warm-ups per model. Three invalid
+responses count as misses and remain in the bill. The four retained Claude runs cost an
+estimated $1.8394 for 944 calls including warm-ups.
+
+The picker asks for up to twelve results. A [separate Swift run](data/anthropic-picker.csv.gz)
+replayed each of the 232 searches for Haiku and Sonnet. Those token counts drive the onboarding
+estimates. The file records the original parser outcome, including two extra presentation
+selectors on Sonnet glyphs and an unsupported subdivision flag from Haiku.
+
 ## Compare another setting
 
 ```sh
